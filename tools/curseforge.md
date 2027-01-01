@@ -5,7 +5,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 - **Name:** PressPlay
 - **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage is ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all eight to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. **Until they are uploaded the text has only their file names: put in their addresses before it is pasted.**
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all eight to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too.
 
 | File | Title | Description |
 |---|---|---|
@@ -23,7 +23,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-![A proc above the mage, two arcs that show the shield, and the button under it](hero.png)
+![A proc above the mage, two arcs that show the shield, and the button under it](https://media.forgecdn.net/attachments/2584/178/hero-png.png)
 
 > **Ready for mages.** The other classes will follow, one at a time. On another class PressPlay says so once, and then stays out of your way.
 
@@ -42,7 +42,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## See it when it counts
 
-![A proc, a shield that holds, a shield that is gone, and the time left of Polymorph](alerts.png)
+![A proc, a shield that holds, a shield that is gone, and the time left of Polymorph](https://media.forgecdn.net/attachments/2584/185/alerts-png.png)
 
 - **Procs for arcane, fire and frost.** You see the icon of the spell to press, the time left and how many you have. Only those of your own talents are there.
 - **How much is left of Ice Barrier.** A ring round the icon or two arcs round your character empty as it takes damage. You choose which.
@@ -52,7 +52,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## One button for the next thing
 
-![The round button, with a word at each of the small buttons around it](buttons.png)
+![The round button, with a word at each of the small buttons around it](https://media.forgecdn.net/attachments/2584/187/buttons-png.png)
 
 - **It sees what is missing:** Arcane Intellect, armor, water, food and mana gems. Press until everything is lit.
 - **Your buffs light up five minutes before they end,** so that you can cast them again in time.
@@ -62,13 +62,13 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Three looks, the same help
 
-![The looks Circle, Bar and Free](looks.png)
+![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2584/188/looks-png.png)
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** is three parts, and you put each of them where you want.
 
 ## Somebody asks for water? Open the trade
 
-![Water and food for you, and the same buttons in a trade with a level 25 player](trade.png)
+![Water and food for you, and the same buttons in a trade with a level 25 player](https://media.forgecdn.net/attachments/2584/189/trade-png.png)
 
 - **The right rank by itself.** PressPlay sees their level and picks the best they can use.
 - **Left-click puts a stack in the trade.** No searching in your bags.
@@ -78,20 +78,20 @@ Close the trade, and the buttons are yours again.
 
 ## Look after your group
 
-![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](group.png)
+![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2584/191/group-png.png)
 
 - **One at a time:** you see who misses Arcane Intellect, and how many are left.
 - **Or all at once:** with three or more without it, you are offered Arcane Brilliance. You see how much Arcane Powder you have.
 
 ## Every city, one click away
 
-![The Travel row, with three cities](travel.png)
+![The Travel row, with three cities](https://media.forgecdn.net/attachments/2584/192/travel-png.png)
 
 Left-click to teleport, right-click to open a portal for the group. You see how many runes you have left.
 
 ## Make it yours
 
-![The settings, with a card for each thing to keep ready](settings.png)
+![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2584/193/settings-png.png)
 
 - **Turn off** what you do not need.
 - **Choose how much** water and food to carry: 20, 40, 60 or your own number.
