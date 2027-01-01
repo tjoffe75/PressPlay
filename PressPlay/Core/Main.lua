@@ -1,0 +1,79 @@
+local _, ns = ...
+
+local frame = CreateFrame("Frame")
+local on = {}
+
+-- Several events often come together. One refresh in the next frame is enough.
+local waiting = false
+local function soon()
+  if waiting then return end
+  waiting = true
+  C_Timer.After(0, function()
+    waiting = false
+    ns.Button.Refresh()
+    ns.Classes.Tell("Refresh")
+    if ns.Settings.IsOpen() then ns.Settings.Refresh() end
+  end)
+end
+
+on.UNIT_AURA = soon
+on.BAG_UPDATE_DELAYED = soon
+on.SPELLS_CHANGED = soon
+on.PLAYER_ENTERING_WORLD = soon
+
+function on.PLAYER_REGEN_DISABLED()
+  ns.Classes.Tell("Hide")
+  ns.Settings.Hide()
+  ns.Button.EnterCombat()
+end
+function on.PLAYER_REGEN_ENABLED() ns.Button.LeaveCombat() end
+
+function on.UNIT_SPELLCAST_START(_, _, spell)
+  if not ns.Needs.IsSecret(spell) then ns.Classes.Tell("CastStart", spell) end
+end
+
+-- Events about a unit are only asked for when it is the player.
+local function listen(event)
+  if event:find("^UNIT_") then frame:RegisterUnitEvent(event, "player") else frame:RegisterEvent(event) end
+end
+
+local function start()
+  local _, class = UnitClass("player")
+  local ready = ns.Classes.Use(class)
+  ns.DB.Load()
+  ns.Menu.Register()
+  if not ready then
+    ns.Soon.FirstTime()
+    return
+  end
+  for _, need in ipairs(ns.Class.needs) do
+    for _, event in ipairs(ns.Needs.kinds[need.kind].events or {}) do on[event] = on[event] or soon end
+  end
+  for event in pairs(on) do listen(event) end
+  ns.Style.UseTheme(ns.DB.ui.theme)
+  ns.Map.Refresh()
+  if ns.Combat.Locked() then ns.Button.fighting = true else ns.Button.Dress() end
+end
+
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:SetScript("OnEvent", function(_, event, ...)
+  if event == "PLAYER_LOGIN" then start() else on[event](...) end
+end)
+
+function _G.PressPlay_OnCompartmentClick()
+  if ns.Class then ns.Settings.Toggle() else ns.Soon.Toggle() end
+end
+
+_G.SLASH_PRESSPLAY1, _G.SLASH_PRESSPLAY2 = "/pressplay", "/pp"
+SlashCmdList.PRESSPLAY = function(text)
+  local word, side = (text or ""):lower():match("%a*"), ns.Classes.side
+  if ns.Class and word == "lock" then
+    ns.Move.ToggleLock()
+  elseif ns.Class and word == "unlock" then
+    ns.Move.SetLocked(false)
+  elseif side and word == side.button.key then
+    side.Toggle()
+  else
+    _G.PressPlay_OnCompartmentClick()
+  end
+end

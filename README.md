@@ -1,0 +1,61 @@
+# PressPlay
+
+One addon for WoW: Forever with support for more and more classes. One button knows what your character needs next. It picks the class by itself. **Mage** is the first.
+
+- `/pressplay` (or `/pp`) or a right-click on the button opens the settings. They are also in the game's menu under Options, AddOns. `/pressplay travel` opens Travel.
+- The button and Travel can be bound under Key Bindings, AddOns.
+
+## Clicks
+
+| Where | Left-click | Right-click |
+|---|---|---|
+| The big button | casts what is missing | opens the settings |
+| Water, food and mana gem | drinks, eats or uses it | conjures more |
+| Intellect in the bar | casts it on your target, or on you | casts it on you |
+| Armor in the bar | casts it on you | casts it on you |
+| Anything, with Shift held | drag to move it | locks it where it is (`/pp lock` too) |
+| A city in Travel | teleport | portal |
+
+The small buttons and the right-clicks can be turned off in the settings. Keys for everything, also each teleport and portal, are in the game's own menu for key bindings under **PressPlay**. A class with new water, food or cities adds its keys to its own `Bindings.xml`; the tests say so if one is missing.
+
+## The logo
+
+Drawn in `tools/icon/*.svg`. `python tools/icon/render.py` makes `PressPlay/Media/icon.tga` (minimap and AddOns list) and `tools/icon/curseforge.png` (512 px, uploaded by hand to the project page).
+
+## How the code is built
+
+`PressPlay` is the shared part. Each class is a folder of its own beside it, and the game loads it only when a character of that class logs in. A download holds all the folders.
+
+Files below are in `PressPlay`.
+
+| Part | Job |
+|---|---|
+| `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
+| `Core/Kinds.lua` | The kinds of needs: buff, item, set, pet, weapon. |
+| `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
+| `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
+| `Core/Combat.lua` | The only place that asks if the game has locked the buttons. |
+| `UI/Themes.lua` | The themes: only colours, each named by what it is for. |
+| `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
+| `UI/Secure.lua` | Buttons that cast. |
+| `UI/Move.lua` | Moving and locking it. |
+| `UI/Look*.lua` | One file for each look. |
+| `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
+
+**A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list; `tests/classes` has a first draft for each of the other eight. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel. Nothing in `PressPlay` changes.
+A class without such a folder gets a small window that says so, once (`UI/Soon.lua`).
+**A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
+**A new theme:** add one `add(...)` in `UI/Themes.lua`. The tests check that its words can be read with every class colour they try.
+**A new kind of need:** one more in `Core/Kinds.lua`, or in the folder of the class if only that class has it.
+
+Rules: texts live in `Core/Copy.lua` or the class file, shared files never name a class, colours are asked for by name through `Style.Paint`, and code that is needed twice becomes a function.
+
+## Tests
+
+`python tests/run_sim.py` runs the addon in WoW UI Simulator (`../wow-ui-sim-0.1.44/wow-ui-sim-v0.1.44-forever-windows-x86_64`, or `--sim DIR`) and saves pictures in `tests/shots`.
+`tests/sim_class.lua` and `tests/sim_stress.lua` run once for each class in the game.
+`luacheck PressPlay PressPlay_Mage` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again.
+
+## Licences
+
+The font Inter is under the SIL Open Font License, see `PressPlay/Media/Fonts/OFL-Inter.txt`.

@@ -1,0 +1,56 @@
+local _, ns = ...
+
+-- Key bindings. Each key has a small button nobody sees, so that it works also when the windows are
+-- closed and the buttons on the screen are hidden. The player chooses the keys in the game's own menu.
+local Keys = { list = {} }
+ns.Keys = Keys
+local Secure, Needs, Copy = ns.Secure, ns.Needs, ns.Copy
+
+local function binding(id) return "CLICK PressPlayKey_" .. id .. ":LeftButton" end
+
+-- Everything the class can have on a key: { id, name, read }. read gives a kind and an id for Secure.Set.
+local function actions()
+  local list = {}
+  local function add(id, name, read) list[#list + 1] = { id = id, name = name, read = read } end
+  for _, need in ipairs(ns.Class.needs) do
+    if need.use then
+      local function name(word) return Copy.keyItem:format(Copy.Capital(word), need.name) end
+      add(need.key .. "_make", name(need.make), function() return "spell", Needs.Maker(need) end)
+      add(need.key .. "_use", name(need.use), function() return Needs.User(need) end)
+    end
+  end
+  ns.Classes.Tell("Keys", add)
+  return list
+end
+
+function Keys.Build(holder)
+  for i, action in ipairs(actions()) do
+    local b = Secure.Create("PressPlayKey_" .. action.id, holder)
+    b.read = action.read
+    _G["BINDING_NAME_" .. binding(action.id)] = action.name -- for the menu
+    Keys.list[i] = b
+  end
+end
+
+-- Outside combat only.
+function Keys.Refresh()
+  for _, b in ipairs(Keys.list) do
+    Secure.Set(b, Secure.LEFT, b.read())
+  end
+end
+
+-- The text with its key after it, when it has one.
+function Keys.With(text, id)
+  local key = GetBindingKey(binding(id))
+  return key and ("%s  |cffffd100%s|r"):format(text, GetBindingText(key)) or text
+end
+
+-- Opens the game's own menu for key bindings.
+Keys.Open = ns.Combat.Guard(function()
+  ns.Settings.Hide()
+  local menu = _G.Settings
+  if not (menu and menu.OpenToCategory and menu.KEYBINDINGS_CATEGORY_ID
+    and pcall(menu.OpenToCategory, menu.KEYBINDINGS_CATEGORY_ID, Copy.title)) then
+    ns.Print(Copy.keysWhere)
+  end
+end, true)

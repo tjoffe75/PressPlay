@@ -1,0 +1,106 @@
+local _, ns = ...
+
+-- The one button that casts. Both looks dress the same button, so a key binding works with either.
+-- The game only lets an addon choose what a button casts outside combat.
+local Button = { looks = {} }
+ns.Button = Button
+local Copy, Combat = ns.Copy, ns.Combat
+
+-- A look: { label, Build(holder, action), Layout(holder, action, side), Paint(states, following, label, note),
+-- PaintQuick() }
+function Button.RegisterLook(name, look) Button.looks[name] = look end
+
+local function build()
+  local holder = CreateFrame("Frame", "PressPlayHolder", UIParent)
+  holder:SetMovable(true)
+  holder:SetClampedToScreen(true)
+  holder:SetFrameStrata("MEDIUM")
+  Button.holder = holder
+
+  local b = ns.Secure.Create("PressPlayButton", holder)
+  b:SetScript("PostClick", function(_, mouse, down)
+    if mouse == "RightButton" and not down then ns.Settings.Toggle() end
+  end)
+  ns.Widgets.Tooltip(b, function() return Button.label or Copy.title, Copy.rightClick:format(Copy.settings) end)
+  Button.action = b
+
+  -- For the part of the class that has a button of its own, such as Travel.
+  local side = CreateFrame("Button", nil, holder)
+  side:SetScript("OnClick", function() ns.Classes.side.Toggle() end)
+  Button.side = side
+  ns.Quick.Build(holder)
+  ns.Keys.Build(holder)
+  ns.Move.Build(holder)
+end
+
+function Button.Place()
+  local h, ui = Button.holder, ns.DB.ui
+  h:SetScale(ui.scale)
+  h:ClearAllPoints()
+  h:SetPoint("CENTER", UIParent, "CENTER", ui.x / ui.scale, ui.y / ui.scale)
+end
+
+function Button.SideShown()
+  local side = ns.Classes.side
+  return side ~= nil and not ns.DB.ui.hide[side.button.key]
+end
+
+-- Puts on the look the player chose.
+Button.Dress = Combat.Guard(function()
+  ns.Style.UseTheme(ns.DB.ui.theme)
+  if not Button.holder then build() end
+  for name, look in pairs(Button.looks) do
+    if name ~= ns.DB.ui.look and look.frame then look.frame:Hide() end
+  end
+  local look = Button.looks[ns.DB.ui.look]
+  if not look.frame then look.frame = look.Build(Button.holder, Button.action) end
+  Button.side:SetShown(Button.SideShown())
+  ns.Quick.Hide()
+  look.Layout(Button.holder, Button.action, Button.side)
+  look.frame:Show()
+  Button.look = look
+  Button.Place()
+  Button.Refresh()
+end)
+
+local function arm(state)
+  ns.Secure.Set(Button.action, ns.Secure.LEFT, ns.Needs.Action(state))
+end
+
+function Button.Refresh()
+  if not Button.look then return end
+  if Combat.Locked() or Button.fighting then -- the looks of the small buttons are free, what they do is not
+    ns.Quick.Read()
+    Button.look.PaintQuick()
+    return
+  end
+  local states, following = ns.Needs.Read(ns.Class.needs, ns.DB.class.off)
+  local label, note = Copy.ready, ""
+  if following then
+    label, note = following.name, following.progress or Copy.press
+  end
+  arm(following)
+  ns.Quick.Refresh()
+  ns.Keys.Refresh()
+  Button.label = label
+  Button.holder:SetAlpha(1)
+  Button.look.Paint(states, following, label, note)
+end
+
+-- The event comes just before the game locks the button, so it can still be made harmless.
+function Button.EnterCombat()
+  Button.fighting = true
+  if not Button.look then return end
+  if not Combat.Locked() then
+    ns.Move.Stop()
+    arm(nil)
+  end
+  ns.Move.Refresh()
+  Button.label = Copy.combat
+  Button.holder:SetAlpha(0.35)
+end
+
+function Button.LeaveCombat()
+  Button.fighting = false
+  if not Button.look then Button.Dress() else Button.Refresh() end
+end

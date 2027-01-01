@@ -1,0 +1,187 @@
+local _, ns = ...
+
+-- The engine every class shares: which needs are met, and which one comes next. It knows nothing
+-- about frames or about any class.
+--
+-- A need: { key, name, short, icon, kind, spells = { low rank .. high rank }, ... }
+--   kind "buff": auras = more spell IDs that count (a group version of the buff)
+--   kind "item": items = what each rank makes, want = how many, or "amount": the player chooses
+--   kind "set": one of each rank the player has picked. items as above, names = one for each rank,
+--     label = the heading in the settings. Without a pick it is the highest rank learned.
+--   kind "pet": the spells call it
+--   kind "weapon": hand = 16 or 17. items in place of spells for something from the bags, such as poison
+--   The kinds are in Core/Kinds.lua. A class can add its own.
+--   use, make: for an item: the words for it, such as "drink" and "conjure". It gets a small button
+--   onOthers: optional, for a buff that can also be cast on other players
+--   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
+--   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
+--     spells } for each. The first one learned is cast, always in its highest rank, or the one the player
+--   click: optional, the word for what a click does when it is not casting, such as "apply"
+local Needs = { kinds = {} }
+ns.Needs = Needs
+
+-- The game functions, in one table so that the tests can replace them.
+local api = {}
+Needs.api = api
+
+function Needs.IsSecret(v)
+  return type(issecretvalue) == "function" and issecretvalue(v) == true
+end
+
+function api.Known(id)
+  return C_SpellBook.IsSpellKnown(id) == true or (type(IsPlayerSpell) == "function" and IsPlayerSpell(id) == true)
+end
+
+function api.HasAura(id)
+  local ok, aura = pcall(C_UnitAuras.GetPlayerAuraBySpellID, id)
+  return ok and (Needs.IsSecret(aura) or aura ~= nil)
+end
+
+-- The second value is true when the game hides the number, which it may do in combat.
+function api.Count(item)
+  local n = C_Item.GetItemCount(item)
+  if Needs.IsSecret(n) or type(n) ~= "number" then return 0, true end
+  return n
+end
+
+function api.HasPet() return UnitExists("pet") end
+function api.Mounted() return IsMounted() end
+
+-- Is there a weapon in this hand (16 or 17), and is there something on it? A shield is not a weapon.
+local WEAPON = 2 -- the game's number for that class of items
+function api.Weapon(hand)
+  local item = GetInventoryItemID("player", hand)
+  local class = item and select(6, C_Item.GetItemInfoInstant(item))
+  local main, _, _, _, off = GetWeaponEnchantInfo()
+  local treated = off
+  if hand == 16 then treated = main end
+  return class == WEAPON, treated == true
+end
+
+-- The highest rank the player knows, and its place in the list.
+function Needs.Best(spells)
+  for i = spells and #spells or 0, 1, -1 do
+    if api.Known(spells[i]) then return spells[i], i end
+  end
+end
+
+-- The ranks to cast from, or nil for a need without spells. A picked kind that is not learned yet waits for its turn.
+function Needs.Spells(need)
+  if not need.choices then return need.spells end
+  local picked, first = ns.DB.char.choice[need.key], nil
+  for _, choice in ipairs(need.choices) do
+    if Needs.Best(choice.spells) then
+      if choice.key == picked then return choice.spells end
+      first = first or choice.spells
+    end
+  end
+  return first or need.choices[1].spells
+end
+
+-- The items in the order they are used: the strongest first, or for a set the other way if the player
+-- wants that, to get the first cooldown going early.
+local function inOrder(need)
+  local n, list = #need.items, {}
+  local weakest = need.kind == "set" and ns.DB.class.weakest[need.key]
+  for i = 1, n do list[i] = need.items[weakest and i or n + 1 - i] end
+  return list
+end
+
+-- The item in the bags that is used next, also one of a lower rank, and how many there are. Of a set
+-- it is the number of all ranks together, because the player has one of each. Nil when it is hidden.
+function Needs.Carried(need)
+  local first, count = nil, 0
+  for _, item in ipairs(inOrder(need)) do
+    local n, hidden = api.Count(item)
+    if hidden then return nil, nil end
+    if n > 0 then
+      first, count = first or item, count + n
+      if need.kind ~= "set" then break end
+    end
+  end
+  return first, count
+end
+
+-- What a click does to use it, for Secure.Set. The game locks that in combat, when the first gem may
+-- be used up. So for a set it is a macro that tries every rank in order. A rank that is not in the
+-- bags is passed over, and after the first one the others are on cooldown.
+function Needs.User(need)
+  if need.kind ~= "set" then return "item", (Needs.Carried(need)) end
+  local lines = {}
+  for i, item in ipairs(inOrder(need)) do lines[i] = "/use item:" .. item end
+  return "macro", table.concat(lines, "\n")
+end
+
+-- A click that casts a buff on the player's target, for Secure.Set. With nobody friendly as target it
+-- is cast on the player. The game checks that at the click, so it is right in combat too.
+function Needs.OnTarget(spell)
+  local name = spell and C_Spell.GetSpellName(spell)
+  if not name then return "spell", spell, "player" end
+  return "macro", "/cast [@target,help,nodead][@player] " .. name
+end
+
+-- The ranks of a set to carry, strongest first. A pick that is not learned yet waits for its turn.
+-- With nothing picked, or nothing of it learned, it is the best one. That also follows a player
+-- who is levelling.
+function Needs.Picked(need)
+  local picks, ranks = ns.DB.char.picks[need.key] or {}, {}
+  for i = #need.spells, 1, -1 do
+    local id = need.spells[i]
+    if picks[id] and api.Known(id) then ranks[#ranks + 1] = i end
+  end
+  if #ranks == 0 then ranks[1] = select(2, Needs.Best(need.spells)) end
+  return ranks
+end
+
+-- The first picked rank that is not in the bags, and how many of the picked ones are.
+function Needs.FirstMissing(need, ranks)
+  local missing, have = nil, 0
+  for _, rank in ipairs(ranks) do
+    if api.Count(need.items[rank]) > 0 then have = have + 1 else missing = missing or rank end
+  end
+  return missing, have
+end
+
+-- The spell that makes more of this, or casts it.
+function Needs.Maker(need)
+  if need.kind ~= "set" then return (Needs.Best(Needs.Spells(need))) end
+  local ranks = Needs.Picked(need)
+  return need.spells[Needs.FirstMissing(need, ranks) or ranks[1]]
+end
+
+-- Picks a rank, or takes the pick away. Without a spell: back to the best one.
+function Needs.Pick(need, spell)
+  local all = ns.DB.char.picks
+  local picks = spell and all[need.key] or {}
+  if spell then picks[spell] = not picks[spell] or nil end
+  all[need.key] = next(picks) and picks or nil
+end
+
+-- How it is with one need now. Nil when it is not learned, or of no use.
+function Needs.One(need)
+  local spells = Needs.Spells(need)
+  local spell, rank = Needs.Best(spells)
+  if spells and not spell then return end
+  local state = { key = need.key, name = need.name, short = need.short, icon = need.icon, spell = spell }
+  if Needs.kinds[need.kind].Read(need, state, rank) == false then return end
+  if state.want and state.want > 1 then state.progress = ("%d / %d"):format(state.have, state.want) end
+  return state
+end
+
+-- What a click does to meet it, for Secure.Set.
+function Needs.Action(state)
+  if state then return state.kind or "spell", state.id or state.spell, state.unit end
+end
+
+-- Everything the player has learned and has not turned off, and the first one that is missing.
+function Needs.Read(list, off)
+  local states, following = {}, nil
+  for _, need in ipairs(list) do
+    local state = not off[need.key] and Needs.One(need)
+    if state then
+      states[#states + 1] = state
+      if not state.met then following = following or state end
+    end
+  end
+  return states, following
+end

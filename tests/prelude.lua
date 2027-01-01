@@ -1,0 +1,26 @@
+-- A pretend character, a mage unless the test says otherwise. The tests change these tables and call refresh().
+ns = PressPlay
+known, auras, bags = {}, {}, {}
+ns.Needs.api.Known = function(id) return known[id] == true end
+ns.Needs.api.HasAura = function(id) return auras[id] == true end
+ns.Needs.api.Count = function(id) return bags[id] or 0 end
+for _, id in ipairs({ 1459, 1460, 168, 7302, 6117, 5504, 5505, 587, 597, 759, 3561, 3562, 3565, 10059 }) do known[id] = true end
+pet, riding, weapons = false, false, { [16] = false, [17] = false } -- a weapon: false or true for what is on it, nil for no weapon
+ns.Needs.api.HasPet = function() return pet end
+ns.Needs.api.Mounted = function() return riding end
+ns.Needs.api.Weapon = function(hand) return weapons[hand] ~= nil, weapons[hand] == true end
+function refresh() ns.Button.Refresh() end
+function armed() return ns.Button.action:GetAttribute("type1") and ns.Button.action:GetAttribute("spell1") end
+passed, failed = 0, {}
+function check(what, got, want)
+  if got == want then passed = passed + 1 else failed[#failed + 1] = what .. ": got " .. tostring(got) .. ", want " .. tostring(want) end
+end
+function report()
+  local text = "PMRESULT passed=" .. passed .. " failed=" .. #failed .. " " .. table.concat(failed, " ; ") .. (note or "")
+  CreateFrame("Frame", "PMResults", UIParent):SetSize(1, 1)
+  local fs = PMResults:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  PMResults:SetPoint("TOPLEFT") fs:SetPoint("TOPLEFT") fs:SetText(text) fs:SetAlpha(0)
+  print(text)
+end
+if ns.Class then ns.DB.ui.y = 0 end
+if ns.Class then ns.Button.Dress() end

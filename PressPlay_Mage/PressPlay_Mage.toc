@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: PressPlay Mage
+## Notes: The mage part of PressPlay. It is loaded by PressPlay on a mage only.
+## Author: Hukos
+## Version: 0.1.0
+## Category: Class
+## Group: PressPlay
+## IconTexture: Interface\AddOns\PressPlay\Media\icon
+## Dependencies: PressPlay
+## LoadOnDemand: 1
+
+Mage.lua
+Travel.lua

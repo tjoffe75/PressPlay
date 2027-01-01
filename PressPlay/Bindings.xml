@@ -1,0 +1,5 @@
+<!-- The keys of a class are in the part for that class. -->
+<Bindings>
+  <Binding name="CLICK PressPlayButton:LeftButton" header="PRESSPLAY" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="PRESSPLAY_SETTINGS" category="BINDING_HEADER_PRESSPLAY">PressPlay_OnCompartmentClick()</Binding>
+</Bindings>

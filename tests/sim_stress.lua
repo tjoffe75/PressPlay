@@ -1,0 +1,119 @@
+-- class: each
+-- Random play: whatever the player does, in any order, nothing may break. Then the cost of it.
+local B, Q, K, M, S, DB = ns.Button, ns.Quick, ns.Keys, ns.Move, ns.Settings, ns.DB
+local seed = 7
+local function rnd(n) seed = (seed * 16807) % 2147483647 return seed % n + 1 end
+local function pick(list) return list[rnd(#list)] end
+local errors, seen = 0, {}
+local function try(what, fn, ...)
+  local ok, err = pcall(fn, ...)
+  if not ok then
+    errors = errors + 1
+    local short = what .. ": " .. tostring(err):gsub("^.*AddOns.", "")
+    if not seen[short] then seen[short] = true failed[#failed + 1] = short end
+  end
+end
+
+local spells, items = {}, { 17031, 17032 }
+for _, need in ipairs(ns.Class.needs) do
+  for _, part in ipairs(need.choices or { need }) do for _, id in ipairs(part.spells or {}) do spells[#spells + 1] = id end end
+  for _, id in ipairs(need.items or {}) do items[#items + 1] = id end
+end
+for _, city in ipairs(ns.Class.travel and ns.Class.travel.cities or {}) do spells[#spells + 1] = city.me spells[#spells + 1] = city.group end
+local Travel = ns.Travel or { Toggle = function() end, Hide = function() end, frame = { Tiles = {} } }
+S.Toggle() S.Toggle() Travel.Toggle() Travel.Toggle()
+local tiles = {}
+for _, c in ipairs({ S.frame:GetChildren() }) do
+  if c.Label then tiles[#tiles + 1] = c end
+  for _, b in ipairs(c.Buttons or {}) do tiles[#tiles + 1] = b end
+end
+for i = #tiles, 1, -1 do local t = tiles[i].Label:GetText() if t == "Key bindings" then table.remove(tiles, i) end end
+
+local function hover(b) if b:GetScript("OnEnter") then b:GetScript("OnEnter")(b) b:GetScript("OnLeave")(b) end end
+local function hoverAll()
+  hover(B.action) hover(M.cover) hover(ns.Map.button)
+  for _, list in ipairs({ Q.list, Q.casts, Travel.frame.Tiles, tiles }) do for _, b in ipairs(list) do hover(b) end end
+end
+local fight = false
+local steps = {
+  learn = function() known[pick(spells)] = true end,
+  forget = function() known[pick(spells)] = nil end,
+  bag = function() bags[pick(items)] = rnd(60) - 1 end,
+  aura = function() local id = pick(spells) auras[id] = not auras[id] or nil end,
+  tile = function() if not fight then pick(tiles):Click() end end,
+  pet = function() pet = not pet end, ride = function() riding = not riding end,
+  weapon = function() weapons[16 + rnd(2) - 1] = pick({ true, false }) end, unarmed = function() weapons[17] = nil end,
+  settings = function() if not fight then S.Toggle() end end,
+  travel = function() if not fight then Travel.Toggle() end end,
+  fight = function() fight = true S.Hide() Travel.Hide() B.EnterCombat() end,
+  peace = function() fight = false B.LeaveCombat() end,
+  lock = function() M.ToggleLock() end,
+  drag = function() if not fight then M.cover:GetScript("OnDragStart")(M.cover) if rnd(2) == 1 then M.Stop() end end end,
+  hover = hoverAll,
+}
+if #spells == 0 then steps.learn, steps.forget, steps.aura = nil, nil, nil end -- a rogue's poison is no spell
+local names = {} for name in pairs(steps) do names[#names + 1] = name end table.sort(names)
+local say = ns.Print ns.Print = function() end
+local function best(list) local top for _, id in ipairs(list) do if known[id] then top = id end end return top end
+local wrong = 0
+for i = 1, 600 do
+  local name = pick(names)
+  try(name, steps[name]) try("refresh", refresh)
+  local spell = armed()
+  if fight then if spell then wrong = wrong + 1 end
+  elseif spell then
+    local right = false
+    for _, need in ipairs(ns.Class.needs) do
+      for _, part in ipairs(need.choices or { need }) do
+        if tContains(part.spells or {}, spell) and known[spell] and (need.kind == "set" or best(part.spells) == spell) then right = true end
+      end
+    end
+    if not right then wrong = wrong + 1 end
+  end
+  if fight and M.dragging then wrong = wrong + 1 end
+end
+check("random play: errors", errors, 0)
+check("random play: never the wrong spell", wrong, 0)
+if fight then steps.peace() end
+
+-- Every tip, locked and not, also in Edit Mode.
+for _, locked in ipairs({ true, false }) do DB.ui.locked = locked try("tips, locked " .. tostring(locked), hoverAll) end
+-- The commands say what they do.
+DB.ui.locked = false SlashCmdList.PRESSPLAY("unlock") check("/pp unlock never locks", DB.ui.locked, false)
+-- A collection of icons that only takes the icon, and does not stop us from moving it.
+local map, bag = ns.Map.button, CreateFrame("Frame", nil, UIParent)
+map:SetParent(bag) map:ClearAllPoints() map:SetPoint("CENTER", bag) ns.Map.Refresh()
+check("a collected icon is left where it is", (select(2, map:GetPoint(1))), bag)
+map:SetParent(Minimap) ns.Map.Refresh()
+ns.Print = say
+
+-- The cost of a refresh when nothing has changed, which is what nearly all of them are.
+for _, id in ipairs(spells) do known[id] = true end
+bags, auras, riding, pet, weapons = {}, {}, false, false, { [16] = false, [17] = false } DB.class.off, DB.ui.hide = {}, {}
+for _, look in ipairs({ "ring", "bar" }) do
+  DB.ui.look = look B.Dress() refresh()
+  local calls = 0
+  local secure = { B.action }
+  for _, list in ipairs({ Q.list, Q.casts, K.list }) do for _, b in ipairs(list) do secure[#secure + 1] = b end end
+  for _, b in ipairs(secure) do
+    local real = b.SetAttribute
+    b.SetAttribute = function(...) calls = calls + 1 return real(...) end
+  end
+  refresh()
+  check(look .. ": nothing is set again", calls, 0)
+  for _, b in ipairs(secure) do b.SetAttribute = nil end
+  collectgarbage() collectgarbage("stop")
+  local kb, t = collectgarbage("count"), debugprofilestop()
+  for _ = 1, 200 do refresh() end
+  local ms = (debugprofilestop() - t) / 200
+  note = (note or "") .. ("| %s: %.3f ms, %.2f KB "):format(look, ms, (collectgarbage("count") - kb) / 200)
+  collectgarbage("restart")
+  check(look .. ": a refresh is quick", ms < 2, true)
+end
+-- Nothing may pile up.
+collectgarbage() collectgarbage()
+local before = collectgarbage("count")
+for _ = 1, 1000 do refresh() end
+collectgarbage() collectgarbage()
+check("no memory is lost", collectgarbage("count") - before < 20, true)
+report()

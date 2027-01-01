@@ -1,0 +1,60 @@
+check("first is Intellect, highest rank", armed(), 1460)
+check("buff is cast on yourself", ns.Button.action:GetAttribute("unit1"), "player")
+auras[1459] = true refresh()
+check("then armor, mage armor first", armed(), 6117)
+known[22782] = true refresh() check("in the highest rank", armed(), 22782)
+known[6117], known[22782] = nil, nil refresh()
+check("no mage armor yet: frost armor", armed(), 168)
+known[7300] = true refresh() check("frost armor in the highest rank", armed(), 7300)
+known[168], known[7300] = nil, nil refresh() check("only ice armor: that one", armed(), 7302)
+known[168], known[6117], known[7320] = true, true, true
+ns.DB.char.choice.armor = "ice" refresh() check("ice picked, in the highest rank", armed(), 7320)
+known[7302], known[7320] = nil, nil refresh() check("picked but not learned: the first one", armed(), 6117)
+known[7302] = true ns.DB.char.choice.armor = "frost" refresh() check("frost picked", armed(), 168)
+ns.DB.char.choice.armor = nil refresh() check("auto again", armed(), 6117)
+auras[7302] = true refresh() check("ice armor on: counts too", armed(), 5505) auras[7302] = nil
+auras[6117] = true refresh()
+check("any armor counts, then water", armed(), 5505)
+check("water has no unit", ns.Button.action:GetAttribute("unit1"), nil)
+bags[2288] = 19 refresh()
+check("19 of 20 is not enough", armed(), 5505)
+bags[2288] = 20 refresh()
+check("then food", armed(), 597)
+ns.DB.class.off.food = true refresh()
+check("food off: gem", armed(), 759)
+ns.DB.class.off.food = nil
+bags[1113], bags[5514] = 20, 1 refresh()
+check("ready: nothing to cast", armed(), nil)
+check("ready: label", ns.Button.label, "Ready")
+bags[2288] = 3 refresh()
+ns.Button.EnterCombat()
+check("combat: harmless", armed(), nil)
+refresh()
+check("combat: stays harmless", armed(), nil)
+ns.Button.LeaveCombat()
+check("after combat: water again", armed(), 5505)
+known = {} refresh()
+check("nothing learned: nothing to cast", armed(), nil)
+check("bad saved data is replaced", ns.DB.Clean({ look = 7, scale = "x", x = 0/0, off = 1, amount = 3 }).look, "ring")
+check("default amount", ns.DB.Clean("rubbish").amount, 20)
+check("an old choice counts for both", ns.DB.Clean({ amount = 40 }).amount, 40)
+for id in pairs({ [1459] = 1, [168] = 1, [5505] = 1, [597] = 1 }) do known[id] = true end
+bags = {} ns.DB.class.amounts = { water = 40, food = 400 } refresh()
+local states = ns.Needs.Read(ns.Class.needs, {})
+check("water has its own amount", states[3].progress, "0 / 40")
+check("food has its own amount", states[4].progress, "0 / 400")
+ns.DB.class.amounts = { water = 7.5 }
+check("a strange amount becomes the default", ns.DB.Amount("water"), 20)
+local free = true
+for k, v in pairs(_G) do
+  if type(k) == "string" and k:find("^SLASH_") and type(v) == "string" and not k:find("^SLASH_PRESSPLAY") then
+    if v:lower() == "/pressplay" or v:lower() == "/pp" then free = false end
+  end
+end
+check("the commands are free", free, true)
+for _, look in ipairs({ "bar", "ring" }) do
+  ns.DB.ui.look = look ns.Button.Dress()
+  check(look .. " is shown", ns.Button.looks[look].frame:IsShown(), true)
+end
+check("the other look is hidden", ns.Button.looks.bar.frame:IsShown(), false)
+report()

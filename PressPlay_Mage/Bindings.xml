@@ -1,0 +1,23 @@
+<!-- The names the player sees are made in PressPlay/UI/Keys.lua. -->
+<Bindings>
+  <Binding name="PRESSPLAY_TRAVEL" category="BINDING_HEADER_PRESSPLAY">PressPlay_ToggleTravel()</Binding>
+  <Binding name="CLICK PressPlayKey_water_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_water_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_food_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_food_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_gem_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_gem_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Stormwind_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Ironforge_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Darnassus_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Orgrimmar_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Undercity_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_ThunderBluff_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Dalaran_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Stormwind_group:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Ironforge_group:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Darnassus_group:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Orgrimmar_group:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_Undercity_group:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_ThunderBluff_group:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+</Bindings>

@@ -1,0 +1,33 @@
+## Interface: 16001
+## Title: PressPlay
+## Notes: One button that knows what your character needs next. Press until the ring is full. Mage now, more classes to come.
+## Author: Hukos
+## Version: 0.1.0
+## Category: Class
+## Group: PressPlay
+## IconTexture: Interface\AddOns\PressPlay\Media\icon
+## AddonCompartmentFunc: PressPlay_OnCompartmentClick
+## SavedVariables: PressPlayDB
+## SavedVariablesPerCharacter: PressPlayCharDB
+
+Core\Copy.lua
+Core\Combat.lua
+Core\DB.lua
+Core\Needs.lua
+Core\Kinds.lua
+Core\Classes.lua
+UI\Themes.lua
+UI\Style.lua
+UI\Widgets.lua
+UI\Soon.lua
+UI\Secure.lua
+UI\Quick.lua
+UI\Keys.lua
+UI\Minimap.lua
+UI\Move.lua
+UI\Button.lua
+UI\LookRing.lua
+UI\LookBar.lua
+UI\Settings.lua
+UI\Menu.lua
+Core\Main.lua

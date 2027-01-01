@@ -1,0 +1,10 @@
+std = "lua51"
+self = false
+max_line_length = 130
+max_cyclomatic_complexity = 12
+exclude_files = { "tests/**" }
+globals = { "PressPlay", "PressPlayDB", "PressPlayCharDB", "PressPlay_OnCompartmentClick", "PressPlay_ToggleTravel",
+  "SLASH_PRESSPLAY1", "SLASH_PRESSPLAY2", "SlashCmdList", "BINDING_NAME_PRESSPLAY_TRAVEL", "UISpecialFrames" }
+read_globals = { "C_AddOns", "LOCALIZED_CLASS_NAMES_MALE", "RAID_CLASS_COLORS", "C_Item", "C_Spell", "C_SpellBook", "C_Timer", "C_UnitAuras", "CreateFrame", "GameFontNormal", "GetLocale", "GetBindingText", "GetBindingKey", "GetCursorPosition", "GetMinimapShape", "IsShiftKeyDown", "EditModeManagerFrame", "EventUtil", "NineSliceUtil", "Minimap",
+  "GameTooltip", "HideUIPanel", "SettingsPanel", "InCombatLockdown", "IsPlayerSpell", "issecretvalue", "tAppendAll", "tContains", "tinsert",
+  "UIParent", "UnitClass", "UnitExists", "IsMounted", "GetWeaponEnchantInfo", "GetInventoryItemID" }

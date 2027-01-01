@@ -1,0 +1,147 @@
+local _, ns = ...
+
+-- Look "bar": everything in one row, with words.
+local Style, Copy = ns.Style, ns.Copy
+local Look = { label = "Bar" }
+ns.Button.RegisterLook("bar", Look)
+
+local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 176, 48, 64, 7
+
+local function cell(parent, i)
+  local c = CreateFrame("Frame", nil, parent)
+  c:SetSize(CELL, HEIGHT - 2 * PAD)
+  c:SetPoint("LEFT", PAD + ACTION + PAD + (i - 1) * CELL, 0)
+  c.Back = Style.Picture(c, 30, "disc", "empty", "BORDER")
+  c.Back:SetPoint("TOP", 0, -1)
+  c.Icon = Style.Icon(c, 25)
+  c.Icon:SetPoint("CENTER", c.Back)
+  c.Text = Style.Text(c, 10, "muted")
+  c.Text:SetPoint("BOTTOM", 0, 1)
+  return c
+end
+
+function Look.Build(holder, action)
+  local f = CreateFrame("Frame", nil, holder)
+  f:SetAllPoints(holder)
+  f:SetFrameLevel(holder:GetFrameLevel())
+  Style.Shadow(f)
+  Style.Box(f, "round16", "panel")
+
+  local a = CreateFrame("Frame", nil, f)
+  a:SetAllPoints(action)
+  a:SetFrameLevel(action:GetFrameLevel() + 1)
+  Style.Box(a, "round10", "accent")
+  a.Icon = Style.Icon(a, 32)
+  a.Icon:SetPoint("LEFT", 8, 0)
+  a.Done = Style.Picture(a, 22, "check", "ink")
+  a.Done:SetPoint("CENTER", a.Icon)
+  a.Over = Style.Text(a, 11, "ink")
+  a.Over:SetPoint("TOPLEFT", a.Icon, "TOPRIGHT", 10, -1)
+  a.Label = Style.Text(a, 14, "ink")
+  a.Label:SetWidth(ACTION - 56) -- a longer name is cut off
+  a.Label:SetJustifyH("LEFT")
+  a.Label:SetWordWrap(false)
+  f.Action = a
+
+  f.Cells = {}
+  for i = 1, #ns.Class.needs do f.Cells[i] = cell(f, i) end
+
+  local side = ns.Classes.side
+  if not side then return f end
+  local t = CreateFrame("Frame", nil, f)
+  f.Side = t
+  t:SetAllPoints(ns.Button.side)
+  Style.Box(t, "round10", "tile")
+  Style.Picture(t, 18, side.button.picture, "accent"):SetPoint("TOP", 0, -8)
+  local label = Style.Text(t, 11, "text")
+  label:SetPoint("BOTTOM", 0, 6)
+  label:SetText(side.button.label)
+  return f
+end
+
+-- The bar is as long as the number of things the player can keep ready.
+local function resize(n)
+  local side = ns.Button.SideShown() and SIDE + PAD or 0
+  ns.Button.holder:SetSize(PAD + ACTION + PAD + n * CELL + PAD + side, HEIGHT)
+end
+
+function Look.Layout(_, action, side)
+  resize(#ns.Class.needs)
+  action:ClearAllPoints()
+  action:SetPoint("LEFT", PAD, 0)
+  action:SetSize(ACTION, HEIGHT - 2 * PAD)
+  side:ClearAllPoints()
+  side:SetPoint("RIGHT", -PAD, 0)
+  side:SetSize(SIDE, HEIGHT - 2 * PAD)
+  if Look.frame.Side then Look.frame.Side:SetShown(side:IsShown()) end
+end
+
+local function paintCell(c, state, following)
+  c:SetShown(state ~= nil)
+  if not state then return end
+  c.Icon:Set(state.item, state.spell, state.icon)
+  c.Icon:SetDesaturated(not state.met)
+  c.Text:SetText(state.progress and state.have or state.short)
+  Style.Paint(c.Back, Style.StateColor(state, following))
+end
+
+-- Lays each button over the cell of its need. A cell moves when something before it is turned off.
+local function cover(buttons, cells, states)
+  for _, b in ipairs(buttons) do
+    b:Hide()
+    for i, state in ipairs(states) do
+      if state.key == b.need.key then
+        b:ClearAllPoints()
+        b:SetAllPoints(cells[i])
+        b:SetFrameLevel(cells[i]:GetFrameLevel() + 2)
+        b:Show()
+        b.cell = cells[i]
+      end
+    end
+  end
+end
+
+-- Every cell can be clicked. Those with something from the bags also show its icon and number.
+local function placeQuick(cells, states)
+  for _, c in ipairs(cells) do
+    c.button = nil
+    c:SetIgnoreParentAlpha(false)
+  end
+  cover(ns.Quick.casts, cells, states)
+  cover(ns.Quick.list, cells, states)
+  for _, b in ipairs(ns.Quick.list) do
+    if b:IsShown() then
+      b.cell.button = b
+      b.cell:SetIgnoreParentAlpha(b.need.inCombat == true)
+    end
+  end
+end
+
+function Look.PaintQuick()
+  for _, c in ipairs(Look.frame.Cells) do
+    if c.button then
+      ns.Quick.Paint(c.Icon, c.button)
+      c.Text:SetText(c.button.count)
+    end
+  end
+end
+
+function Look.Paint(states, following, label)
+  local f = Look.frame
+  resize(#states)
+  for i, c in ipairs(f.Cells) do paintCell(c, states[i], following) end
+  placeQuick(f.Cells, states)
+  Look.PaintQuick()
+  local a = f.Action
+  a.Icon:SetShown(following ~= nil)
+  a.Done:SetShown(following == nil)
+  if following then a.Icon:Set(following.item, following.spell, following.icon) end
+  a.Over:SetText(following and (following.progress or Copy.next) or "")
+  a.Label:SetText(label)
+  a.Label:ClearAllPoints()
+  if following then
+    a.Label:SetPoint("BOTTOMLEFT", a.Icon, "BOTTOMRIGHT", 10, 1)
+  else
+    a.Label:SetPoint("LEFT", a.Icon, "RIGHT", 10, 0)
+  end
+end
