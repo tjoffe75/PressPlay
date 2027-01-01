@@ -13,12 +13,11 @@ local arcs = ns.ShieldGauge.Example(alerts, "arcs")
 PressPlaySettings:Hide()
 world("far")
 caption("Less to remember, more time to play", "PressPlay for WoW: Forever. Ready for mages, more classes will follow.")
-place(fingers, -20, 215, 1.9)
+-- Three things side by side, each with its words under it.
+place(fingers, -590, -60, 1.9)
 place(arcs, -20, -90, 1.5)
-place(ns.Button.holder, 485, -340, 1.7) -- to the right, so that it is calm under the mage
-local function point(x, y, title, line, side)
-  text(38, x, y, title, BLUE, side) text(27, x, y - 48, line, SOFT, side)
-end
-point(330, 225, "See your procs", "The spell to press, and the time left", "LEFT")
-point(330, -60, "See your shield", "How much it can still take", "LEFT")
-point(-20, -315, "Stay prepared", "One button for the next thing to do")
+place(ns.Button.holder, 550, -75, 1.7)
+local function point(x, title, line) text(38, x, -315, title, BLUE) text(27, x, -363, line, SOFT) end
+point(-590, "See your procs", "The spell to press, and the time left")
+point(-20, "See your shield", "How much it can still take")
+point(550, "Stay prepared", "One button for the next thing to do")
