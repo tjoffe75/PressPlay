@@ -12,7 +12,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 | `hero.png` | Less to remember, more time to play | Your procs, your shield and one button for the next thing to do. |
 | `alerts.png` | See it when it counts | Procs, how much is left of your shield, when it is gone, and how long Polymorph holds. |
 | `buttons.png` | One button for the next thing | It sees what is missing. Eat, drink, use a gem or travel with the small ones. |
-| `looks.png` | Three looks, the same help | Circle, Bar and Free. |
+| `looks.png` | Three looks, the same help | Circle, Bar or Free. Each one does the same things. |
 | `trade.png` | Drink, eat, conjure | And when you open a trade, the same buttons serve the other player. |
 | `group.png` | Look after your group | See who misses Arcane Intellect, and give it with one press. |
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
