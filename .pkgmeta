@@ -1,0 +1,19 @@
+package-as: PressPlay
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+# A new class adds a line here. tools/check_package.py says so if it is forgotten.
+move-folders:
+  PressPlay/PressPlay: PressPlay
+  PressPlay/PressPlay_Mage: PressPlay_Mage
+
+ignore:
+  - .github
+  - tests
+  - tools
+  - README.md
+  - .luacheckrc
+  - .gitignore
+  - .gitattributes

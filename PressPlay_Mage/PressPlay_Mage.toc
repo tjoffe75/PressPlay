@@ -2,7 +2,9 @@
 ## Title: PressPlay Mage
 ## Notes: The mage part of PressPlay. It is loaded by PressPlay on a mage only.
 ## Author: Hukos
-## Version: 0.1.0
+## Version: @project-version@
+## X-Website: https://github.com/tjoffe75/PressPlay
+## X-License: MIT
 ## Category: Class
 ## Group: PressPlay
 ## IconTexture: Interface\AddOns\PressPlay\Media\icon

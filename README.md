@@ -5,6 +5,10 @@ One addon for WoW: Forever with support for more and more classes. One button kn
 - `/pressplay` (or `/pp`) or a right-click on the button opens the settings. They are also in the game's menu under Options, AddOns. `/pressplay travel` opens Travel.
 - The button and Travel can be bound under Key Bindings, AddOns.
 
+## Install by hand
+
+Put the folders `PressPlay` and `PressPlay_Mage` in `World of Warcraft\_forever_\Interface\AddOns`, and start the game again. A `/reload` is not enough for new files.
+
 ## Clicks
 
 | Where | Left-click | Right-click |
@@ -56,6 +60,11 @@ Rules: texts live in `Core/Copy.lua` or the class file, shared files never name 
 `tests/sim_class.lua` and `tests/sim_stress.lua` run once for each class in the game.
 `luacheck PressPlay PressPlay_Mage` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again.
 
+## A new version
+
+Every upload to GitHub is checked there: luacheck, and a zip that is built and looked through (`tools/check_package.py`). The simulator only runs on your own computer, so run the tests first. Write what is new in `CHANGELOG.md`, then make a tag such as `v0.1.0`. GitHub builds the zip and puts it under Releases. A new class also needs a line in `.pkgmeta`.
+
 ## Licences
 
+PressPlay is under the MIT licence, see `LICENSE`.
 The font Inter is under the SIL Open Font License, see `PressPlay/Media/Fonts/OFL-Inter.txt`.
