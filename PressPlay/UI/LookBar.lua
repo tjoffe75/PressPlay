@@ -57,7 +57,6 @@ function Look.Build(holder, action)
   f.Extras = {} -- after them, for things used together
   for i, button in ipairs(ns.SmallButtons.combos) do
     local c = cell(f, action, i, Style.Split)
-    Style.Paint(c.Back, "empty")
     c.button, f.Extras[i] = button, c
   end
 

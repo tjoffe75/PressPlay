@@ -1,6 +1,6 @@
 # PressPlay
 
-PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. **Mage** is the first; more classes, and help with procs, are planned.
+PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. It also lights up when you get a proc, and shows how much is left of your shield. **Mage** is the first; more classes are planned.
 
 - `/pressplay` (or `/pp`) or a right-click on the button opens the settings. They are also in the game's menu under Options, AddOns. `/pressplay travel` opens Travel.
 - The button and Travel can be bound under Key Bindings, AddOns.

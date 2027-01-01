@@ -1,5 +1,9 @@
 # PressPlay
 
+## 0.1.0-beta8
+
+- The timer for Polymorph goes below the button at once when you move the button to the top of the screen.
+
 ## 0.1.0-beta7
 
 - **Food and water do not ask all the time.** PressPlay says that you need more when you have 5 or less, and not already after the first drink. Then it goes on until you have 20. Both numbers are your own to type, for food and water each, on the page Ready.

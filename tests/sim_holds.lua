@@ -32,6 +32,11 @@ for _, look in ipairs(DB.LOOKS) do
   DB.ui.y = 330 ns.Button.Dress()
   check(look .. ": below it at the top of the screen", H.place:GetTop() <= ns.Button.action:GetBottom(), true)
 end
+-- Moved by hand to the top of the screen: it changes side at once.
+DB.ui.look, DB.ui.y = "circle", 0 ns.Button.Dress()
+local cover, holder = ns.Move.cover, ns.Button.holder
+cover:GetScript("OnDragStart")(cover) holder:ClearAllPoints() holder:SetPoint("CENTER", UIParent, "CENTER", 0, 330) cover:GetScript("OnDragStop")(cover)
+check("dragged to the top: below it", H.place:GetTop() <= ns.Button.action:GetBottom(), true)
 DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.Button.Dress), true) DB.ui.theme = "slate"
 -- For the picture: with the bar, next to where the settings would be.
 DB.ui.look, DB.ui.y = "circle", 0 ns.Button.Dress()

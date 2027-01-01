@@ -2,8 +2,7 @@ local _, ns = ...
 
 -- The round icons that light up: the procs (UI/Procs.lua) and the reminders (UI/Reminders.lua). This file draws them and
 -- gives each a place. The player puts them in groups; a group is a row that is moved as one, and the same one can be in
--- more than one of them. Only what goes with the
--- talents the player has is there, and what is turned off takes no room.
+-- more than one of them. Only what goes with the talents the player has is there, and what is turned off takes no room.
 local Alerts = {}
 ns.Alerts = Alerts
 local Style, Copy, DB = ns.Style, ns.Copy, ns.DB

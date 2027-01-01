@@ -135,8 +135,9 @@ function Holds.Preview()
 end
 
 -- Right above the button, and it moves with it. Near the top of the screen it is below.
-local function settle()
+function Holds.Place()
   local ui, place = ns.DB.ui, Holds.place
+  if not place then return end
   place:SetScale(ui.scale)
   place:ClearAllPoints()
   if ui.y > UIParent:GetHeight() / 2 - 140 then
@@ -155,8 +156,8 @@ function Holds.Refresh()
     Holds.place = CreateFrame("Frame", "PressPlayHold", UIParent)
     Holds.place:SetSize(WIDTH, #list * (HEIGHT + GAP) - GAP)
     Holds.place:SetFrameStrata("MEDIUM")
+    Holds.Place()
   end
-  settle()
   if wanted() and not Holds.containers then xpcall(build, geterrorhandler()) end -- the button works without it
   for _, c in pairs(Holds.containers or {}) do c:SetEnabled(wanted()) end
   Holds.Preview()
