@@ -5,6 +5,7 @@
 ## Version: @project-version@
 ## X-Website: https://github.com/tjoffe75/PressPlay
 ## X-License: All Rights Reserved
+## X-Curse-Project-ID: 1927372
 ## Category: Class
 ## Group: PressPlay
 ## IconTexture: Interface\AddOns\PressPlay\Media\icon
