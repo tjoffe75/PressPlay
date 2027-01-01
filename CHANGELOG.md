@@ -1,5 +1,9 @@
 # PressPlay
 
+## 0.1.0-beta5
+
+- **Every icon is a button, and now it shows:** they light up under the mouse and give way when you press them, in both looks and in the Travel window. In the bar each icon has a plate of its own.
+
 ## 0.1.0-beta4
 
 - **A smaller button in the bar:** the bar takes less room on the screen. Point at the button to see the full name and the details.

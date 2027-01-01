@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Look "ring": a round button. The ring has one part for each thing to keep ready.
-local Style = ns.Style
+local Style, Wear = ns.Style, ns.Widgets.Wear
 local Look = { label = "Button" }
 ns.Button.RegisterLook("ring", Look)
 
@@ -59,7 +59,8 @@ function Look.Build(holder, action)
   f.Side = s
   s:SetAllPoints(ns.Button.side)
   round(s, SMALL)
-  Style.Picture(s, 18, side.button.picture, "accent"):SetPoint("CENTER")
+  s.Icon = Style.Picture(s, 18, side.button.picture, "accent")
+  s.Icon:SetPoint("CENTER")
   local label = Style.Text(s, 11, "white", true)
   label:SetPoint("TOP", s, "BOTTOM", 0, -4)
   label:SetText(side.button.label)
@@ -90,7 +91,10 @@ local function column(action, list)
     b:SetSize(SMALL, SMALL)
     b:Show()
   end
-  for _, q in ipairs(Look.frame.Quick) do q:SetShown(q.button:IsShown()) end
+  for _, q in ipairs(Look.frame.Quick) do
+    q:SetShown(q.button:IsShown())
+    Wear(q.button, "round", q.button, q.Icon)
+  end
 end
 
 -- The class's own button to the left, the ring in the middle and the small buttons to the right.
@@ -105,7 +109,11 @@ function Look.Layout(holder, action, side)
   side:ClearAllPoints()
   side:SetPoint("LEFT")
   side:SetSize(SMALL, SMALL)
-  if Look.frame.Side then Look.frame.Side:SetShown(side:IsShown()) end
+  Wear(action, "round", action, Look.frame.Icon)
+  if Look.frame.Side then
+    Look.frame.Side:SetShown(side:IsShown())
+    Wear(side, "round", side, Look.frame.Side.Icon)
+  end
   column(action, quick)
 end
 

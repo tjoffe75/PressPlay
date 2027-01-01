@@ -52,13 +52,14 @@ local function cityButton(parent, city)
   local icon = Style.Icon(b, ICON)
   icon:SetPoint("CENTER")
   icon:Set(nil, city.me, city.icon)
-  Style.Hover(b, "round16")
   Widgets.Tooltip(b, function()
     local left = help(Copy.leftClick, city, "me")
     if ns.DB.class.noRight.portal then return city.name, left end
     if not b.portal then return city.name, left, Copy.rightClick:format(WORDS.notLearned) end
     return city.name, left, help(Copy.rightClick, city, "group")
   end)
+  Widgets.Live(b)
+  Widgets.Wear(b, "round", b, icon)
   Travel.spells[city.me] = true
   if city.group then Travel.spells[city.group] = true end
   return b

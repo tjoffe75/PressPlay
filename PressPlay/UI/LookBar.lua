@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Look "bar": everything in one row, with words.
-local Style, Copy = ns.Style, ns.Copy
+local Style, Copy, Wear = ns.Style, ns.Copy, ns.Widgets.Wear
 local Look = { label = "Bar" }
 ns.Button.RegisterLook("bar", Look)
 
@@ -12,12 +12,16 @@ local function cell(parent, i)
   local c = CreateFrame("Frame", nil, parent)
   c:SetSize(CELL, HEIGHT - 2 * PAD)
   c:SetPoint("LEFT", PAD + ACTION + PAD + (i - 1) * CELL, 0)
+  c.Plate = Style.Box(c, "round10", "tile") -- so that each of them looks like the button it is
+  c.Plate:ClearAllPoints()
+  c.Plate:SetPoint("TOPLEFT", 2, 0)
+  c.Plate:SetPoint("BOTTOMRIGHT", -2, 0)
   c.Back = Style.Picture(c, 30, "disc", "empty", "BORDER")
-  c.Back:SetPoint("TOP", 0, -1)
+  c.Back:SetPoint("TOP", 0, -3)
   c.Icon = Style.Icon(c, 25)
   c.Icon:SetPoint("CENTER", c.Back)
-  c.Text = Style.Text(c, 10, "muted")
-  c.Text:SetPoint("BOTTOM", 0, 1)
+  c.Text = Style.Text(c, 9, "muted")
+  c.Text:SetPoint("BOTTOM", 0, 2)
   return c
 end
 
@@ -56,7 +60,8 @@ function Look.Build(holder, action)
   f.Side = t
   t:SetAllPoints(ns.Button.side)
   Style.Box(t, "round10", "tile")
-  Style.Picture(t, 18, side.button.picture, "accent"):SetPoint("TOP", 0, -8)
+  t.Icon = Style.Picture(t, 18, side.button.picture, "accent")
+  t.Icon:SetPoint("TOP", 0, -8)
   local label = Style.Text(t, 11, "text")
   label:SetPoint("BOTTOM", 0, 6)
   label:SetText(side.button.label)
@@ -77,7 +82,11 @@ function Look.Layout(_, action, side)
   side:ClearAllPoints()
   side:SetPoint("RIGHT", -PAD, 0)
   side:SetSize(SIDE, HEIGHT - 2 * PAD)
-  if Look.frame.Side then Look.frame.Side:SetShown(side:IsShown()) end
+  Wear(action, "box", action, Look.frame.Action.Icon, "text") -- it has the accent color itself
+  if Look.frame.Side then
+    Look.frame.Side:SetShown(side:IsShown())
+    Wear(side, "box", side, Look.frame.Side.Icon)
+  end
 end
 
 local function paintCell(c, state, following)
@@ -90,18 +99,21 @@ local function paintCell(c, state, following)
 end
 
 -- Lays each button over the cell of its need. A cell moves when something before it is turned off.
+-- A button that stays is never hidden on the way: the light under the mouse, or a press, would be lost.
 local function cover(buttons, cells, states)
   for _, b in ipairs(buttons) do
-    b:Hide()
+    local found = false
     for i, state in ipairs(states) do
       if state.key == b.need.key then
         b:ClearAllPoints()
         b:SetAllPoints(cells[i])
         b:SetFrameLevel(cells[i]:GetFrameLevel() + 2)
         b:Show()
-        b.cell = cells[i]
+        found, b.cell = true, cells[i]
+        Wear(b, "box", cells[i].Plate, cells[i].Icon)
       end
     end
+    if not found then b:Hide() end
   end
 end
 

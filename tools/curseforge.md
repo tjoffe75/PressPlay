@@ -28,11 +28,12 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Never caught unprepared
 
-![The round button and the bar, side by side](https://media.forgecdn.net/attachments/2581/371/1_ready-png.png)
+![The round button and the bar, with a word at every button](https://media.forgecdn.net/attachments/2581/371/1_ready-png.png)
 
 - **See what is missing.** Arcane Intellect, armor, water, food and mana gems. Each lights up when it is done.
 - **One button for the next thing.** What you have nothing of comes first, and filling up comes last.
-- **A round button or a bar.** Two looks that do the same thing. Choose the one you like.
+- **Every icon is a button.** The big one does the next thing. Drink, eat, use a gem or open Travel with the others, whenever you want. Point at one to see what it does.
+- **A round button or a bar.** Two looks with the same help. Choose the one you like.
 - **Always your best rank.** Learn a new one, and PressPlay uses it.
 
 ## Look after your group
