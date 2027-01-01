@@ -66,5 +66,5 @@ Every upload to GitHub is checked there: luacheck, and a zip that is built and l
 
 ## Licences
 
-PressPlay is under the MIT licence, see `LICENSE`.
+Copyright (c) 2026 Hukos. All rights reserved, see `LICENSE`.
 The font Inter is under the SIL Open Font License, see `PressPlay/Media/Fonts/OFL-Inter.txt`.
