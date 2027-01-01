@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: PressPlay
-## Notes: One button that knows what your character needs next. Press until the ring is full. Mage now, more classes to come.
+## Notes: Makes your class easier to play. Mage now, more classes to come.
 ## Author: Hukos
 ## Version: @project-version@
 ## X-Website: https://github.com/tjoffe75/PressPlay
@@ -18,6 +18,8 @@ Core\Combat.lua
 Core\DB.lua
 Core\Needs.lua
 Core\Kinds.lua
+Core\Trade.lua
+Core\Reagents.lua
 Core\Classes.lua
 UI\Themes.lua
 UI\Style.lua

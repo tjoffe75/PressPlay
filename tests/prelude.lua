@@ -6,6 +6,12 @@ ns.Needs.api.HasAura = function(id) return auras[id] == true end
 ns.Needs.api.Count = function(id) return bags[id] or 0 end
 for _, id in ipairs({ 1459, 1460, 168, 7302, 6117, 5504, 5505, 587, 597, 759, 3561, 3562, 3565, 10059 }) do known[id] = true end
 pet, riding, weapons = false, false, { [16] = false, [17] = false } -- a weapon: false or true for what is on it, nil for no weapon
+-- A trade: trading is true while the window is open, partner is the level of the other one, locked what is in the trade.
+trading, partner, locked, usable = false, 60, {}, {}
+ns.Needs.api.Trading = function() return trading end
+ns.Needs.api.PartnerLevel = function() return partner end
+ns.Needs.api.Usable = function(id) return usable[id] == true end
+ns.Needs.api.Stack = function(id) local n = (bags[id] or 0) - (locked[id] or 0) if n > 0 then return "1 " .. id, n end return nil, 0 end
 ns.Needs.api.HasPet = function() return pet end
 ns.Needs.api.Mounted = function() return riding end
 ns.Needs.api.Weapon = function(hand) return weapons[hand] ~= nil, weapons[hand] == true end

@@ -16,7 +16,11 @@ local function soon()
   end)
 end
 
-on.UNIT_AURA = soon
+-- In combat the buttons are locked and only show what is in the bags, so buffs are not looked at then.
+-- They change all the time in a fight.
+function on.UNIT_AURA()
+  if not ns.Button.fighting then soon() end
+end
 on.BAG_UPDATE_DELAYED = soon
 on.SPELLS_CHANGED = soon
 on.PLAYER_ENTERING_WORLD = soon
@@ -37,6 +41,18 @@ local function listen(event)
   if event:find("^UNIT_") then frame:RegisterUnitEvent(event, "player") else frame:RegisterEvent(event) end
 end
 
+-- What is locked in the bags only matters while something is handed over.
+local function followTrade()
+  function on.TRADE_SHOW()
+    frame:RegisterEvent("ITEM_LOCK_CHANGED")
+    soon()
+  end
+  function on.TRADE_CLOSED()
+    frame:UnregisterEvent("ITEM_LOCK_CHANGED")
+    soon()
+  end
+end
+
 local function start()
   local _, class = UnitClass("player")
   local ready = ns.Classes.Use(class)
@@ -49,7 +65,9 @@ local function start()
   for _, need in ipairs(ns.Class.needs) do
     for _, event in ipairs(ns.Needs.kinds[need.kind].events or {}) do on[event] = on[event] or soon end
   end
+  if ns.Trade.Used(ns.Class) then followTrade() end
   for event in pairs(on) do listen(event) end
+  on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)
   ns.Map.Refresh()
   if ns.Combat.Locked() then ns.Button.fighting = true else ns.Button.Dress() end

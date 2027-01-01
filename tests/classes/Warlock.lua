@@ -12,7 +12,7 @@ ns.Classes.Register({
       { key = "succubus", name = "Succubus", spells = { 712 } }, { key = "hunter", name = "Felhunter", spells = { 691 } } } },
     { key = "stone", name = "Healthstone", short = "Stone", icon = "INV_Stone_04", kind = "set", label = "Healthstones",
       use = "use", make = "create", inCombat = true, names = { "Minor", "Lesser", "Normal", "Greater", "Major" },
-      spells = { 6201, 6202, 5699, 11729, 11730 }, items = { 5512, 5511, 5509, 5510, 9421 } },
+      spells = { 6201, 6202, 5699, 11729, 11730 }, items = { 5512, 5511, 5509, 5510, 9421 }, levels = { 1, 12, 24, 36, 48 } },
     { key = "breath", name = "Unending Breath", short = "Breath", icon = "Spell_Shadow_DemonBreath", kind = "buff", onOthers = true,
       spells = { 5697 } },
   },

@@ -94,6 +94,8 @@ function Button.EnterCombat()
   if not Combat.Locked() then
     ns.Move.Stop()
     arm(nil)
+    ns.Quick.Refresh() -- an open trade does not count in combat
+    ns.Keys.Refresh()
   end
   ns.Move.Refresh()
   Button.label = Copy.combat

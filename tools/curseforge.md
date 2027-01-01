@@ -1,0 +1,77 @@
+# The CurseForge page
+
+Paste-ready. Set the editor to **Markdown** and always paste the whole text. Made in the same way as the page of Let Me Tell You A Story.
+
+- **Name:** PressPlay
+- **Summary:** Makes your class easier to play: stay prepared, and keep what you use often in one clean place. Mage is ready, more classes will follow.
+- **License:** All Rights Reserved
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all four to the Images tab and star `1_ready.png` (Feature Media), so that it comes first. The other three stand in the text. When a picture is replaced, change its address here too.
+
+| File | Title | Description |
+|---|---|---|
+| `1_ready.png` | Always prepared | See what is missing. As a button or a bar. |
+| `2_use.png` | Drink, eat, conjure | Water, food and mana gems, with how many you have left. |
+| `3_travel.png` | Every city, one click away | Teleports and portals in one small row. |
+| `4_yours.png` | Make it yours | Looks, themes, sizes and keys. |
+
+## Description
+
+<!-- start -->
+**Less to remember, more time to play.** PressPlay takes care of the small things your class has to keep up with, and puts what you use often in one clean place on your screen.
+
+> **Only Mage is ready so far.** PressPlay is made for every class, and the others will follow one at a time. On another class it says so once, and then stays out of your way.
+
+**Two looks, four themes** · **Nothing to set up** · **Nothing is cast without your press**
+
+---
+
+## Never caught unprepared
+
+- **See what is missing.** Arcane Intellect, armor, water, food and mana gems. Each lights up when it is done.
+- **One button for the next thing.** What you have nothing of comes first, and filling up comes last.
+- **A round button or a bar.** Two looks that do the same thing. Choose the one you like.
+- **Always your best rank.** Learn a new one, and PressPlay uses it.
+
+## Drink, eat, conjure
+
+![Water, food and mana gems, with the number of each](2_use.png)
+
+Left-click to use it, right-click to conjure more. **Trading with someone?** Then a left-click hands over a stack of the best they can use, and a right-click conjures for their level. Carry 20, 40 or 60, or choose your own number when a whole raid is thirsty. Pick which mana gems to make, and whether the strongest or the weakest is used first.
+
+## Every city, one click away
+
+![The Travel row, with three cities](3_travel.png)
+
+All the teleports and portals you have learned, in one small row. Left-click to go there yourself, right-click to open a portal for the group. You see how many runes you have left, unless your Legacy perk makes them unnecessary.
+
+## Make it yours
+
+![The settings, with looks, themes and sizes](4_yours.png)
+
+Choose a look, a theme and a size. Hold Shift and drag it where you want it, then lock it. It moves in the game's Edit Mode too. Everything can have a key, even each teleport and portal, and what you do not need can be turned off.
+
+---
+
+## Get started
+
+1. Log in on your mage. PressPlay is already on the screen.
+2. Press the button until everything is lit.
+3. Right-click it, or type `/pp`, for the settings.
+
+## What comes next
+
+- **Help with procs,** so that you see when it is time to use them.
+- **More classes,** one at a time.
+
+Which class should be next, and what would make it easier to play? Tell me in the comments.
+
+## Good to know
+
+- Made for WoW: Forever only. Quit the game before you install or update.
+- This is an early version. Mage is the only class with support.
+- The game does not let addons change their buttons in a fight, so the big button waits until the fight is over.
+- The addon is in English.
+
+## Feedback
+
+Found a bug, or have an idea? Write a comment, or tell me on [GitHub](https://github.com/tjoffe75/PressPlay/issues).

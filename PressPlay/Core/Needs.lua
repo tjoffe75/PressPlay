@@ -16,6 +16,8 @@ local _, ns = ...
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
 --   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
 --     spells } for each. The first one learned is cast, always in its highest rank, or the one the player
+--   levels: optional, the level a player must have to use each of the items. With it, the small button hands
+--     them over while a trade window is open (see Core/Trade.lua)
 --   click: optional, the word for what a click does when it is not casting, such as "apply"
 local Needs = { kinds = {} }
 ns.Needs = Needs
@@ -43,6 +45,25 @@ function api.Count(item)
   if Needs.IsSecret(n) or type(n) ~= "number" then return 0, true end
   return n
 end
+
+-- Every stack of it in the bags that is not locked: "bag slot" of the biggest one, and how many in all.
+function api.Stack(item)
+  local place, most, all = nil, 0, 0
+  for bag = 0, NUM_BAG_SLOTS do
+    for slot = 1, C_Container.GetContainerNumSlots(bag) do
+      local info = C_Container.GetContainerItemID(bag, slot) == item and C_Container.GetContainerItemInfo(bag, slot)
+      if info and not info.isLocked then
+        all = all + info.stackCount
+        if info.stackCount > most then place, most = bag .. " " .. slot, info.stackCount end
+      end
+    end
+  end
+  return place, all
+end
+
+function api.Trading() return TradeFrame ~= nil and TradeFrame:IsShown() end
+function api.PartnerLevel() return UnitLevel("npc") end -- the game's own name for the other one in a trade
+function api.Usable(spell) return C_Spell.IsSpellUsable(spell) end
 
 function api.HasPet() return UnitExists("pet") end
 function api.Mounted() return IsMounted() end
@@ -90,6 +111,7 @@ end
 -- The item in the bags that is used next, also one of a lower rank, and how many there are. Of a set
 -- it is the number of all ranks together, because the player has one of each. Nil when it is hidden.
 function Needs.Carried(need)
+  if ns.Trade.For(need) then return ns.Trade.Carried(need) end
   local first, count = nil, 0
   for _, item in ipairs(inOrder(need)) do
     local n, hidden = api.Count(item)
@@ -106,6 +128,7 @@ end
 -- be used up. So for a set it is a macro that tries every rank in order. A rank that is not in the
 -- bags is passed over, and after the first one the others are on cooldown.
 function Needs.User(need)
+  if ns.Trade.For(need) then return "slot", (select(3, ns.Trade.Carried(need))) end
   if need.kind ~= "set" then return "item", (Needs.Carried(need)) end
   local lines = {}
   for i, item in ipairs(inOrder(need)) do lines[i] = "/use item:" .. item end
@@ -144,6 +167,7 @@ end
 
 -- The spell that makes more of this, or casts it.
 function Needs.Maker(need)
+  if ns.Trade.For(need) then return ns.Trade.Maker(need) end
   if need.kind ~= "set" then return (Needs.Best(Needs.Spells(need))) end
   local ranks = Needs.Picked(need)
   return need.spells[Needs.FirstMissing(need, ranks) or ranks[1]]
@@ -173,14 +197,15 @@ function Needs.Action(state)
   if state then return state.kind or "spell", state.id or state.spell, state.unit end
 end
 
--- Everything the player has learned and has not turned off, and the first one that is missing.
+-- Everything the player has learned and has not turned off, and the one to do next. That is the first
+-- one the player has nothing of. Filling up what there already is some of can wait (see state.wait).
 function Needs.Read(list, off)
   local states, following = {}, nil
   for _, need in ipairs(list) do
     local state = not off[need.key] and Needs.One(need)
     if state then
       states[#states + 1] = state
-      if not state.met then following = following or state end
+      if not state.met and (not following or (state.wait or 0) < (following.wait or 0)) then following = state end
     end
   end
   return states, following

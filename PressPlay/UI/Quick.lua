@@ -7,7 +7,14 @@ local Quick = { list = {}, casts = {} }
 ns.Quick = Quick
 local Secure, Needs, Copy = ns.Secure, ns.Needs, ns.Copy
 
+local function giveTip(need)
+  local level = ns.Trade.Level()
+  return need.name, Copy.leftClick:format(Copy.give), not ns.DB.class.noRight.make
+    and Copy.rightClick:format(level and Copy.makeFor:format(need.make, level) or need.make) or nil
+end
+
 local function useTip(need)
+  if ns.Trade.For(need) then return giveTip(need) end
   local With = ns.Keys.With
   return need.name, With(Copy.leftClick:format(need.use), need.key .. "_use"),
     not ns.DB.class.noRight.make and With(Copy.rightClick:format(need.make), need.key .. "_make") or nil
@@ -34,7 +41,7 @@ end
 
 -- Has the player a use for it, and not turned it off? Nobody needs a gem button before the first gem
 -- is learned.
-function Quick.Wanted(b) return not ns.DB.ui.hide.quick and (b.spell or b.item) ~= nil end
+function Quick.Wanted(b) return not ns.DB.ui.hide.quick and (b.spell or b.item or Needs.Best(b.need.spells)) ~= nil end
 
 -- Before another look is put on. It shows the ones it has a place for.
 function Quick.Hide()

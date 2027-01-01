@@ -1,6 +1,6 @@
 # PressPlay
 
-One addon for WoW: Forever with support for more and more classes. One button knows what your character needs next. It picks the class by itself. **Mage** is the first.
+PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. **Mage** is the first; more classes, and help with procs, are planned.
 
 - `/pressplay` (or `/pp`) or a right-click on the button opens the settings. They are also in the game's menu under Options, AddOns. `/pressplay travel` opens Travel.
 - The button and Travel can be bound under Key Bindings, AddOns.
@@ -18,13 +18,14 @@ Put the folders `PressPlay` and `PressPlay_Mage` in `World of Warcraft\_forever_
 | Intellect in the bar | casts it on your target, or on you | casts it on you |
 | Armor in the bar | casts it on you | casts it on you |
 | Anything, with Shift held | drag to move it | locks it where it is (`/pp lock` too) |
+| Water and food, with a trade window open | puts a stack of the best the other player can use in the trade | conjures for their level |
 | A city in Travel | teleport | portal |
 
 The small buttons and the right-clicks can be turned off in the settings. Keys for everything, also each teleport and portal, are in the game's own menu for key bindings under **PressPlay**. A class with new water, food or cities adds its keys to its own `Bindings.xml`; the tests say so if one is missing.
 
 ## The logo
 
-Drawn in `tools/icon/*.svg`. `python tools/icon/render.py` makes `PressPlay/Media/icon.tga` (minimap and AddOns list) and `tools/icon/curseforge.png` (512 px, uploaded by hand to the project page).
+Drawn in `tools/icon/*.svg`. `python tools/icon/render.py` makes `PressPlay/Media/icon.tga` (minimap and AddOns list) and `tools/icon/curseforge.png` (512 px, uploaded by hand to the project page). The text of that page is in `tools/curseforge.md`.
 
 ## How the code is built
 

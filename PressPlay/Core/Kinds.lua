@@ -5,6 +5,7 @@ local _, ns = ...
 --     kind, id, unit  what a click does, for Secure.Set. Without them it casts state.spell
 --     item            its icon is shown in place of the spell's
 --     have, want, name
+--     wait            how well it can wait for other needs: 0 or nil not at all, 1 a little, 2 well
 --     It gives back false when the player has no use for this now.
 --   Check(need)  optional: gives back what is wrong with the data of a class, if anything
 --   events       optional: more of the game's events after which it is looked at again. What is in the
@@ -34,15 +35,20 @@ kinds.buff = {
   end,
 }
 
--- A number of one thing in the bags.
+local function wrongLevels(need) return need.levels and not sameLength(need.levels, need.items) and "one level for each item" end
+
+-- A number of one thing in the bags. With none it comes in its turn, with some after all that is missing,
+-- and with half of it last. So 19 of 20 food never stands in the way of a mana gem.
 kinds.item = {
   Check = function(need)
     return not sameLength(need.items, need.spells) and "one item for each rank" or not need.want and "want is missing"
+      or wrongLevels(need)
   end,
   Read = function(need, state, rank)
     state.want = need.want == "amount" and ns.DB.Amount(need.key) or need.want
     state.have = api.Count(need.items[rank])
     state.met = state.have >= state.want
+    state.wait = state.have == 0 and 0 or state.have * 2 < state.want and 1 or 2
   end,
 }
 
@@ -50,7 +56,7 @@ kinds.item = {
 kinds.set = {
   Check = function(need)
     return not (sameLength(need.items, need.spells) and sameLength(need.names, need.spells))
-      and "one item and name for each rank" or not need.label and "label is missing"
+      and "one item and name for each rank" or not need.label and "label is missing" or wrongLevels(need)
   end,
   Read = function(need, state)
     local ranks = Needs.Picked(need)

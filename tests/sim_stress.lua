@@ -50,6 +50,8 @@ local steps = {
   lock = function() M.ToggleLock() end,
   drag = function() if not fight then M.cover:GetScript("OnDragStart")(M.cover) if rnd(2) == 1 then M.Stop() end end end,
   hover = hoverAll,
+  trade = function() trading = not trading partner = pick({ 1, 7, 30, 60, 0, -1 }) end,
+  give = function() locked[pick(items)] = rnd(20) end,
 }
 if #spells == 0 then steps.learn, steps.forget, steps.aura = nil, nil, nil end -- a rogue's poison is no spell
 local names = {} for name in pairs(steps) do names[#names + 1] = name end table.sort(names)
@@ -72,6 +74,7 @@ for i = 1, 600 do
   end
   if fight and M.dragging then wrong = wrong + 1 end
 end
+trading, locked = false, {}
 check("random play: errors", errors, 0)
 check("random play: never the wrong spell", wrong, 0)
 if fight then steps.peace() end
