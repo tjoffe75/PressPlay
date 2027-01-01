@@ -27,7 +27,10 @@ local function needsSpells(need) return not (need.spells or need.choices) and "n
 
 -- A buff on the player. Any rank and any of the choices counts, and so do those in auras.
 kinds.buff = {
-  Check = needsSpells,
+  Check = function(need)
+    return needsSpells(need) or need.taught and not sameLength(need.taught, need.spells) and "one level for each rank"
+      or need.together and not sameLength(need.together.spells, need.together.items) and "one item for each spell in together"
+  end,
   Read = function(need, state)
     state.unit = "player"
     state.met = anyAura(need.spells) or anyAura(need.auras)

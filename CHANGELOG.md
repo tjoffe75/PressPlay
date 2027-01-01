@@ -1,5 +1,12 @@
 # PressPlay
 
+## 0.1.0-beta3
+
+- **Arcane Intellect for your group:** when you have it yourself, the big button goes on with those in your party or raid who miss it, one for each press. It shows who is next and how many are left. Warriors and rogues come last. When three or more miss it, you too, it offers Arcane Brilliance and shows how much powder you have. You can turn it off with "Only me" in the settings.
+- **Polymorph timer:** a bar above the button that shows how long your Polymorph holds. It goes away by itself when the enemy wakes up. You can turn it off under Controls.
+- **Reset all:** a button under Controls that puts every setting back to how it was from the start. It asks once first.
+- **Mana gems** stand with the strongest first in the settings.
+
 ## 0.1.0-beta2
 
 - **New settings window:** three pages (Ready, Look and Controls), lower than before. What belongs together is on the same card, such as Water and how much of it to carry.

@@ -32,8 +32,8 @@ local function asTable(v) return type(v) == "table" and v or {} end
 
 -- off: what not to keep ready. noRight: right-clicks turned off. amounts: how many to carry of each
 -- thing. own: the last number the player typed for it. weakest: the sets, such as mana gems, where the
--- weakest one is used first.
-local CLASS = { "off", "noRight", "amounts", "own", "weakest" }
+-- weakest one is used first. alone: buffs the big button only casts on the player, and not on the group.
+local CLASS = { "off", "noRight", "amounts", "own", "weakest", "alone" }
 
 local function cleanClass(saved)
   local s = asTable(saved)
@@ -82,6 +82,14 @@ function DB.Load()
   local token = ns.Classes.token
   DB.ui.classes[token] = cleanClass(DB.ui.classes[token])
   DB.class = DB.ui.classes[token]
+end
+
+-- Everything as it was from the start, for this character and its class. Other classes keep what they have.
+function DB.Reset()
+  local classes = DB.ui.classes
+  classes[ns.Classes.token] = nil
+  _G.PressPlayDB, _G.PressPlayCharDB = { classes = classes }, {}
+  DB.Load()
 end
 
 -- How many the player wants of one thing, such as "water".

@@ -6,8 +6,10 @@ ns.Classes.Register({
   color = { 0.247, 0.780, 0.922 },
   needs = {
     { key = "intellect", name = "Arcane Intellect", short = "Intellect", icon = "Spell_Holy_MagicalSentry", kind = "buff",
-      onOthers = true,
-      spells = { 1459, 1460, 1461, 10156, 10157 }, auras = { 23028 } },
+      -- More intellect also helps them to learn a weapon, so they get it too, but last.
+      onOthers = true, last = { WARRIOR = true, ROGUE = true }, taught = { 1, 14, 28, 42, 56 },
+      spells = { 1459, 1460, 1461, 10156, 10157 }, auras = { 23028 },
+      together = { spells = { 23028 }, items = { 17020 }, word = "powder" } },
     -- Any armor counts. When it is missing, the first kind here that is learned is cast, or the one picked.
     { key = "armor", name = "Armor", short = "Armor", icon = "Spell_Frost_FrostArmor02", kind = "buff",
       choices = {
@@ -27,6 +29,11 @@ ns.Classes.Register({
       kind = "set", label = "Mana gems", use = "use", make = "conjure", inCombat = true,
       spells = { 759, 3552, 10053, 10054 }, items = { 5514, 5513, 8007, 8008 },
       names = { "Agate", "Jade", "Citrine", "Ruby" } },
+  },
+  -- The four ranks, and the turtle, the pig and the cow.
+  holds = {
+    { key = "polymorph", name = "Polymorph", icon = "Spell_Nature_Polymorph",
+      spells = { 118, 12824, 12825, 12826, 28271, 28272, 28270 } },
   },
   travel = {
     runes = { me = 17031, group = 17032 },

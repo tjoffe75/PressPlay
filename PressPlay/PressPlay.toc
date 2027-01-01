@@ -18,6 +18,7 @@ Core\Combat.lua
 Core\DB.lua
 Core\Needs.lua
 Core\Kinds.lua
+Core\Group.lua
 Core\Trade.lua
 Core\Reagents.lua
 Core\Classes.lua
@@ -30,6 +31,7 @@ UI\Quick.lua
 UI\Keys.lua
 UI\Minimap.lua
 UI\Move.lua
+UI\Hold.lua
 UI\Button.lua
 UI\LookRing.lua
 UI\LookBar.lua

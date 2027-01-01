@@ -52,6 +52,8 @@ local tiles = {}
 for _, t in ipairs(settingsParts()) do if t.Label or t.SetOn then tiles[t.Label and t.Label:GetText() or t.text] = t end end
 ns.Settings.Refresh()
 check("no tile called Best", tiles.Best, nil)
+check("the strongest is first, then falling", tiles.Ruby:GetLeft() < tiles.Citrine:GetLeft()
+  and tiles.Citrine:GetLeft() < tiles.Jade:GetLeft() and tiles.Jade:GetLeft() < tiles.Agate:GetLeft(), true)
 check("ruby tile is locked", tiles.Ruby:IsEnabled(), false)
 check("citrine tile is open", tiles.Citrine:IsEnabled(), true)
 tiles.Jade:Click()

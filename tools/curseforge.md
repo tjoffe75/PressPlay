@@ -5,7 +5,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 - **Name:** PressPlay
 - **Summary:** Makes your class easier to play: stay prepared, and keep what you use often in one clean place. Mage is ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all four to the Images tab and star `1_ready.png` (Feature Media), so that it comes first. The other three stand in the text. When a picture is replaced, change its address here too.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all four to the Images tab and star `1_ready.png` (Feature Media), so that it comes first. All four stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too.
 
 | File | Title | Description |
 |---|---|---|
@@ -26,6 +26,8 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 ---
 
 ## Never caught unprepared
+
+![The round button and the bar, side by side](https://media.forgecdn.net/attachments/2580/351/1_ready-png.png)
 
 - **See what is missing.** Arcane Intellect, armor, water, food and mana gems. Each lights up when it is done.
 - **One button for the next thing.** What you have nothing of comes first, and filling up comes last.

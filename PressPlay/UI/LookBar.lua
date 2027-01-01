@@ -5,7 +5,7 @@ local Style, Copy = ns.Style, ns.Copy
 local Look = { label = "Bar" }
 ns.Button.RegisterLook("bar", Look)
 
-local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 176, 48, 64, 7
+local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 184, 48, 64, 7
 
 local function cell(parent, i)
   local c = CreateFrame("Frame", nil, parent)
@@ -37,6 +37,9 @@ function Look.Build(holder, action)
   a.Done:SetPoint("CENTER", a.Icon)
   a.Over = Style.Text(a, 11, "ink")
   a.Over:SetPoint("TOPLEFT", a.Icon, "TOPRIGHT", 10, -1)
+  a.Over:SetWidth(ACTION - 56)
+  a.Over:SetJustifyH("LEFT")
+  a.Over:SetWordWrap(false)
   a.Label = Style.Text(a, 14, "ink")
   a.Label:SetWidth(ACTION - 56) -- a longer name is cut off
   a.Label:SetJustifyH("LEFT")

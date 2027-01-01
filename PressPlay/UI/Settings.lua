@@ -66,11 +66,11 @@ local function pickChip(f, need, part)
   return chip
 end
 
--- One for each rank of a set, such as the mana gems. Any of them can be on together.
+-- One for each rank of a set, such as the mana gems, the strongest first. Any of them can be on together.
 local function rankChips(f, need)
   local chips = {}
   for rank, spell in ipairs(need.spells) do
-    chips[rank] = pickChip(f, need, { name = need.names[rank], help = Copy.pickHelp,
+    chips[#need.spells + 1 - rank] = pickChip(f, need, { name = need.names[rank], help = Copy.pickHelp,
       learned = function() return ns.Needs.api.Known(spell) end,
       on = function() return ns.Needs.IsPicked(need, rank) end,
       press = function() ns.Needs.Pick(need, rank) end })
@@ -126,12 +126,20 @@ local function amountSwitch(f, need)
 end
 
 local function orderSwitch(f, key)
-  local weakest = DB.class.weakest
   return named(f, Widgets.Switch(f, 1, { { Copy.strongest, false }, { Copy.weakest, true } },
-    function() return weakest[key] == true end, function(on)
-      weakest[key] = on or nil
+    function() return DB.class.weakest[key] == true end, function(on)
+      DB.class.weakest[key] = on or nil
       changed()
     end), Copy.useFirst)
+end
+
+-- Does the big button give the buff to the group too?
+local function groupSwitch(f, key)
+  return named(f, Widgets.Switch(f, 1, { { Copy.onlyMe, true }, { Copy.group, false } },
+    function() return DB.class.alone[key] == true end, function(alone)
+      DB.class.alone[key] = alone or nil
+      changed()
+    end), Copy.group)
 end
 
 -- The name of a need and its on and off, and under that what there is to choose for it.
@@ -151,10 +159,16 @@ local function needCard(f, y, need)
     changed()
   end))
 
-  local amount, height = need.want == "amount" and amountSwitch(card, need), LINE
-  if amount then
-    amount:Resize(188)
-    amount:SetPoint("RIGHT", toggle, "LEFT", -14, 0)
+  local beside, height = nil, LINE
+  if need.want == "amount" then
+    beside = amountSwitch(card, need)
+    beside:Resize(188)
+  elseif need.onOthers then
+    beside = groupSwitch(card, need.key)
+    beside:Resize(130)
+  end
+  if beside then
+    beside:SetPoint("RIGHT", toggle, "LEFT", -14, 0)
   else
     toggle:SetHitRectInsets(-(INNER - 60), -EDGE, -12, -12) -- the whole line can be clicked
   end
@@ -177,7 +191,7 @@ local function needCard(f, y, need)
     icon:SetDesaturated(not on)
     icon:SetAlpha(on and 1 or 0.5)
     Style.Paint(name, on and "text" or "muted")
-    if amount then amount:SetAlpha(on and 1 or 0.4) end
+    if beside then beside:SetAlpha(on and 1 or 0.4) end
   end)
   return y + height + GAP
 end
@@ -298,6 +312,7 @@ local function showRows()
   return offRows(function() return DB.ui.hide end, {
     { key = side.key, text = side.show, has = side.key ~= nil },
     { key = "quick", text = quickNames(), has = #ns.Quick.list > 0, fixed = inBar },
+    { key = "hold", text = ns.Hold.Title(), has = ns.Hold.Title() ~= nil },
     { key = "minimap", text = Copy.showMinimap, has = true } })
 end
 
@@ -345,15 +360,47 @@ local function keysButton(card)
   return b
 end
 
+-- It asks once: only a second click within a few seconds does it.
+local function resetButton(f)
+  local b, asked = Widgets.Chip(f, Copy.reset), nil
+  b:SetSize(100, CHIP)
+  local function ask(now)
+    asked = now
+    b:SetOn(now ~= nil)
+    b.Label:SetText(now and Copy.resetSure or Copy.reset)
+  end
+  ask(nil)
+  Widgets.Tooltip(b, function() return Copy.reset, Copy.resetHelp end)
+  b:SetScript("OnHide", function() ask(nil) end)
+  b:SetScript("OnClick", Combat.Guard(function()
+    if not asked then
+      local now = {}
+      ask(now)
+      C_Timer.After(5, function() if asked == now then ask(nil) end end)
+      return
+    end
+    ask(nil)
+    DB.Reset()
+    ns.Classes.Tell("Refresh")
+    ns.Map.Refresh()
+    ns.Move.Refresh()
+    changed(true)
+    ns.Print(Copy.resetDone)
+  end, true))
+  return b
+end
+
 local function controlsPage(f)
   local y = rowsCard(f, 0, Copy.show, showRows())
   y = rowsCard(f, y, Copy.right, rightRows())
   y = rowsCard(f, y, Copy.placeAndKeys, {
     { text = Copy.lockTile, on = function() return DB.ui.locked end, press = function() ns.Move.SetLocked(not DB.ui.locked) end },
     { text = Copy.keys, control = keysButton } })
-  local hint = heading(f, "", PAD, y - 4)
+  local reset = resetButton(f)
+  reset:SetPoint("TOPRIGHT", -PAD, -(y - 4))
+  local hint = heading(f, "", PAD, y + 2)
   onUpdate(f, function() hint:SetText(DB.ui.locked and Copy.moveLocked or Copy.moveAny) end)
-  return y + 12 + GAP
+  return y - 4 + CHIP + GAP
 end
 
 -- The window ------------------------------------------------------------------------
@@ -394,8 +441,12 @@ local function build()
   f:SetHeight(height)
   f:SetScale(math.min(1, UIParent:GetHeight() / (height + 20))) -- a class with a lot to choose still fits
 
-  f:SetScript("OnShow", ns.Move.Refresh)
-  f:SetScript("OnHide", ns.Move.Refresh)
+  local function opened()
+    ns.Move.Refresh()
+    ns.Hold.Preview()
+  end
+  f:SetScript("OnShow", opened)
+  f:SetScript("OnHide", opened)
   S.frame = f
 end
 

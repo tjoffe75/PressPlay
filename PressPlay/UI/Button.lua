@@ -60,6 +60,7 @@ Button.Dress = Combat.Guard(function()
   look.frame:Show()
   Button.look = look
   Button.Place()
+  ns.Hold.Refresh()
   Button.Refresh()
 end)
 
@@ -80,6 +81,7 @@ function Button.Refresh()
     label, note = following.name, following.progress or Copy.press
   end
   arm(following)
+  ns.Group.Follow(following)
   ns.Quick.Refresh()
   ns.Keys.Refresh()
   Button.label = label
@@ -94,6 +96,7 @@ function Button.EnterCombat()
   if not Combat.Locked() then
     ns.Move.Stop()
     arm(nil)
+    ns.Group.Follow(nil)
     ns.Quick.Refresh() -- an open trade does not count in combat
     ns.Keys.Refresh()
   end

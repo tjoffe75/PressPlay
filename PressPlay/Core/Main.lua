@@ -22,7 +22,10 @@ function on.UNIT_AURA()
   if not ns.Button.fighting then soon() end
 end
 on.BAG_UPDATE_DELAYED = soon
-on.SPELLS_CHANGED = soon
+function on.SPELLS_CHANGED()
+  if not ns.Combat.Locked() and ns.Button.look then ns.Hold.Refresh() end
+  soon()
+end
 on.PLAYER_ENTERING_WORLD = soon
 
 function on.PLAYER_REGEN_DISABLED()
@@ -34,6 +37,11 @@ function on.PLAYER_REGEN_ENABLED() ns.Button.LeaveCombat() end
 
 function on.UNIT_SPELLCAST_START(_, _, spell)
   if not ns.Needs.IsSecret(spell) then ns.Classes.Tell("CastStart", spell) end
+end
+
+function on.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
+  ns.Hold.Cast(spell)
+  ns.Group.Cast(spell)
 end
 
 -- Events about a unit are only asked for when it is the player.
@@ -53,6 +61,22 @@ local function followTrade()
   end
 end
 
+-- The buffs of the others, for a class that has any to give.
+local function followGroup()
+  local function look()
+    ns.Group.Watch(soon)
+    soon()
+  end
+  function on.GROUP_ROSTER_UPDATE()
+    ns.Group.Forget()
+    look()
+  end
+  on.PLAYER_ENTERING_WORLD = look
+  function on.UNIT_SPELLCAST_FAILED(_, _, spell)
+    if ns.Group.Failed(spell) then soon() end
+  end
+end
+
 local function start()
   local _, class = UnitClass("player")
   local ready = ns.Classes.Use(class)
@@ -66,6 +90,7 @@ local function start()
     for _, event in ipairs(ns.Needs.kinds[need.kind].events or {}) do on[event] = on[event] or soon end
   end
   if ns.Trade.Used(ns.Class) then followTrade() end
+  if ns.Group.Gives(ns.Class) then followGroup() end
   for event in pairs(on) do listen(event) end
   on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)

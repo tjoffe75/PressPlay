@@ -15,6 +15,14 @@ ns.Needs.api.Stack = function(id) local n = (bags[id] or 0) - (locked[id] or 0) 
 ns.Needs.api.HasPet = function() return pet end
 ns.Needs.api.Mounted = function() return riding end
 ns.Needs.api.Weapon = function(hand) return weapons[hand] ~= nil, weapons[hand] == true end
+-- The others in the group: { unit, name, class, level, far, has = { [buff name] = true } }. real has the game's own functions.
+group, real = {}, {}
+local function member(unit) for _, m in ipairs(group) do if m.unit == unit then return m end end end
+for _, name in ipairs({ "Members", "Reach", "UnitHas", "Who" }) do real[name] = ns.Needs.api[name] end
+ns.Needs.api.Members = function() local units = {} for i, m in ipairs(group) do units[i] = m.unit end return units end
+ns.Needs.api.Reach = function(unit) return not member(unit).far end
+ns.Needs.api.UnitHas = function(unit, name) return member(unit).has[name] == true end
+ns.Needs.api.Who = function(unit) local m = member(unit) return m.name, m.class, m.level end
 -- Everything in the settings window, also inside its pages and cards.
 function settingsParts(from, list)
   list = list or {}

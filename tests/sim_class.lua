@@ -22,6 +22,10 @@ for _, need in ipairs(class.needs) do
   if need.kind == "weapon" and need.items then bags[need.items[#need.items]] = 5 end -- poison to put on
 end
 
+for _, hold in ipairs(class.holds or {}) do
+  for _, id in ipairs(hold.spells) do check("hold " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) known[id] = true end
+end
+
 -- Each thing in turn: the button offers it, and when it is done the next one comes.
 local function meet(need, state)
   if need.kind == "buff" then auras[state.spell] = true

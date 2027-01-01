@@ -7,6 +7,7 @@ local _, ns = ...
 --   token   the game's name for the class, such as "MAGE"
 --   color   { r, g, b }, used for what is done
 --   needs   what to keep ready, in order (see Core/Needs.lua)
+--   holds   optional: spells that hold an enemy, such as Polymorph (see UI/Hold.lua)
 -- Anything else in the table is the class's own business.
 local Classes = { list = {}, parts = {} }
 ns.Classes = Classes
@@ -34,6 +35,9 @@ function Classes.Register(class)
   assert(#class.needs <= Classes.MAX_NEEDS, class.token .. ": too many needs")
   local seen = {}
   for _, need in ipairs(class.needs) do checkNeed(class.token, need, seen) end
+  for _, hold in ipairs(class.holds or {}) do
+    assert(hold.key and hold.name and hold.icon and hold.spells, class.token .. ": a hold needs key, name, icon and spells")
+  end
   Classes.list[class.token] = class
 end
 

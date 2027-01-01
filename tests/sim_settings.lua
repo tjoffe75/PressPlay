@@ -1,6 +1,6 @@
 auras[1459], auras[168] = true, true bags[2288], bags[1113], bags[5514] = 20, 20, 1
 known[3552] = true ns.DB.ui.y = -320 ns.Button.Dress() ns.Settings.Toggle()
-check("all settings", #ns.Settings.frame.Updates, 5 + 4 + 5 + 2 + 3 + 2 + 4 + 3 + 2 + 1)
+check("all settings", #ns.Settings.frame.Updates, 5 + 1 + 1 + 4 + 5 + 2 + 3 + 2 + 4 + 3 + 2 + 1)
 local armor, names = {}, { ["Auto"] = 1, ["Mage Armor"] = 2, ["Frost Armor"] = 3, ["Ice Armor"] = 4 }
 for _, c in ipairs(settingsParts()) do
   for _, t in ipairs({ c:GetRegions() }) do

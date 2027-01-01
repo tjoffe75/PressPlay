@@ -12,7 +12,11 @@ local _, ns = ...
 --   kind "weapon": hand = 16 or 17. items in place of spells for something from the bags, such as poison
 --   The kinds are in Core/Kinds.lua. A class can add its own.
 --   use, make: for an item: the words for it, such as "drink" and "conjure". It gets a small button
---   onOthers: optional, for a buff that can also be cast on other players
+--   onOthers: optional, for a buff that can also be cast on other players (see Core/Group.lua). With it:
+--     last = { WARRIOR = true }: classes with little use for it, who get it after the others
+--     together = { spells, items, word }: spells that give it to the whole group at once, what each of them
+--       uses up, and a short word for that. Their IDs are in auras too
+--     taught = the level at which each rank is learned, to find one that works on a low player
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
 --   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
 --     spells } for each. The first one learned is cast, always in its highest rank, or the one the player
@@ -219,6 +223,7 @@ function Needs.Read(list, off)
   for _, need in ipairs(list) do
     local state = not off[need.key] and Needs.One(need)
     if state then
+      ns.Group.Add(need, state)
       states[#states + 1] = state
       if not state.met and (not following or (state.wait or 0) < (following.wait or 0)) then following = state end
     end
