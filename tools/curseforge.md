@@ -1,6 +1,6 @@
 # The CurseForge page
 
-Paste-ready. Set the editor to **Markdown** and always paste the whole text. Made in the same way as the page of Let Me Tell You A Story.
+Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
 - **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage is ready, more classes will follow.
@@ -25,22 +25,26 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ![A proc above the mage, two arcs that show the shield, and the button under it](https://media.forgecdn.net/attachments/2584/178/hero-png.png)
 
-> **Ready for mages.** The other classes will follow, one at a time. On another class PressPlay says so once, and then stays out of your way.
+> **Ready for mages. Priests are next.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
 
-## What you get
+## What every class gets
 
-- **Procs** that light up, with the time left.
-- **Your shield:** how much it can still take, and a reminder when it is gone.
+- **Alerts** that light up when it counts, with the time left.
 - **One button** that always knows the next thing to prepare.
-- **Food, water and mana gems** with one click, for you and for the one you trade with.
-- **Arcane Intellect** for your whole group.
-- **Every teleport and portal** in one small row.
+- **Small buttons** for what you use often.
+- **Your best rank, always.** Learn a new one, and PressPlay uses it.
 
 ---
 
-## See it when it counts
+## Mage
+
+**Ready.** Procs for arcane, fire and frost, Ice Barrier, a Polymorph timer, food, water and mana gems, Arcane Intellect for your group, and every teleport and portal. Open the box for pictures and all the details.
+
+<div class="spoiler">
+
+### See it when it counts
 
 ![A proc, a shield that holds, a shield that is gone, and the time left of Polymorph](https://media.forgecdn.net/attachments/2584/185/alerts-png.png)
 
@@ -50,7 +54,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 - **A timer for Polymorph.** It goes away when the enemy wakes up.
 - **Put them in groups by dragging.** Drag an icon to one group or to several, and out of the window to take it away. Choose the size, what to show, and a sound if you want one.
 
-## One button for the next thing
+### One button for the next thing
 
 ![The round button, with a word at each of the small buttons around it](https://media.forgecdn.net/attachments/2584/187/buttons-png.png)
 
@@ -60,13 +64,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 - **Eat and drink with one click.**
 - **Always your best rank.** Learn a new one, and PressPlay uses it.
 
-## Three looks, the same help
-
-![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2584/188/looks-png.png)
-
-**Circle** has everything around one button. **Bar** has it in one row. **Free** is three parts, and you put each of them where you want.
-
-## Somebody asks for water? Open the trade
+### Somebody asks for water? Open the trade
 
 ![Water and food for you, and the same buttons in a trade with a level 25 player](https://media.forgecdn.net/attachments/2584/189/trade-png.png)
 
@@ -76,34 +74,58 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 Close the trade, and the buttons are yours again.
 
-## Look after your group
+### Look after your group
 
 ![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2584/191/group-png.png)
 
 - **One at a time:** you see who misses Arcane Intellect, and how many are left.
 - **Or all at once:** with three or more without it, you are offered Arcane Brilliance. You see how much Arcane Powder you have.
 
-## Every city, one click away
+### Every city, one click away
 
 ![The Travel row, with three cities](https://media.forgecdn.net/attachments/2584/192/travel-png.png)
 
 Left-click to teleport, right-click to open a portal for the group. You see how many runes you have left.
+
+### Good to know
+
+**The Polymorph timer does not show.** Keep enemy nameplates on. It follows your target, your focus and every enemy with a nameplate.
+
+</div>
+
+## Priest
+
+**Next in line, not ready yet.** This box fills up while it is made.
+
+<div class="spoiler">
+
+Nothing to show yet. **Do you play a priest?** Tell me in the comments what would make it easier.
+
+</div>
+
+---
+
+## Three looks, the same help
+
+![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2584/188/looks-png.png)
+
+**Circle** has everything around one button. **Bar** has it in one row. **Free** is three parts, and you put each of them where you want.
 
 ## Make it yours
 
 ![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2585/47/settings-png.png)
 
 - **Turn off** what you do not need.
-- **Choose how much** water and food to carry, and when PressPlay tells you to make more.
+- **Choose how much** to carry, such as water and food, and when PressPlay tells you to make more.
 - **Put it anywhere.** Hold Shift and drag, then lock it. It moves in the game's Edit Mode too.
-- **Give everything a key,** even each teleport and portal.
+- **Give everything a key.**
 - **Changed your mind?** Reset all puts everything back.
 
 ---
 
 ## Get started
 
-1. Log in on your mage. PressPlay is already on the screen.
+1. Log in on a class that is ready. PressPlay is already on the screen.
 2. Press the button until everything is lit.
 3. Right-click it, or type `/pp`, for the settings.
 
@@ -111,18 +133,16 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 **Does it play for me?** No. You press every spell yourself. PressPlay only shows you what is next.
 
-**Why does the big button wait in a fight?** The game does not let addons change such buttons in a fight. Procs, your shield and the Polymorph timer do work there.
+**Why does the big button wait in a fight?** The game does not let addons change such buttons in a fight. Procs, your shield and the timers do work there.
 
 **Why do I not see a proc?** Only those of your own talents are shown. Look under Alerts in the settings.
 
 **Two shields at once?** The game tells only the sum of them, so the number is for both together.
 
-**The Polymorph timer does not show.** Keep enemy nameplates on. It follows your target, your focus and every enemy with a nameplate.
-
 **Which versions of the game?** Only WoW: Forever. The addon is in English. This is an early version, and it gets better with your help.
 
 ## What comes next
 
-More classes, one at a time. **Which one should be next, and what would make it easier to play?** Tell me in the comments.
+Priest, and then more classes, one at a time. **Which one should come after that, and what would make it easier to play?** Tell me in the comments.
 
 Found a bug, or have an idea? Write a comment, or tell me on [GitHub](https://github.com/tjoffe75/PressPlay/issues). Quit the game before you install or update.
