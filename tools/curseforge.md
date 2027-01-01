@@ -28,7 +28,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Never caught unprepared
 
-![The round button and the bar, with a word at every button](https://media.forgecdn.net/attachments/2581/371/1_ready-png.png)
+![The round button and the bar, with a word at every button](https://media.forgecdn.net/attachments/2581/652/1_ready-png.png)
 
 - **See what is missing.** Arcane Intellect, armor, water, food and mana gems. Each lights up when it is done.
 - **One button for the next thing.** What you have nothing of comes first, and filling up comes last.
@@ -38,7 +38,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Look after your group
 
-![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2581/394/5_group-png.png)
+![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2581/658/5_group-png.png)
 
 - **Arcane Intellect for everyone.** When you have it yourself, the button goes on with those in your party or raid who miss it. It shows who is next and how many are left.
 - **Arcane Brilliance when it pays off.** With three or more without the buff, one press gives it to them all. You see how much Arcane Powder you have.
