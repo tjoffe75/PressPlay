@@ -91,7 +91,7 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ## Make it yours
 
-![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2584/193/settings-png.png)
+![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2585/47/settings-png.png)
 
 - **Turn off** what you do not need.
 - **Choose how much** water and food to carry, and when PressPlay tells you to make more.
