@@ -79,4 +79,10 @@ do
   ns.DB.char.choice.armor = nil refresh() check("nothing picked: any armor will do", met(), true)
   known, auras = was, aura refresh()
 end
+do -- The light edge of the game's pictures is left out of every round icon.
+  local icon = ns.Style.Icon(UIParent, 20)
+  icon:Set(nil, 168)
+  local left, top = icon:GetTexCoord()
+  check("round icons: no light edge", left > 0.05 and top > 0.05, true)
+end
 report()

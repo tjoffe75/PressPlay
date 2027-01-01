@@ -2,7 +2,7 @@
 
 Usage: python tests/test_rules.py
 """
-import pathlib, shutil, sys, tempfile
+import os, pathlib, shutil, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import check_rules
@@ -19,7 +19,9 @@ BREAKS = [
     ("PressPlay/Core/Copy.lua", 'local t = "Cast Arcane Intellect" -- x', "names a class"),
     ("PressPlay/Core/Copy.lua", "-- such as Polymorph, for a mage", None),
     ("PressPlay/Core/Copy.lua", 'local damage, image = "--", "x" -- a mage', None),
-    ("PressPlay/Core/Trade.lua", "local x\n" * 400, "split it"),
+    ("PressPlay/Core/Trade.lua", "local x\n" * 600, "split it"),
+    ("PressPlay/Core/Trade.lua", "local x\n" * 400, None), # only worth a look, see below
+    ("PressPlay/Core/Trade.lua", "-- words\n\n" * 600, None),
     ("PressPlay/PressPlay.toc", "UI\\Gone.lua", "not there"),
     ("PressPlay/UI/Forgotten.lua", "local x", "never loaded"),
     ("PressPlay_Priest/Priest.lua", "local x", "no .toc"),
@@ -56,5 +58,10 @@ with tempfile.TemporaryDirectory(prefix="play-rules-") as tmp:
     for name, a, b, word in SWAPS:
         if a not in (copy / name).read_text(encoding="utf-8"): bad.append(f"{name}: {a!r} is not there to change")
         expect(copy, name, lambda old, a=a, b=b: old.replace(a, b), word)
+    long = copy / "PressPlay/Core/Trade.lua"
+    long.write_text("local x\n" * 400, encoding="utf-8")
+    if not any("Trade.lua" in note for note in check_rules.notes(copy)): bad.append("a long file is not told about")
+    (copy / "PressPlay/big.tga").write_bytes(os.urandom(200 * 1024))
+    if not any("download" in note for note in check_rules.notes(copy)): bad.append("a big download is not told about")
 print(f"rules are found: {len(BREAKS) + len(SWAPS) - len(bad)} of {len(BREAKS) + len(SWAPS)}", *bad, sep="\n  ")
 sys.exit(bool(bad))

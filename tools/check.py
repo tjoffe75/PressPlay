@@ -23,6 +23,8 @@ for name, command in steps.items():
         ok, out = False, str(e)
     lines = [l for l in out.splitlines() if l.strip()]
     print("ok  " if ok else "FAIL", name, "-", f"{sum(l.startswith('ok ') for l in lines)} tests" if name == "simulator" and ok else lines[-1] if ok else "", flush=True)
+    for l in lines:
+        if ok and l.startswith("look: "): print("    ", l)
     if not ok:
         bad.append(name)
         print("\n".join(l for l in lines if not l.startswith("ok ")))

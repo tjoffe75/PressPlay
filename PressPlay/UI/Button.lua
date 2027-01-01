@@ -25,13 +25,13 @@ local function build()
     if mouse == "RightButton" and not down then ns.Settings.Toggle() end
   end)
   ns.Widgets.Tooltip(b, function() return Button.tip or Button.label or Copy.title, Copy.rightClick:format(Copy.settings) end)
-  ns.Widgets.Live(b, Button.Free)
+  ns.Live.Add(b, Button.Free)
   Button.action = b
 
   -- For the part of the class that has a button of its own, such as Travel.
   local side = CreateFrame("Button", nil, holder)
   side:SetScript("OnClick", function() ns.Classes.side.Toggle() end)
-  ns.Widgets.Live(side, Button.Free)
+  ns.Live.Add(side, Button.Free)
   Button.side = side
   ns.Quick.Build(holder)
   ns.Keys.Build(holder)

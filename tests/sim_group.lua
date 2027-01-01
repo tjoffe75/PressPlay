@@ -45,7 +45,7 @@ war.far = nil refresh() check("back in reach", unit(), "party1")
 local all = group
 group = {} refresh() check("alone: the buff is done", read().met, true) check("alone: on with the next thing", unit() ~= "party1", true)
 group = all refresh() check("in a group: the others too", unit(), "party1")
-DB.class.off.intellect = true refresh() check("off: nobody gets it", unit() ~= "party1", true) check("off: nothing to look for", G.Used(ns.Class), false)
+DB.class.off.intellect = true refresh() check("off: nobody gets it", unit() ~= "party1", true) check("off: nothing to look for", G.Used(), false)
 DB.class.off.intellect = nil refresh() check("on again", unit(), "party1")
 check("the old choice is forgotten", DB.Clean({ classes = { MAGE = { alone = { intellect = true } } } }).classes.MAGE.alone, nil)
 -- The small button in the bar still works on the target, and on the player.

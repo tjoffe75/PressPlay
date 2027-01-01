@@ -1,6 +1,6 @@
 local _, ns = ...
 
--- The settings, page "Controls": which buttons are there, what they answer to, and "Reset all".
+-- The settings, page "Controls": what is on the screen, where, its keys, and "Reset all".
 local Widgets, Copy, DB, Combat = ns.Widgets, ns.Copy, ns.DB, ns.Combat
 local Page = ns.Settings.Page
 local changed, heading, onUpdate, newCard = Page.Changed, Page.Heading, Page.OnUpdate, Page.Card
@@ -16,38 +16,31 @@ local function quickNames()
   return #names <= 3 and table.concat(names, ", ") or Copy.showQuick
 end
 
--- Settings that are on until the player turns them off. t = { key, text, has, fixed }: has is false
--- when the class does not have it, and fixed() says when the choice has no meaning.
-local function offRows(group, list)
-  local rows = {}
-  for _, t in ipairs(list) do
+-- After a change of what is on the screen.
+local function showAll()
+  ns.Classes.Tell("Refresh")
+  ns.Map.Refresh()
+  changed(true)
+end
+
+-- What is on the screen until the player turns it off. has is false when the class does not have it, and
+-- fixed() says when the choice has no meaning.
+local function showRows()
+  local side, hide, rows = ns.Classes.side and ns.Classes.side.button or {}, function() return DB.ui.hide end, {}
+  for _, t in ipairs({
+    { key = side.key, text = side.show, has = side.key ~= nil },
+    { key = "quick", text = quickNames(), has = #ns.Quick.list > 0, fixed = inBar },
+    { key = "hold", text = ns.Hold.Title(), has = ns.Hold.Title() ~= nil },
+    { key = "minimap", text = Copy.showMinimap, has = true },
+  }) do
     if t.has then
-      rows[#rows + 1] = { text = t.text, fixed = t.fixed, on = function() return not group()[t.key] end, press = function()
-        group()[t.key] = not group()[t.key] or nil
-        ns.Classes.Tell("Refresh")
-        ns.Map.Refresh()
-        changed(true)
+      rows[#rows + 1] = { text = t.text, fixed = t.fixed, on = function() return not hide()[t.key] end, press = function()
+        hide()[t.key] = not hide()[t.key] or nil
+        showAll()
       end }
     end
   end
   return rows
-end
-
-local function showRows()
-  local side = ns.Classes.side and ns.Classes.side.button or {}
-  return offRows(function() return DB.ui.hide end, {
-    { key = side.key, text = side.show, has = side.key ~= nil },
-    { key = "quick", text = quickNames(), has = #ns.Quick.list > 0, fixed = inBar },
-    { key = "hold", text = ns.Hold.Title(), has = ns.Hold.Title() ~= nil },
-    { key = "minimap", text = Copy.showMinimap, has = true } })
-end
-
-local function rightRows()
-  local list = {}
-  for _, part in ipairs(ns.Classes.parts) do
-    if part.right then list[#list + 1] = { key = part.right.key, text = part.right.text, has = true } end
-  end
-  return offRows(function() return DB.class.noRight end, list)
 end
 
 local function rowToggle(card, row)
@@ -106,21 +99,32 @@ local function resetButton(f)
     end
     ask(nil)
     DB.Reset()
-    ns.Classes.Tell("Refresh")
-    ns.Map.Refresh()
     ns.Move.Refresh()
-    changed(true)
+    showAll()
     ns.Print(Copy.resetDone)
   end, true))
   return b
 end
 
+-- Only for a class with a button of its own. In the ring it changes places with the small buttons.
+local function placeRows()
+  local side, rows = ns.Classes.side, {}
+  if side then
+    rows[1] = { text = Copy.swap:format(side.button.label), on = function() return DB.ui.swap end, press = function()
+      DB.ui.swap = not DB.ui.swap
+      changed(true)
+    end }
+  end
+  rows[#rows + 1] = { text = Copy.lockTile, on = function() return DB.ui.locked end, press = function()
+    ns.Move.SetLocked(not DB.ui.locked)
+  end }
+  rows[#rows + 1] = { text = Copy.keys, control = keysButton }
+  return rows
+end
+
 local function controlsPage(f)
   local y = rowsCard(f, 0, Copy.show, showRows())
-  y = rowsCard(f, y, Copy.right, rightRows())
-  y = rowsCard(f, y, Copy.placeAndKeys, {
-    { text = Copy.lockTile, on = function() return DB.ui.locked end, press = function() ns.Move.SetLocked(not DB.ui.locked) end },
-    { text = Copy.keys, control = keysButton } })
+  y = rowsCard(f, y, Copy.placeAndKeys, placeRows())
   local reset = resetButton(f)
   reset:SetPoint("TOPRIGHT", -PAD, -(y - 4))
   local hint = heading(f, "", PAD, y + 2)

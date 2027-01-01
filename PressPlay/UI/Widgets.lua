@@ -49,41 +49,38 @@ function Widgets.Grid(tiles, parent, y, perRow, height)
   return math.ceil(#tiles / perRow) * (height + GAP)
 end
 
--- A button with words at the bottom. SetOn fills it, SetChosen draws an edge.
-function Widgets.Tile(parent, text)
+-- A box with words that can be pressed, and the edge that shows it is chosen.
+local function pressBox(parent, text, color)
   local button = CreateFrame("Button", nil, parent)
-  local fill = Style.Box(button, "round10", "tile")
-  local edge = Style.Box(button, "edge10", "accent", "BORDER")
+  local fill, edge = Style.Box(button, "round10", color), Style.Box(button, "edge10", "accent", "BORDER")
   edge:Hide()
   Style.Hover(button, "round10")
   button.Label = Style.Text(button, 11)
-  button.Label:SetPoint("BOTTOM", 0, 9)
   button.Label:SetText(text)
+  local function choose(self, on)
+    edge:SetShown(on)
+    Style.Paint(self.Label, on and "text" or "muted")
+  end
+  return button, choose, fill
+end
+
+-- A button with words at the bottom. SetOn fills it, SetChosen draws an edge.
+function Widgets.Tile(parent, text)
+  local button, choose, fill = pressBox(parent, text, "tile")
+  button.Label:SetPoint("BOTTOM", 0, 9)
+  button.SetChosen = choose
   function button:SetOn(on)
     Style.Paint(fill, on and "accent" or "tile")
     Style.Paint(self.Label, on and "ink" or "muted")
-  end
-  function button:SetChosen(chosen)
-    edge:SetShown(chosen)
-    Style.Paint(self.Label, chosen and "text" or "muted")
   end
   return button
 end
 
 -- A small thing to pick, on a card. The ones that are on have an edge.
 function Widgets.Chip(parent, text)
-  local button = CreateFrame("Button", nil, parent)
-  Style.Box(button, "round10", "well")
-  local edge = Style.Box(button, "edge10", "accent", "BORDER")
-  edge:Hide()
-  Style.Hover(button, "round10")
-  button.Label = Style.Text(button, 11)
+  local button, choose = pressBox(parent, text, "well")
   button.Label:SetPoint("CENTER")
-  button.Label:SetText(text)
-  function button:SetOn(on)
-    edge:SetShown(on)
-    Style.Paint(self.Label, on and "text" or "muted")
-  end
+  button.SetOn = choose
   return button
 end
 
@@ -176,7 +173,8 @@ function Widgets.Switch(parent, width, options, get, set)
   return f
 end
 
--- A number to type, lying over a button. Enter or a click elsewhere saves, Esc takes it back.
+-- A number to type, lying over a button. Enter or a click elsewhere saves, Esc takes it back. An edge and a
+-- pencil show that it can be changed; the edge has the accent color while the player types.
 local function numberField(button, most, get, set)
   local e = CreateFrame("EditBox", nil, button)
   e:SetAllPoints()
@@ -184,8 +182,18 @@ local function numberField(button, most, get, set)
   e:SetNumeric(true)
   e:SetMaxLetters(#tostring(most))
   e:SetJustifyH("CENTER")
+  e:SetTextInsets(2, 13, 0, 0) -- room for the pencil
   Style.Font(e, 11)
+  Style.Hover(e, "round6")
+  e.Edge = Style.Box(e, "edge6", "muted", "BORDER")
+  e.Pencil = Style.Picture(e, 10, "pencil", "muted")
+  e.Pencil:SetPoint("RIGHT", -5, 0)
+  local function typing(on)
+    Style.Paint(e.Edge, on and "accent" or "muted")
+    Style.Paint(e.Pencil, on and "accent" or "muted")
+  end
   e:SetScript("OnEditFocusGained", function()
+    typing(true)
     e:RegisterEvent("GLOBAL_MOUSE_DOWN")
     set(get())
     e:HighlightText()
@@ -200,6 +208,7 @@ local function numberField(button, most, get, set)
     e:ClearFocus()
   end)
   e:SetScript("OnEditFocusLost", function()
+    typing(false)
     e:UnregisterEvent("GLOBAL_MOUSE_DOWN")
     e:HighlightText(0, 0)
     local typed = tonumber(e:GetText())
@@ -228,77 +237,4 @@ function Widgets.NumberSwitch(parent, presets, most, get, set, own)
     Style.Paint(self.Own, tContains(presets, get()) and "muted" or "text")
   end
   return f
-end
-
--- So that it can be seen that an icon is a button: it lights up under the mouse and gives way when it is
--- pressed. The light is a plain frame of ours on top of the button, so it also works in combat.
-local LIGHT, DARK, SMALLER = 0.12, 0.35, 0.88
-
-local function roundSheet(f)
-  local fill, edge = Style.Picture(f, 1, "disc", "white"), Style.Picture(f, 1, "ring1", "accent")
-  fill:SetAllPoints()
-  edge:ClearAllPoints()
-  edge:SetPoint("TOPLEFT", -3, 3)
-  edge:SetPoint("BOTTOMRIGHT", 3, -3)
-  return { Fill = fill, Edge = edge }
-end
-
-local function boxSheet(f)
-  return { Fill = Style.Box(f, "round10", "white", "ARTWORK"), Edge = Style.Box(f, "edge10", "accent", "OVERLAY") }
-end
-
-local function shade(fill, down)
-  Style.Paint(fill, down and "shadow" or "white")
-  fill:SetBlendMode(down and "BLEND" or "ADD") -- added light keeps the colors of the icon
-  fill:SetAlpha(down and DARK or LIGHT)
-end
-
-local function showLive(live)
-  local down = live.over and live.down
-  live:SetShown(live.over == true)
-  if not live.sheet then return end
-  shade(live.sheet.Fill, down)
-  local size = live.size * (down and SMALLER or 1)
-  live.icon:SetSize(size, size)
-end
-
--- usable() says if a press does anything now. Call it after Tooltip, which sets the same scripts.
-function Widgets.Live(button, usable)
-  local live = CreateFrame("Frame", nil, button)
-  live.sheets = {}
-  live:Hide()
-  button.Live = live
-  function live:Over(over)
-    self.over, self.down = over and (not usable or usable()), false
-    showLive(self)
-  end
-  function live:Press(down)
-    self.down = down
-    showLive(self)
-  end
-  button:HookScript("OnEnter", function() live:Over(true) end)
-  button:HookScript("OnLeave", function() live:Over(false) end)
-  button:HookScript("OnHide", function() live:Over(false) end)
-  button:HookScript("OnMouseDown", function() live:Press(true) end)
-  button:HookScript("OnMouseUp", function() live:Press(false) end)
-  return live
-end
-
--- Where the light is now: over region, "round" or "box", with the icon that gives way. A look calls this each
--- time it places the button, so it does nothing when nothing is new.
-function Widgets.Wear(button, shape, region, icon, edge)
-  local live = button.Live
-  live:SetFrameLevel(button:GetFrameLevel() + 3) -- above what the look draws
-  if live.region == region and live.icon == icon then return end
-  live:Over(false)
-  live.region, live.icon, live.size = region, icon, icon:GetWidth()
-  live:ClearAllPoints()
-  live:SetAllPoints(region)
-  live.sheets[shape] = live.sheets[shape] or (shape == "round" and roundSheet or boxSheet)(live)
-  for name, sheet in pairs(live.sheets) do
-    sheet.Fill:SetShown(name == shape)
-    sheet.Edge:SetShown(name == shape)
-  end
-  live.sheet = live.sheets[shape]
-  Style.Paint(live.sheet.Edge, edge or "accent")
 end

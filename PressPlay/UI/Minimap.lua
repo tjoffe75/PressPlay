@@ -36,6 +36,7 @@ local function build()
   b:RegisterForDrag("LeftButton")
   local icon = ns.Style.Icon(b, 21)
   icon:SetTexture(ns.Style.Media("icon"))
+  icon:SetTexCoord(0, 1, 0, 1) -- our own picture has no light edge to leave out
   icon:SetPoint("CENTER", 0, 1)
   local border = b:CreateTexture(nil, "OVERLAY")
   border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")

@@ -89,8 +89,8 @@ local function start()
   for _, need in ipairs(ns.Class.needs) do
     for _, event in ipairs(ns.Needs.kinds[need.kind].events or {}) do on[event] = on[event] or soon end
   end
-  if ns.Trade.Used(ns.Class) then followTrade() end
-  if ns.Group.Gives(ns.Class) then followGroup() end
+  if ns.Needs.Any("levels") then followTrade() end
+  if ns.Needs.Any("onOthers") then followGroup() end
   for event in pairs(on) do listen(event) end
   on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)

@@ -47,6 +47,11 @@ def rounded(size, r, inner=None):
         return px > half or py > half or math.hypot(qx, qy) > rr
     return lambda x, y: WHITE if not outside(x, y, 0) and (inner is None or outside(x, y, inner)) else None
 def cross(x, y): return WHITE if min(seg(x,y,-.7,-.7,.7,.7), seg(x,y,-.7,.7,.7,-.7)) <= .12 else None
+def pencil(x, y):
+    """Lying from the top right to the point at the bottom left."""
+    along, across = (-x - y) / math.sqrt(2), abs(x - y) / math.sqrt(2)
+    if -1.1 <= along <= -.78 or -.66 <= along <= .55: return WHITE if across <= .27 else None
+    return WHITE if .55 < along <= 1.1 and across <= .27 * (1.1 - along) / .55 else None
 def soft(name, size, alpha):
     """A white picture with a smooth alpha."""
     rows = bytearray()
@@ -62,8 +67,9 @@ OUT.mkdir(exist_ok=True)
 write("disc", 128, disc)
 for n in range(1, 9): write(f"ring{n}", 256, arc(n))
 write("check", 64, check); write("travel", 64, travel)
-write("cross", 64, cross)
+write("cross", 64, cross); write("pencil", 32, pencil)
 for r in (6, 10, 16): write(f"round{r}", 2 * r + 4, rounded(2 * r + 4, r))
 write("edge10", 24, rounded(24, 10, 2))
+write("edge6", 16, rounded(16, 6, 1.5))
 soft("shadow24", 64, shadow)
 soft("glow", 64, lambda x, y: .6 * max(0, 1 - math.hypot(x, y)) ** .8)

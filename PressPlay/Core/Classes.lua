@@ -44,7 +44,6 @@ end
 -- A window or the like that only one class has, such as Travel. All of it is optional:
 --   Refresh(), Hide(), CastStart(spell)  called when something has changed, before combat, at a cast
 --   Keys(add)   calls add(id, name, read) for each key binding it has (see UI/Keys.lua)
---   right       { key, text }: a right-click of its own that can be turned off in the settings
 --   button      { key, label, picture, show }: a button beside the big one, which calls Toggle().
 --               key is also its word after /pp, and show its name in the settings. One part can have it
 function Classes.AddPart(part)

@@ -21,7 +21,7 @@ Put the folders `PressPlay` and `PressPlay_Mage` in `World of Warcraft\_forever_
 | Water and food, with a trade window open | puts a stack of the best the other player can use in the trade | conjures for their level |
 | A city in Travel | teleport | portal |
 
-The small buttons and the right-click for portals can be turned off in the settings. Keys for everything, also each teleport and portal, are in the game's own menu for key bindings under **PressPlay**. A class with new water, food or cities adds its keys to its own `Bindings.xml`; the tests say so if one is missing.
+The small buttons can be turned off in the settings, and Travel can change sides with them (in the bar it moves to the other end). Keys for everything, also each teleport and portal, are in the game's own menu for key bindings under **PressPlay**. A class with new water, food or cities adds its keys to its own `Bindings.xml`; the tests say so if one is missing.
 
 ## The logo
 
@@ -43,6 +43,7 @@ Files below are in `PressPlay`.
 | `Core/Combat.lua` | The only place that asks if the game has locked the buttons. |
 | `UI/Themes.lua` | The themes: only colours, each named by what it is for. |
 | `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
+| `UI/Live.lua` | The light under the mouse on everything that casts. |
 | `UI/Secure.lua` | Buttons that cast. |
 | `UI/Hold.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
 | `UI/Move.lua` | Moving and locking it. |

@@ -1,17 +1,17 @@
 local _, ns = ...
 
 -- Look "bar": everything in one row, with words.
-local Style, Copy, Wear = ns.Style, ns.Copy, ns.Widgets.Wear
+local Style, Copy, Wear = ns.Style, ns.Copy, ns.Live.Wear
 local Look = { label = "Bar" }
 ns.Button.RegisterLook("bar", Look)
 
 local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 128, 48, 64, 7
 local WORDS = ACTION - 49 -- what the icon leaves for the words
 
-local function cell(parent, i)
+local function cell(parent, action, i)
   local c = CreateFrame("Frame", nil, parent)
   c:SetSize(CELL, HEIGHT - 2 * PAD)
-  c:SetPoint("LEFT", PAD + ACTION + PAD + (i - 1) * CELL, 0)
+  c:SetPoint("LEFT", action, "RIGHT", PAD + (i - 1) * CELL, 0)
   c.Plate = Style.Box(c, "round10", "tile") -- so that each of them looks like the button it is
   c.Plate:ClearAllPoints()
   c.Plate:SetPoint("TOPLEFT", 2, 0)
@@ -52,7 +52,7 @@ function Look.Build(holder, action)
   f.Action = a
 
   f.Cells = {}
-  for i = 1, #ns.Class.needs do f.Cells[i] = cell(f, i) end
+  for i = 1, #ns.Class.needs do f.Cells[i] = cell(f, action, i) end
 
   local side = ns.Classes.side
   if not side then return f end
@@ -74,13 +74,15 @@ local function resize(n)
   ns.Button.holder:SetSize(PAD + ACTION + PAD + n * CELL + PAD + side, HEIGHT)
 end
 
+-- The class's own button is at the right end, or at the left one when it is swapped.
 function Look.Layout(_, action, side)
+  local swap = ns.DB.ui.swap
   resize(#ns.Class.needs)
   action:ClearAllPoints()
-  action:SetPoint("LEFT", PAD, 0)
+  action:SetPoint("LEFT", PAD + (swap and side:IsShown() and SIDE + PAD or 0), 0)
   action:SetSize(ACTION, HEIGHT - 2 * PAD)
   side:ClearAllPoints()
-  side:SetPoint("RIGHT", -PAD, 0)
+  side:SetPoint(swap and "LEFT" or "RIGHT", swap and PAD or -PAD, 0)
   side:SetSize(SIDE, HEIGHT - 2 * PAD)
   Wear(action, "box", action, Look.frame.Action.Icon, "text") -- it has the accent color itself
   if Look.frame.Side then

@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Look "ring": a round button. The ring has one part for each thing to keep ready.
-local Style, Wear = ns.Style, ns.Widgets.Wear
+local Style, Wear = ns.Style, ns.Live.Wear
 local Look = { label = "Button" }
 ns.Button.RegisterLook("ring", Look)
 
@@ -85,9 +85,11 @@ end
 
 -- The small buttons stand in a column beside the ring, with its middle at the middle of the ring.
 local function column(action, list)
+  local from, to, x = "LEFT", "RIGHT", SPACE
+  if ns.DB.ui.swap then from, to, x = to, from, -x end
   for i, b in ipairs(list) do
     b:ClearAllPoints()
-    b:SetPoint("LEFT", action, "RIGHT", SPACE, ((#list + 1) / 2 - i) * STEP)
+    b:SetPoint(from, action, to, x, ((#list + 1) / 2 - i) * STEP)
     b:SetSize(SMALL, SMALL)
     b:Show()
   end
@@ -97,17 +99,19 @@ local function column(action, list)
   end
 end
 
--- The class's own button to the left, the ring in the middle and the small buttons to the right.
+-- The class's own button to the left, the ring in the middle and the small buttons to the right. Or swapped.
 function Look.Layout(holder, action, side)
-  local left = side:IsShown() and SMALL + SPACE or 0
+  local edge, x = "LEFT", 1
+  if ns.DB.ui.swap then edge, x = "RIGHT", -1 end
+  local room = side:IsShown() and SMALL + SPACE or 0
   local quick = wanted()
   local n = #quick
-  holder:SetSize(left + SIZE + (n > 0 and SPACE + SMALL or 0), math.max(SIZE, (n - 1) * STEP + SMALL))
+  holder:SetSize(room + SIZE + (n > 0 and SPACE + SMALL or 0), math.max(SIZE, (n - 1) * STEP + SMALL))
   action:ClearAllPoints()
-  action:SetPoint("LEFT", left, 0)
+  action:SetPoint(edge, x * room, 0)
   action:SetSize(SIZE, SIZE)
   side:ClearAllPoints()
-  side:SetPoint("LEFT")
+  side:SetPoint(edge)
   side:SetSize(SMALL, SMALL)
   Wear(action, "round", action, Look.frame.Icon)
   if Look.frame.Side then

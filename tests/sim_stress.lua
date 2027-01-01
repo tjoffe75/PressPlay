@@ -111,7 +111,7 @@ for _, look in ipairs({ "ring", "bar" }) do
   local ms = (debugprofilestop() - t) / 200
   note = (note or "") .. ("| %s: %.3f ms, %.2f KB "):format(look, ms, (collectgarbage("count") - kb) / 200)
   collectgarbage("restart")
-  check(look .. ": a refresh is quick", ms < 2, true)
+  check(look .. ": a refresh is quick", ms < 1, true)
 end
 -- Nothing may pile up.
 collectgarbage() collectgarbage()

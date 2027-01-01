@@ -1,7 +1,6 @@
 -- The bar for Polymorph.
 local H, DB = ns.Hold, ns.DB
 local poly = ns.Class.holds[1]
-check("not learned", H.Learned(poly), false)
 H.place, H.containers, H.slots = nil, nil, {}
 H.Refresh() check("nothing is made before it is learned", H.place, nil)
 known[118] = true ns.Button.Dress()

@@ -45,12 +45,10 @@ function api.UnitHas(unit, name)
   return not ok or Needs.IsSecret(aura) or aura ~= nil
 end
 
-local function open(v) if not Needs.IsSecret(v) then return v end end
-
 -- Name, class and level. What the game hides is nil.
 function api.Who(unit)
   local _, class = UnitClass(unit)
-  return open((UnitName(unit))), open(class), open(UnitLevel(unit))
+  return Needs.Open((UnitName(unit))), Needs.Open(class), Needs.Open(UnitLevel(unit))
 end
 
 -- The names of the buff and its group version, and of every kind when there is a choice, such as the
@@ -153,17 +151,9 @@ function Group.Add(need, state)
   if not mine then state.wait = 0.5 end -- after all the player has nothing of, before filling up
 end
 
--- Has the class anything to give to others?
-function Group.Gives(class)
-  for _, need in ipairs(class.needs) do
-    if need.onOthers then return true end
-  end
-  return false
-end
-
 -- Is there anything to look at in a group now?
-function Group.Used(class)
-  for _, need in ipairs(class.needs) do
+function Group.Used()
+  for _, need in ipairs(ns.Class.needs) do
     if wanted(need) then return true end
   end
   return false
@@ -210,7 +200,7 @@ function Group.Watch(changed)
   local on = IsInGroup()
   if on and not ticker then
     ticker = C_Timer.NewTicker(EVERY, function()
-      if not ns.Button.fighting and Group.Used(ns.Class) then changed() end
+      if not ns.Button.fighting and Group.Used() then changed() end
     end)
   elseif not on and ticker then
     ticker:Cancel()

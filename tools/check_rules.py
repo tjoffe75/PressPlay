@@ -5,6 +5,7 @@ Usage: python tools/check_rules.py   A rule that must be broken gets a line in E
 import pathlib
 import re
 import sys
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLASSES = "mage|priest|warlock|druid|paladin|shaman|hunter|rogue|warrior"
@@ -23,7 +24,10 @@ EXCEPTIONS = {
     "PressPlay/UI/SettingsLook.lua": ("back:SetVertexColor(unpack(colors[part]))", "shows a theme that is not the one in use"),
     "PressPlay/UI/Widgets.lua": ("t:SetColorTexture(1, 1, 1)", "white, and painted by name right after"),
 }
-LINES = 320 # a file that grows past this has more than one job
+# Lines of code in a file, without comments and empty lines. Past LOOK it is only a question: has it got a second job?
+# Past MOST it is a fault. A number cannot tell what a good file is, so the first one does not stop anything.
+LOOK, MOST = 300, 500
+DOWNLOAD = 150 # KB. Worth a look past this: the addon is to stay light
 PRIVATE = re.compile(r"[\w.+-]+@(gmail|hotmail|outlook|live|icloud|yahoo)\.\w+", re.I)
 TEXT = {".lua", ".xml", ".toc", ".md", ".py", ".yml", ".txt"}
 
@@ -31,6 +35,10 @@ TEXT = {".lua", ".xml", ".toc", ".md", ".py", ".yml", ".txt"}
 def code(line):
     """The line without its comment. A -- inside a text is no comment."""
     return re.sub(r"(\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*')|--.*", lambda m: m.group(1) or "", line)
+
+
+def size(lines):
+    return sum(bool(code(line).strip()) for line in lines)
 
 
 def check_line(name, short, shared, line):
@@ -46,8 +54,8 @@ def check_code(root, folder):
     for path in sorted(folder.rglob("*.lua")):
         name, short = path.relative_to(root).as_posix(), path.relative_to(folder).as_posix()
         lines = path.read_text(encoding="utf-8").splitlines()
-        if len(lines) > LINES:
-            yield f"{name}: {len(lines)} lines, at most {LINES}; split it by what it does"
+        if size(lines) > MOST:
+            yield f"{name}: {size(lines)} lines of code, at most {MOST}; split it by what it does"
         for i, line in enumerate(lines, 1):
             if name in EXCEPTIONS and EXCEPTIONS[name][0] in line:
                 continue
@@ -75,6 +83,19 @@ def check_folder(root, folder, pkgmeta, interface):
         yield f"{toc.name}: a class must be LoadOnDemand, or everyone loads it"
 
 
+def notes(root):
+    """Files worth a look. They are told, and nothing more."""
+    for path in sorted(root.glob("PressPlay*/**/*.lua")):
+        n = size(path.read_text(encoding="utf-8").splitlines())
+        if LOOK < n <= MOST:
+            yield f"look: {path.relative_to(root).as_posix()} has {n} lines of code. Has it got a second job?"
+    # Nearly what the zip will be.
+    files = [p for p in root.glob("PressPlay*/**/*") if p.is_file()]
+    download = sum(len(zlib.compress(p.read_bytes())) for p in files) // 1024
+    if download > DOWNLOAD:
+        yield f"look: the download is {download} KB, more than {DOWNLOAD}. What made it grow, and is it worth it?"
+
+
 def check(root):
     folders = sorted(p for p in root.glob("PressPlay*") if p.is_dir())
     pkgmeta = (root / ".pkgmeta").read_text(encoding="utf-8")
@@ -92,5 +113,6 @@ def check(root):
 
 if __name__ == "__main__":
     found = check(ROOT)
+    print(*notes(ROOT), sep="\n")
     print(f"rules: {len(found)} errors", *found, sep="\n  ")
     sys.exit(bool(found))

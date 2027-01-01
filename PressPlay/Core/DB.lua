@@ -10,7 +10,7 @@ ns.DB = DB
 
 DB.LOOKS = { "ring", "bar" }
 DB.AMOUNTS = { 20, 40, 60 }
-DB.OWN, DB.MOST = 400, 1000 -- an amount of your own: 400 is enough for a whole raid
+DB.OWN, DB.MOST = 100, 1000 -- an amount of your own, until the player types another
 DB.SCALES = { 0.8, 1, 1.25 }
 
 local function oneOf(value, list, default)
@@ -30,15 +30,25 @@ end
 
 local function asTable(v) return type(v) == "table" and v or {} end
 
--- off: what not to keep ready. noRight: right-clicks turned off. amounts: how many to carry of each
--- thing. own: the last number the player typed for it. weakest: the sets, such as mana gems, where the
--- weakest one is used first.
-local CLASS = { "off", "noRight", "amounts", "own", "weakest" }
+-- off: what not to keep ready. amounts: how many to carry of each thing. own: the last number the
+-- player typed for it. weakest: the sets, such as mana gems, where the weakest one is used first.
+local CLASS = { "off", "amounts", "own", "weakest" }
+
+-- Until beta5 the amount of your own began at 400, and was saved though nobody had typed it. Forgets it once,
+-- but not where it is the amount in use.
+local function forget400(s)
+  if s.mended == 6 then return end
+  s.mended = 6
+  for key, n in pairs(s.own) do
+    if n == 400 and s.amounts[key] ~= 400 then s.own[key] = nil end
+  end
+end
 
 local function cleanClass(saved)
   local s = asTable(saved)
   for _, key in ipairs(CLASS) do s[key] = asTable(s[key]) end
-  s.alone, s.noRight.make = nil, nil -- until beta5: buffs not for the group, and no right-click to conjure
+  s.alone, s.noRight = nil, nil -- until beta5: buffs not for the group, and right-clicks turned off
+  forget400(s)
   return s
 end
 
@@ -60,6 +70,7 @@ function DB.Clean(saved)
   s.scale = oneOf(s.scale, DB.SCALES, 1)
   s.angle = number(s.angle, 200) -- where the minimap icon is
   s.locked = s.locked == true -- it cannot be moved
+  s.swap = s.swap == true -- the class's own button on the other side
   s.x, s.y = number(s.x, 0), number(s.y, -180)
   s.hide = asTable(s.hide) -- buttons the player has turned off
   return s
@@ -107,6 +118,7 @@ function DB.Own(key)
 end
 
 function DB.SetAmount(key, n)
-  DB.class.own[key] = DB.IsPreset(n) and DB.Own(key) or n
+  local mine = DB.IsPreset(n) and DB.Own(key) or n
+  DB.class.own[key] = mine ~= DB.OWN and mine or nil
   DB.class.amounts[key] = n
 end

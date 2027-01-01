@@ -16,30 +16,25 @@ local FILTER = "HARMFUL|PLAYER" -- only what the player has cast
 local LONGEST = 60 -- seconds, a little more than any spell of this sort holds
 local PLATES = 40
 
-local function open(v) if not Needs.IsSecret(v) then return v end end
-
 local function holds() return ns.Class.holds or {} end
 
-function Hold.Learned(hold)
-  for _, id in ipairs(hold.spells) do
-    if Needs.api.Known(id) then return true end
-  end
-  return false
-end
+local function isLearned(hold) return Needs.Best(hold.spells) ~= nil end
 
 local function wanted() return not ns.DB.ui.hide.hold end
 
 -- The bar itself. All copies look the same and have nothing see-through, because an enemy can be both the
 -- target and a nameplate, and then two of them lie on top of each other.
-local function dress(parent, row)
+local function dress(parent, hold, row)
   local f = CreateFrame("Frame", nil, parent)
   f:SetSize(WIDTH, HEIGHT)
   f:SetPoint("BOTTOM", Hold.place, "BOTTOM", 0, (row - 1) * (HEIGHT + GAP))
   Style.Box(f, "round10", "panel")
   f.Icon = Style.Icon(f, 26)
   f.Icon:SetPoint("LEFT", 7, 0)
+  f.Icon:Set(nil, hold.spells[1], hold.icon)
   f.Name = Style.Text(f, 12)
   f.Name:SetPoint("TOPLEFT", 42, -7)
+  f.Name:SetText(hold.name)
   f.Time = Style.Text(f, 12)
   f.Time:SetPoint("TOPRIGHT", -10, -7)
   local track = CreateFrame("Frame", nil, f)
@@ -66,9 +61,7 @@ local function addSlot(container, unit, hold, row)
       b:SetSize(1, 1)
       b:SetPoint("CENTER", Hold.place)
       b:EnableMouse(false)
-      local f = dress(b, row)
-      f.Name:SetText(hold.name)
-      f.Icon:Set(nil, hold.spells[1], hold.icon)
+      local f = dress(b, hold, row)
       b:SetIcon(f.Icon)
       b:SetDurationBar(f.Bar, { direction = Enum.StatusBarTimerDirection.RemainingTime })
       b:SetDurationText(f.Time, {})
@@ -106,7 +99,7 @@ end
 -- It does not notice either that the enemy died in combat.
 local function checkDead()
   for _, slot in ipairs(Hold.slots) do
-    local on = open(UnitIsDead(slot.unit)) ~= true
+    local on = Needs.Open(UnitIsDead(slot.unit)) ~= true
     if on ~= slot.on then
       slot.on = on
       slot.container:SetAuraSlotEnabled(slot.key, on)
@@ -147,15 +140,13 @@ function Hold.Preview()
   for row, hold in ipairs(holds()) do
     local f = Hold.looks[row]
     if shown and not f then
-      f = dress(Hold.place, row)
-      f.Name:SetText(hold.name)
-      f.Icon:Set(nil, hold.spells[1], hold.icon)
+      f = dress(Hold.place, hold, row)
       f.Time:SetText("32s")
       f.Bar:SetMinMaxValues(0, 50)
       f.Bar:SetValue(32)
       Hold.looks[row] = f
     end
-    if f then f:SetShown(shown and Hold.Learned(hold)) end
+    if f then f:SetShown(shown and isLearned(hold)) end
   end
 end
 
@@ -174,7 +165,7 @@ end
 -- Outside combat only. Nothing is made before the player has learned such a spell.
 function Hold.Refresh()
   local list, learned = holds(), false
-  for _, hold in ipairs(list) do learned = learned or Hold.Learned(hold) end
+  for _, hold in ipairs(list) do learned = learned or isLearned(hold) end
   if not learned then return end
   if not Hold.place then
     Hold.place = CreateFrame("Frame", "PressPlayHold", UIParent)

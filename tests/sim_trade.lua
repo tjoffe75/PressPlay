@@ -47,7 +47,7 @@ check("runes: both", shown(), "12 3")
 local high = f:GetHeight()
 bags[17031] = nil ns.Travel.Refresh() check("none left: 0", shown(), "0 3")
 usable[3565] = true ns.Travel.Refresh() check("free with an empty bag: no number", shown(), "- 3") usable = {}
-ns.DB.class.noRight.portal = true ns.Travel.Refresh() check("no portals: no runes for them", shown(), "0 -") ns.DB.class.noRight.portal = nil
+known[10059] = nil ns.Travel.Refresh() check("no portals: no runes for them", shown(), "0 -") known[10059] = true
 known[1225503] = true ns.Travel.Refresh()
 check("Reagent Economy: no numbers", shown(), "- -") check("and no empty line", f:GetHeight() < high, true)
 check("nor in the tip", tips(f.Tiles[1]):find("rune") == nil, true)

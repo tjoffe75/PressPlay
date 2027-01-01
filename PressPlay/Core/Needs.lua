@@ -20,11 +20,20 @@ local _, ns = ...
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
 --   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
 --     spells } for each. The first one learned is cast, always in its highest rank, or the one the player
+--     has picked
 --   levels: optional, the level a player must have to use each of the items. With it, the small button hands
 --     them over while a trade window is open (see Core/Trade.lua)
 --   click: optional, the word for what a click does when it is not casting, such as "apply"
 local Needs = { kinds = {} }
 ns.Needs = Needs
+
+-- Has the class anything with this in its data, such as onOthers?
+function Needs.Any(field)
+  for _, need in ipairs(ns.Class.needs) do
+    if need[field] then return true end
+  end
+  return false
+end
 
 -- The game functions, in one table so that the tests can replace them.
 local api = {}
@@ -33,6 +42,9 @@ Needs.api = api
 function Needs.IsSecret(v)
   return type(issecretvalue) == "function" and issecretvalue(v) == true
 end
+
+-- What the game hides becomes nil.
+function Needs.Open(v) if not Needs.IsSecret(v) then return v end end
 
 function api.Known(id)
   return C_SpellBook.IsSpellKnown(id) == true or (type(IsPlayerSpell) == "function" and IsPlayerSpell(id) == true)

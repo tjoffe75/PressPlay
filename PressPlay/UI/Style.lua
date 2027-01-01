@@ -56,7 +56,7 @@ function Style.Text(parent, size, color, outline)
   return fs
 end
 
--- A picture that keeps its corners when it is stretched. Kinds: round6, round10, round16, edge10.
+-- A picture that keeps its corners when it is stretched. Kinds: round6, round10, round16, edge6, edge10.
 function Style.Box(frame, kind, color, layer)
   local corner = tonumber(kind:match("%d+"))
   local t = frame:CreateTexture(nil, layer or "BACKGROUND")
@@ -90,10 +90,14 @@ function Style.Picture(parent, size, file, color, layer)
   return t
 end
 
+-- The pictures of the game have a light edge. This much of each side is left out, or it shows as white lines.
+local EDGE = 0.08
+
 -- A round icon. Set shows an item, or else a spell, or else the icon named in the class file.
 function Style.Icon(parent, size)
   local t = parent:CreateTexture(nil, "ARTWORK")
   t:SetSize(size, size)
+  t:SetTexCoord(EDGE, 1 - EDGE, EDGE, 1 - EDGE)
   local mask = parent:CreateMaskTexture()
   mask:SetTexture(MEDIA .. "disc", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
   mask:SetAllPoints(t)

@@ -34,11 +34,14 @@ A check is never turned off or made milder to get something through. If a rule i
 - *Colors are asked for by name with `Style.Paint`, so that every theme works.
 - *The game's answers about spells, bags and buffs go through `Needs.api`, so that tests can pretend. In combat the game may hide them: "unknown" is not "no".
 - *Nothing runs on every frame. Use events; a ticker only while something is shown that needs it.
-- *A file has one job and at most 320 lines.
+- *A file has one job. Past 300 lines of code (comments do not count) the check asks for a look: if it is still one job, leave it; if not, split it. Past 500 it stops.
 - `Core` decides, `UI` shows. Nothing in `Core` draws.
 - Words for the player are in `Core/Copy.lua` or the class folder.
 - What is needed twice becomes a function. What is not needed yet is not built.
-- No libraries. The addon stays small: a refresh takes under 2 ms and does nothing when nothing has changed (tested).
+- **As light as it can be.** Every new thing must be worth what it costs; the best change is often one that takes something away. No libraries.
+  - A refresh takes under 1 ms (tested; it was about 0.2) and does nothing when nothing has changed.
+  - The check asks for a look when the download grows past 150 KB (it was about 100).
+  - What only some players need is not made until they need it.
 - Spell and item numbers are looked up, never guessed, and the class exists in WoW: Forever.
 
 ## Looking it over

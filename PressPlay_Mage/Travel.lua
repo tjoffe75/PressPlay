@@ -3,7 +3,6 @@ local ns = PressPlay
 -- One tile for each city the player has learned. Left-click teleports, right-click opens a portal.
 local Travel = {
   button = { key = "travel", label = "Travel", picture = "travel", show = "Travel button" },
-  right = { key = "portal", text = "Open portals" },
 }
 ns.Travel = Travel
 ns.Classes.AddPart(Travel)
@@ -54,12 +53,11 @@ local function cityButton(parent, city)
   icon:Set(nil, city.me, city.icon)
   Widgets.Tooltip(b, function()
     local left = help(Copy.leftClick, city, "me")
-    if ns.DB.class.noRight.portal then return city.name, left end
     if not b.portal then return city.name, left, Copy.rightClick:format(WORDS.notLearned) end
     return city.name, left, help(Copy.rightClick, city, "group")
   end)
-  Widgets.Live(b)
-  Widgets.Wear(b, "round", b, icon)
+  ns.Live.Add(b)
+  ns.Live.Wear(b, "round", b, icon)
   Travel.spells[city.me] = true
   if city.group then Travel.spells[city.group] = true end
   return b
@@ -93,8 +91,7 @@ end
 local function arm(tile)
   local known, city = ns.Needs.api.Known, tile.city
   tile.teleport = known(city.me) and city.me or nil
-  local wanted = not ns.DB.class.noRight.portal and city.group
-  tile.portal = wanted and known(wanted) and wanted or nil
+  tile.portal = city.group and known(city.group) and city.group or nil
   Secure.Set(tile, Secure.LEFT, "spell", tile.teleport)
   Secure.Set(tile, Secure.RIGHT, "spell", tile.portal)
   local shown = tile.teleport ~= nil or tile.portal ~= nil

@@ -41,11 +41,3 @@ function Trade.Maker(need)
     if api.Known(need.spells[rank]) then return need.spells[rank] end
   end
 end
-
--- Has the class anything to hand over?
-function Trade.Used(class)
-  for _, need in ipairs(class.needs) do
-    if need.levels then return true end
-  end
-  return false
-end

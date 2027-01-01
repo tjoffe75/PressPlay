@@ -30,7 +30,7 @@ local function add(list, need, holder, tip)
   local b = Secure.Create(nil, holder)
   b.need, b.count = need, 0
   ns.Widgets.Tooltip(b, function() return tip(need) end)
-  ns.Widgets.Live(b, not need.inCombat and ns.Button.Free or nil):SetIgnoreParentAlpha(need.inCombat == true)
+  ns.Live.Add(b, not need.inCombat and ns.Button.Free or nil):SetIgnoreParentAlpha(need.inCombat == true)
   list[#list + 1] = b
 end
 

@@ -1,6 +1,6 @@
 auras[1459], auras[168] = true, true bags[2288], bags[1113], bags[5514] = 20, 20, 1
 known[3552] = true ns.DB.ui.y = -320 ns.Button.Dress() ns.Settings.Toggle()
-check("all settings", #ns.Settings.frame.Updates, (5 + 3 + 5 + 2) + (4 + 1 + 1 + 1) + (2 + 4 + 1) + 1) -- the three pages, and the tabs
+check("all settings", #ns.Settings.frame.Updates, (5 + 3 + 5 + 2) + (4 + 2 + 1) + (2 + 4 + 1) + 1) -- the three pages, and the tabs
 local tabs = {} for i, b in ipairs(ns.Settings.frame.Tabs.Buttons) do tabs[i] = b.Label:GetText() end
 check("the order of the pages", table.concat(tabs, " "), "Ready Controls Look")
 local armor, names = {}, { ["Mage Armor"] = 1, ["Frost Armor"] = 2, ["Ice Armor"] = 3 }
@@ -25,10 +25,18 @@ for _, c in ipairs(settingsParts()) do if c.text == "Water" then water = c end e
 local own, amount = water.Own, function() return ns.DB.Amount("water") end
 local function type_(text) own:SetText(text) own:GetScript("OnEditFocusLost")(own) end
 check("four buttons", #water.Buttons, 4)
-check("the last one starts at 400", own:GetText(), "400")
+check("the last one starts at 100", own:GetText(), "100")
+check("it shows that it can be changed", own.Edge:IsVisible() and own.Pencil:IsVisible(), true)
 for i, n in ipairs({ 20, 40, 60 }) do water.Buttons[i]:Click() check("button " .. n, amount(), n) end
-own:GetScript("OnEditFocusGained")(own) check("a click on the last one uses it", amount(), 400)
+own:GetScript("OnEditFocusGained")(own) check("a click on the last one uses it", amount(), 100)
 type_("250") check("a number of your own", amount(), 250)
+do -- The 400 that was saved by itself is forgotten once, but not one that is in use, and not one typed later.
+  local function own400(class) return ns.DB.Clean({ classes = { MAGE = class } }).classes.MAGE end
+  check("the old 400: forgotten", own400({ own = { water = 400 }, amounts = { water = 20 } }).own.water, nil)
+  check("400 in use: kept", own400({ own = { water = 400 }, amounts = { water = 400 } }).own.water, 400)
+  check("another number: kept", own400({ own = { water = 250 }, amounts = { water = 20 } }).own.water, 250)
+  check("typed later: kept", own400({ mended = 6, own = { water = 400 }, amounts = { water = 20 } }).own.water, 400)
+end
 check("food is not changed", ns.DB.Amount("food"), 20)
 water.Buttons[1]:Click() check("back to 20", amount(), 20)
 check("your own number is still there", own:GetText(), "250")

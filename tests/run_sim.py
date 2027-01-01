@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory(prefix="play-") as tmp:
             return name, False, "timed out", []
         out = p.stdout + p.stderr
         m = re.search(r"PMRESULT passed=\d+ failed=(\d+)[^\n\"]*", out)
-        errors = [l for l in out.splitlines() if re.search("AddOns.PressPlay|PressPlay", l) and re.search(r"error|attempt|nil value", l, re.I)]
+        errors = [l for l in out.splitlines() if re.search(r"PressPlay|exec-lua", l) and re.search(r"error|attempt|nil value", l, re.I)]
         ok = bool(m) and m.group(1) == "0" and p.returncode == 0 and not errors
         return name, ok, m.group(0) if m else "no result", errors[:8]
 
