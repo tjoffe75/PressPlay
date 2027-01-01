@@ -23,8 +23,6 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-![A proc, the shield as two arcs round the mage, and the button, side by side](https://media.forgecdn.net/attachments/2585/438/hero-png.png)
-
 > **Ready for mages. Priests are next.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
@@ -39,6 +37,8 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 ---
 
 ## Mage
+
+![A proc, the shield as two arcs round the mage, and the button, side by side](https://media.forgecdn.net/attachments/2585/438/hero-png.png)
 
 **Ready.** Procs for arcane, fire and frost, Ice Barrier, a Polymorph timer, food, water and mana gems, Arcane Intellect for your group, and every teleport and portal. Open the box for pictures and all the details.
 
