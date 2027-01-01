@@ -9,15 +9,15 @@ local Secure, Needs, Copy = ns.Secure, ns.Needs, ns.Copy
 
 local function giveTip(need)
   local level = ns.Trade.Level()
-  return need.name, Copy.leftClick:format(Copy.give), not ns.DB.class.noRight.make
-    and Copy.rightClick:format(level and Copy.makeFor:format(need.make, level) or need.make) or nil
+  return need.name, Copy.leftClick:format(Copy.give),
+    Copy.rightClick:format(level and Copy.makeFor:format(need.make, level) or need.make)
 end
 
 local function useTip(need)
   if ns.Trade.For(need) then return giveTip(need) end
   local With = ns.Keys.With
   return need.name, With(Copy.leftClick:format(need.use), need.key .. "_use"),
-    not ns.DB.class.noRight.make and With(Copy.rightClick:format(need.make), need.key .. "_make") or nil
+    With(Copy.rightClick:format(need.make), need.key .. "_make")
 end
 
 local function castTip(need)
@@ -64,7 +64,7 @@ function Quick.Refresh()
   for _, b in ipairs(Quick.list) do
     b.spell = Needs.Maker(b.need)
     Secure.Set(b, Secure.LEFT, Needs.User(b.need))
-    Secure.Set(b, Secure.RIGHT, "spell", not ns.DB.class.noRight.make and b.spell or nil)
+    Secure.Set(b, Secure.RIGHT, "spell", b.spell)
   end
   for _, b in ipairs(Quick.casts) do
     local state = Needs.One(b.need)

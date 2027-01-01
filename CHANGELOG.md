@@ -3,6 +3,10 @@
 ## 0.1.0-beta6
 
 - **One choice less for Arcane Intellect:** "Only me / Group" is gone. PressPlay sees by itself if you are in a group. Alone it is only for you; in a group the others come after you. You can still turn Arcane Intellect off.
+- **Armor without "Auto":** it did the same as Mage Armor. The settings now show the armor that is cast, and Mage Armor takes over by itself when you learn it.
+- **Another armor at once:** pick another armor in the settings, and the big button offers it right away, also while the old one is still on you.
+- **Right-click always conjures:** the choice to turn it off is gone.
+- **New order in the settings:** Ready, Controls and last Look.
 
 ## 0.1.0-beta5
 

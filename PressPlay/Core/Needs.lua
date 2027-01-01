@@ -90,17 +90,23 @@ function Needs.Best(spells)
   end
 end
 
--- The ranks to cast from, or nil for a need without spells. A picked kind that is not learned yet waits for its turn.
+-- The spells of the kind the player has picked. Nil without a pick, and when it is not learned.
+function Needs.PickedKind(need)
+  local key = ns.DB.char.choice[need.key]
+  for _, choice in ipairs(key and need.choices or {}) do
+    if choice.key == key and Needs.Best(choice.spells) then return choice.spells end
+  end
+end
+
+-- The ranks to cast from, or nil for a need without spells: the kind picked, or else the first one learned.
 function Needs.Spells(need)
   if not need.choices then return need.spells end
-  local picked, first = ns.DB.char.choice[need.key], nil
+  local picked = Needs.PickedKind(need)
+  if picked then return picked end
   for _, choice in ipairs(need.choices) do
-    if Needs.Best(choice.spells) then
-      if choice.key == picked then return choice.spells end
-      first = first or choice.spells
-    end
+    if Needs.Best(choice.spells) then return choice.spells end
   end
-  return first or need.choices[1].spells
+  return need.choices[1].spells
 end
 
 -- The items in the order they are used: the strongest first, or for a set the other way if the player

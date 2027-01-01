@@ -21,7 +21,7 @@ Put the folders `PressPlay` and `PressPlay_Mage` in `World of Warcraft\_forever_
 | Water and food, with a trade window open | puts a stack of the best the other player can use in the trade | conjures for their level |
 | A city in Travel | teleport | portal |
 
-The small buttons and the right-clicks can be turned off in the settings. Keys for everything, also each teleport and portal, are in the game's own menu for key bindings under **PressPlay**. A class with new water, food or cities adds its keys to its own `Bindings.xml`; the tests say so if one is missing.
+The small buttons and the right-click for portals can be turned off in the settings. Keys for everything, also each teleport and portal, are in the game's own menu for key bindings under **PressPlay**. A class with new water, food or cities adds its keys to its own `Bindings.xml`; the tests say so if one is missing.
 
 ## The logo
 

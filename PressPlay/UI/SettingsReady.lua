@@ -38,18 +38,15 @@ local function rankChips(f, need)
   return chips
 end
 
--- "Auto", and one for each kind of a buff, such as the armors. One of them is on.
+-- One for each kind of a buff, such as the armors. The one that is cast is on: the one picked, or else the first
+-- one learned.
 local function choiceChips(f, need)
-  local names, chips = {}, {}
-  local function add(name, help, key, learned)
-    chips[#chips + 1] = pickChip(f, need, { name = name, help = help, learned = learned,
-      on = function() return DB.char.choice[need.key] == key end,
-      press = function() DB.char.choice[need.key] = key end })
-  end
-  for i, choice in ipairs(need.choices) do names[i] = choice.name end
-  add(Copy.auto, Copy.autoHelp:format(table.concat(names, ", ")), nil, function() return true end)
-  for _, choice in ipairs(need.choices) do
-    add(choice.name, Copy.choiceHelp, choice.key, function() return ns.Needs.Best(choice.spells) ~= nil end)
+  local chips = {}
+  for i, choice in ipairs(need.choices) do
+    chips[i] = pickChip(f, need, { name = choice.name, help = Copy.choiceHelp,
+      learned = function() return ns.Needs.Best(choice.spells) ~= nil end,
+      on = function() return ns.Needs.Spells(need) == choice.spells end,
+      press = function() DB.char.choice[need.key] = choice.key end })
   end
   return chips
 end

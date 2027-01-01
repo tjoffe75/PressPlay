@@ -11,7 +11,7 @@ known[168], known[6117], known[7320] = true, true, true
 ns.DB.char.choice.armor = "ice" refresh() check("ice picked, in the highest rank", armed(), 7320)
 known[7302], known[7320] = nil, nil refresh() check("picked but not learned: the first one", armed(), 6117)
 known[7302] = true ns.DB.char.choice.armor = "frost" refresh() check("frost picked", armed(), 168)
-ns.DB.char.choice.armor = nil refresh() check("auto again", armed(), 6117)
+ns.DB.char.choice.armor = nil refresh() check("the first one again", armed(), 6117)
 auras[7302] = true refresh() check("ice armor on: counts too", armed(), 5505) auras[7302] = nil
 auras[6117] = true refresh()
 check("any armor counts, then water", armed(), 5505)
@@ -65,4 +65,18 @@ for _, look in ipairs({ "bar", "ring" }) do
   check(look .. " is shown", ns.Button.looks[look].frame:IsShown(), true)
 end
 check("the other look is hidden", ns.Button.looks.bar.frame:IsShown(), false)
+-- Another armor is picked while one is on: it is cast at once, and not when the old one is gone.
+do
+  local was, aura = known, auras
+  known, auras = {}, {}
+  for _, id in ipairs({ 1459, 6117, 168, 7302 }) do known[id] = true end
+  auras[1459], auras[6117] = true, true
+  local function met() for _, s in ipairs(ns.Needs.Read(ns.Class.needs, {})) do if s.key == "armor" then return s.met end end end
+  check("mage armor on: done", met(), true)
+  ns.DB.char.choice.armor = "ice" refresh() check("ice picked: not done", met(), false) check("ice picked: it is next", armed(), 7302)
+  auras[6117], auras[7302] = nil, true refresh() check("ice on: done", met(), true)
+  ns.DB.char.choice.armor = "mage" refresh() check("back to mage: it is next", armed(), 6117)
+  ns.DB.char.choice.armor = nil refresh() check("nothing picked: any armor will do", met(), true)
+  known, auras = was, aura refresh()
+end
 report()

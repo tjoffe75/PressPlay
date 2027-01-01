@@ -43,11 +43,10 @@ local function showRows()
 end
 
 local function rightRows()
-  local list, quick = {}, ns.Quick.list[1]
+  local list = {}
   for _, part in ipairs(ns.Classes.parts) do
     if part.right then list[#list + 1] = { key = part.right.key, text = part.right.text, has = true } end
   end
-  if quick then list[#list + 1] = { key = "make", text = Copy.Capital(quick.need.make), has = true } end
   return offRows(function() return DB.class.noRight end, list)
 end
 

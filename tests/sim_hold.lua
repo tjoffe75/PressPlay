@@ -20,7 +20,7 @@ check("the game has our frame", slot.look ~= nil and slot.look.Bar ~= nil, true)
 -- The settings show what it looks like, and can turn it off.
 ns.Settings.Toggle()
 check("a picture of it in the settings", H.looks[1]:IsVisible(), true) check("the name", H.looks[1].Name:GetText(), "Polymorph")
-ns.Settings.frame.Tabs.Buttons[3]:Click()
+ns.Settings.frame.Tabs.Buttons[2]:Click()
 DB.ui.hide.hold = true ns.Button.Dress()
 check("turned off", H.looks[1]:IsVisible(), false)
 check("also in the game's frame", H.containers.target:IsEnabled(), false)

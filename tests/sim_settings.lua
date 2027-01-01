@@ -1,18 +1,25 @@
 auras[1459], auras[168] = true, true bags[2288], bags[1113], bags[5514] = 20, 20, 1
 known[3552] = true ns.DB.ui.y = -320 ns.Button.Dress() ns.Settings.Toggle()
-check("all settings", #ns.Settings.frame.Updates, 5 + 1 + 4 + 5 + 2 + 3 + 2 + 4 + 3 + 2 + 1)
-local armor, names = {}, { ["Auto"] = 1, ["Mage Armor"] = 2, ["Frost Armor"] = 3, ["Ice Armor"] = 4 }
+check("all settings", #ns.Settings.frame.Updates, (5 + 3 + 5 + 2) + (4 + 1 + 1 + 1) + (2 + 4 + 1) + 1) -- the three pages, and the tabs
+local tabs = {} for i, b in ipairs(ns.Settings.frame.Tabs.Buttons) do tabs[i] = b.Label:GetText() end
+check("the order of the pages", table.concat(tabs, " "), "Ready Controls Look")
+local armor, names = {}, { ["Mage Armor"] = 1, ["Frost Armor"] = 2, ["Ice Armor"] = 3 }
 for _, c in ipairs(settingsParts()) do
   for _, t in ipairs({ c:GetRegions() }) do
     local i = t.GetText and names[t:GetText() or ""]
     if i then armor[i] = c end
   end
 end
-check("armor: auto and three kinds", #armor, 4)
-armor[4]:Click() check("ice armor picked", ns.DB.char.choice.armor, "ice")
-armor[1]:Click() check("auto picked", ns.DB.char.choice.armor, nil)
-known[6117] = nil ns.Settings.Refresh() check("not learned: cannot be picked", armor[2]:IsEnabled(), false)
-known[6117] = true ns.Settings.Refresh() check("learned: can be picked", armor[2]:IsEnabled(), true)
+check("armor: three kinds", #armor, 3)
+local function edged(chip)
+  for _, t in ipairs({ chip:GetRegions() }) do if t.GetTexture and tostring(t:GetTexture()):find("edge10") then return t:IsShown() end end
+end
+local function chosen() local list = {} for i, c in ipairs(armor) do if edged(c) then list[#list + 1] = i end end return table.concat(list, " ") end
+check("mage armor from the start", chosen(), "1")
+armor[3]:Click() check("ice armor picked", ns.DB.char.choice.armor, "ice") check("only ice is on", chosen(), "3")
+armor[1]:Click() check("mage armor picked", ns.DB.char.choice.armor, "mage") check("only mage is on", chosen(), "1")
+known[6117] = nil ns.Settings.Refresh() check("not learned: cannot be picked", armor[1]:IsEnabled(), false) check("the one that is cast is on", chosen(), "2")
+known[6117] = true ns.Settings.Refresh() check("learned: can be picked", armor[1]:IsEnabled(), true) check("and it takes over by itself", chosen(), "1")
 local water
 for _, c in ipairs(settingsParts()) do if c.text == "Water" then water = c end end
 local own, amount = water.Own, function() return ns.DB.Amount("water") end

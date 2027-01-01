@@ -25,7 +25,8 @@ end
 
 local function needsSpells(need) return not (need.spells or need.choices) and "no spells" end
 
--- A buff on the player. Any rank and any of the choices counts, and so do those in auras.
+-- A buff on the player. Any rank counts, and so do those in auras. Of the choices only the one picked counts, so
+-- that a new pick is cast at once; without a pick any of them will do.
 kinds.buff = {
   Check = function(need)
     return needsSpells(need) or need.taught and not sameLength(need.taught, need.spells) and "one level for each rank"
@@ -34,7 +35,10 @@ kinds.buff = {
   Read = function(need, state)
     state.unit = "player"
     state.met = anyAura(need.spells) or anyAura(need.auras)
-    for _, choice in ipairs(need.choices or {}) do state.met = state.met or anyAura(choice.spells) end
+    local picked = Needs.PickedKind(need)
+    for _, choice in ipairs(need.choices or {}) do
+      if not picked or choice.spells == picked then state.met = state.met or anyAura(choice.spells) end
+    end
   end,
 }
 

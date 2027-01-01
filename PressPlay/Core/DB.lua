@@ -38,7 +38,7 @@ local CLASS = { "off", "noRight", "amounts", "own", "weakest" }
 local function cleanClass(saved)
   local s = asTable(saved)
   for _, key in ipairs(CLASS) do s[key] = asTable(s[key]) end
-  s.alone = nil -- until beta5: buffs not for the group
+  s.alone, s.noRight.make = nil, nil -- until beta5: buffs not for the group, and no right-click to conjure
   return s
 end
 

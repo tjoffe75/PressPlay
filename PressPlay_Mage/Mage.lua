@@ -10,7 +10,7 @@ ns.Classes.Register({
       onOthers = true, last = { WARRIOR = true, ROGUE = true }, taught = { 1, 14, 28, 42, 56 },
       spells = { 1459, 1460, 1461, 10156, 10157 }, auras = { 23028 },
       together = { spells = { 23028 }, items = { 17020 }, word = "powder" } },
-    -- Any armor counts. When it is missing, the first kind here that is learned is cast, or the one picked.
+    -- The one picked, or else any of them. When it is missing, the first kind here that is learned is cast.
     { key = "armor", name = "Armor", short = "Armor", icon = "Spell_Frost_FrostArmor02", kind = "buff",
       choices = {
         { key = "mage", name = "Mage Armor", spells = { 6117, 22782, 22783 } },
