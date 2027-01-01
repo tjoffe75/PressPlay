@@ -13,7 +13,7 @@ Put the folders `PressPlay` and `PressPlay_Mage` in `World of Warcraft\_forever_
 
 | Where | Left-click | Right-click |
 |---|---|---|
-| The big button | casts what is missing | opens the settings |
+| The big button | casts what is missing, on you and then on your group | opens the settings |
 | Water, food and mana gem | drinks, eats or uses it | conjures more |
 | Intellect in the bar | casts it on your target, or on you | casts it on you |
 | Armor in the bar | casts it on you | casts it on you |
@@ -37,12 +37,14 @@ Files below are in `PressPlay`.
 |---|---|
 | `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
 | `Core/Kinds.lua` | The kinds of needs: buff, item, set, pet, weapon. |
+| `Core/Group.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
 | `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
 | `Core/Combat.lua` | The only place that asks if the game has locked the buttons. |
 | `UI/Themes.lua` | The themes: only colours, each named by what it is for. |
 | `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
 | `UI/Secure.lua` | Buttons that cast. |
+| `UI/Hold.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
 | `UI/Move.lua` | Moving and locking it. |
 | `UI/Look*.lua` | One file for each look. |
 | `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |

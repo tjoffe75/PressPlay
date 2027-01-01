@@ -5,13 +5,14 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 - **Name:** PressPlay
 - **Summary:** Makes your class easier to play: stay prepared, and keep what you use often in one clean place. Mage is ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all four to the Images tab and star `1_ready.png` (Feature Media), so that it comes first. All four stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all five to the Images tab and star `1_ready.png` (Feature Media), so that it comes first. All five stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too.
 
 | File | Title | Description |
 |---|---|---|
 | `1_ready.png` | Always prepared | See what is missing. As a button or a bar. |
 | `2_use.png` | Drink, eat, conjure | Water, food and mana gems, with how many you have left. |
 | `3_travel.png` | Every city, one click away | Teleports and portals in one small row. |
+| `5_group.png` | Look after your group | See who misses your buff, and how long your sheep will sleep. |
 | `4_yours.png` | Make it yours | Looks, themes, sizes and keys. |
 
 ## Description
@@ -34,6 +35,14 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 - **A round button or a bar.** Two looks that do the same thing. Choose the one you like.
 - **Always your best rank.** Learn a new one, and PressPlay uses it.
 
+## Look after your group
+
+![The button with the next player who misses Arcane Intellect, and the bar for Polymorph](PICTURE5)
+
+- **Arcane Intellect for everyone.** When you have it yourself, the button goes on with those in your party or raid who miss it. It shows who is next and how many are left.
+- **Arcane Brilliance when it pays off.** With three or more without the buff, one press gives it to them all. You see how much Arcane Powder you have.
+- **A timer for Polymorph.** A bar shows how long it holds, and goes away when the enemy wakes up.
+
 ## Drink, eat, conjure
 
 ![Water, food and mana gems, with the number of each](https://media.forgecdn.net/attachments/2580/354/2_use-png.png)
@@ -50,7 +59,7 @@ All the teleports and portals you have learned, in one small row. Left-click to 
 
 ![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2580/570/4_yours-png.png)
 
-Choose a look, a theme and a size. Hold Shift and drag it where you want it, then lock it. It moves in the game's Edit Mode too. Everything can have a key, even each teleport and portal, and what you do not need can be turned off.
+Choose a look, a theme and a size. Hold Shift and drag it where you want it, then lock it. It moves in the game's Edit Mode too. Everything can have a key, even each teleport and portal, and what you do not need can be turned off. Changed your mind? **Reset all** puts everything back.
 
 ---
 
@@ -71,7 +80,8 @@ Which class should be next, and what would make it easier to play? Tell me in th
 
 - Made for WoW: Forever only. Quit the game before you install or update.
 - This is an early version. Mage is the only class with support.
-- The game does not let addons change their buttons in a fight, so the big button waits until the fight is over.
+- The game does not let addons change their buttons in a fight, so the big button waits until the fight is over. It cannot see who misses a buff in a fight either.
+- The Polymorph timer follows your target, your focus and every enemy with a nameplate, so keep enemy nameplates on.
 - The addon is in English.
 
 ## Feedback
