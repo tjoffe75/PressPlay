@@ -18,6 +18,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: lunarmodules/luacheck@cc089e3f65acdd1ef8716cc73a3eca24a6b845e4 # v1
+      - name: Check how it is built
+        run: python3 tools/check_rules.py && python3 tests/test_rules.py
       - name: Build the zip without sending it anywhere
         uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2
         with:

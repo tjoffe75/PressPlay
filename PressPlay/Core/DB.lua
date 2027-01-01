@@ -32,12 +32,13 @@ local function asTable(v) return type(v) == "table" and v or {} end
 
 -- off: what not to keep ready. noRight: right-clicks turned off. amounts: how many to carry of each
 -- thing. own: the last number the player typed for it. weakest: the sets, such as mana gems, where the
--- weakest one is used first. alone: buffs the big button only casts on the player, and not on the group.
-local CLASS = { "off", "noRight", "amounts", "own", "weakest", "alone" }
+-- weakest one is used first.
+local CLASS = { "off", "noRight", "amounts", "own", "weakest" }
 
 local function cleanClass(saved)
   local s = asTable(saved)
   for _, key in ipairs(CLASS) do s[key] = asTable(s[key]) end
+  s.alone = nil -- until beta5: buffs not for the group
   return s
 end
 

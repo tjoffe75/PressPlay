@@ -36,5 +36,8 @@ UI\Button.lua
 UI\LookRing.lua
 UI\LookBar.lua
 UI\Settings.lua
+UI\SettingsReady.lua
+UI\SettingsLook.lua
+UI\SettingsControls.lua
 UI\Menu.lua
 Core\Main.lua

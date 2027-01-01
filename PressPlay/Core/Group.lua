@@ -95,7 +95,7 @@ local function turn(unit, need, class)
   return (late and 2 or 0) + (need.last and need.last[class] and 1 or 0)
 end
 
-local function wanted(need) return need.onOthers and not ns.DB.class.off[need.key] and not ns.DB.class.alone[need.key] end
+local function wanted(need) return need.onOthers and not ns.DB.class.off[need.key] end
 
 -- How many of the others miss it, and who is next: the unit, the name and the level.
 local function missing(need, spell)

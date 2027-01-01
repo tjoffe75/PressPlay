@@ -47,11 +47,13 @@ Files below are in `PressPlay`.
 | `UI/Hold.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
 | `UI/Move.lua` | Moving and locking it. |
 | `UI/Look*.lua` | One file for each look. |
+| `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
 | `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
 
 **A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list; `tests/classes` has a first draft for each of the other eight. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel. Nothing in `PressPlay` changes.
 A class without such a folder gets a small window that says so, once (`UI/Soon.lua`).
 **A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
+**A new page in the settings:** add `UI/Settings<Name>.lua` with `ns.Settings.AddPage`, and a line in the `.toc` where it should stand.
 **A new theme:** add one `add(...)` in `UI/Themes.lua`. The tests check that its words can be read with every class colour they try.
 **A new kind of need:** one more in `Core/Kinds.lua`, or in the folder of the class if only that class has it.
 
@@ -59,13 +61,15 @@ Rules: texts live in `Core/Copy.lua` or the class file, shared files never name 
 
 ## Tests
 
+`python tools/check.py` runs every check. What they guard, and the rules for the code, is in `CLAUDE.md`.
+
 `python tests/run_sim.py` runs the addon in WoW UI Simulator (`../wow-ui-sim-0.1.44/wow-ui-sim-v0.1.44-forever-windows-x86_64`, or `--sim DIR`) and saves pictures in `tests/shots`.
 `tests/sim_class.lua` and `tests/sim_stress.lua` run once for each class in the game.
 `luacheck PressPlay PressPlay_Mage` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again.
 
 ## A new version
 
-Every upload to GitHub is checked there: luacheck, and a zip that is built and looked through (`tools/check_package.py`). The simulator only runs on your own computer, so run the tests first. Write what is new in `CHANGELOG.md`, then make a tag such as `v0.1.0`. GitHub builds the zip and puts it under Releases. A new class also needs a line in `.pkgmeta`.
+Every upload to GitHub is checked there: luacheck, how it is built (`tools/check_rules.py`), and a zip that is built and looked through (`tools/check_package.py`). The simulator only runs on your own computer, so run `python tools/check.py` first. Write what is new in `CHANGELOG.md`, then make a tag such as `v0.1.0`. GitHub builds the zip and puts it under Releases. A new class also needs a line in `.pkgmeta`.
 
 ## Licences
 

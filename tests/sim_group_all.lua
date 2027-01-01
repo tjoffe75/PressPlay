@@ -29,7 +29,7 @@ G.Forget() refresh() check("somebody new in the group: offered again", armed(), 
 -- Free with the perk.
 bags[POWDER], known[PERK] = nil, true refresh() check("Reagent Economy: no powder needed", armed(), AB) check("and no number", read().progress, "3 left")
 known[PERK], bags[POWDER] = nil, 12
-DB.class.alone.intellect = true auras[1459] = nil refresh() check("only me: never for all", armed(), 10157) DB.class.alone.intellect, auras[1459] = nil, true
+local all = group group = {} auras[1459] = nil refresh() check("alone: only the one for me", armed(), 10157) group, auras[1459] = all, true refresh()
 B.EnterCombat() check("nothing in combat", B.action:GetAttribute("type1"), nil) B.LeaveCombat()
 -- A raid, and the picture.
 group = {} for i = 1, 39 do group[i] = { unit = "raid" .. i, name = "P" .. i, class = "MAGE", level = 60, has = {} } end

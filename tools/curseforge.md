@@ -9,7 +9,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 | File | Title | Description |
 |---|---|---|
-| `1_ready.png` | Always prepared | See what is missing. As a button or a bar. |
+| `1_ready.png` | Every icon is a button | The round button and the bar, with a word at every button. The big one does the next thing, and the others are there whenever you want them. |
 | `2_use.png` | Drink, eat, conjure | And when you open a trade, the same buttons serve the other player. |
 | `3_travel.png` | Every city, one click away | Teleports and portals in one small row. |
 | `5_group.png` | Look after your group | See who misses Arcane Intellect, and give it with one press. |

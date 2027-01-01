@@ -1,0 +1,144 @@
+local _, ns = ...
+
+-- The settings, page "Ready": a card for each need. What belongs to it, such as how much water to carry, is on
+-- its card, so the page follows from the class.
+local Style, Widgets, Copy, DB, Combat = ns.Style, ns.Widgets, ns.Copy, ns.DB, ns.Combat
+local Page = ns.Settings.Page
+local changed, onUpdate, newCard, named = Page.Changed, Page.OnUpdate, Page.Card, Page.Named
+local GAP, INNER, EDGE, CHIP = Widgets.GAP, Page.INNER, Page.EDGE, Page.CHIP
+local LINE = 44 -- the first line of a card
+
+-- A chip the player can pick once it is learned. part = { name, help, learned(), on(), press() }
+local function pickChip(f, need, part)
+  local chip = Widgets.Chip(f, part.name)
+  chip:SetMotionScriptsWhileDisabled(true)
+  Widgets.Tooltip(chip, function() return part.name, part.learned() and part.help or Copy.notYet end)
+  chip:SetScript("OnClick", Combat.Guard(function()
+    part.press()
+    changed()
+  end))
+  onUpdate(f, function()
+    local usable = part.learned() and not DB.class.off[need.key]
+    chip:SetOn(part.on())
+    chip:SetEnabled(usable)
+    chip:SetAlpha(usable and 1 or 0.4)
+  end)
+  return chip
+end
+
+-- One for each rank of a set, such as the mana gems, the strongest first. Any of them can be on together.
+local function rankChips(f, need)
+  local chips = {}
+  for rank, spell in ipairs(need.spells) do
+    chips[#need.spells + 1 - rank] = pickChip(f, need, { name = need.names[rank], help = Copy.pickHelp,
+      learned = function() return ns.Needs.api.Known(spell) end,
+      on = function() return ns.Needs.IsPicked(need, rank) end,
+      press = function() ns.Needs.Pick(need, rank) end })
+  end
+  return chips
+end
+
+-- "Auto", and one for each kind of a buff, such as the armors. One of them is on.
+local function choiceChips(f, need)
+  local names, chips = {}, {}
+  local function add(name, help, key, learned)
+    chips[#chips + 1] = pickChip(f, need, { name = name, help = help, learned = learned,
+      on = function() return DB.char.choice[need.key] == key end,
+      press = function() DB.char.choice[need.key] = key end })
+  end
+  for i, choice in ipairs(need.choices) do names[i] = choice.name end
+  add(Copy.auto, Copy.autoHelp:format(table.concat(names, ", ")), nil, function() return true end)
+  for _, choice in ipairs(need.choices) do
+    add(choice.name, Copy.choiceHelp, choice.key, function() return ns.Needs.Best(choice.spells) ~= nil end)
+  end
+  return chips
+end
+
+-- Puts chips in as many rows as their words need. Gives back where the next part begins.
+local function placeChips(chips, y)
+  local widest, gap = 0, 6
+  for _, chip in ipairs(chips) do widest = math.max(widest, chip.Label:GetStringWidth()) end
+  local width = INNER - 2 * EDGE
+  local fits = math.max(1, math.floor((width + gap) / (widest + 14 + gap)))
+  local perRow = math.ceil(#chips / math.ceil(#chips / fits))
+  local each = (width - (perRow - 1) * gap) / perRow
+  for i, chip in ipairs(chips) do
+    local column, row = (i - 1) % perRow, math.floor((i - 1) / perRow)
+    chip:SetSize(each, CHIP)
+    chip:SetPoint("TOPLEFT", EDGE + column * (each + gap), -(y + row * (CHIP + gap)))
+  end
+  return y + math.ceil(#chips / perRow) * (CHIP + gap)
+end
+
+local function amountSwitch(f, need)
+  local key = need.key
+  return named(f, Widgets.NumberSwitch(f, DB.AMOUNTS, DB.MOST, function() return DB.Amount(key) end, function(n)
+    DB.SetAmount(key, n)
+    changed()
+  end, function() return DB.Own(key) end), need.name)
+end
+
+local function orderSwitch(f, key)
+  return named(f, Widgets.Switch(f, 1, { { Copy.strongest, false }, { Copy.weakest, true } },
+    function() return DB.class.weakest[key] == true end, function(on)
+      DB.class.weakest[key] = on or nil
+      changed()
+    end), Copy.useFirst)
+end
+
+-- The name of a need and its on and off, and under that what there is to choose for it.
+local function needCard(f, y, need)
+  local card = newCard(f, y)
+  local icon = Style.Icon(card, 28)
+  icon:SetPoint("TOPLEFT", EDGE, -8)
+  icon:Set(nil, (ns.Needs.Spells(need) or {})[1], need.icon)
+  local name = Style.Text(card, 13)
+  name:SetPoint("LEFT", icon, "RIGHT", 10, 0)
+  name:SetText(need.label or need.name)
+
+  local toggle = Widgets.Toggle(card, need.short)
+  toggle:SetPoint("TOPRIGHT", -EDGE, -12)
+  toggle:SetScript("OnClick", Combat.Guard(function()
+    DB.class.off[need.key] = not DB.class.off[need.key] or nil
+    changed()
+  end))
+
+  local beside, height = nil, LINE
+  if need.want == "amount" then
+    beside = amountSwitch(card, need)
+    beside:Resize(188)
+    beside:SetPoint("RIGHT", toggle, "LEFT", -14, 0)
+  else
+    toggle:SetHitRectInsets(-(INNER - 60), -EDGE, -12, -12) -- the whole line can be clicked
+  end
+  if need.choices then height = placeChips(choiceChips(card, need), height) + 6 end
+  if need.kind == "set" then
+    height = placeChips(rankChips(card, need), height) + 6
+    if need.use then
+      local order = orderSwitch(card, need.key)
+      order:Resize(188)
+      order:SetPoint("TOPRIGHT", -EDGE, -height)
+      Widgets.Beside(order, Copy.useFirst, EDGE)
+      height = height + 30 + 10
+    end
+  end
+  card:SetHeight(height)
+
+  onUpdate(f, function()
+    local on = not DB.class.off[need.key]
+    toggle:SetOn(on)
+    icon:SetDesaturated(not on)
+    icon:SetAlpha(on and 1 or 0.5)
+    Style.Paint(name, on and "text" or "muted")
+    if beside then beside:SetAlpha(on and 1 or 0.4) end
+  end)
+  return y + height + GAP
+end
+
+local function readyPage(f)
+  local y = 0
+  for _, need in ipairs(ns.Class.needs) do y = needCard(f, y, need) end
+  return y
+end
+
+ns.Settings.AddPage(Copy.tabReady, readyPage)

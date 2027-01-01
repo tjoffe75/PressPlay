@@ -14,6 +14,7 @@ ignore:
   - tests
   - tools
   - README.md
+  - CLAUDE.md
   - .luacheckrc
   - .gitignore
   - .gitattributes

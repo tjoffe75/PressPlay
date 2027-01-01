@@ -1,5 +1,9 @@
 # PressPlay
 
+## 0.1.0-beta6
+
+- **One choice less for Arcane Intellect:** "Only me / Group" is gone. PressPlay sees by itself if you are in a group. Alone it is only for you; in a group the others come after you. You can still turn Arcane Intellect off.
+
 ## 0.1.0-beta5
 
 - **Every icon is a button, and now it shows:** they light up under the mouse and give way when you press them, in both looks and in the Travel window. In the bar each icon has a plate of its own.
