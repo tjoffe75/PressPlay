@@ -14,14 +14,19 @@ function AuraWatch.Container(parent, unit)
   return c
 end
 
+-- The game wants the spells as keys.
+local function asKeys(spells)
+  local ids = spells and {} or nil
+  for _, id in ipairs(spells or {}) do ids[id] = true end
+  return ids
+end
+
 -- Adds one thing to look for. what = { spells, longest }: the spells that count, or nil for any, and the
 -- longest it can last in seconds. fill(b) puts what we draw in the game's frame b. Its own place does not
 -- matter: what we draw in it has a place of its own, near parent.
 function AuraWatch.Add(container, key, filter, what, fill)
-  local ids = what.spells and {} or nil -- the game wants them as keys
-  for _, id in ipairs(what.spells or {}) do ids[id] = true end
   container:AddAuraSlot(key, filter, {
-    candidateFilters = { includeSpellIDs = ids, maxDuration = what.longest },
+    candidateFilters = { includeSpellIDs = asKeys(what.spells), maxDuration = what.longest },
     initializeFrame = function(b)
       b:SetSize(1, 1)
       b:SetPoint("CENTER", container:GetParent())
@@ -29,6 +34,33 @@ function AuraWatch.Add(container, key, filter, what, fill)
       fill(b)
     end,
   })
+end
+
+-- A row where the game puts those that are there side by side, or under each other, without gaps, also in combat. Its size
+-- is then a secret, but what is fastened to its middle or its end follows it.
+function AuraWatch.Row(parent, unit)
+  local c = AuraWatch.Container(parent, unit)
+  if c.SetEditModePreviewEnabled then c:SetEditModePreviewEnabled(false) end -- made-up ones, in the game's Edit Mode
+  return c
+end
+
+-- Adds one thing to a row, as the one with that number. The game makes this many frames at a time, and with only one in use
+-- it always takes the last. So only that one is filled.
+local BATCH = 10
+function AuraWatch.AddToRow(container, key, filter, what, number, fill)
+  local made, last = 0, nil
+  container:AddAuraGroup(key, filter, {
+    maxFrameCount = 1,
+    candidateFilters = { includeSpellIDs = asKeys(what.spells), maxDuration = what.longest },
+    layout = { layoutIndex = number },
+    initializeFrame = function(b)
+      made, last = made + 1, b
+      b:SetSize(1, 1)
+      b:EnableMouse(false)
+      if made == BATCH then fill(b) end
+    end,
+  })
+  if made ~= BATCH then fill(last) end -- the game has changed the number
 end
 
 -- Asks the game to play a sound file when one of the spells comes on the player, and with more also when the number

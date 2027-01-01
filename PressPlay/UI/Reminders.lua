@@ -8,14 +8,15 @@ local Reminders = {}
 ns.Reminders = Reminders
 local Needs, DB, Alerts, ShieldGauge = ns.Needs, ns.DB, ns.Alerts, ns.ShieldGauge
 
-local ROOM = 240 -- more than the largest icon with its light and words
+local ROOM = 320 -- more than the largest icon, in the largest group, with its light and words
 
 local looks, timers, watch = {}, {}, nil -- looks: of each item, by group
 local function reminders() return ns.Class.reminders or {} end
 
 local function build(item, group)
-  local gate = ShieldGauge.Gate(Alerts.root, Alerts.Spot(item, group), ROOM, true)
-  gate.Look = Alerts.Dress(gate.Inside, item, group)
+  local at = Alerts.End(item, group)
+  local gate = ShieldGauge.Gate(at, ROOM, true)
+  gate.Look = Alerts.Dress(gate.Inside, at, item, group)
   return gate
 end
 
@@ -62,8 +63,8 @@ function Reminders.Refresh()
       local mine = looks[item.key] or {}
       looks[item.key] = mine
       for group = 1, DB.GROUPS do
-        if Alerts.In(item, group) then mine[group] = mine[group] or build(item, group) end
-        if mine[group] then Alerts.Fit(mine[group].Look, item) end
+        if Alerts.IsOn(item, group) then mine[group] = mine[group] or build(item, group) end
+        if mine[group] then Alerts.Fit(mine[group].Look, item, group) end
       end
     end
   end

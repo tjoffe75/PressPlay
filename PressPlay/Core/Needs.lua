@@ -103,6 +103,11 @@ function api.Cooling(spell)
   if start and long then return math.max(0, start + long - GetTime()) end
   return (GetSpellBaseCooldown(spell) or 0) / 1000
 end
+-- How long it takes to cast now, in milliseconds, also in combat. 0 is at once, nil when the game does not tell.
+function api.CastTime(spell)
+  local info = C_Spell.GetSpellInfo(spell)
+  return info and Needs.Open(info.castTime)
+end
 function api.Shield() return UnitGetTotalAbsorbs("player") end -- hidden in combat
 -- A sound the game plays by itself when a buff comes (see UI/AuraWatch.lua).
 function api.AddSound(trigger, sound) return C_UnitAuras.AddAuraSound(trigger, sound) end

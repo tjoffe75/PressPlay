@@ -19,6 +19,7 @@ end
 -- In combat the buttons are locked and only show what is in the bags, so buffs are not looked at then.
 -- They change all the time in a fight.
 function on.UNIT_AURA()
+  ns.Procs.Auras()
   if not ns.Button.fighting then soon() end
 end
 on.BAG_UPDATE_DELAYED = soon

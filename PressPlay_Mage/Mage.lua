@@ -55,7 +55,7 @@ ns.Classes.Register({
     { key = "presence", name = "Presence of Mind", icon = "Spell_Nature_EnchantArmor", auras = { 12043 }, timeless = true,
       talent = { 12043 } },
     { key = "heating", name = "Heating Up", icon = "Spell_Fire_Fireball02", press = { 11366 }, auras = { 400625 }, stacks = true,
-      talent = { 400624 } },
+      talent = { 400624 }, counts = { most = 3, faster = 11366, beside = 133, part = 0.25 } },
     { key = "fingers", name = "Fingers of Frost", icon = "Spell_Frost_FrostBlast", press = { 400640 },
       auras = { 400670 }, stacks = true,
       talent = { 400647 } },

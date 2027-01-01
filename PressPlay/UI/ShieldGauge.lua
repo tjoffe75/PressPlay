@@ -18,10 +18,10 @@ function ShieldGauge.Choice(item) return DB.Proc(item.key).gauge or "ring" end
 
 -- A frame that lets through what is in Inside only while there is a shield, or with whenNone only while there is none.
 -- It is a gauge nobody can see, and Inside is clipped to the part of it that is full, or is not.
-function ShieldGauge.Gate(parent, anchor, room, whenNone)
+function ShieldGauge.Gate(parent, room, whenNone)
   local gate = CreateFrame("Frame", nil, parent)
   gate:SetSize(room, room)
-  gate:SetPoint("CENTER", anchor)
+  gate:SetPoint("CENTER")
   local gauge = CreateFrame("StatusBar", nil, gate)
   gauge:SetPoint("TOPRIGHT")
   gauge:SetPoint("BOTTOMRIGHT")
@@ -54,8 +54,8 @@ end
 
 local draw = {}
 
-function draw.ring(parent, item, group)
-  local f = Alerts.Dress(parent, item, group, "accent")
+function draw.ring(parent, at, item, group)
+  local f = Alerts.Dress(parent, at, item, group, "accent")
   f.Ring:Hide()
   f.Name:Hide()
   bar(f, "gauge", RING, RING)
@@ -65,10 +65,10 @@ function draw.ring(parent, item, group)
   return f
 end
 
-function draw.arcs(parent)
+function draw.arcs(parent, at)
   local f = CreateFrame("Frame", nil, parent)
   f:SetSize(WIDE, HIGH)
-  f:SetPoint("CENTER", place)
+  f:SetPoint("CENTER", at)
   bar(f, "arcs", WIDE, HIGH)
   f.Amount = Style.Text(f, 16, "white", true)
   f.Amount:SetPoint("TOP", f, "BOTTOM", 0, 14)
@@ -118,8 +118,9 @@ local function view(item, choice, group)
   views[item.key] = mine
   if not mine[name] then
     local arcs = choice == "arcs"
-    local gate = ShieldGauge.Gate(arcs and place or Alerts.root, arcs and place or Alerts.Spot(item, group), ROOM)
-    gate.Look = draw[choice](gate.Inside, item, group)
+    local at = arcs and place or Alerts.End(item, group)
+    local gate = ShieldGauge.Gate(at, ROOM)
+    gate.Look = draw[choice](gate.Inside, at, item, group)
     gate.choice, gate.group = choice, group
     mine[name] = gate
   end
@@ -138,9 +139,9 @@ function ShieldGauge.Show(item, shown, amount)
   end
 end
 
-local function makeRings(item, size)
+local function makeRings(item)
   for group = 1, DB.GROUPS do
-    if Alerts.In(item, group) then view(item, "ring", group).Look:SetScale(size) end
+    if Alerts.IsOn(item, group) then view(item, "ring", group).Look:SetScale(Alerts.Size(item, group)) end
   end
 end
 
@@ -148,7 +149,7 @@ end
 function ShieldGauge.Refresh(items)
   local arcs
   for _, item in ipairs(items) do
-    local choice, size = ShieldGauge.Choice(item), DB.Proc(item.key).size
+    local choice, size = ShieldGauge.Choice(item), Alerts.Size(item)
     if Alerts.IsOn(item) and choice ~= "off" then
       if choice == "arcs" then
         arcs = size
@@ -159,7 +160,7 @@ function ShieldGauge.Refresh(items)
           cover:SetFrameLevel(cover:GetFrameLevel() - 10) -- a group may stand inside the arcs, and must be reached
         end
       end
-      if choice == "arcs" then view(item, choice).Look:SetScale(size) else makeRings(item, size) end
+      if choice == "arcs" then view(item, choice).Look:SetScale(size) else makeRings(item) end
     end
   end
   if not place then return end
@@ -172,12 +173,13 @@ local function example(item, choice, group, shown)
   local mine, name = examples[item.key] or {}, nameOf(choice, group)
   examples[item.key] = mine
   if shown and not mine[name] then
-    mine[name] = draw[choice](choice == "arcs" and place or Alerts.root, item, group)
+    local arcs = choice == "arcs"
+    mine[name] = draw[choice](arcs and place or Alerts.root, arcs and place or Alerts.Spot(item, group), item, group)
     set(mine[name], 450, 700)
   end
   if mine[name] then
     mine[name]:SetShown(shown)
-    mine[name]:SetScale(DB.Proc(item.key).size)
+    mine[name]:SetScale(Alerts.Size(item, group))
   end
 end
 function ShieldGauge.Example(item, choice, group) return examples[item.key] and examples[item.key][nameOf(choice, group)] end

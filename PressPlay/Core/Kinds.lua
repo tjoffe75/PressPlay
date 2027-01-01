@@ -57,6 +57,14 @@ kinds.buff = {
 
 local function wrongLevels(need) return need.levels and not sameLength(need.levels, need.items) and "one level for each item" end
 
+-- When there is little left it is time to make more, and then until there is as much as the player wants. So it does
+-- not ask again after every drink.
+local filling = {}
+local function enough(key, have, want)
+  if have >= want then filling[key] = nil elseif have <= ns.DB.Low(key) then filling[key] = true end
+  return not filling[key]
+end
+
 -- A number of one thing in the bags. With none it comes in its turn, with some after all that is missing,
 -- and with half of it last. So 19 of 20 food never stands in the way of a mana gem.
 kinds.item = {
@@ -67,7 +75,7 @@ kinds.item = {
   Read = function(need, state, rank)
     state.want = need.want == "amount" and ns.DB.Amount(need.key) or need.want
     state.have = api.Count(need.items[rank])
-    state.met = state.have >= state.want
+    state.met = enough(need.key, state.have, state.want)
     state.wait = state.have == 0 and 0 or state.have * 2 < state.want and 1 or 2
   end,
 }

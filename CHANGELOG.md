@@ -1,5 +1,15 @@
 # PressPlay
 
+## 0.1.0-beta7
+
+- **Food and water do not ask all the time.** PressPlay says that you need more when you have 5 or less, and not already after the first drink. Then it goes on until you have 20. Both numbers are your own to type, for food and water each, on the page Ready.
+- The choice for the other side of Travel now says where it goes: "Travel on the right", or on the left in the bar.
+- **The size in percent.** On the page Look you drag it from 50 to 200 %, or turn the mouse wheel over it, and see it at once. It is for everything PressPlay shows.
+- **The sound for Heating Up** comes at 1, 2 or 3 of it, as for Arcane Blast. You choose the number, 3 from the start.
+- **No gaps between your alerts.** Those that are lit stand together in the middle of their group, also in a fight.
+- **Each group side by side or under each other.** Click the three dots at the group on the page Alerts.
+- **A size for each group:** 75, 100, 125 or 150 %. Left-click for larger, right-click for smaller. Each alert keeps its own size on top of that.
+
 ## 0.1.0-beta6
 
 - **New: procs.** When you get one, it lights up above your character: the icon of the spell to press, the name of the proc, the time left to the tenth of a second and how many you have. For all three mage trees: Clearcasting, Missile Barrage, Presence of Mind, Arcane Blast, Heating Up and Fingers of Frost. Open the settings to see yours and drag them where you want. The new page Alerts has choices for each one: on or off, its group, its size, what to show, and a sound (none from the start). All of them can be turned off at once under Controls.

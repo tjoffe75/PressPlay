@@ -9,9 +9,10 @@ local DB = {}
 ns.DB = DB
 
 DB.LOOKS = { "circle", "bar", "free" }
-DB.AMOUNTS = { 20, 40, 60 }
-DB.OWN, DB.MOST = 100, 1000 -- an amount of your own, until the player types another
-DB.SCALES = { 0.8, 1, 1.25 }
+DB.LOW, DB.MOST = 5, 1000 -- when to say that there is little left, until the player types another, and the most to type
+DB.SCALES = { 0.8, 1, 1.25 } -- of one alert
+DB.PERCENT = { 50, 200, 5 } -- the size of everything: the least, the most and the step
+DB.GROUP_SIZES = { 0.75, 1, 1.25, 1.5 }
 DB.GROUPS = 3 -- how many rows the procs and reminders can be put in
 DB.GAUGES = { "arcs", "off" } -- how a shield is shown, when it is not as a ring
 DB.SOUNDS = { "soft", "clear" } -- the files in Media
@@ -25,7 +26,7 @@ local function number(v, default)
   return default
 end
 
--- The player can also type an amount, so any whole number will do.
+-- The player types it, so any whole number will do.
 local function amount(v, default)
   if type(v) == "number" and v >= 1 and v <= DB.MOST and v % 1 == 0 then return v end
   return default
@@ -33,21 +34,12 @@ end
 
 local function asTable(v) return type(v) == "table" and v or {} end
 
--- off: what not to keep ready. amounts: how many to carry of each thing. own: the last number the
--- player typed for it. weakest: the sets, such as mana gems, where the weakest one is used first.
+-- off: what not to keep ready. amounts: how many to carry of each thing. low: at how many it is
+-- time to make more. weakest: the sets, such as mana gems, where the weakest one is used first.
 -- procs: the choices for each proc, see DB.Proc. hidden: the small buttons not to show.
--- offGroups: the groups of procs that are turned off, by number.
-local CLASS = { "off", "amounts", "own", "weakest", "procs", "hidden", "offGroups" }
-
--- Until beta5 the amount of your own began at 400, and was saved though nobody had typed it. Forgets it once,
--- but not where it is the amount in use.
-local function forget400(s)
-  if s.mended == 6 then return end
-  s.mended = 6
-  for key, n in pairs(s.own) do
-    if n == 400 and s.amounts[key] ~= 400 then s.own[key] = nil end
-  end
-end
+-- offGroups, groupSizes and columns: the groups of procs that are turned off, the size of each, and those that go
+-- downwards, by number.
+local CLASS = { "off", "amounts", "low", "weakest", "procs", "hidden", "offGroups", "groupSizes", "columns" }
 
 -- The groups it is in, as { [1] = true, .. }. The test versions of beta6 had only one, in group.
 local function cleanGroups(groups, one)
@@ -71,8 +63,11 @@ local function cleanClass(saved)
   local s = asTable(saved)
   for _, key in ipairs(CLASS) do s[key] = asTable(s[key]) end
   s.alone, s.noRight = nil, nil -- until beta5: buffs not for the group, and right-clicks turned off
-  forget400(s)
+  s.own, s.mended = nil, nil -- until beta6: a number beside the fixed ones
   for key, proc in pairs(s.procs) do s.procs[key] = cleanProc(proc) end
+  local sizes = {}
+  for i = 1, DB.GROUPS do sizes[i] = oneOf(s.groupSizes[i], DB.GROUP_SIZES, nil) end
+  s.groupSizes = sizes
   return s
 end
 
@@ -92,7 +87,8 @@ function DB.Clean(saved)
   s.look = oneOf(s.look, DB.LOOKS, DB.LOOKS[1])
   s.theme = oneOf(s.theme, ns.Themes.order, ns.Themes.order[1])
   s.amount = amount(s.amount, 20) -- for everything without an amount of its own
-  s.scale = oneOf(s.scale, DB.SCALES, 1)
+  s.scale = number(s.scale, 1) -- of everything
+  if s.scale * 100 < DB.PERCENT[1] or s.scale * 100 > DB.PERCENT[2] then s.scale = 1 end
   s.angle = number(s.angle, 200) -- where the minimap icon is
   s.locked = s.locked == true -- it cannot be moved
   s.swap = s.swap == true -- the class's own button on the other side
@@ -154,6 +150,11 @@ function DB.Amount(key)
   return amount(DB.class.amounts[key], DB.ui.amount)
 end
 
+-- At how many it is time to make more of it.
+function DB.Low(key)
+  return amount(DB.class.low[key], DB.LOW)
+end
+
 -- The choices for one proc or reminder: off, size, groups (nil for where it is from the start), noName, noTime and
 -- noCount for what not to show, and sound, nil for none. at: how many there are when a
 -- counted one sounds, nil for the most. always: a reminder also outside combat. gauge: how a
@@ -162,18 +163,4 @@ function DB.Proc(key)
   local all = DB.class.procs
   all[key] = all[key] or cleanProc()
   return all[key]
-end
-
-function DB.IsPreset(n) return tContains(DB.AMOUNTS, n) end
-
--- The number on the player's own button. It stays there while another button is in use.
-function DB.Own(key)
-  local now = DB.Amount(key)
-  return not DB.IsPreset(now) and now or amount(DB.class.own[key], DB.OWN)
-end
-
-function DB.SetAmount(key, n)
-  local mine = DB.IsPreset(n) and DB.Own(key) or n
-  DB.class.own[key] = mine ~= DB.OWN and mine or nil
-  DB.class.amounts[key] = n
 end

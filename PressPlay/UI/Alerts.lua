@@ -8,8 +8,9 @@ local Alerts = {}
 ns.Alerts = Alerts
 local Style, Copy, DB = ns.Style, ns.Copy, ns.DB
 
-local SIZE, STEP, HEIGHT = 64, 112, 110
-local all, places, spots = nil, {}, {} -- every item of the class, the row of each group, and in each group the spot of each item
+local SIZE, ROOM = 64, 112 -- the icon, and the room it has with its light and words
+local all, places = nil, {} -- every item of the class, and the row of each group
+local spots, ends = {}, {} -- in each group: the spot of each item when all are lit, and where each reminder is in a fight
 
 -- A reminder has the spells to cast. A proc has a talent that gives it.
 function Alerts.IsReminder(item) return item.spells ~= nil end
@@ -17,6 +18,7 @@ function Alerts.IsOwn(item) return ns.Needs.Best(item.talent or item.spells) ~= 
 -- The spell whose own icon is shown, or nil for the icon named by the class.
 function Alerts.Spell(item) return (item.press or item.spells or {})[1] end
 function Alerts.Spot(item, group) return spots[group] and spots[group][item.key] end
+function Alerts.End(item, group) return ends[group] and ends[group][item.key] end
 
 -- Is it in this group?
 function Alerts.In(item, group)
@@ -32,6 +34,11 @@ function Alerts.Active(item, group)
     if Alerts.Active(item, i) then return true end
   end
   return false
+end
+
+-- Its own size, times that of the group. The arcs round the character are in no group.
+function Alerts.Size(item, group)
+  return DB.Proc(item.key).size * (group and DB.class.groupSizes[group] or 1)
 end
 
 -- Is it on, in this group or in any?
@@ -67,9 +74,9 @@ function Alerts.All()
 end
 
 -- What the player has chosen to see of it. What is not wanted is made clear, because the game itself writes and shows it.
-function Alerts.Fit(f, item)
+function Alerts.Fit(f, item, group)
   local p = DB.Proc(item.key)
-  f:SetScale(p.size)
+  f:SetScale(Alerts.Size(item, group))
   f.Name:SetAlpha(p.noName and 0 or 1)
   f.Time:SetAlpha(p.noTime and 0 or 1)
   f.Count:SetAlpha(p.noCount and 0 or 1)
@@ -81,13 +88,23 @@ function Alerts.Fit(f, item)
   end
 end
 
--- The icon, its light and its words, over the spot of the item in the group. A reminder is yellow and says that something
+-- How wide and how high its room in the group is. Across the row all have the same, so that they stand in line.
+function Alerts.Room(item, group)
+  local along, across = ROOM * Alerts.Size(item, group), 0
+  for _, other in ipairs(Alerts.All()) do
+    if Alerts.IsOn(other, group) then across = math.max(across, ROOM * Alerts.Size(other, group)) end
+  end
+  if DB.class.columns[group] then return across, along end
+  return along, across
+end
+
+-- The icon, its light and its words, with its middle on at. A reminder is yellow and says that something
 -- is missing, unless it is given another color.
-function Alerts.Dress(parent, item, group, other)
+function Alerts.Dress(parent, at, item, group, other)
   local f, remind = CreateFrame("Frame", nil, parent), Alerts.IsReminder(item) and not other
   local color = other or remind and "next" or "accent"
   f:SetSize(SIZE, SIZE)
-  f:SetPoint("CENTER", spots[group][item.key])
+  f:SetPoint("CENTER", at)
   local light = Style.Picture(f, 124, "glow", color, "BACKGROUND")
   light:SetPoint("CENTER")
   light:SetBlendMode("ADD")
@@ -105,7 +122,7 @@ function Alerts.Dress(parent, item, group, other)
   f.Time:SetText(remind and Copy.missing or "")
   f.Count = Style.Text(f, 20, "white", true)
   f.Count:SetPoint("BOTTOMRIGHT", 5, -3)
-  Alerts.Fit(f, item)
+  Alerts.Fit(f, item, group)
   return f
 end
 
@@ -117,14 +134,15 @@ local function make()
   Alerts.root = root
 end
 
-local function makeSpots(group)
-  spots[group] = {}
-  for _, item in ipairs(Alerts.All()) do
-    local spot = CreateFrame("Frame", nil, Alerts.root)
-    spot:SetSize(SIZE, SIZE)
-    spot:SetPoint("CENTER")
-    spots[group][item.key] = spot
+-- template: of the game, for what is fastened to its row. It and all that is made in it may then not listen to its own size.
+local function makeSpots(list, template)
+  local made = {}
+  for _, item in ipairs(list) do
+    made[item.key] = CreateFrame("Frame", nil, Alerts.root, template)
+    made[item.key]:SetSize(SIZE, SIZE)
+    made[item.key]:SetPoint("CENTER")
   end
+  return made
 end
 
 local function place(group)
@@ -138,35 +156,65 @@ local function place(group)
 end
 Alerts.Place = place
 
--- Side by side around the middle. Each has a place of its own, because nothing can be moved in combat.
-local function arrange(group)
-  local width, row = 0, {}
-  for _, item in ipairs(Alerts.All()) do
+-- Puts frame at a distance from a point: to the right of it, or in a column below it.
+local function put(frame, to, group, distance)
+  local down = DB.class.columns[group]
+  local edge = to == places[group] and "CENTER" or down and "BOTTOM" or "RIGHT"
+  frame:ClearAllPoints()
+  frame:SetPoint("CENTER", to, edge, down and 0 or distance, down and -distance or 0)
+end
+
+-- Those in a list that are on in the group, and how long they are together.
+local function listed(list, group)
+  local long, row = 0, {}
+  for _, item in ipairs(list or {}) do
     if Alerts.IsOn(item, group) then
       row[#row + 1] = item
-      width = width + STEP * DB.Proc(item.key).size
+      long = long + ROOM * Alerts.Size(item, group)
     end
   end
-  if #row == 0 then
-    if places[group] then places[group]:Hide() end
-    return
-  end
-  if not spots[group] then makeSpots(group) end
-  local f, x = place(group), -width / 2
-  f:SetScale(DB.ui.scale)
-  f:SetSize(width, HEIGHT)
-  f:Show()
+  return row, long
+end
+
+-- Puts them one after another, from a distance x on.
+local function line(row, frames, to, group, x)
   for _, item in ipairs(row) do
-    local room = STEP * DB.Proc(item.key).size
-    local spot = spots[group][item.key]
-    spot:ClearAllPoints()
-    spot:SetPoint("CENTER", f, "CENTER", x + room / 2, 0)
+    local room = ROOM * Alerts.Size(item, group)
+    put(frames[item.key], to, group, x + room / 2)
     x = x + room
   end
 end
 
+-- All of them around the middle, as they are seen while the settings are open.
+local function arrange(group)
+  local row, long = listed(Alerts.All(), group)
+  if #row == 0 then
+    if places[group] then places[group]:Hide() end
+    return
+  end
+  spots[group] = spots[group] or makeSpots(Alerts.All())
+  local f = place(group)
+  local wide, high = Alerts.Room(row[1], group)
+  f:SetScale(DB.ui.scale)
+  if DB.class.columns[group] then high = long else wide = long end
+  f:SetSize(wide, high)
+  f:Show()
+  line(row, spots[group], f, group, -long / 2)
+end
+
+-- In a fight the game moves the procs together, and no addon knows how many there are. The reminders are fastened to the
+-- end of its row. The row stands so far to the side that all of it together is in the middle.
+local function follow(group)
+  local reminders, long = listed(ns.Class.reminders, group)
+  local game = Alerts.Any(ns.Class.procs or {}, group) and ns.Procs.containers[group]
+  if game then put(game, places[group], group, -long / 2) end
+  if #reminders == 0 then return end
+  ends[group] = ends[group] or makeSpots(ns.Class.reminders, "DisableUntrustedLayoutScriptsTemplate")
+  line(reminders, ends[group], game or places[group], group, game and 0 or -long / 2)
+end
+
 local function example(item, group)
-  local f = Alerts.Dress(Alerts.root, item, group)
+  local f = Alerts.Dress(Alerts.root, spots[group][item.key], item, group)
   if not Alerts.IsReminder(item) then f.Time:SetText(item.timeless and "" or "8.2") end
   f.Count:SetText(item.stacks and "2" or "")
   return f
@@ -182,7 +230,7 @@ function Alerts.Preview()
       local spot, show = list[item.key], shown and not other and Alerts.IsOn(item, group)
       if show and not spot.Example then spot.Example = example(item, group) end
       if spot.Example then
-        Alerts.Fit(spot.Example, item)
+        Alerts.Fit(spot.Example, item, group)
         spot.Example:SetShown(show)
       end
     end
@@ -207,6 +255,7 @@ function Alerts.Refresh()
   Alerts.root:SetScale(DB.ui.scale)
   for group = 1, DB.GROUPS do arrange(group) end
   ns.Procs.Refresh()
+  for group = 1, DB.GROUPS do follow(group) end
   ns.Reminders.Refresh()
   ns.Move.Place()
   ns.Move.Refresh() -- one that is new can be dragged at once

@@ -9,7 +9,7 @@ local onUpdate = Page.OnUpdate
 local PAD, INNER, EDGE, CHIP = Widgets.PAD, Page.INNER, Page.EDGE, Page.CHIP
 local Alerts = ns.Alerts
 local ICON, WIDE, STEP = 36, 220, 44 -- an icon in a row, a switch on the card, and from one icon to the next
-local ROW, NEXT, FIRST, LAST = 44, 49, 76, 60 -- a row, from one to the next, and where its icons begin and end
+local ROW, NEXT, FIRST, LAST = 44, 49, 76, 138 -- a row, from one to the next, and where its icons begin and end
 
 local picked -- the one whose choices are shown
 local EVERY = 0 -- the row with all of them, above group 1
@@ -70,6 +70,51 @@ local function letGo(group)
   Page.Changed(true)
 end
 
+-- The size of all in the group. A click takes the next one, and after the largest the smallest.
+local function sizeChip(f, row, group)
+  local chip = Widgets.Chip(row, "")
+  chip.sizeOf = group
+  chip:SetSize(42, 22)
+  chip:SetPoint("RIGHT", -EDGE - 44, 0)
+  chip:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+  Widgets.Tooltip(chip, function() return Copy.groupSize, Copy.groupSizeHelp end)
+  chip:SetScript("OnClick", Combat.Guard(function(_, button)
+    local sizes = DB.GROUP_SIZES
+    local i = button == "RightButton" and -1 or 1
+    for at, size in ipairs(sizes) do
+      if size == (DB.class.groupSizes[group] or 1) then i = i + at break end
+    end
+    DB.class.groupSizes[group] = sizes[(i - 1) % #sizes + 1]
+    Page.Changed(true)
+  end))
+  onUpdate(f, function()
+    chip.Label:SetFormattedText("%d%%", (DB.class.groupSizes[group] or 1) * 100)
+    chip:SetOn(false)
+  end)
+end
+
+-- Three dots that lie or stand as the group does. A click turns it.
+local function turnChip(f, row, group)
+  local chip, dots = Widgets.Chip(row, ""), {}
+  chip.turnOf = group
+  chip:SetSize(24, 22)
+  chip:SetPoint("RIGHT", -EDGE - 92, 0)
+  for i = 1, 3 do dots[i] = Style.Picture(chip, 4, "disc", "text", "OVERLAY") end
+  Widgets.Tooltip(chip, function() return DB.class.columns[group] and Copy.column or Copy.sideBySide, Copy.clickChange end)
+  chip:SetScript("OnClick", Combat.Guard(function()
+    DB.class.columns[group] = not DB.class.columns[group] or nil
+    Page.Changed(true)
+  end))
+  onUpdate(f, function()
+    local down = DB.class.columns[group]
+    chip:SetOn(false)
+    for i, dot in ipairs(dots) do
+      dot:ClearAllPoints()
+      dot:SetPoint("CENTER", down and 0 or (i - 2) * 6, down and (i - 2) * 6 or 0)
+    end
+  end)
+end
+
 local function groupRow(f, group)
   local row = CreateFrame("Frame", nil, f)
   row.group = group
@@ -89,6 +134,8 @@ local function groupRow(f, group)
     Page.Changed(true)
   end))
   onUpdate(f, function() toggle:SetOn(not DB.class.offGroups[group]) end)
+  sizeChip(f, row, group)
+  turnChip(f, row, group)
   return row
 end
 
@@ -115,6 +162,11 @@ local function iconButton(f, item, group)
   return b
 end
 
+-- From one icon to the next.
+local function stepFor(group, number)
+  return math.min(STEP, (INNER - FIRST - ICON - (group == EVERY and EDGE or LAST)) / math.max(1, number - 1))
+end
+
 -- The icons of one row, side by side, closer when there are many. An icon is made when it is first needed.
 local function fill(f, group, list)
   local icons, row = {}, rows[group]
@@ -127,7 +179,7 @@ local function fill(f, group, list)
       icons[#icons + 1] = row.Icons[item.key]
     end
   end
-  local step = math.min(STEP, (INNER - FIRST - ICON - LAST) / math.max(1, #icons - 1))
+  local step = stepFor(group, #icons)
   for i, b in ipairs(icons) do
     b:Show()
     b:Update()
@@ -220,14 +272,21 @@ local function procCard(f, y)
     if which ~= "none" then PlaySoundFile(ns.Procs.SoundFile(which), "Master") end
   end)
   -- At how many, for one that is counted. Without a sound there would be nothing to hear, so it gets the soft one.
-  local numbers = { { "1", 1 }, { "2", 2 }, { "3", 3 }, { "4", 4 } }
   local function chosen() return DB.Proc(picked.key).at or picked.counts and picked.counts.most end
-  local at = row(card, 180, Copy.soundAt, numbers, chosen, function(number)
-    local p = DB.Proc(picked.key)
-    p.sound = p.sound or "soft"
-    save("at", number)
-    PlaySoundFile(ns.Procs.SoundFile(p.sound), "Master")
-  end)
+  local ats, numbers = {}, {}
+  for most = 1, 4 do -- a row for each number there can be at most
+    numbers[most] = { tostring(most), most }
+    for _, proc in ipairs(ns.Class.procs or {}) do
+      if proc.counts and proc.counts.most == most and not ats[most] then
+        ats[most] = row(card, 180, Copy.soundAt, numbers, chosen, function(number)
+          local p = DB.Proc(picked.key)
+          p.sound = p.sound or "soft"
+          save("at", number)
+          PlaySoundFile(ns.Procs.SoundFile(p.sound), "Master")
+        end)
+      end
+    end
+  end
   local help = Style.Text(card, 11, "muted")
   help:SetPoint("BOTTOMLEFT", EDGE, 12)
   card:SetHeight(218)
@@ -236,12 +295,14 @@ local function procCard(f, y)
     toggle:SetOn(not DB.Proc(picked.key).off)
     local remindOnly, counted = Alerts.IsReminder(picked), picked.counts ~= nil
     -- The game plays a sound only for what it can look for by its number, and we for what is counted.
-    local parts = { [sound] = picked.auras ~= nil or counted, [at] = counted, [remind] = remindOnly, [gauge] = remindOnly }
+    local parts = { [sound] = picked.auras ~= nil or counted, [remind] = remindOnly, [gauge] = remindOnly }
+    for most, at in pairs(ats) do parts[at] = counted and picked.counts.most == most end
     for control, shown in pairs(parts) do
       control:SetShown(shown)
       control.Words:SetShown(shown)
     end
     help:SetText(helpText())
+    help:SetShown(not counted) -- the row with the numbers is there
   end)
   return card
 end

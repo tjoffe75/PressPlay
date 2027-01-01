@@ -174,11 +174,55 @@ function Widgets.Switch(parent, width, options, get, set)
   return f
 end
 
--- A number to type, lying over a button. Enter or a click elsewhere saves, Esc takes it back. An edge and a
+-- A size in percent, to drag, or to change with the mouse wheel. What it is for follows at once. range = { least, most,
+-- step } in percent. get and set have 1 for 100 %.
+function Widgets.Percent(parent, width, range, get, set)
+  local f = CreateFrame("Frame", nil, parent)
+  f:SetSize(width, 30)
+  Style.Box(f, "round10", "well")
+  f.Label = Style.Text(f, 11)
+  f.Label:SetPoint("RIGHT", -14, 0)
+  local slider = CreateFrame("Slider", nil, f)
+  slider:SetPoint("TOPLEFT", 8, 0)
+  slider:SetPoint("BOTTOMRIGHT", -58, 0)
+  slider:SetOrientation("HORIZONTAL")
+  local knob = Style.Picture(slider, 16, "disc", "accent", "OVERLAY")
+  slider:SetThumbTexture(knob)
+  for color, to in pairs({ empty = "RIGHT", accent = "CENTER" }) do
+    local line = slider:CreateTexture(nil, color == "empty" and "BORDER" or "ARTWORK")
+    line:SetTexture("Interface\\Buttons\\WHITE8X8")
+    line:SetHeight(4)
+    line:SetPoint("LEFT")
+    line:SetPoint("RIGHT", color == "empty" and slider or knob, to)
+    Style.Paint(line, color)
+  end
+  slider:SetMinMaxValues(range[1], range[2])
+  slider:SetValueStep(range[3])
+  slider:SetObeyStepOnDrag(true)
+  function f:Update()
+    slider:SetValue(get() * 100)
+    self.Label:SetFormattedText("%.0f%%", get() * 100)
+  end
+  local change = ns.Combat.Guard(function(percent)
+    percent = math.min(range[2], math.max(range[1], math.floor(percent / range[3] + 0.5) * range[3]))
+    if percent / 100 ~= get() then set(percent / 100) end
+  end)
+  slider:SetScript("OnValueChanged", function(_, percent, byPlayer)
+    if not byPlayer then return end
+    change(percent)
+    f:Update() -- in combat it goes back
+  end)
+  f:EnableMouseWheel(true)
+  f:SetScript("OnMouseWheel", function(_, way) change(get() * 100 + way * range[3]) end)
+  f.Slider = slider
+  return f
+end
+
+-- A number to type, from 1. Enter or a click elsewhere saves, Esc takes it back. An edge and a
 -- pencil show that it can be changed; the edge has the accent color while the player types.
-local function numberField(button, most, get, set)
-  local e = CreateFrame("EditBox", nil, button)
-  e:SetAllPoints()
+function Widgets.Number(parent, most, get, set)
+  local e = CreateFrame("EditBox", nil, parent)
+  e:SetSize(50, 24)
   e:SetAutoFocus(false)
   e:SetNumeric(true)
   e:SetMaxLetters(#tostring(most))
@@ -196,7 +240,6 @@ local function numberField(button, most, get, set)
   e:SetScript("OnEditFocusGained", function()
     typing(true)
     e:RegisterEvent("GLOBAL_MOUSE_DOWN")
-    set(get())
     e:HighlightText()
   end)
   e:SetScript("OnEnterPressed", function() e:ClearFocus() end)
@@ -213,29 +256,11 @@ local function numberField(button, most, get, set)
     e:UnregisterEvent("GLOBAL_MOUSE_DOWN")
     e:HighlightText(0, 0)
     local typed = tonumber(e:GetText())
-    set(typed and typed > 0 and math.min(typed, most) or get())
+    if typed and typed > 0 then set(math.min(typed, most)) end
+    e:Update()
   end)
-  return e
-end
-
--- A switch for a number: some fixed ones, and last one the player can change.
--- own() is the number on the last part, get() the one in use.
-function Widgets.NumberSwitch(parent, presets, most, get, set, own)
-  local options = {}
-  for i, n in ipairs(presets) do options[i] = { tostring(n), n } end
-  options[#options + 1] = { "", "own" }
-  local f
-  f = Widgets.Switch(parent, 1, options, function() return tContains(presets, get()) and get() or "own" end, function(n)
-    f.Own:ClearFocus()
-    set(n)
-  end)
-  f.Own = numberField(f.Buttons[#options], most, own, set)
-  Widgets.Tooltip(f.Own, function() return ns.Copy.own, ns.Copy.ownHelp end)
-  local update = f.Update
-  function f:Update()
-    update(self)
-    if not self.Own:HasFocus() then self.Own:SetText(tostring(own())) end
-    Style.Paint(self.Own, tContains(presets, get()) and "muted" or "text")
+  function e:Update()
+    if not self:HasFocus() then self:SetText(tostring(get())) end
   end
-  return f
+  return e
 end

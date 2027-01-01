@@ -2,7 +2,7 @@
 local DB, gem = ns.DB, ns.Class.needs[5]
 for _, id in ipairs(gem.spells) do known[id] = true end
 PressPlayDB.classes.WARLOCK = { off = { pet = true } }
-DB.SetAmount("food", 400) DB.SetAmount("water", 60) DB.class.weakest.gem = true DB.class.off.armor = true
+DB.class.amounts.food, DB.class.amounts.water, DB.class.low.water = 400, 60, 9 DB.class.weakest.gem = true DB.class.off.armor = true
 DB.char.picks.gem = { [10053] = true, [3552] = true, [759] = true } DB.char.choice.armor = "ice"
 DB.ui.look, DB.ui.theme, DB.ui.scale, DB.ui.x, DB.ui.y, DB.ui.locked = "bar", "light", 0.8, 300, -90, true
 DB.class.hidden.water, DB.ui.hide.minimap, DB.ui.angle, DB.ui.swap = true, true, 10, true
@@ -11,7 +11,7 @@ local reset, first, food
 for _, c in ipairs(settingsParts()) do
   if c.Label and c.Label:GetText() == "Reset all" then reset = c end
   if c.text == "Use first" then first = c end
-  if c.text == "Food" and c.Buttons then food = c end
+  if c.text == "Food: Make up to" then food = c end
 end
 reset:Click()
 check("the first click only asks", reset.Label:GetText(), "Are you sure?")
@@ -35,6 +35,6 @@ check("another class keeps its own", PressPlayDB.classes.WARLOCK.off.pet, true)
 check("it is saved", PressPlayDB == DB.ui and PressPlayCharDB == DB.char, true)
 -- The controls that were there before still work, on what is saved now.
 first.Buttons[2]:Click() check("use first still works", DB.class.weakest.gem, true)
-food.Buttons[2]:Click() check("food still works", DB.Amount("food"), 40)
+food:SetText("40") food:GetScript("OnEditFocusLost")(food) check("food still works", DB.Amount("food"), 40)
 reset:Click()
 report()

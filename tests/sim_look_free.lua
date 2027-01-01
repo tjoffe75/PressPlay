@@ -52,8 +52,8 @@ check("still in the middle of its place", where(f.Small), "210 -60")
 
 -- Controls only has what goes with the look.
 local function line(text) for _, c in ipairs(settingsParts()) do if c.text == text then return c:IsVisible() end end end
-openPage("Controls") check("no other side in Free: it is moved by hand", line("Travel on the other side"), false)
-DB.ui.look = "circle" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel on the other side"), true)
+openPage("Controls") check("no other side in Free: it is moved by hand", line("Travel on the right"), false)
+DB.ui.look = "circle" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel on the right"), true)
 DB.ui.look = "free" B.Dress() ns.Settings.Refresh() openPage("Look")
 -- Travel as a row: every city at once.
 check("Travel as a row", switch("Travel", 2), true)

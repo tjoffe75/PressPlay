@@ -65,8 +65,8 @@ local function rowToggle(card, row)
   return toggle
 end
 
--- A card with a line for each setting. The last one can have wanted(): without it the card is one line shorter.
--- Gives back where the next part begins, and the card.
+-- A card with a line for each setting. The last one can have wanted(): without it the card is one line shorter,
+-- and title(): what it is called now. Gives back where the next part begins, and the card.
 local function rowsCard(f, y, label, rows)
   if #rows == 0 then return y end
   heading(f, label, PAD, y)
@@ -78,6 +78,7 @@ local function rowsCard(f, y, label, rows)
     if row.wanted then
       onUpdate(card, function()
         local on = row.wanted()
+        words:SetText(row.title())
         for _, part in ipairs({ control, words, line or nil }) do part:SetShown(on) end
         card:SetHeight((on and i or i - 1) * height)
       end)
@@ -130,10 +131,11 @@ local function placeRows()
     ns.Move.SetLocked(not DB.ui.locked)
   end }
   rows[#rows + 1] = { text = Copy.keys, control = keysButton }
-  -- Only for a class with a button of its own. In the ring it changes places with the small buttons, and in "free" it is
-  -- moved by hand.
+  -- Only for a class with a button of its own. In the ring it stands to the left and changes places with the small
+  -- buttons, in the bar it stands to the right, and in "free" it is moved by hand.
   if side then
-    rows[#rows + 1] = { text = Copy.swap:format(side.button.label), on = function() return DB.ui.swap end, press = function()
+    local function title() return (DB.ui.look == "bar" and Copy.onLeft or Copy.onRight):format(side.button.label) end
+    rows[#rows + 1] = { text = title(), title = title, on = function() return DB.ui.swap end, press = function()
       DB.ui.swap = not DB.ui.swap
       changed(true)
     end, wanted = function() return not isFree() end }

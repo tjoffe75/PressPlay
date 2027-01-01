@@ -40,7 +40,11 @@ local steps = {
   forget = function() known[pick(spells)] = nil end,
   bag = function() bags[pick(items)] = rnd(60) - 1 end,
   aura = function() local id = pick(spells) auras[id] = not auras[id] or nil end,
-  tile = function() if not fight then pick(tiles):Click() end end,
+  tile = function()
+    if fight then return end
+    local t = pick(tiles)
+    if t.Slider then t.Slider:GetScript("OnValueChanged")(t.Slider, 50 + rnd(150), true) else t:Click() end
+  end,
   pet = function() pet = not pet end, ride = function() riding = not riding end,
   weapon = function() weapons[16 + rnd(2) - 1] = pick({ true, false }) end, unarmed = function() weapons[17] = nil end,
   settings = function() if not fight then S.Toggle() end end,

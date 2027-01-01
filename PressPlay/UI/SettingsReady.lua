@@ -67,12 +67,29 @@ local function placeChips(chips, y)
   return y + math.ceil(#chips / perRow) * (CHIP + gap)
 end
 
-local function amountSwitch(f, need)
-  local key = need.key
-  return named(f, Widgets.NumberSwitch(f, DB.AMOUNTS, DB.MOST, function() return DB.Amount(key) end, function(n)
-    DB.SetAmount(key, n)
-    changed()
-  end, function() return DB.Own(key) end), need.name)
+-- Two numbers to type, as a line to read: "Tell me when [5] are left", and "Make up to [20]" at the other end.
+local function amountLine(card, need, y)
+  local function word(text)
+    local fs = Style.Text(card, 12, "muted")
+    fs:SetText(text)
+    return fs
+  end
+  local function field(text, help, saved, get)
+    local e = named(card, Widgets.Number(card, DB.MOST, function() return get(need.key) end, function(n)
+      DB.class[saved][need.key] = n
+      changed()
+    end), need.name .. ": " .. text)
+    Widgets.Tooltip(e, function() return text, help end)
+    return e
+  end
+  local when, low = word(Copy.lowWhen), field(Copy.lowWhen, Copy.lowHelp, "low", DB.Low)
+  when:SetPoint("LEFT", card, "TOPLEFT", EDGE, -(y + 12))
+  low:SetPoint("LEFT", when, "RIGHT", 7, 0)
+  word(Copy.lowLeft):SetPoint("LEFT", low, "RIGHT", 7, 0)
+  local full = field(Copy.fillTo, Copy.fillHelp, "amounts", DB.Amount)
+  full:SetPoint("TOPRIGHT", -EDGE, -y)
+  word(Copy.fillTo):SetPoint("RIGHT", full, "LEFT", -7, 0)
+  return y + 24 + 10
 end
 
 local function orderSwitch(f, key)
@@ -100,14 +117,10 @@ local function needCard(f, y, need)
     changed()
   end))
 
-  local beside, height = nil, LINE
-  if need.want == "amount" then
-    beside = amountSwitch(card, need)
-    beside:Resize(188)
-    beside:SetPoint("RIGHT", toggle, "LEFT", -14, 0)
-  else
-    toggle:SetHitRectInsets(-(INNER - 60), -EDGE, -12, -12) -- the whole line can be clicked
-  end
+  toggle:SetHitRectInsets(-(INNER - 60), -EDGE, -12, -8) -- the whole line can be clicked
+
+  local height = LINE
+  if need.want == "amount" then height = amountLine(card, need, height) end
   if need.choices then height = placeChips(choiceChips(card, need), height) + 6 end
   if need.kind == "set" then
     height = placeChips(rankChips(card, need), height) + 6
@@ -127,7 +140,6 @@ local function needCard(f, y, need)
     icon:SetDesaturated(not on)
     icon:SetAlpha(on and 1 or 0.5)
     Style.Paint(name, on and "text" or "muted")
-    if beside then beside:SetAlpha(on and 1 or 0.4) end
   end)
   return y + height + GAP
 end

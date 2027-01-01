@@ -17,7 +17,7 @@ SlashCmdList.PRESSPLAY("travel") ns.Settings.Hide()
 ns.DB.ui.look = "bar" ns.Button.Dress()
 check("the bar works too", armed(), 588)
 ns.Settings.Toggle()
-check("no mage setting", #ns.Settings.frame.Updates, 3 + 3 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + (1 + 3 + 5 + 3))
+check("no mage setting", #ns.Settings.frame.Updates, 3 + 3 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + (1 + 3 + 5 + 2) + 3 * 2)
 check("settings open", ns.Settings.frame:IsShown(), true)
 check("a class with an error is refused", pcall(ns.Classes.Register, { token = "X", color = {}, needs = { { key = "a" } } }), false)
 local one = { key = "a", name = "A", icon = "x", talent = { 1 }, spells = { 1 } }

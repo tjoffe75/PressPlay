@@ -54,11 +54,11 @@ Files below are in `PressPlay`.
 | `UI/Keys.lua` | The key bindings. |
 | `UI/MinimapIcon.lua`, `UI/Menu.lua` | The icon at the minimap, and our page in the game's options. |
 | `UI/Holds.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
-| `UI/Alerts.lua` | The icons that light up: how they look, which of them go with the talents, and the groups they stand in. |
+| `UI/Alerts.lua` | The icons that light up: how they look, which of them go with the talents, and the groups: their size, their direction, and no gaps. |
 | `UI/Procs.lua` | Those for a proc, such as a free spell. A class lists them in `procs`. |
 | `UI/ShieldGauge.lua` | How much is left of a shield: a ring round the icon, or two arcs round the character. |
 | `UI/Reminders.lua` | Those for a shield that is missing. A class lists them in `reminders`. |
-| `UI/AuraWatch.lua` | The game's own frame that shows a buff in combat. Holds and Procs use it. |
+| `UI/AuraWatch.lua` | The game's own frame that shows a buff in combat, and its row without gaps. Holds and Procs use it. |
 | `UI/Move.lua` | Moving and locking it. |
 | `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/Round.lua`. |
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |

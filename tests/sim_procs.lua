@@ -3,9 +3,9 @@ local P, L, DB = ns.Procs, ns.Alerts, ns.DB
 known = { [1459] = true, [5504] = true } auras[1459] = true ns.Button.Dress()
 check("no talent: nothing is made", L.root == nil and P.containers[1] == nil, true)
 known[11213] = true ns.Button.Dress() known[11213] = nil
-check("the game has our picture for each", #P.looks[1], #ns.Class.procs)
+local made = 0 for i in pairs(P.looks[1]) do made = made + 1 end check("the game has our picture only of what the player has", made, 1)
 local at, slots = {}, {} for _, item in ipairs(L.All()) do at[item.key] = L.Spot(item, 1) end
-local set = P.containers[1].SetAuraSlotEnabled P.containers[1].SetAuraSlotEnabled = function(c, key, on) slots[key] = on return set(c, key, on) end
+local set = P.containers[1].SetAuraGroupEnabled P.containers[1].SetAuraGroupEnabled = function(c, key, on) slots[key] = on return set(c, key, on) end
 local function x(key, group) local cx = at[key]:GetCenter() return math.floor(cx - L.Place(group or 1):GetCenter() + 0.5) end
 local function on() local t = {} for key, v in pairs(slots) do if v then t[#t + 1] = key end end table.sort(t) return table.concat(t, " ") end
 ns.Button.Dress() check("no talent: the game shows none", on(), "")
@@ -63,7 +63,7 @@ check("the top row: those the player has", icons.heating:IsVisible() and icons.c
 put(icons.heating, "out") put(icons.heating, 0) check("out from the top row: nothing", groups("heating"), "1")
 put(icons.heating, 2) check("from the top row: in both", groups("heating"), "12") check("and back in the top row", select(2, icons.heating:GetPoint()), row(0))
 check("both are on the screen", at.heating.Example:IsVisible() and L.Spot(heating, 2).Example:IsVisible(), true)
-local shows = {} for g = 1, 2 do local c = P.containers[g] local real = c.SetAuraSlotEnabled c.SetAuraSlotEnabled = function(s, key, yes) shows[g .. key] = yes return real(s, key, yes) end end
+local shows = {} for g = 1, 2 do local c = P.containers[g] local real = c.SetAuraGroupEnabled c.SetAuraGroupEnabled = function(s, key, yes) shows[g .. key] = yes return real(s, key, yes) end end
 ns.Button.Dress() check("the game shows both", shows["1heating"] and shows["2heating"], true) check("and the other only once", shows["1clearcasting"] and not shows["2clearcasting"], true)
 put(icons.heating, 2) check("once more: not doubled", groups("heating"), "12")
 put(chip("heating", 1), 2) check("moved to where it is: only there", groups("heating"), "2") put(icons.heating, 1)

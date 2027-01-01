@@ -79,9 +79,9 @@ local function themeTile(f, name)
   return tile
 end
 
-local function sizeSwitch(f)
-  return named(f, Widgets.Switch(f, INNER, { { Copy.small, 0.8 }, { Copy.normal, 1 }, { Copy.large, 1.25 } },
-    function() return DB.ui.scale end, function(v) save("scale", v) end), Copy.size)
+local function sizeSlider(f)
+  return named(f, Widgets.Percent(f, INNER, DB.PERCENT, function() return DB.ui.scale end,
+    function(v) save("scale", v) end), Copy.size)
 end
 
 -- What can be chosen in the look "free". Only what the class has.
@@ -128,7 +128,7 @@ local function lookPage(f)
   local y = section(f, 0, Copy.look, tilesFor(f, DB.LOOKS, lookTile), 3, 96)
   y = section(f, y, Copy.theme, tilesFor(f, ns.Themes.order, themeTile), 4, 88)
   heading(f, Copy.size, PAD, y)
-  sizeSwitch(f):SetPoint("TOPLEFT", PAD, -(y + 20))
+  sizeSlider(f):SetPoint("TOPLEFT", PAD, -(y + 20))
   y = y + 50 + GAP
   return y + freeCard(f, y)
 end

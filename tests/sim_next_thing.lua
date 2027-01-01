@@ -41,6 +41,12 @@ refresh()
 check("combat: stays harmless", armed(), nil)
 ns.Button.LeaveCombat()
 check("after combat: water again", armed(), 5505)
+-- It says so at 5 or less, and then until there is as much as the player wants.
+local function water(n) bags[2288] = n refresh() return armed() end
+check("full", water(20), nil) check("19: nothing to say", water(19), nil) check("6: nothing to say", water(6), nil)
+check("5: make more", water(5), 5505) check("and go on", water(12), 5505) check("until it is full", water(20), nil) check("19 again: nothing", water(19), nil)
+ns.DB.class.amounts.water = 3 check("wants only 3: has them", water(3), nil) check("2 of 3: make more", water(2), 5505) check("3 of 3", water(3), nil) ns.DB.class.amounts.water = nil
+water(3)
 known = {} refresh()
 check("nothing learned: nothing to cast", armed(), nil)
 check("the first name of the circle still works", ns.DB.Clean({ look = "ring" }).look, "circle") check("and the bar stays", ns.DB.Clean({ look = "bar" }).look, "bar")

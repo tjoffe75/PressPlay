@@ -94,7 +94,7 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 ![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2584/193/settings-png.png)
 
 - **Turn off** what you do not need.
-- **Choose how much** water and food to carry: 20, 40, 60 or your own number.
+- **Choose how much** water and food to carry, and when PressPlay tells you to make more.
 - **Put it anywhere.** Hold Shift and drag, then lock it. It moves in the game's Edit Mode too.
 - **Give everything a key,** even each teleport and portal.
 - **Changed your mind?** Reset all puts everything back.

@@ -15,13 +15,17 @@ local function inside(what)
 end
 ns.Settings.Toggle() openPage("Controls")
 local toggle
-for _, c in ipairs(settingsParts()) do if c.text == "Travel on the other side" then toggle = c end end
-check("ring, from the start", order(), "travel big water")
+for _, c in ipairs(settingsParts()) do if c.text == "Travel on the right" then toggle = c end end
+local function title() -- what stands there, whatever it was when the page was made
+  for _, t in ipairs({ toggle:GetParent():GetRegions() }) do local words = t.GetText and t:GetText() if words and words:find("^Travel on") and t:IsVisible() then return words end end
+end
+check("ring, from the start", order(), "travel big water") check("it says where it goes", title(), "Travel on the right")
 local wide = B.holder:GetWidth()
 toggle:Click()
 check("ring, swapped", order(), "water big travel") inside("circle") check("as wide as before", B.holder:GetWidth(), wide)
 ns.DB.ui.look = "bar" B.Dress()
 check("bar, swapped", order(), "travel big water") inside("bar")
+ns.Settings.Refresh() check("the bar: it goes the other way", title(), "Travel on the left")
 toggle:Click()
 check("bar, as from the start", order(), "big water travel") inside("bar back")
 ns.DB.ui.look = "circle" B.Dress()
