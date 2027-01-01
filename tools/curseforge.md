@@ -46,7 +46,7 @@ All the teleports and portals you have learned, in one small row. Left-click to 
 
 ## Make it yours
 
-![The settings, with looks, themes and sizes](https://media.forgecdn.net/attachments/2580/360/4_yours-png.png)
+![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2580/570/4_yours-png.png)
 
 Choose a look, a theme and a size. Hold Shift and drag it where you want it, then lock it. It moves in the game's Edit Mode too. Everything can have a key, even each teleport and portal, and what you do not need can be turned off.
 
