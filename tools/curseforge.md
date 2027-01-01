@@ -23,7 +23,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-![A proc above the mage, two arcs that show the shield, and the button under it](https://media.forgecdn.net/attachments/2584/178/hero-png.png)
+![A proc above the mage, two arcs that show the shield, and the button under it](https://media.forgecdn.net/attachments/2585/419/hero-png.png)
 
 > **Ready for mages. Priests are next.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
