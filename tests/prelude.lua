@@ -29,6 +29,7 @@ function settingsParts(from, list)
   for _, c in ipairs({ (from or ns.Settings.frame):GetChildren() }) do list[#list + 1] = c settingsParts(c, list) end
   return list
 end
+function openPage(name) for _, b in ipairs(ns.Settings.frame.Tabs.Buttons) do if b.Label:GetText() == name then b:Click() end end end
 function refresh() ns.Button.Refresh() end
 function armed() return ns.Button.action:GetAttribute("type1") and ns.Button.action:GetAttribute("spell1") end
 passed, failed = 0, {}

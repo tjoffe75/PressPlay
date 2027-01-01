@@ -60,6 +60,7 @@ end
 -- The addon only has one look at a time. After this the next look gets a button of its own, and the first one stays.
 local function another()
   ns.Button.looks[ns.DB.ui.look].frame, ns.Button.holder, ns.Quick.list, ns.Quick.casts = nil, nil, {}, {}
+  ns.Quick.combos, ns.Quick.column = {}, {}
 end
 local function look(name) ns.DB.ui.look = name ns.Button.Dress() end
 UIParent:Hide()

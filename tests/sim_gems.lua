@@ -49,7 +49,7 @@ ns.DB.char.picks.gem = nil
 -- The tiles: 5 needs first, then Agate, Jade, Citrine, Ruby.
 known[RUBY] = nil refresh()
 local tiles = {}
-for _, t in ipairs(settingsParts()) do if t.Label or t.SetOn then tiles[t.Label and t.Label:GetText() or t.text] = t end end
+for _, t in ipairs(settingsParts()) do if (t.Label or t.SetOn) and not t.hides and t:IsVisible() then tiles[t.Label and t.Label:GetText() or t.text] = t end end
 ns.Settings.Refresh()
 check("no tile called Best", tiles.Best, nil)
 check("the strongest is first, then falling", tiles.Ruby:GetLeft() < tiles.Citrine:GetLeft()

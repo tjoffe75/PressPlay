@@ -1,13 +1,13 @@
 local _, ns = ...
 
--- The one button that casts. Both looks dress the same button, so a key binding works with either.
+-- The one button that casts. All looks dress the same button, so a key binding works with any of them.
 -- The game only lets an addon choose what a button casts outside combat.
 local Button = { looks = {} }
 ns.Button = Button
 local Copy, Combat = ns.Copy, ns.Combat
 
 -- A look: { label, Build(holder, action), Layout(holder, action, side), Paint(states, following, label, note),
--- PaintQuick() }
+-- PaintQuick(), and optional Beside(), the frame a window of the class opens beside }
 function Button.RegisterLook(name, look) Button.looks[name] = look end
 
 -- In combat the buttons are dimmed and wait, all but those with something to use then.
@@ -15,8 +15,6 @@ function Button.Free() return not Button.fighting end
 
 local function build()
   local holder = CreateFrame("Frame", "PressPlayHolder", UIParent)
-  holder:SetMovable(true)
-  holder:SetClampedToScreen(true)
   holder:SetFrameStrata("MEDIUM")
   Button.holder = holder
 
@@ -39,10 +37,13 @@ local function build()
 end
 
 function Button.Place()
-  local h, ui = Button.holder, ns.DB.ui
-  h:SetScale(ui.scale)
-  h:ClearAllPoints()
-  h:SetPoint("CENTER", UIParent, "CENTER", ui.x / ui.scale, ui.y / ui.scale)
+  Button.holder:SetScale(ns.DB.ui.scale)
+  ns.Move.Place()
+end
+
+function Button.Beside()
+  local look = Button.look
+  return look.Beside and look.Beside() or Button.holder
 end
 
 function Button.SideShown()
@@ -66,11 +67,28 @@ Button.Dress = Combat.Guard(function()
   Button.look = look
   Button.Place()
   ns.Hold.Refresh()
+  ns.Procs.Refresh()
   Button.Refresh()
 end)
 
 local function arm(state)
   ns.Secure.Set(Button.action, ns.Secure.LEFT, ns.Needs.Action(state))
+end
+
+-- The game does not say when a buff is about to end, so one timer waits for the first of them.
+local timer, rings
+local function wake(states)
+  local first
+  for _, state in ipairs(states) do
+    if state.later and (not first or state.later < first) then first = state.later end
+  end
+  local at = first and GetTime() + first
+  if timer and at and math.abs(at - rings) < 1 then return end
+  if timer then timer:Cancel() end
+  timer, rings = at and C_Timer.NewTimer(first + 0.5, function()
+    timer = nil
+    Button.Refresh()
+  end), at
 end
 
 function Button.Refresh()
@@ -86,6 +104,7 @@ function Button.Refresh()
     label, note = following.name, following.progress or Copy.press
   end
   arm(following)
+  wake(states)
   ns.Group.Follow(following)
   ns.Quick.Refresh()
   ns.Keys.Refresh()

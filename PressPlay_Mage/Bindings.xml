@@ -5,6 +5,8 @@
   <Binding name="CLICK PressPlayKey_water_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
   <Binding name="CLICK PressPlayKey_food_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
   <Binding name="CLICK PressPlayKey_food_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_meal_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_meal_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
   <Binding name="CLICK PressPlayKey_gem_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
   <Binding name="CLICK PressPlayKey_gem_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
   <Binding name="CLICK PressPlayKey_Stormwind_me:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>

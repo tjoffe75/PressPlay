@@ -119,6 +119,7 @@ function Widgets.Line(card, y, margin)
   t:SetPoint("TOPLEFT", margin, -y)
   t:SetPoint("TOPRIGHT", -margin, -y)
   Style.Paint(t, "well")
+  return t
 end
 
 local function showTip(owner, title, ...)

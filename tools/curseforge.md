@@ -22,7 +22,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 > **Only Mage is ready so far.** PressPlay is made for every class, and the others will follow one at a time. On another class it says so once, and then stays out of your way.
 
-**Two looks, four themes** · **Nothing to set up** · **Nothing is cast without your press**
+**Three looks, four themes** · **Nothing to set up** · **Nothing is cast without your press**
 
 ---
 
@@ -33,7 +33,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 - **See what is missing.** Arcane Intellect, armor, water, food and mana gems. Each lights up when it is done.
 - **One button for the next thing.** What you have nothing of comes first, and filling up comes last.
 - **Every icon is a button.** The big one does the next thing. Drink, eat, use a gem or open Travel with the others, whenever you want. Point at one to see what it does.
-- **A round button or a bar.** Two looks with the same help. Choose the one you like.
+- **A round button, a bar, or parts you place yourself.** Three looks with the same help. Choose the one you like.
 - **Always your best rank.** Learn a new one, and PressPlay uses it.
 
 ## Look after your group

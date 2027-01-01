@@ -39,10 +39,11 @@ function api.Reach(unit, spell)
     and C_Spell.IsSpellInRange(spell, unit) == true
 end
 
--- A buff the game does not tell about counts as there, so that nobody is pointed out by mistake.
+-- A buff the game does not tell about counts as there, so that nobody is pointed out by mistake. The second value
+-- is from Needs.Renew.
 function api.UnitHas(unit, name)
   local ok, aura = pcall(C_UnitAuras.GetAuraDataBySpellName, unit, name, "HELPFUL")
-  return not ok or Needs.IsSecret(aura) or aura ~= nil
+  return not ok or Needs.IsSecret(aura) or aura ~= nil, ok and Needs.Renew(aura) or nil
 end
 
 -- Name, class and level. What the game hides is nil.
@@ -71,9 +72,11 @@ local function namesOf(need)
   return list
 end
 
+-- One that ends soon does not count.
 local function has(unit, need)
   for _, name in ipairs(namesOf(need)) do
-    if api.UnitHas(unit, name) then return true end
+    local there, later = api.UnitHas(unit, name)
+    if there and not (later and later <= 0) then return true end
   end
   return false
 end

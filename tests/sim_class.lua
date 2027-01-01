@@ -120,4 +120,7 @@ end
 DB.ui.look, DB.ui.y = "bar", -330 auras, bags, pet = {}, {}, false
 for _, need in ipairs(class.needs) do if need.kind == "weapon" and need.items then bags[need.items[1]] = 5 weapons[need.hand] = false end end
 B.Dress() ns.Settings.Refresh()
+-- The procs of the class, if it has any.
+check("procs: one picture for each", #(ns.Procs.looks or {}), #(ns.Class.procs or {}))
+for _, proc in ipairs(ns.Class.procs or {}) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end
 report()

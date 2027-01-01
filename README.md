@@ -36,6 +36,7 @@ Files below are in `PressPlay`.
 | Part | Job |
 |---|---|
 | `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
+| `Core/Combo.lua` | One button for two things at once, such as food and water. A class lists them in `combos`. |
 | `Core/Kinds.lua` | The kinds of needs: buff, item, set, pet, weapon. |
 | `Core/Group.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
@@ -46,8 +47,10 @@ Files below are in `PressPlay`.
 | `UI/Live.lua` | The light under the mouse on everything that casts. |
 | `UI/Secure.lua` | Buttons that cast. |
 | `UI/Hold.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
+| `UI/Procs.lua` | The icons that light up for a proc, such as a free spell. A class lists them in `procs`. |
+| `UI/Watch.lua` | The game's own frame that shows a buff in combat. Hold and Procs use it. |
 | `UI/Move.lua` | Moving and locking it. |
-| `UI/Look*.lua` | One file for each look. |
+| `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/Round.lua`. |
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
 | `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
 
@@ -66,7 +69,7 @@ Rules: texts live in `Core/Copy.lua` or the class file, shared files never name 
 
 `python tests/run_sim.py` runs the addon in WoW UI Simulator (`../wow-ui-sim-0.1.44/wow-ui-sim-v0.1.44-forever-windows-x86_64`, or `--sim DIR`) and saves pictures in `tests/shots`.
 `tests/sim_class.lua` and `tests/sim_stress.lua` run once for each class in the game.
-`luacheck PressPlay PressPlay_Mage` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again.
+`luacheck PressPlay PressPlay_Mage` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again. `python tools/make_sounds.py` makes the two sounds there (Windows only).
 
 ## A new version
 

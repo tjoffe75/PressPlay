@@ -19,6 +19,10 @@ local function actions()
       add(need.key .. "_use", name(need.use), function() return Needs.User(need) end)
     end
   end
+  for _, combo in ipairs(ns.Class.combos or {}) do
+    add(combo.key .. "_make", Copy.Capital(combo.make), function() return "spell", combo.spell end)
+    add(combo.key .. "_use", Copy.Capital(combo.use), function() return "macro", combo.text end)
+  end
   ns.Classes.Tell("Keys", add)
   return list
 end

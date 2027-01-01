@@ -1,8 +1,8 @@
 auras[1459], auras[168] = true, true bags[2288], bags[1113], bags[5514] = 20, 20, 1
 known[3552] = true ns.DB.ui.y = -320 ns.Button.Dress() ns.Settings.Toggle()
-check("all settings", #ns.Settings.frame.Updates, (5 + 3 + 5 + 2) + (4 + 2 + 1) + (2 + 4 + 1) + 1) -- the three pages, and the tabs
+check("all settings", #ns.Settings.frame.Updates, (5 + 3 + 5 + 2) + (6 + 5 + 1) + (5 + 2 + 1) + (3 + 4 + 1 + 4) + 1) -- the four pages, and the tabs
 local tabs = {} for i, b in ipairs(ns.Settings.frame.Tabs.Buttons) do tabs[i] = b.Label:GetText() end
-check("the order of the pages", table.concat(tabs, " "), "Ready Controls Look")
+check("the order of the pages", table.concat(tabs, " "), "Ready Controls Procs Look")
 local armor, names = {}, { ["Mage Armor"] = 1, ["Frost Armor"] = 2, ["Ice Armor"] = 3 }
 for _, c in ipairs(settingsParts()) do
   for _, t in ipairs({ c:GetRegions() }) do

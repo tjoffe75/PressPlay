@@ -23,7 +23,10 @@ function on.UNIT_AURA()
 end
 on.BAG_UPDATE_DELAYED = soon
 function on.SPELLS_CHANGED()
-  if not ns.Combat.Locked() and ns.Button.look then ns.Hold.Refresh() end
+  if not ns.Combat.Locked() and ns.Button.look then
+    ns.Hold.Refresh()
+    ns.Procs.Refresh()
+  end
   soon()
 end
 on.PLAYER_ENTERING_WORLD = soon

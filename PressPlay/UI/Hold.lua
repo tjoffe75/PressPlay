@@ -2,11 +2,7 @@ local _, ns = ...
 
 -- A bar that counts down while the player holds an enemy, such as with Polymorph. A class names the spells:
 --   holds = { { key, name, icon, spells = { every rank and form } }, .. }   one bar for each of them
---
--- In combat the game tells no addon what is on an enemy. But it has a frame of its own for this, the aura
--- container: it is told which spells to look for on which unit, and then the game itself shows the bar,
--- counts it down, and takes it away when the enemy wakes up. So the bar is never a guess. What is inside such
--- a frame can only be changed outside combat.
+-- The game shows it and takes it away (see UI/Watch.lua).
 local Hold = { slots = {} }
 ns.Hold = Hold
 local Style, Needs = ns.Style, ns.Needs
@@ -49,37 +45,25 @@ local function dress(parent, hold, row)
   return f
 end
 
--- Gives the game its frame for one unit and one kind of hold. Its own place does not matter: what we draw in
--- it has a place of its own.
 local function addSlot(container, unit, hold, row)
   local slot = { container = container, unit = unit, key = hold.key, on = true }
-  local ids = {} -- the game wants them as keys
-  for _, id in ipairs(hold.spells) do ids[id] = true end
-  container:AddAuraSlot(hold.key, FILTER, {
-    candidateFilters = { includeSpellIDs = ids },
-    initializeFrame = function(b)
-      b:SetSize(1, 1)
-      b:SetPoint("CENTER", Hold.place)
-      b:EnableMouse(false)
-      local f = dress(b, hold, row)
-      b:SetIcon(f.Icon)
-      b:SetDurationBar(f.Bar, { direction = Enum.StatusBarTimerDirection.RemainingTime })
-      b:SetDurationText(f.Time, {})
-      slot.look = f
-    end,
-  })
+  ns.Watch.Add(container, hold.key, FILTER, { spells = hold.spells }, function(b)
+    local f = dress(b, hold, row)
+    b:SetIcon(f.Icon)
+    b:SetDurationBar(f.Bar, { direction = Enum.StatusBarTimerDirection.RemainingTime })
+    b:SetDurationText(f.Time, {})
+    slot.look = f
+  end)
   Hold.slots[#Hold.slots + 1] = slot
 end
 
 local function build()
-  C_AddOns.LoadAddOn("Blizzard_AuraContainer")
   local units = { "target", "focus" }
   for i = 1, PLATES do units[#units + 1] = "nameplate" .. i end
   Hold.containers = {}
   for _, unit in ipairs(units) do
-    local c = CreateFrame("AuraContainer", nil, Hold.place, "CustomAuraContainerTemplate")
+    local c = ns.Watch.Container(Hold.place, unit)
     Hold.containers[unit] = c
-    c:SetUnit(unit)
     for row, hold in ipairs(holds()) do addSlot(c, unit, hold, row) end
   end
 end

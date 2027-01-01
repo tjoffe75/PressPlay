@@ -2,6 +2,14 @@
 
 ## 0.1.0-beta6
 
+- **New: procs.** When you get one, it lights up above your character: the icon of the spell to press, the name of the proc, the time left to the hundredth of a second and how many you have. For all three mage trees: Clearcasting, Missile Barrage, Presence of Mind, Arcane Blast, Heating Up and Fingers of Frost. Open the settings to see yours and drag them where you want. The new page Procs has choices for each one: on or off, its size, what to show, and a sound (none from the start). All of them can be turned off at once under Controls.
+- **New: eat and drink with one click.** A small button for both, with a key of its own. Right-click conjures what you have least of.
+- Your own buffs light up five minutes before they end, so that you can cast them again in time. Also the ones you have cast on others.
+- **A third look, Free:** the big button, Travel and the small buttons are three parts, and you put each of them where you want. Travel can be one button or a row with every city, the small buttons a row or a column, and you choose if food or the gem comes first. Choose it under Look.
+- The round look is now called Circle, and its small buttons stand in an arc around the big one.
+- Each of the small buttons can be hidden, under Controls. They are now called Food and gems there.
+- Controls only shows what goes with the look you have chosen.
+- The settings open to the left, so that you see what you change.
 - **One choice less for Arcane Intellect:** "Only me / Group" is gone. PressPlay sees by itself if you are in a group. Alone it is only for you; in a group the others come after you. You can still turn Arcane Intellect off.
 - **Armor without "Auto":** it did the same as Mage Armor. The settings now show the armor that is cast, and Mage Armor takes over by itself when you learn it.
 - **Another armor at once:** pick another armor in the settings, and the big button offers it right away, also while the old one is still on you.
@@ -9,7 +17,7 @@
 - **Right-click always works:** it conjures, or opens a portal. The choices to turn it off are gone.
 - **Your own number of water and food** starts at 100, and no longer at 400. A number you use or have typed stays. An edge and a small pencil show that you can type in it.
 - **Cleaner icons:** the thin white lines around the round icons are gone.
-- **New order in the settings:** Ready, Controls and last Look.
+- **New order in the settings:** Ready, Controls, Procs and last Look.
 
 ## 0.1.0-beta5
 

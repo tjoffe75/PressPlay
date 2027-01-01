@@ -50,9 +50,20 @@ function api.Known(id)
   return C_SpellBook.IsSpellKnown(id) == true or (type(IsPlayerSpell) == "function" and IsPlayerSpell(id) == true)
 end
 
+-- How many seconds until a buff should be cast again: five minutes before it ends, or less for a short one. Zero or
+-- below means now. Nil when the game does not tell, and for one that somebody else cast: that may be a better one.
+local EARLY, PART = 300, 6
+function Needs.Renew(aura)
+  if aura == nil or Needs.IsSecret(aura) or Needs.Open(aura.sourceUnit) ~= "player" then return end
+  local ends, long = Needs.Open(aura.expirationTime), Needs.Open(aura.duration)
+  if ends and long and long > 0 then return ends - GetTime() - math.min(EARLY, long / PART) end
+end
+
+-- The second value is from Needs.Renew.
 function api.HasAura(id)
   local ok, aura = pcall(C_UnitAuras.GetPlayerAuraBySpellID, id)
-  return ok and (Needs.IsSecret(aura) or aura ~= nil)
+  if not ok then return false end
+  return Needs.IsSecret(aura) or aura ~= nil, Needs.Renew(aura)
 end
 
 -- The second value is true when the game hides the number, which it may do in combat.
@@ -83,6 +94,9 @@ function api.Usable(spell) return C_Spell.IsSpellUsable(spell) end
 
 function api.HasPet() return UnitExists("pet") end
 function api.Mounted() return IsMounted() end
+-- A sound the game plays by itself when a buff comes (see UI/Watch.lua).
+function api.AddSound(trigger, sound) return C_UnitAuras.AddAuraSound(trigger, sound) end
+function api.RemoveSound(handle) C_UnitAuras.RemoveAuraSound(handle) end
 
 -- Is there a weapon in this hand (16 or 17), and is there something on it? A shield is not a weapon.
 local WEAPON = 2 -- the game's number for that class of items
@@ -132,8 +146,7 @@ end
 
 -- The item in the bags that is used next, also one of a lower rank, and how many there are. Of a set
 -- it is the number of all ranks together, because the player has one of each. Nil when it is hidden.
-function Needs.Carried(need)
-  if ns.Trade.For(need) then return ns.Trade.Carried(need) end
+function Needs.InBags(need)
   local first, count = nil, 0
   for _, item in ipairs(inOrder(need)) do
     local n, hidden = api.Count(item)
@@ -144,6 +157,12 @@ function Needs.Carried(need)
     end
   end
   return first, count
+end
+
+-- The same, but while a trade window is open it is what the other player can use.
+function Needs.Carried(need)
+  if ns.Trade.For(need) then return ns.Trade.Carried(need) end
+  return Needs.InBags(need)
 end
 
 -- What a click does to use it, for Secure.Set. The game locks that in combat, when the first gem may

@@ -8,7 +8,7 @@ for _, b in ipairs(ns.Keys.list) do
   check(command .. " is in the menu", listed[command], true)
   check(command .. " has a name", type(_G["BINDING_NAME_" .. command]), "string")
 end
-check("number of keys", #ns.Keys.list, 6 + 7 + 6)
+check("number of keys", #ns.Keys.list, 6 + 2 + 7 + 6)
 check("portal key name", _G["BINDING_NAME_CLICK PressPlayKey_ThunderBluff_group:LeftButton"], "Portal: Thunder Bluff")
 bags[2288] = 3 refresh()
 check("conjure water", does("water_make"), 5505)

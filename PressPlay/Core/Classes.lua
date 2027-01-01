@@ -7,7 +7,10 @@ local _, ns = ...
 --   token   the game's name for the class, such as "MAGE"
 --   color   { r, g, b }, used for what is done
 --   needs   what to keep ready, in order (see Core/Needs.lua)
+--   small   optional: what the player calls the small buttons, such as "Food and gems"
+--   combos  optional: things to use with one click, such as food and water (see Core/Combo.lua)
 --   holds   optional: spells that hold an enemy, such as Polymorph (see UI/Hold.lua)
+--   procs   optional: what lights up for a while, such as a free spell (see UI/Procs.lua)
 -- Anything else in the table is the class's own business.
 local Classes = { list = {}, parts = {} }
 ns.Classes = Classes
@@ -30,22 +33,36 @@ local function checkNeed(token, need, seen)
   assert(not need.use or need.make and need.items and need.spells, where .. "use needs make, items and spells")
 end
 
+-- Each thing in the list must have all of these.
+local function checkList(token, list, fields)
+  for _, thing in ipairs(list or {}) do
+    for _, field in ipairs(fields) do
+      assert(thing[field], token .. "." .. tostring(thing.key) .. ": " .. field .. " is missing")
+    end
+  end
+end
+
 function Classes.Register(class)
   assert(class.token and class.color and class.needs, "a class needs token, color and needs")
   assert(#class.needs <= Classes.MAX_NEEDS, class.token .. ": too many needs")
   local seen = {}
   for _, need in ipairs(class.needs) do checkNeed(class.token, need, seen) end
-  for _, hold in ipairs(class.holds or {}) do
-    assert(hold.key and hold.name and hold.icon and hold.spells, class.token .. ": a hold needs key, name, icon and spells")
+  for _, combo in ipairs(class.combos or {}) do
+    local problem = ns.Combo.Check(combo, class.needs)
+    assert(not problem, class.token .. "." .. tostring(combo.key) .. ": " .. tostring(problem))
   end
+  checkList(class.token, class.holds, { "key", "name", "icon", "spells" })
+  checkList(class.token, class.procs, { "key", "name", "icon", "talent" })
   Classes.list[class.token] = class
 end
 
 -- A window or the like that only one class has, such as Travel. All of it is optional:
 --   Refresh(), Hide(), CastStart(spell)  called when something has changed, before combat, at a cast
 --   Keys(add)   calls add(id, name, read) for each key binding it has (see UI/Keys.lua)
---   button      { key, label, picture, show }: a button beside the big one, which calls Toggle().
---               key is also its word after /pp, and show its name in the settings. One part can have it
+--   button      { key, label, picture }: a button beside the big one, which calls Toggle().
+--               key is also its word after /pp. One part can have it
+--   Row         { Build(parent), Show(on) }: everything that Toggle() opens, as a row that is always there. Build
+--               gives back its frame, once. The part keeps its size and what is in it up to date
 function Classes.AddPart(part)
   Classes.parts[#Classes.parts + 1] = part
   if part.button then

@@ -10,8 +10,8 @@ local WIDTH, TOP = 410, 96 -- where the pages begin, under the title and the tab
 local PAD, GAP = Widgets.PAD, Widgets.GAP
 local INNER = WIDTH - 2 * PAD
 
--- make(f) fills the page and gives back how tall it became.
-function S.AddPage(label, make) S.pages[#S.pages + 1] = { label = label, make = make } end
+-- make(f) fills the page and gives back how tall it became. wanted, optional: says whether the class has use for it.
+function S.AddPage(label, make, wanted) S.pages[#S.pages + 1] = { label = label, make = make, wanted = wanted } end
 
 -- For the pages: the sizes, and what more than one of them uses.
 local Page = { INNER = INNER, EDGE = 12, CHIP = 26 } -- the width of a card, the margin inside it, the height of a chip
@@ -51,15 +51,18 @@ end
 
 local function build()
   local f = Widgets.Window("PressPlaySettings", Copy.title, WIDTH)
-  f:SetPoint("CENTER", 0, 20)
+  f:SetPoint("CENTER", -410, 20) -- beside the button and the procs, so that every change can be seen
   f:SetMovable(true)
   f:RegisterForDrag("LeftButton")
   f:SetScript("OnDragStart", f.StartMoving)
   f:SetScript("OnDragStop", f.StopMovingOrSizing)
   f.Updates, f.Pages = {}, {}
 
-  local tabs, height, open = {}, 0, 1
-  for i, page in ipairs(S.pages) do
+  local tabs, height, open, pages = {}, 0, 1, {}
+  for _, page in ipairs(S.pages) do
+    if not page.wanted or page.wanted() then pages[#pages + 1] = page end
+  end
+  for i, page in ipairs(pages) do
     local p = CreateFrame("Frame", nil, f)
     p:SetPoint("TOPLEFT", 0, -TOP)
     p:SetWidth(WIDTH)
@@ -86,6 +89,7 @@ local function build()
   local function opened()
     ns.Move.Refresh()
     ns.Hold.Preview()
+    ns.Procs.Preview()
   end
   f:SetScript("OnShow", opened)
   f:SetScript("OnHide", opened)

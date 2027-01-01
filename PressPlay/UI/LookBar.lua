@@ -8,7 +8,8 @@ ns.Button.RegisterLook("bar", Look)
 local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 128, 48, 64, 7
 local WORDS = ACTION - 49 -- what the icon leaves for the words
 
-local function cell(parent, action, i)
+-- icon is Style.Icon, or Style.Split for two things at once.
+local function cell(parent, action, i, icon)
   local c = CreateFrame("Frame", nil, parent)
   c:SetSize(CELL, HEIGHT - 2 * PAD)
   c:SetPoint("LEFT", action, "RIGHT", PAD + (i - 1) * CELL, 0)
@@ -18,7 +19,7 @@ local function cell(parent, action, i)
   c.Plate:SetPoint("BOTTOMRIGHT", -2, 0)
   c.Back = Style.Picture(c, 30, "disc", "empty", "BORDER")
   c.Back:SetPoint("TOP", 0, -3)
-  c.Icon = Style.Icon(c, 25)
+  c.Icon = icon(c, 25)
   c.Icon:SetPoint("CENTER", c.Back)
   c.Text = Style.Text(c, 9, "muted")
   c.Text:SetPoint("BOTTOM", 0, 2)
@@ -52,7 +53,13 @@ function Look.Build(holder, action)
   f.Action = a
 
   f.Cells = {}
-  for i = 1, #ns.Class.needs do f.Cells[i] = cell(f, action, i) end
+  for i = 1, #ns.Class.needs do f.Cells[i] = cell(f, action, i, Style.Icon) end
+  f.Extras = {} -- after them, for things used together
+  for i, button in ipairs(ns.Quick.combos) do
+    local c = cell(f, action, i, Style.Split)
+    Style.Paint(c.Back, "empty")
+    c.button, f.Extras[i] = button, c
+  end
 
   local side = ns.Classes.side
   if not side then return f end
@@ -135,19 +142,49 @@ local function placeQuick(cells, states)
   end
 end
 
+-- Those come after the n cells of the needs. Gives back how many cells there are then.
+local function placeExtras(n)
+  for _, c in ipairs(Look.frame.Extras) do
+    local b = c.button
+    local on = ns.Quick.Wanted(b)
+    c:SetShown(on)
+    b:SetShown(on)
+    if on then
+      c:SetPoint("LEFT", ns.Button.action, "RIGHT", PAD + n * CELL, 0)
+      b:ClearAllPoints()
+      b:SetAllPoints(c)
+      b:SetFrameLevel(c:GetFrameLevel() + 2)
+      Wear(b, "box", c.Plate, c.Icon)
+      n = n + 1
+    end
+  end
+  return n
+end
+
 function Look.PaintQuick()
-  for _, c in ipairs(Look.frame.Cells) do
-    if c.button then
-      ns.Quick.Paint(c.Icon, c.button)
-      c.Text:SetText(c.button.count)
+  for _, list in ipairs({ Look.frame.Cells, Look.frame.Extras }) do
+    for _, c in ipairs(list) do
+      if c.button then
+        ns.Quick.Paint(c.Icon, c.button)
+        c.Text:SetText(c.button.count)
+      end
     end
   end
 end
 
+-- Without those whose button the player has hidden.
+local function notHidden(states)
+  local list = {}
+  for _, state in ipairs(states) do
+    if not ns.Quick.Hidden(state.key) then list[#list + 1] = state end
+  end
+  return list
+end
+
 -- The button says it in short: the cell of the need has the number, and the tooltip the rest.
-function Look.Paint(states, following, label)
-  local f = Look.frame
-  resize(#states)
+function Look.Paint(all, following, label)
+  local f, states = Look.frame, notHidden(all)
+  resize(placeExtras(#states))
   for i, c in ipairs(f.Cells) do paintCell(c, states[i], following) end
   placeQuick(f.Cells, states)
   Look.PaintQuick()

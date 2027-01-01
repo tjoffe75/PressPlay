@@ -94,19 +94,42 @@ end
 local EDGE = 0.08
 
 -- A round icon. Set shows an item, or else a spell, or else the icon named in the class file.
+local function setIcon(t, item, spell, name)
+  t:SetTexture(item and C_Item.GetItemIconByID(item) or spell and C_Spell.GetSpellTexture(spell)
+    or "Interface\\Icons\\" .. name)
+end
+
+local function makeRound(parent, t, whole)
+  local mask = parent:CreateMaskTexture()
+  mask:SetTexture(MEDIA .. "disc", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+  mask:SetAllPoints(whole)
+  t:AddMaskTexture(mask)
+end
+
 function Style.Icon(parent, size)
   local t = parent:CreateTexture(nil, "ARTWORK")
   t:SetSize(size, size)
   t:SetTexCoord(EDGE, 1 - EDGE, EDGE, 1 - EDGE)
-  local mask = parent:CreateMaskTexture()
-  mask:SetTexture(MEDIA .. "disc", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-  mask:SetAllPoints(t)
-  t:AddMaskTexture(mask)
-  function t:Set(item, spell, name)
-    self:SetTexture(item and C_Item.GetItemIconByID(item) or spell and C_Spell.GetSpellTexture(spell)
-      or "Interface\\Icons\\" .. name)
-  end
+  makeRound(parent, t, t)
+  t.Set = setIcon
   return t
+end
+
+-- A round icon of two things, one in each half: split.Halves[1] and [2]. Place and size it as any other.
+function Style.Split(parent, size)
+  local split = parent:CreateTexture(nil, "ARTWORK")
+  split:SetSize(size, size)
+  split.Halves = {}
+  for i = 1, 2 do
+    local t = parent:CreateTexture(nil, "ARTWORK")
+    t:SetPoint(i == 1 and "TOPLEFT" or "TOPRIGHT", split)
+    t:SetPoint(i == 1 and "BOTTOMRIGHT" or "BOTTOMLEFT", split, "BOTTOM", i == 1 and -0.5 or 0.5, 0)
+    t:SetTexCoord(0.27, 0.73, EDGE, 1 - EDGE) -- the middle of the picture
+    makeRound(parent, t, split)
+    t.Set = setIcon
+    split.Halves[i] = t
+  end
+  return split
 end
 
 -- The ring, with one part for each state. Update it with ring:Show(list of colour names).

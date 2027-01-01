@@ -1,10 +1,11 @@
 local _, ns = ...
 
--- The settings, page "Look": the look, the theme and the size.
+-- The settings, page "Look": the look and what belongs to it, the theme and the size.
 local Style, Widgets, Copy, DB, Combat = ns.Style, ns.Widgets, ns.Copy, ns.DB, ns.Combat
 local Page = ns.Settings.Page
 local heading, onUpdate, named = Page.Heading, Page.OnUpdate, Page.Named
 local PAD, GAP, INNER = Widgets.PAD, Widgets.GAP, Page.INNER
+local ROW, WIDE = 36, 230 -- a line on the card, and its switch
 
 local function save(key, value)
   DB.ui[key] = value
@@ -25,7 +26,7 @@ local function choiceTile(f, key, value, text)
   return tile
 end
 
--- Small pictures of the two looks.
+-- Small pictures of the looks.
 local preview = {}
 
 function preview.ring(tile)
@@ -41,14 +42,20 @@ end
 
 function preview.bar(tile)
   local f = CreateFrame("Frame", nil, tile)
-  f:SetSize(118, 26)
+  f:SetSize(108, 26)
   f:SetPoint("TOP", 0, -30)
   Style.Box(f, "round6", "well")
   local action = CreateFrame("Frame", nil, f)
   action:SetPoint("LEFT", 4, 0)
-  action:SetSize(44, 18)
+  action:SetSize(36, 18)
   Style.Box(action, "round6", "accent")
-  for i = 1, 4 do Style.Picture(f, 12, "disc", "empty"):SetPoint("LEFT", 38 + i * 16, 0) end
+  for i = 1, 4 do Style.Picture(f, 12, "disc", "empty"):SetPoint("LEFT", 29 + i * 16, 0) end
+end
+
+function preview.free(tile)
+  Style.Picture(tile, 30, "disc", "accent"):SetPoint("TOP", -28, -22)
+  Style.Picture(tile, 14, "disc", "empty"):SetPoint("TOP", 30, -26)
+  for i = 1, 4 do Style.Picture(tile, 12, "disc", "empty"):SetPoint("TOP", -22 + i * 16, -56) end
 end
 
 local function lookTile(f, name)
@@ -77,6 +84,40 @@ local function sizeSwitch(f)
     function() return DB.ui.scale end, function(v) save("scale", v) end), Copy.size)
 end
 
+-- What can be chosen in the look "free". Only what the class has.
+local function freeRows()
+  local side, rows = ns.Classes.side, {}
+  local together, rest = ns.Quick.Groups()
+  if side and side.Row then
+    rows[1] = { side.button.label, "sideRow", Copy.asButton, Copy.asRow }
+  end
+  if #together + #rest > 1 then rows[#rows + 1] = { ns.Quick.Title(), "column", Copy.asRow, Copy.asColumn } end
+  if #together > 0 and #rest > 0 then
+    rows[#rows + 1] = { Copy.first, "restFirst", together[1].need.name, rest[1].need.short }
+  end
+  return rows
+end
+
+-- Gives back how much room it takes. It is only there while that look is in use.
+local function freeCard(f, y)
+  local rows = freeRows()
+  if #rows == 0 then return 0 end
+  local title, card = heading(f, Copy.moveParts, PAD, y), Page.Card(f, y + 20)
+  for i, row in ipairs(rows) do
+    local control = named(card, Widgets.Switch(card, WIDE, { { row[3], false }, { row[4], true } },
+      function() return DB.ui[row[2]] end, function(v) save(row[2], v) end), row[1])
+    control:SetPoint("TOPRIGHT", -Page.EDGE, -3 - (i - 1) * ROW)
+    Widgets.Beside(control, row[1], Page.EDGE)
+    if i > 1 then Widgets.Line(card, (i - 1) * ROW, Page.EDGE) end
+  end
+  card:SetHeight(#rows * ROW)
+  onUpdate(f, function()
+    title:SetShown(DB.ui.look == "free")
+    card:SetShown(DB.ui.look == "free")
+  end)
+  return 20 + #rows * ROW + GAP
+end
+
 local function tilesFor(f, list, make)
   local tiles = {}
   for i, item in ipairs(list) do tiles[i] = make(f, item) end
@@ -84,11 +125,12 @@ local function tilesFor(f, list, make)
 end
 
 local function lookPage(f)
-  local y = section(f, 0, Copy.look, tilesFor(f, DB.LOOKS, lookTile), 2, 108)
+  local y = section(f, 0, Copy.look, tilesFor(f, DB.LOOKS, lookTile), 3, 96)
   y = section(f, y, Copy.theme, tilesFor(f, ns.Themes.order, themeTile), 4, 88)
   heading(f, Copy.size, PAD, y)
   sizeSwitch(f):SetPoint("TOPLEFT", PAD, -(y + 20))
-  return y + 50 + GAP
+  y = y + 50 + GAP
+  return y + freeCard(f, y)
 end
 
 ns.Settings.AddPage(Copy.tabLook, lookPage)

@@ -19,7 +19,7 @@ A check is never turned off or made milder to get something through. If a rule i
 
 ## Done means
 
-1. It works in both looks, in and out of combat, and for a class that does not have it.
+1. It works in every look, in and out of combat, and for a class that does not have it.
 2. A test fails without it. A bug gets its test first.
 3. `tools/check.py` is green, and the pictures in `tests/shots` have been looked at: they show what tests miss.
 4. Settings of players who already use it still work (`Core/DB.lua` mends old ones).

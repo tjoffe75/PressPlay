@@ -5,6 +5,7 @@ local _, ns = ...
 --     kind, id, unit  what a click does, for Secure.Set. Without them it casts state.spell
 --     item            its icon is shown in place of the spell's
 --     have, want, name
+--     later           in how many seconds it must be looked at again
 --     wait            how well it can wait for other needs: 0 or nil not at all, 1 a little, 2 well
 --     It gives back false when the player has no use for this now.
 --   Check(need)  optional: gives back what is wrong with the data of a class, if anything
@@ -18,7 +19,8 @@ local function sameLength(a, b) return type(a) == "table" and type(b) == "table"
 
 local function anyAura(list)
   for _, id in ipairs(list or {}) do
-    if api.HasAura(id) then return true end
+    local has, later = api.HasAura(id)
+    if has then return true, later end
   end
   return false
 end
@@ -26,7 +28,8 @@ end
 local function needsSpells(need) return not (need.spells or need.choices) and "no spells" end
 
 -- A buff on the player. Any rank counts, and so do those in auras. Of the choices only the one picked counts, so
--- that a new pick is cast at once; without a pick any of them will do.
+-- that a new pick is cast at once; without a pick any of them will do. One that ends soon is cast again, after all
+-- that is missing.
 kinds.buff = {
   Check = function(need)
     return needsSpells(need) or need.taught and not sameLength(need.taught, need.spells) and "one level for each rank"
@@ -34,10 +37,20 @@ kinds.buff = {
   end,
   Read = function(need, state)
     state.unit = "player"
-    state.met = anyAura(need.spells) or anyAura(need.auras)
+    local later
+    local function look(list)
+      if not state.met then state.met, later = anyAura(list) end
+    end
+    look(need.spells)
+    look(need.auras)
     local picked = Needs.PickedKind(need)
     for _, choice in ipairs(need.choices or {}) do
-      if not picked or choice.spells == picked then state.met = state.met or anyAura(choice.spells) end
+      if not picked or choice.spells == picked then look(choice.spells) end
+    end
+    if later and later <= 0 then
+      state.met, state.wait, state.progress, state.brief = false, 0.25, ns.Copy.endsSoon, ns.Copy.endsSoon
+    else
+      state.later = later
     end
   end,
 }

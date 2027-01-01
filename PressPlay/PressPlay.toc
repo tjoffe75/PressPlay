@@ -20,6 +20,7 @@ Core\Needs.lua
 Core\Kinds.lua
 Core\Group.lua
 Core\Trade.lua
+Core\Combo.lua
 Core\Reagents.lua
 Core\Classes.lua
 UI\Themes.lua
@@ -32,13 +33,18 @@ UI\Quick.lua
 UI\Keys.lua
 UI\Minimap.lua
 UI\Move.lua
+UI\Watch.lua
 UI\Hold.lua
+UI\Procs.lua
 UI\Button.lua
+UI\Round.lua
 UI\LookRing.lua
 UI\LookBar.lua
+UI\LookFree.lua
 UI\Settings.lua
 UI\SettingsReady.lua
 UI\SettingsControls.lua
+UI\SettingsProcs.lua
 UI\SettingsLook.lua
 UI\Menu.lua
 Core\Main.lua

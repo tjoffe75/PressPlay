@@ -1,7 +1,7 @@
 local _, ns = ...
 
--- Moving the button or bar: with Shift held down, while our settings are open, or in the game's Edit
--- Mode. The lock stops all three. A cover lies over everything meanwhile, so that dragging never casts.
+-- Moving the button or bar, or each part of the look "free": with Shift held down, while our settings are open, or
+-- in the game's Edit Mode. The lock stops all three. A cover lies over each meanwhile, so that dragging never casts.
 -- Only the game's own window is listened to; nothing of ours is put into Edit Mode itself, because that
 -- could break it for the game.
 local Move = {}
@@ -48,35 +48,69 @@ function Move.Snap(x, y)
   return toLine(x, space), toLine(y, space)
 end
 
-local function save(holder)
-  local x, y = holder:GetCenter()
+-- What can be moved: { frame, name, x, y, home, cover, box }. x and y are where DB.ui has its place. Without a place
+-- there, home(frame) puts it where it belongs.
+local parts, moving = {}, nil
+
+local function setPlace(part, snap)
+  local x, y = part.frame:GetCenter()
   local px, py = UIParent:GetCenter()
   if not x or not px then return end
-  local ui, s = ns.DB.ui, holder:GetScale()
-  ui.x, ui.y = Move.Snap(x * s - px, y * s - py)
-  ns.Button.Place()
+  local ui = ns.DB.ui
+  x, y = x * ui.scale - px, y * ui.scale - py
+  if snap then x, y = Move.Snap(x, y) end
+  ui[part.x], ui[part.y] = x, y
+end
+
+function Move.Place()
+  local ui = ns.DB.ui
+  for _, part in ipairs(parts) do
+    local x, y = ui[part.x], ui[part.y]
+    part.frame:ClearAllPoints()
+    if x and y then
+      part.frame:SetPoint("CENTER", UIParent, "CENTER", x / ui.scale, y / ui.scale)
+    else
+      part.home(part.frame)
+    end
+  end
 end
 
 -- Also called just before combat locks the button, in the middle of a drag.
 function Move.Stop()
   if not Move.dragging then return end
   Move.dragging = false
-  ns.Button.holder:StopMovingOrSizing()
-  save(ns.Button.holder)
+  moving.frame:StopMovingOrSizing()
+  setPlace(moving, true)
+  ns.Button.Place()
+  Move.Refresh()
+end
+
+-- From now on each part has a place of its own, so that the others do not follow the one that is moved.
+local function start(part)
+  if ns.DB.ui.locked then return end
+  for _, other in ipairs(parts) do
+    if not ns.DB.ui[other.x] and other.frame:IsVisible() then setPlace(other) end
+  end
+  ns.Button.Place()
+  Move.dragging, moving = true, part
+  part.frame:StartMoving()
   Move.Refresh()
 end
 
 local function shift() return IsShiftKeyDown() and not ns.Button.fighting and not Combat.Locked() end
 
+local function held(part) return Move.dragging and moving == part or part.cover:IsMouseOver() end
+
 -- In Edit Mode the box is there also when it is locked, so that it can be unlocked.
 function Move.Refresh()
-  local cover = Move.cover
-  if not cover then return end
   local edit, locked = editing(), ns.DB.ui.locked
-  cover:SetShown(edit or not locked and (Move.dragging or shift() or ns.Settings.IsOpen()))
-  Move.box:SetShown(edit or Move.dragging or cover:IsMouseOver())
-  Move.box:SetAlpha(locked and 0.5 or 1)
-  Move.box.Name:SetText(locked and Copy.titleLocked or Copy.title)
+  local ready = edit or not locked and (Move.dragging or shift() or ns.Settings.IsOpen())
+  for _, part in ipairs(parts) do
+    part.cover:SetShown(ready)
+    part.box:SetShown(edit or held(part))
+    part.box:SetAlpha(locked and 0.5 or 1)
+    part.box.Name:SetText(locked and Copy.titleLocked:format(part.name) or part.name)
+  end
 end
 
 function Move.SetLocked(locked)
@@ -90,40 +124,53 @@ function Move.ToggleLock()
   ns.Print(ns.DB.ui.locked and Copy.nowLocked or Copy.nowUnlocked)
 end
 
-function Move.Build(holder)
-  local cover = CreateFrame("Button", nil, holder)
+local function newCover(part)
+  local cover = CreateFrame("Button", nil, part.frame)
   cover:SetAllPoints()
-  cover:SetFrameLevel(holder:GetFrameLevel() + 50)
+  cover:SetFrameLevel(ns.Button.holder:GetFrameLevel() + 50)
   cover:RegisterForDrag("LeftButton")
   cover:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-  cover:SetScript("OnDragStart", Combat.Guard(function()
-    if ns.DB.ui.locked then return end
-    Move.dragging = true
-    holder:StartMoving()
-    Move.Refresh()
-  end))
+  cover:SetScript("OnDragStart", Combat.Guard(function() start(part) end))
   cover:SetScript("OnDragStop", Move.Stop)
   cover:SetScript("OnClick", function(_, mouse)
     if mouse == "RightButton" then Move.ToggleLock() elseif editing() then ns.Settings.Toggle() end
   end)
   ns.Widgets.Tooltip(cover, function()
     local locked = ns.DB.ui.locked
-    return Copy.title, not locked and Copy.moveHelp or nil, Copy.rightClick:format(locked and Copy.unlock or Copy.lock)
+    return part.name, not locked and Copy.moveHelp or nil, Copy.rightClick:format(locked and Copy.unlock or Copy.lock)
   end)
   cover:HookScript("OnEnter", Move.Refresh)
   cover:HookScript("OnLeave", Move.Refresh)
-  cover:RegisterEvent("MODIFIER_STATE_CHANGED")
-  cover:SetScript("OnEvent", Move.Refresh)
   cover:Hide()
-  Move.cover = cover
+  return cover
+end
 
+local function newBox(cover)
   local box = CreateFrame("Frame", nil, cover)
   box:SetAllPoints()
   NineSliceUtil.ApplyLayout(box, BOX, KIT)
-  local name = ns.Style.Text(box, 12, "white", true)
-  name:SetPoint("BOTTOM", box, "TOP", 0, 6)
-  box.Name = name
-  Move.box = box
+  box.Name = ns.Style.Text(box, 12, "white", true)
+  box.Name:SetPoint("BOTTOM", box, "TOP", 0, 6)
+  return box
+end
+
+-- key: "side" is saved as sideX and sideY. frame has the scale of the big button.
+function Move.Add(frame, name, key, home)
+  frame:SetMovable(true)
+  frame:SetClampedToScreen(true)
+  local part = { frame = frame, name = name, x = key .. "X", y = key .. "Y", home = home }
+  if key == "" then part.x, part.y = "x", "y" end
+  part.cover = newCover(part)
+  part.box = newBox(part.cover)
+  parts[#parts + 1] = part
+  return part
+end
+
+function Move.Build(holder)
+  local part = Move.Add(holder, Copy.title, "")
+  Move.cover, Move.box = part.cover, part.box
+  part.cover:RegisterEvent("MODIFIER_STATE_CHANGED")
+  part.cover:SetScript("OnEvent", Move.Refresh)
 
   EventUtil.ContinueOnAddOnLoaded("Blizzard_EditMode", function()
     EditModeManagerFrame:HookScript("OnShow", Move.Refresh)

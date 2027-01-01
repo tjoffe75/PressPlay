@@ -13,7 +13,7 @@ local function inside(what)
     check(what .. ": inside", f:GetLeft() >= h:GetLeft() - 0.1 and f:GetRight() <= h:GetRight() + 0.1, true)
   end
 end
-ns.Settings.Toggle() ns.Settings.frame.Tabs.Buttons[2]:Click()
+ns.Settings.Toggle() openPage("Controls")
 local toggle
 for _, c in ipairs(settingsParts()) do if c.text == "Travel on the other side" then toggle = c end end
 check("ring, from the start", order(), "travel big water")

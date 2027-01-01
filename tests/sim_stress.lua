@@ -93,7 +93,7 @@ ns.Print = say
 -- The cost of a refresh when nothing has changed, which is what nearly all of them are.
 for _, id in ipairs(spells) do known[id] = true end
 bags, auras, riding, pet, weapons = {}, {}, false, false, { [16] = false, [17] = false } DB.class.off, DB.ui.hide = {}, {}
-for _, look in ipairs({ "ring", "bar" }) do
+for _, look in ipairs({ "ring", "bar", "free" }) do
   DB.ui.look = look B.Dress() refresh()
   local calls = 0
   local secure = { B.action }

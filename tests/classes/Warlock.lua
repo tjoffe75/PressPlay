@@ -3,6 +3,9 @@ local ns = PressPlay
 ns.Classes.Register({
   token = "WARLOCK",
   color = { 0.53, 0.53, 0.93 },
+  procs = { -- The numbers are from the old game: check them first
+    { key = "nightfall", name = "Nightfall", icon = "Spell_Shadow_ShadowBolt", press = { 686 }, auras = { 17941 }, talent = { 18094, 18095 } },
+  },
   needs = {
     { key = "armor", name = "Armor", short = "Armor", icon = "Spell_Shadow_RagingScream", kind = "buff", choices = {
       { key = "demon", name = "Demon Armor", spells = { 706, 1086, 11733, 11734, 11735 } },

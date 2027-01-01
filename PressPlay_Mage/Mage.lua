@@ -4,6 +4,7 @@ local ns = PressPlay
 ns.Classes.Register({
   token = "MAGE",
   color = { 0.247, 0.780, 0.922 },
+  small = "Food and gems",
   needs = {
     { key = "intellect", name = "Arcane Intellect", short = "Intellect", icon = "Spell_Holy_MagicalSentry", kind = "buff",
       -- More intellect also helps them to learn a weapon, so they get it too, but last.
@@ -30,10 +31,30 @@ ns.Classes.Register({
       spells = { 759, 3552, 10053, 10054 }, items = { 5514, 5513, 8007, 8008 },
       names = { "Agate", "Jade", "Citrine", "Ruby" } },
   },
+  combos = {
+    { key = "meal", name = "Food and water", short = "Both", use = "eat and drink", make = "conjure what you have least of",
+      of = { "water", "food" } },
+  },
   -- The four ranks, and the turtle, the pig and the cow.
   holds = {
     { key = "polymorph", name = "Polymorph", icon = "Spell_Nature_Polymorph",
       spells = { 118, 12824, 12825, 12826, 28271, 28272, 28270 } },
+  },
+  -- What lights up in a fight, for all three trees of talents.
+  procs = {
+    { key = "clearcasting", name = "Clearcasting", icon = "Spell_Shadow_ManaBurn", auras = { 12536 },
+      talent = { 11213, 12574, 12575, 12576, 12577 } },
+    { key = "barrage", name = "Missile Barrage", icon = "Spell_Nature_StarFall", press = { 5143 },
+      auras = { 400589, 1326083 }, talent = { 400588 } },
+    { key = "blast", name = "Arcane Blast", icon = "Spell_Arcane_Blast", press = { 400574 }, longest = 20, stacks = true,
+      talent = { 400574, 1239696, 1239697, 1239699, 1239700 } },
+    { key = "presence", name = "Presence of Mind", icon = "Spell_Nature_EnchantArmor", auras = { 12043 }, timeless = true,
+      talent = { 12043 } },
+    { key = "heating", name = "Heating Up", icon = "Spell_Fire_Fireball02", press = { 11366 }, auras = { 400625 }, stacks = true,
+      talent = { 400624 } },
+    { key = "fingers", name = "Fingers of Frost", icon = "Spell_Frost_FrostBlast", press = { 400640 },
+      auras = { 400670 }, stacks = true,
+      talent = { 400647 } },
   },
   travel = {
     runes = { me = 17031, group = 17032 },
