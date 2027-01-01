@@ -29,7 +29,7 @@ for _, name in ipairs(ns.Themes.order) do
   local r = ns.Settings.frame.Title:GetTextColor()
   check(name .. " paints the title", math.abs(r - ns.Themes.list[name].text[1]) < 0.01, true)
 end
-check("an unknown theme becomes the first", ns.DB.Clean({ theme = "pink" }).theme, "slate")
+check("an unknown theme becomes the first", ns.DB.Clean({ theme = "pink" }).theme, "midnight")
 ns.Settings.Hide()
 ns.DB.ui.theme = "light" ns.DB.ui.look = "bar" ns.Button.Dress() ns.Travel.Toggle()
 report()

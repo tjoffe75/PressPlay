@@ -6,6 +6,7 @@
 - **Polymorph timer:** a bar above the button that shows how long your Polymorph holds. It goes away by itself when the enemy wakes up. You can turn it off under Controls.
 - **Reset all:** a button under Controls that puts every setting back to how it was from the start. It asks once first.
 - **Mana gems** stand with the strongest first in the settings.
+- **Midnight** is the theme for new players. If you already use PressPlay, you keep the one you have.
 
 ## 0.1.0-beta2
 

@@ -8,7 +8,7 @@ local _, ns = ...
 --   accent  optional. Without it the theme uses the class colour, made lighter or darker to fit
 --   light   true when the panel is light
 --
--- A new theme: one more Add below. Nothing else has to change.
+-- The first one is what a new player gets. A new theme: one more Add below. Nothing else has to change.
 local Themes = { order = {}, list = {} }
 ns.Themes = Themes
 
@@ -18,15 +18,15 @@ local function add(name, label, colors)
   Themes.list[name] = colors
 end
 
-add("slate", "Slate", {
-  panel = { 0.133, 0.149, 0.176 }, well = { 0.082, 0.094, 0.110 }, tile = { 0.212, 0.235, 0.275 },
-  chosen = { 0.290, 0.322, 0.369 }, text = { 0.949, 0.957, 0.965 }, muted = { 0.765, 0.792, 0.824 },
-  empty = { 0.353, 0.384, 0.427 }, next = { 1, 0.82, 0.25 },
-})
 add("midnight", "Midnight", {
   panel = { 0.039, 0.043, 0.055 }, well = { 0.086, 0.094, 0.114 }, tile = { 0.118, 0.129, 0.157 },
   chosen = { 0.216, 0.235, 0.278 }, text = { 0.929, 0.937, 0.953 }, muted = { 0.655, 0.682, 0.729 },
   empty = { 0.255, 0.278, 0.325 }, next = { 1, 0.82, 0.25 },
+})
+add("slate", "Slate", {
+  panel = { 0.133, 0.149, 0.176 }, well = { 0.082, 0.094, 0.110 }, tile = { 0.212, 0.235, 0.275 },
+  chosen = { 0.290, 0.322, 0.369 }, text = { 0.949, 0.957, 0.965 }, muted = { 0.765, 0.792, 0.824 },
+  empty = { 0.353, 0.384, 0.427 }, next = { 1, 0.82, 0.25 },
 })
 add("light", "Light", {
   panel = { 0.918, 0.929, 0.941 }, well = { 0.824, 0.843, 0.863 }, tile = { 1, 1, 1 },

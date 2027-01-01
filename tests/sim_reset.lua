@@ -4,7 +4,7 @@ for _, id in ipairs(gem.spells) do known[id] = true end
 PressPlayDB.classes.WARLOCK = { off = { pet = true } }
 DB.SetAmount("food", 400) DB.SetAmount("water", 60) DB.class.weakest.gem = true DB.class.off.armor = true DB.class.noRight.make = true
 DB.char.picks.gem = { [10053] = true, [3552] = true, [759] = true } DB.char.choice.armor = "ice"
-DB.ui.look, DB.ui.theme, DB.ui.scale, DB.ui.x, DB.ui.y, DB.ui.locked = "bar", "midnight", 0.8, 300, -90, true
+DB.ui.look, DB.ui.theme, DB.ui.scale, DB.ui.x, DB.ui.y, DB.ui.locked = "bar", "light", 0.8, 300, -90, true
 DB.ui.hide.quick, DB.ui.hide.minimap, DB.ui.angle = true, true, 10
 ns.Button.Dress() ns.Settings.Toggle() ns.Settings.frame.Tabs.Buttons[3]:Click()
 local reset, first, food
@@ -26,7 +26,7 @@ check("only the strongest gem", table.concat(ns.Needs.Picked(gem), " "), "4")
 check("strongest first", DB.class.weakest.gem, nil)
 check("nothing is off", next(DB.class.off) == nil and next(DB.class.noRight) == nil and next(DB.ui.hide) == nil, true)
 check("armor: auto", DB.char.choice.armor, nil)
-check("look, theme and size", DB.ui.look .. " " .. DB.ui.theme .. " " .. DB.ui.scale, "ring slate 1")
+check("look, theme and size", DB.ui.look .. " " .. DB.ui.theme .. " " .. DB.ui.scale, "ring midnight 1")
 check("place", DB.ui.x .. " " .. DB.ui.y .. " " .. DB.ui.angle .. " " .. tostring(DB.ui.locked), "0 -180 200 false")
 check("the ring is on the screen", ns.Button.looks.ring.frame:IsVisible(), true)
 check("the bar is gone", ns.Button.looks.bar.frame:IsVisible(), false)
