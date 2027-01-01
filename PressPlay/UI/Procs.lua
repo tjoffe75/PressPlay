@@ -31,7 +31,7 @@ local function fit(f, proc)
   f.Time:SetAlpha(p.noTime and 0 or 1)
   f.Count:SetAlpha(p.noCount and 0 or 1)
   -- The digits change all the time and are not equally wide, so its left edge stands still.
-  f.Time:SetPoint("TOPLEFT", f, "BOTTOM", -15, p.noName and -6 or -22)
+  f.Time:SetPoint("TOPLEFT", f, "BOTTOM", -12, p.noName and -6 or -22)
 end
 
 -- The icon, its light and its words.
@@ -71,7 +71,7 @@ end
 local function build()
   local c = Watch.Container(Procs.place, "player")
   Procs.container, Procs.looks = c, {}
-  local time, count = written(0.01, "%.2f"), written(1, "%.0f")
+  local time, count = written(0.1, "%.1f"), written(1, "%.0f")
   for i, proc in ipairs(procs()) do
     local filter = proc.longest and "HARMFUL|PLAYER" or "HELPFUL"
     Watch.Add(c, proc.key, filter, { spells = proc.auras, longest = proc.longest }, function(b)
@@ -121,7 +121,7 @@ end
 
 local function example(spot, proc)
   local f = dress(spot, Procs.place, proc)
-  f.Time:SetText(proc.timeless and "" or "8.25")
+  f.Time:SetText(proc.timeless and "" or "8.2")
   f.Count:SetText(proc.stacks and "2" or "")
   return f
 end

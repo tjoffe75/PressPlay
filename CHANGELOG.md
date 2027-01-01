@@ -2,7 +2,7 @@
 
 ## 0.1.0-beta6
 
-- **New: procs.** When you get one, it lights up above your character: the icon of the spell to press, the name of the proc, the time left to the hundredth of a second and how many you have. For all three mage trees: Clearcasting, Missile Barrage, Presence of Mind, Arcane Blast, Heating Up and Fingers of Frost. Open the settings to see yours and drag them where you want. The new page Procs has choices for each one: on or off, its size, what to show, and a sound (none from the start). All of them can be turned off at once under Controls.
+- **New: procs.** When you get one, it lights up above your character: the icon of the spell to press, the name of the proc, the time left to the tenth of a second and how many you have. For all three mage trees: Clearcasting, Missile Barrage, Presence of Mind, Arcane Blast, Heating Up and Fingers of Frost. Open the settings to see yours and drag them where you want. The new page Procs has choices for each one: on or off, its size, what to show, and a sound (none from the start). All of them can be turned off at once under Controls.
 - **New: eat and drink with one click.** A small button for both, with a key of its own. Right-click conjures what you have least of.
 - Your own buffs light up five minutes before they end, so that you can cast them again in time. Also the ones you have cast on others.
 - **A third look, Free:** the big button, Travel and the small buttons are three parts, and you put each of them where you want. Travel can be one button or a row with every city, the small buttons a row or a column, and you choose if food or the gem comes first. Choose it under Look.

@@ -1,6 +1,6 @@
 -- The game's own frame shows real buffs with our pictures. What it shows is secret, as in a real fight, so
 -- look at the picture: Clearcasting, Arcane Blast with 3 and Heating Up with 2, each with its time. Missile Barrage
--- has a place but is not there. The time has two decimals.
+-- has a place but is not there. The time has one decimal.
 for _, id in ipairs({ 1459, 11213, 400588, 400624, 400574 }) do known[id] = true end
 auras[1459] = true ns.Button.Dress()
 A_Admin.AddBuff(12536, "Clearcasting", 136170, 15, 1)
