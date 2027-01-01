@@ -36,5 +36,6 @@ group = {} for i = 1, 39 do group[i] = { unit = "raid" .. i, name = "P" .. i, cl
 bags[POWDER] = 120 DB.ui.look = "bar" B.Dress()
 check("raid: one cast", armed(), AB) check("raid: all are counted", read().have, 39)
 local a = B.looks.bar.frame.Action
-check("the words fit in the bar", a.Over:GetStringWidth() <= 128 and a.Label:GetStringWidth() <= 128, true)
+check("the words fit in the bar", a.Over:GetStringWidth() <= 79 and a.Label:GetStringWidth() <= 79, true)
+check("the powder is in the tooltip", B.tip, "Arcane Brilliance\n39 left  ·  120 powder")
 report()

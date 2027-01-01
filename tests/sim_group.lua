@@ -70,5 +70,5 @@ note = (" | raid of 40: %.3f ms"):format((debugprofilestop() - t) / 200)
 -- For the picture.
 group = {} add("Annabellatri", "PRIEST") add("Bo", "DRUID") add("Gorm", "WARRIOR")
 DB.ui.y = -100 B.Dress()
-check("a long name fits in the bar", B.looks.bar.frame.Action.Over:GetStringWidth() <= 121, true)
+check("a long name fits in the bar", B.looks.bar.frame.Action.Over:GetStringWidth() <= 79, true)
 report()

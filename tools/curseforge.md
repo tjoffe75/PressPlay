@@ -10,9 +10,9 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 | File | Title | Description |
 |---|---|---|
 | `1_ready.png` | Always prepared | See what is missing. As a button or a bar. |
-| `2_use.png` | Drink, eat, conjure | Water, food and mana gems, with how many you have left. |
+| `2_use.png` | Drink, eat, conjure | And when you open a trade, the same buttons serve the other player. |
 | `3_travel.png` | Every city, one click away | Teleports and portals in one small row. |
-| `5_group.png` | Look after your group | See who misses your buff, and how long your sheep will sleep. |
+| `5_group.png` | Look after your group | See who misses Arcane Intellect, and give it with one press. |
 | `4_yours.png` | Make it yours | Looks, themes, sizes and keys. |
 
 ## Description
@@ -37,7 +37,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Look after your group
 
-![The button with the next player who misses Arcane Intellect, and the bar for Polymorph](https://media.forgecdn.net/attachments/2581/145/5_group-png.png)
+![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2581/145/5_group-png.png)
 
 - **Arcane Intellect for everyone.** When you have it yourself, the button goes on with those in your party or raid who miss it. It shows who is next and how many are left.
 - **Arcane Brilliance when it pays off.** With three or more without the buff, one press gives it to them all. You see how much Arcane Powder you have.
@@ -45,9 +45,18 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Drink, eat, conjure
 
-![Water, food and mana gems, with the number of each](https://media.forgecdn.net/attachments/2581/132/2_use-png.png)
+![Water and food for you, and the same buttons in a trade with a level 25 player](https://media.forgecdn.net/attachments/2581/132/2_use-png.png)
 
-Left-click to use it, right-click to conjure more. **Trading with someone?** Then a left-click hands over a stack of the best they can use, and a right-click conjures for their level. Carry 20, 40 or 60, or choose your own number when a whole raid is thirsty. Pick which mana gems to make, and whether the strongest or the weakest is used first.
+Left-click to drink, eat or use a mana gem, right-click to conjure more. You always see how many you have left.
+
+**Somebody asks for water? Just open the trade.** The same buttons now serve the other player:
+
+- **The right rank by itself.** PressPlay sees their level and picks the best water and food they can use.
+- **Left-click puts a stack in the trade.** No searching in your bags. Click again for one more.
+- **Right-click conjures more for them,** in the rank that fits their level.
+- **Close the trade,** and the buttons are yours again.
+
+Carry 20, 40 or 60, or choose your own number when a whole raid is thirsty. Pick which mana gems to make, and whether the strongest or the weakest is used first.
 
 ## Every city, one click away
 

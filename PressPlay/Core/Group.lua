@@ -128,6 +128,7 @@ local function castForAll(need, state, spell, count, have)
   state.spell, state.unit, state.have = spell, "player", count
   state.name = C_Spell.GetSpellName(spell) or state.name
   state.progress = have and Copy.allUses:format(count, have, need.together.word) or Copy.allLeft:format(count)
+  state.brief = Copy.allLeft:format(count)
 end
 
 -- Looks for others who miss a buff. With enough of them, state becomes the cast for all, also when the player
@@ -146,6 +147,7 @@ function Group.Add(need, state)
   else
     state.spell, state.unit, state.have = spellFor(need, level, state.spell), unit, left
     state.progress = Copy.groupLeft:format(name or Copy.someone, left)
+    state.brief = name or Copy.someone
   end
   state.met, state.other = false, unit
   if not mine then state.wait = 0.5 end -- after all the player has nothing of, before filling up

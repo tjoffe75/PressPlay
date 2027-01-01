@@ -1,5 +1,9 @@
 # PressPlay
 
+## 0.1.0-beta4
+
+- **A smaller button in the bar:** the bar takes less room on the screen. Point at the button to see the full name and the details.
+
 ## 0.1.0-beta3
 
 - **Arcane Intellect for your group:** when you have it yourself, the big button goes on with those in your party or raid who miss it, one for each press. It shows who is next and how many are left. Warriors and rogues come last. When three or more miss it, you too, it offers Arcane Brilliance and shows how much powder you have. You can turn it off with "Only me" in the settings.

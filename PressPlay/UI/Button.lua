@@ -21,7 +21,7 @@ local function build()
   b:SetScript("PostClick", function(_, mouse, down)
     if mouse == "RightButton" and not down then ns.Settings.Toggle() end
   end)
-  ns.Widgets.Tooltip(b, function() return Button.label or Copy.title, Copy.rightClick:format(Copy.settings) end)
+  ns.Widgets.Tooltip(b, function() return Button.tip or Button.label or Copy.title, Copy.rightClick:format(Copy.settings) end)
   Button.action = b
 
   -- For the part of the class that has a button of its own, such as Travel.
@@ -85,6 +85,7 @@ function Button.Refresh()
   ns.Quick.Refresh()
   ns.Keys.Refresh()
   Button.label = label
+  Button.tip = following and following.brief and label .. "\n" .. note or nil -- the bar has no room for all of it
   Button.holder:SetAlpha(1)
   Button.look.Paint(states, following, label, note)
 end
@@ -101,7 +102,7 @@ function Button.EnterCombat()
     ns.Keys.Refresh()
   end
   ns.Move.Refresh()
-  Button.label = Copy.combat
+  Button.label, Button.tip = Copy.combat, nil
   Button.holder:SetAlpha(0.35)
 end
 

@@ -1,12 +1,16 @@
-for _, id in ipairs({ 11416, 11419 }) do known[id] = true end
+-- The mage in the picture is undead, so these are the cities of the Horde.
+for _, id in ipairs({ 3561, 3562, 3565, 10059 }) do known[id] = nil end
+for _, id in ipairs({ 3567, 3563, 3566, 11417, 11418, 11420 }) do known[id] = true end
 bags[17031], bags[17032] = 12, 8
 look("ring") ns.Travel.Toggle()
+world("3_travel")
 caption("Every city, one click away", "All the teleports and portals you have learned, in one small row.")
-place(PressPlayTravel, 0, 90, 5)
+place(PressPlayTravel, -380, 130, 4)
 local n = 0
 for _, b in ipairs(PressPlayTravel.Tiles) do
-  if b:IsShown() then n = n + 1 text(28, (n - 2) * 200, -115, b.city.name) end
+  if b:IsShown() then n = n + 1 text(22, -380 + (n - 2) * 160, -35, b.city.name) end
 end
-text(36, -220, -220, "Left-click") text(26, -220, -270, "Teleport", SOFT)
-text(26, 0, -370, "The numbers are your runes. They are gone when you do not need any.", SOFT)
-text(36, 220, -220, "Right-click") text(26, 220, -270, "Portal for the group", SOFT)
+text(36, -540, -150, "Left-click") text(26, -540, -200, "Teleport", SOFT)
+text(26, -380, -300, "The numbers are your runes.", SOFT)
+text(26, -380, -340, "They are gone when you do not need any.", SOFT)
+text(36, -220, -150, "Right-click") text(26, -220, -200, "Portal for the group", SOFT)

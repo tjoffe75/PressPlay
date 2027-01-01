@@ -1,4 +1,4 @@
--- Put before every picture in this folder by tools/gallery.py: an empty stage with a glow and a
+-- Put before every picture in this folder by tools/gallery.py: an empty stage and a
 -- caption, so that only the addon's own windows are in the picture.
 local Style, FONT = ns.Style, "Interface\\AddOns\\PressPlay\\Media\\Fonts\\Inter-Regular.ttf"
 local stage = CreateFrame("Frame", "PPStage", nil)
@@ -11,8 +11,20 @@ local function fill(level, top, bottom, share)
   t:SetColorTexture(1, 1, 1, 1)
   t:SetGradient("VERTICAL", CreateColor(unpack(bottom)), CreateColor(unpack(top)))
 end
-fill(0, { 0.03, 0.04, 0.07, 1 }, { 0.05, 0.07, 0.11, 1 }, 1)
-fill(1, { 0.06, 0.36, 0.50, 0 }, { 0.06, 0.36, 0.50, 0.75 }, 1)
+-- Plain charcoal, so that the addon has the only colors. It is lighter than the dark windows, or they would be lost in it.
+fill(0, { 0.075, 0.078, 0.086, 1 }, { 0.20, 0.205, 0.22, 1 }, 1)
+-- A picture from the game, from the folder back. It is darker behind the words.
+local function world(name)
+  local t = stage:CreateTexture(nil, "BACKGROUND", nil, 1)
+  t:SetAllPoints()
+  t:SetTexture("Interface\\AddOns\\PressPlay\\Media\\" .. name .. ".png")
+  fill(2, { 0.03, 0.03, 0.05, 0 }, { 0.03, 0.03, 0.05, 0.92 }, 0.55)
+  local top = stage:CreateTexture(nil, "BACKGROUND", nil, 2)
+  top:SetPoint("TOPLEFT") top:SetPoint("TOPRIGHT")
+  top:SetHeight(1080 * 0.36)
+  top:SetColorTexture(1, 1, 1, 1)
+  top:SetGradient("VERTICAL", CreateColor(0.03, 0.03, 0.05, 0), CreateColor(0.03, 0.03, 0.05, 0.85))
+end
 
 -- x and y are from the middle of the picture, which is 1920 x 1080.
 local words = CreateFrame("Frame", nil, stage) -- above the windows and their shadows
@@ -37,13 +49,17 @@ local function flat(frame)
   for _, child in ipairs({ frame:GetChildren() }) do flat(child) end
 end
 local function place(frame, x, y, scale)
-  if scale >= 2 then flat(frame) end
+  if scale > 1.4 then flat(frame) end
   frame:SetParent(stage)
   frame:SetFrameStrata("MEDIUM")
   frame:SetScale(scale)
   frame:ClearAllPoints()
   frame:SetPoint("CENTER", stage, "CENTER", x / scale, y / scale)
   frame:Show()
+end
+-- The addon only has one look at a time. After this the next look gets a button of its own, and the first one stays.
+local function another()
+  ns.Button.looks[ns.DB.ui.look].frame, ns.Button.holder, ns.Quick.list, ns.Quick.casts = nil, nil, {}, {}
 end
 local function look(name) ns.DB.ui.look = name ns.Button.Dress() end
 UIParent:Hide()

@@ -12,6 +12,7 @@ with tempfile.TemporaryDirectory(prefix="play-gallery-") as tmp:
     tmp = pathlib.Path(tmp)
     addons = tmp / "Interface" / "AddOns"
     for name in ("PressPlay", "PressPlay_Mage"): shutil.copytree(ROOT / name, addons / name)
+    for back in (SCENES / "back").glob("*.png"): shutil.copy(back, addons / "PressPlay" / "Media")
     env = dict(os.environ, WOW_SIM_ADDONS_PATH=str(addons), WOW_SIM_ADDONS_PATH_EXCLUSIVE="1")
 
     def draw(path):

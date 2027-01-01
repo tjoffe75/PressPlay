@@ -5,7 +5,8 @@ local Style, Copy = ns.Style, ns.Copy
 local Look = { label = "Bar" }
 ns.Button.RegisterLook("bar", Look)
 
-local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 184, 48, 64, 7
+local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 128, 48, 64, 7
+local WORDS = ACTION - 49 -- what the icon leaves for the words
 
 local function cell(parent, i)
   local c = CreateFrame("Frame", nil, parent)
@@ -31,17 +32,17 @@ function Look.Build(holder, action)
   a:SetAllPoints(action)
   a:SetFrameLevel(action:GetFrameLevel() + 1)
   Style.Box(a, "round10", "accent")
-  a.Icon = Style.Icon(a, 32)
-  a.Icon:SetPoint("LEFT", 8, 0)
+  a.Icon = Style.Icon(a, 28)
+  a.Icon:SetPoint("LEFT", 7, 0)
   a.Done = Style.Picture(a, 22, "check", "ink")
   a.Done:SetPoint("CENTER", a.Icon)
   a.Over = Style.Text(a, 11, "ink")
-  a.Over:SetPoint("TOPLEFT", a.Icon, "TOPRIGHT", 10, -1)
-  a.Over:SetWidth(ACTION - 56)
+  a.Over:SetPoint("TOPLEFT", a.Icon, "TOPRIGHT", 8, 1)
+  a.Over:SetWidth(WORDS)
   a.Over:SetJustifyH("LEFT")
   a.Over:SetWordWrap(false)
   a.Label = Style.Text(a, 14, "ink")
-  a.Label:SetWidth(ACTION - 56) -- a longer name is cut off
+  a.Label:SetWidth(WORDS) -- a longer name is cut off
   a.Label:SetJustifyH("LEFT")
   a.Label:SetWordWrap(false)
   f.Action = a
@@ -129,6 +130,7 @@ function Look.PaintQuick()
   end
 end
 
+-- The button says it in short: the cell of the need has the number, and the tooltip the rest.
 function Look.Paint(states, following, label)
   local f = Look.frame
   resize(#states)
@@ -139,12 +141,12 @@ function Look.Paint(states, following, label)
   a.Icon:SetShown(following ~= nil)
   a.Done:SetShown(following == nil)
   if following then a.Icon:Set(following.item, following.spell, following.icon) end
-  a.Over:SetText(following and (following.progress or Copy.next) or "")
-  a.Label:SetText(label)
+  a.Over:SetText(following and (following.brief or following.progress or Copy.next) or "")
+  a.Label:SetText(following and following.short or label)
   a.Label:ClearAllPoints()
   if following then
-    a.Label:SetPoint("BOTTOMLEFT", a.Icon, "BOTTOMRIGHT", 10, 1)
+    a.Label:SetPoint("BOTTOMLEFT", a.Icon, "BOTTOMRIGHT", 8, -1)
   else
-    a.Label:SetPoint("LEFT", a.Icon, "RIGHT", 10, 0)
+    a.Label:SetPoint("LEFT", a.Icon, "RIGHT", 8, 0)
   end
 end
