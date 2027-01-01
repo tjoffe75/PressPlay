@@ -23,11 +23,11 @@ for _, city in ipairs(ns.Class.travel and ns.Class.travel.cities or {}) do spell
 local Travel = ns.Travel or { Toggle = function() end, Hide = function() end, frame = { Tiles = {} } }
 S.Toggle() S.Toggle() Travel.Toggle() Travel.Toggle()
 local tiles = {}
-for _, c in ipairs({ S.frame:GetChildren() }) do
-  if c.Label then tiles[#tiles + 1] = c end
+for _, c in ipairs(settingsParts()) do
+  if c.Label or c.SetOn then tiles[#tiles + 1] = c end
   for _, b in ipairs(c.Buttons or {}) do tiles[#tiles + 1] = b end
 end
-for i = #tiles, 1, -1 do local t = tiles[i].Label:GetText() if t == "Key bindings" then table.remove(tiles, i) end end
+for i = #tiles, 1, -1 do local t = tiles[i].Label and tiles[i].Label:GetText() if t == "Change" then table.remove(tiles, i) end end
 
 local function hover(b) if b:GetScript("OnEnter") then b:GetScript("OnEnter")(b) b:GetScript("OnLeave")(b) end end
 local function hoverAll()

@@ -70,6 +70,60 @@ function Widgets.Tile(parent, text)
   return button
 end
 
+-- A small thing to pick, on a card. The ones that are on have an edge.
+function Widgets.Chip(parent, text)
+  local button = CreateFrame("Button", nil, parent)
+  Style.Box(button, "round10", "well")
+  local edge = Style.Box(button, "edge10", "accent", "BORDER")
+  edge:Hide()
+  Style.Hover(button, "round10")
+  button.Label = Style.Text(button, 11)
+  button.Label:SetPoint("CENTER")
+  button.Label:SetText(text)
+  function button:SetOn(on)
+    edge:SetShown(on)
+    Style.Paint(self.Label, on and "text" or "muted")
+  end
+  return button
+end
+
+-- On or off. text is what it is for, because the words stand beside it.
+function Widgets.Toggle(parent, text)
+  local button = CreateFrame("Button", nil, parent)
+  button:SetSize(36, 20)
+  button.text = text
+  local track, knob = Style.Box(button, "round10", "empty"), Style.Picture(button, 14, "disc", "panel")
+  Style.Hover(button, "round10")
+  function button:SetOn(on)
+    Style.Paint(track, on and "accent" or "empty")
+    Style.Paint(knob, on and "ink" or "panel")
+    knob:ClearAllPoints()
+    knob:SetPoint(on and "RIGHT" or "LEFT", on and -3 or 3, 0)
+  end
+  return button
+end
+
+-- Words at the left side of a card, in line with a control.
+function Widgets.Beside(control, text, x)
+  local card = control:GetParent()
+  local fs = Style.Text(card, 12)
+  fs:SetPoint("LEFT", card, "LEFT", x, 0)
+  fs:SetPoint("TOP", control)
+  fs:SetPoint("BOTTOM", control)
+  fs:SetText(text)
+  return fs
+end
+
+-- A thin line across a card.
+function Widgets.Line(card, y, margin)
+  local t = card:CreateTexture(nil, "BORDER")
+  t:SetColorTexture(1, 1, 1)
+  t:SetHeight(1)
+  t:SetPoint("TOPLEFT", margin, -y)
+  t:SetPoint("TOPRIGHT", -margin, -y)
+  Style.Paint(t, "well")
+end
+
 local function showTip(owner, title, ...)
   GameTooltip:SetOwner(owner, "ANCHOR_TOP")
   GameTooltip:SetText(title)

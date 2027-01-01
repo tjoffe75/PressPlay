@@ -34,19 +34,19 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Drink, eat, conjure
 
-![Water, food and mana gems, with the number of each](2_use.png)
+![Water, food and mana gems, with the number of each](https://media.forgecdn.net/attachments/2580/354/2_use-png.png)
 
 Left-click to use it, right-click to conjure more. **Trading with someone?** Then a left-click hands over a stack of the best they can use, and a right-click conjures for their level. Carry 20, 40 or 60, or choose your own number when a whole raid is thirsty. Pick which mana gems to make, and whether the strongest or the weakest is used first.
 
 ## Every city, one click away
 
-![The Travel row, with three cities](3_travel.png)
+![The Travel row, with three cities](https://media.forgecdn.net/attachments/2580/358/3_travel-png.png)
 
 All the teleports and portals you have learned, in one small row. Left-click to go there yourself, right-click to open a portal for the group. You see how many runes you have left, unless your Legacy perk makes them unnecessary.
 
 ## Make it yours
 
-![The settings, with looks, themes and sizes](4_yours.png)
+![The settings, with looks, themes and sizes](https://media.forgecdn.net/attachments/2580/360/4_yours-png.png)
 
 Choose a look, a theme and a size. Hold Shift and drag it where you want it, then lock it. It moves in the game's Edit Mode too. Everything can have a key, even each teleport and portal, and what you do not need can be turned off.
 

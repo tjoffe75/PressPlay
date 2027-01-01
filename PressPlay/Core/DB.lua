@@ -64,7 +64,7 @@ function DB.Clean(saved)
   return s
 end
 
--- picks: the ranks of a set to carry. choice: the kind of a buff, such as armor = "ice".
+-- picks: the ranks of a set to carry, and "best". choice: the kind of a buff, such as armor = "ice".
 local function cleanChar(saved)
   local s = asTable(saved)
   s.picks, s.choice = asTable(s.picks), asTable(s.choice)

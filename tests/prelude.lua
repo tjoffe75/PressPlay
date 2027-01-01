@@ -15,6 +15,12 @@ ns.Needs.api.Stack = function(id) local n = (bags[id] or 0) - (locked[id] or 0) 
 ns.Needs.api.HasPet = function() return pet end
 ns.Needs.api.Mounted = function() return riding end
 ns.Needs.api.Weapon = function(hand) return weapons[hand] ~= nil, weapons[hand] == true end
+-- Everything in the settings window, also inside its pages and cards.
+function settingsParts(from, list)
+  list = list or {}
+  for _, c in ipairs({ (from or ns.Settings.frame):GetChildren() }) do list[#list + 1] = c settingsParts(c, list) end
+  return list
+end
 function refresh() ns.Button.Refresh() end
 function armed() return ns.Button.action:GetAttribute("type1") and ns.Button.action:GetAttribute("spell1") end
 passed, failed = 0, {}

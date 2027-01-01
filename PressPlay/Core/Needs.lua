@@ -143,16 +143,21 @@ function Needs.OnTarget(spell)
   return "macro", "/cast [@target,help,nodead][@player] " .. name
 end
 
--- The ranks of a set to carry, strongest first. A pick that is not learned yet waits for its turn.
--- With nothing picked, or nothing of it learned, it is the best one. That also follows a player
--- who is levelling.
+-- What the player has picked of a set. The best one learned is saved as "best" and not as its spell, so
+-- the pick moves on to the next rank when the player learns it. Nothing is saved while it is only that.
+local ONLY_BEST = { best = true }
+local function picksOf(need) return ns.DB.char.picks[need.key] or ONLY_BEST end
+
+-- The ranks of a set to carry, strongest first, each of them once. A pick that is not learned yet
+-- waits for its turn. With nothing of it learned, it is the best one.
 function Needs.Picked(need)
-  local picks, ranks = ns.DB.char.picks[need.key] or {}, {}
+  local picks, ranks = picksOf(need), {}
+  local _, best = Needs.Best(need.spells)
   for i = #need.spells, 1, -1 do
     local id = need.spells[i]
-    if picks[id] and api.Known(id) then ranks[#ranks + 1] = i end
+    if (picks[id] and api.Known(id)) or (picks.best and i == best) then ranks[#ranks + 1] = i end
   end
-  if #ranks == 0 then ranks[1] = select(2, Needs.Best(need.spells)) end
+  if #ranks == 0 then ranks[1] = best end
   return ranks
 end
 
@@ -173,12 +178,22 @@ function Needs.Maker(need)
   return need.spells[Needs.FirstMissing(need, ranks) or ranks[1]]
 end
 
--- Picks a rank, or takes the pick away. Without a spell: back to the best one.
-function Needs.Pick(need, spell)
-  local all = ns.DB.char.picks
-  local picks = spell and all[need.key] or {}
-  if spell then picks[spell] = not picks[spell] or nil end
-  all[need.key] = next(picks) and picks or nil
+function Needs.IsPicked(need, rank)
+  for _, picked in ipairs(Needs.Picked(need)) do
+    if picked == rank then return true end
+  end
+  return false
+end
+
+-- Picks a rank, or takes the pick away. With none left it is the best one again.
+function Needs.Pick(need, rank)
+  local on, picks, spell = not Needs.IsPicked(need, rank), {}, need.spells[rank]
+  for key in pairs(picksOf(need)) do picks[key] = true end
+  picks[spell] = nil
+  picks[rank == select(2, Needs.Best(need.spells)) and "best" or spell] = on or nil
+  local first = next(picks)
+  local onlyBest = first == nil or (first == "best" and next(picks, first) == nil)
+  ns.DB.char.picks[need.key] = not onlyBest and picks or nil
 end
 
 -- How it is with one need now. Nil when it is not learned, or of no use.

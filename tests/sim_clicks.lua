@@ -49,9 +49,9 @@ bags[5514] = nil refresh()
 check("both used: grey", ring.Icon:IsDesaturated(), true)
 ns.Button.LeaveCombat() bags[5514], bags[5513] = 1, 1 refresh()
 check("the number of gems", gem.count, 2)
-ns.Needs.Pick(gem.need, 759) ns.Needs.Pick(gem.need, 3552) bags[5514] = nil refresh()
+ns.Needs.Pick(gem.need, 1) bags[5514] = nil refresh()
 click("gem right: the picked one that is missing", gem, 2, "spell", 759)
-ns.Needs.Pick(gem.need) bags[5513] = nil
+ns.DB.char.picks.gem = nil bags[5513] = nil
 known[759], known[3552] = nil, nil refresh()
 check("no gem learned: no gem button", gem:IsShown(), false)
 check("two small buttons fit beside the ring", ns.Button.holder:GetHeight() <= 84, true)

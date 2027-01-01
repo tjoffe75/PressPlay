@@ -1,5 +1,10 @@
 # PressPlay
 
+## 0.1.0-beta2
+
+- **New settings window:** three pages (Ready, Look and Controls), lower than before. What belongs together is on the same card, such as Water and how much of it to carry.
+- **Mana gems:** pick one or several of them, in any mix. Each has its own name now, and the strongest one you have learned is picked from the start.
+
 ## 0.1.0-beta1
 
 The first version. It has a profile for mages; more classes will come.

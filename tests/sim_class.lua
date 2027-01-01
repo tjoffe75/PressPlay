@@ -71,12 +71,44 @@ check("and gone from the others", old.off, nil)
 ns.Settings.Toggle()
 local f = ns.Settings.frame
 check("the settings fit", f:GetHeight() * f:GetScale() <= UIParent:GetHeight(), true)
-for _, c in ipairs({ f:GetChildren() }) do
+for _, c in ipairs(settingsParts()) do
   for _, b in ipairs(c.Label and { c } or c.Buttons or {}) do
     local text = b.Label:GetText() or ""
     if text ~= "" then check("the words fit: " .. text, b.Label:GetStringWidth() <= b:GetWidth(), true) end
   end
 end
+-- On each page: nothing sticks out of its box, and no words run into a control.
+local function box(r) return r:GetLeft(), r:GetRight(), r:GetBottom(), r:GetTop() end
+local seen = 0
+local function inside(parent, where)
+  local l, r, b, t = box(parent)
+  local kids = {}
+  for _, c in ipairs({ parent:GetChildren() }) do if c:IsShown() then kids[#kids + 1] = c end end
+  for _, c in ipairs(kids) do
+    local cl, cr, cb, ct = box(c)
+    seen = seen + 1
+    check(where .. ": a part is inside its box", cl >= l - 0.5 and cr <= r + 0.5 and cb >= b - 0.5 and ct <= t + 0.5, true)
+    inside(c, where)
+  end
+  for _, fs in ipairs({ parent:GetRegions() }) do
+    if fs.GetStringWidth and fs:IsShown() and (fs:GetText() or "") ~= "" and not parent.Label then
+      local fl, _, fb, ft = box(fs)
+      local fr = fl + fs:GetStringWidth()
+      check(where .. ": words inside: " .. fs:GetText(), fl >= l and fr <= r, true)
+      for _, c in ipairs(kids) do
+        local cl, cr, cb, ct = box(c)
+        if cb < ft - 2 and ct > fb + 2 and cl < fr and cr > fl then check(where .. ": words run into a control: " .. fs:GetText(), false, true) end
+      end
+    end
+  end
+end
+for i, tab in ipairs(f.Tabs.Buttons) do
+  tab:Click()
+  check("only page " .. i, f.Pages[1]:IsShown() == (i == 1) and f.Pages[2]:IsShown() == (i == 2) and f.Pages[3]:IsShown() == (i == 3), true)
+  inside(f, "page " .. i)
+end
+check("the boxes were looked at", seen > 35, true)
+f.Tabs.Buttons[1]:Click()
 for _, look in ipairs(DB.LOOKS) do
   DB.ui.look = look B.Dress()
   check(look .. " is shown", B.looks[look].frame:IsVisible(), true)

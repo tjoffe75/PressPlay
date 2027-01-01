@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory(prefix="play-") as tmp:
     jobs = [(p, token) for p in sorted((ROOT / "tests").glob("sim_*.lua")) if not a.names or p.stem[4:] in a.names for token in classes(p)]
     # The first run alone: after a game update it fills the simulator's cache for the others.
     results = [run(jobs[0])]
-    with concurrent.futures.ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 4) // 2))) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max(2, min(10, (os.cpu_count() or 4) // 2))) as pool:
         results += pool.map(run, jobs[1:])
 for name, ok, text, errors in results:
     bad += not ok
