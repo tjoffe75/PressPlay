@@ -5,7 +5,7 @@ look("circle") local circle = ns.Button.holder another()
 look("bar") local bar = ns.Button.holder another()
 look("free") local free = ns.Button.looks.free.frame
 world("far")
-caption("Three looks, the same help", "Choose the one you like. Every one has four themes and three sizes.")
+caption("Three looks, the same help", "Choose the one you like. Every one has four themes, in the size you want.")
 place(circle, -600, 10, 1.8) place(bar, 440, 130, 1.5)
 place(ns.Button.holder, 0, -270, 1.7)
 free.Own:ClearAllPoints() free.Own:SetPoint("CENTER", ns.Button.holder, "CENTER", -125, 45) -- as if the player had moved them

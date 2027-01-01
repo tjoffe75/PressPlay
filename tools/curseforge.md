@@ -107,7 +107,7 @@ Nothing to show yet. **Do you play a priest?** Tell me in the comments what woul
 
 ## Three looks, the same help
 
-![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2584/188/looks-png.png)
+![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2585/407/looks-png.png)
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** is three parts, and you put each of them where you want.
 
