@@ -28,7 +28,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Never caught unprepared
 
-![The round button and the bar, side by side](https://media.forgecdn.net/attachments/2581/131/1_ready-png.png)
+![The round button and the bar, side by side](https://media.forgecdn.net/attachments/2581/371/1_ready-png.png)
 
 - **See what is missing.** Arcane Intellect, armor, water, food and mana gems. Each lights up when it is done.
 - **One button for the next thing.** What you have nothing of comes first, and filling up comes last.
@@ -37,7 +37,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Look after your group
 
-![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2581/145/5_group-png.png)
+![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2581/394/5_group-png.png)
 
 - **Arcane Intellect for everyone.** When you have it yourself, the button goes on with those in your party or raid who miss it. It shows who is next and how many are left.
 - **Arcane Brilliance when it pays off.** With three or more without the buff, one press gives it to them all. You see how much Arcane Powder you have.
@@ -45,7 +45,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Mad
 
 ## Drink, eat, conjure
 
-![Water and food for you, and the same buttons in a trade with a level 25 player](https://media.forgecdn.net/attachments/2581/132/2_use-png.png)
+![Water and food for you, and the same buttons in a trade with a level 25 player](https://media.forgecdn.net/attachments/2581/372/2_use-png.png)
 
 Left-click to drink, eat or use a mana gem, right-click to conjure more. You always see how many you have left.
 
@@ -60,13 +60,13 @@ Carry 20, 40 or 60, or choose your own number when a whole raid is thirsty. Pick
 
 ## Every city, one click away
 
-![The Travel row, with three cities](https://media.forgecdn.net/attachments/2581/141/3_travel-png.png)
+![The Travel row, with three cities](https://media.forgecdn.net/attachments/2581/385/3_travel-png.png)
 
 All the teleports and portals you have learned, in one small row. Left-click to go there yourself, right-click to open a portal for the group. You see how many runes you have left, unless your Legacy perk makes them unnecessary.
 
 ## Make it yours
 
-![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2581/143/4_yours-png.png)
+![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2581/386/4_yours-png.png)
 
 Choose a look, a theme and a size. Hold Shift and drag it where you want it, then lock it. It moves in the game's Edit Mode too. Everything can have a key, even each teleport and portal, and what you do not need can be turned off. Changed your mind? **Reset all** puts everything back.
 
