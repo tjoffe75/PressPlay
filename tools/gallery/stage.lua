@@ -18,6 +18,7 @@ local function world(name)
   local t = stage:CreateTexture(nil, "BACKGROUND", nil, 1)
   t:SetAllPoints()
   t:SetTexture("Interface\\AddOns\\PressPlay\\Media\\" .. name .. ".png")
+  t:SetVertexColor(0.72, 0.72, 0.76)
   fill(2, { 0.03, 0.03, 0.05, 0 }, { 0.03, 0.03, 0.05, 0.92 }, 0.55)
   local top = stage:CreateTexture(nil, "BACKGROUND", nil, 2)
   top:SetPoint("TOPLEFT") top:SetPoint("TOPRIGHT")
@@ -34,6 +35,7 @@ local function text(size, x, y, str, color, side)
   local fs = words:CreateFontString(nil, "OVERLAY")
   fs:SetFont(FONT, size, "")
   fs:SetTextColor(unpack(color or { 1, 1, 1 }))
+  fs:SetShadowColor(0, 0, 0, 0.7) fs:SetShadowOffset(2, -2)
   fs:SetJustifyH(side or "CENTER")
   fs:SetPoint(side or "CENTER", stage, "CENTER", x, y)
   fs:SetText(str)
@@ -59,8 +61,8 @@ local function place(frame, x, y, scale)
 end
 -- The addon only has one look at a time. After this the next look gets a button of its own, and the first one stays.
 local function another()
-  ns.Button.looks[ns.DB.ui.look].frame, ns.Button.holder, ns.Quick.list, ns.Quick.casts = nil, nil, {}, {}
-  ns.Quick.combos, ns.Quick.column = {}, {}
+  ns.Button.looks[ns.DB.ui.look].frame, ns.Button.holder, ns.SmallButtons.list, ns.SmallButtons.casts = nil, nil, {}, {}
+  ns.SmallButtons.combos, ns.SmallButtons.column = {}, {}
 end
 local function look(name) ns.DB.ui.look = name ns.Button.Dress() end
 UIParent:Hide()

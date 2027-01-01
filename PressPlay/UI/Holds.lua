@@ -2,9 +2,9 @@ local _, ns = ...
 
 -- A bar that counts down while the player holds an enemy, such as with Polymorph. A class names the spells:
 --   holds = { { key, name, icon, spells = { every rank and form } }, .. }   one bar for each of them
--- The game shows it and takes it away (see UI/Watch.lua).
-local Hold = { slots = {} }
-ns.Hold = Hold
+-- The game shows it and takes it away (see UI/AuraWatch.lua).
+local Holds = { slots = {} }
+ns.Holds = Holds
 local Style, Needs = ns.Style, ns.Needs
 
 local WIDTH, HEIGHT, GAP, ABOVE, BELOW = 200, 38, 6, 16, 56
@@ -23,7 +23,7 @@ local function wanted() return not ns.DB.ui.hide.hold end
 local function dress(parent, hold, row)
   local f = CreateFrame("Frame", nil, parent)
   f:SetSize(WIDTH, HEIGHT)
-  f:SetPoint("BOTTOM", Hold.place, "BOTTOM", 0, (row - 1) * (HEIGHT + GAP))
+  f:SetPoint("BOTTOM", Holds.place, "BOTTOM", 0, (row - 1) * (HEIGHT + GAP))
   Style.Box(f, "round10", "panel")
   f.Icon = Style.Icon(f, 26)
   f.Icon:SetPoint("LEFT", 7, 0)
@@ -47,23 +47,23 @@ end
 
 local function addSlot(container, unit, hold, row)
   local slot = { container = container, unit = unit, key = hold.key, on = true }
-  ns.Watch.Add(container, hold.key, FILTER, { spells = hold.spells }, function(b)
+  ns.AuraWatch.Add(container, hold.key, FILTER, { spells = hold.spells }, function(b)
     local f = dress(b, hold, row)
     b:SetIcon(f.Icon)
     b:SetDurationBar(f.Bar, { direction = Enum.StatusBarTimerDirection.RemainingTime })
     b:SetDurationText(f.Time, {})
     slot.look = f
   end)
-  Hold.slots[#Hold.slots + 1] = slot
+  Holds.slots[#Holds.slots + 1] = slot
 end
 
 local function build()
   local units = { "target", "focus" }
   for i = 1, PLATES do units[#units + 1] = "nameplate" .. i end
-  Hold.containers = {}
+  Holds.containers = {}
   for _, unit in ipairs(units) do
-    local c = ns.Watch.Container(Hold.place, unit)
-    Hold.containers[unit] = c
+    local c = ns.AuraWatch.Container(Holds.place, unit)
+    Holds.containers[unit] = c
     for row, hold in ipairs(holds()) do addSlot(c, unit, hold, row) end
   end
 end
@@ -76,13 +76,13 @@ local NAMES = { PLAYER_TARGET_CHANGED = "target", PLAYER_FOCUS_CHANGED = "focus"
 
 -- The game's frame does not notice by itself that "target" is somebody else now.
 local function ask(unit)
-  local c = Hold.containers[unit]
+  local c = Holds.containers[unit]
   if c then c:UpdateAllAuras() end
 end
 
 -- It does not notice either that the enemy died in combat.
 local function checkDead()
-  for _, slot in ipairs(Hold.slots) do
+  for _, slot in ipairs(Holds.slots) do
     local on = Needs.Open(UnitIsDead(slot.unit)) ~= true
     if on ~= slot.on then
       slot.on = on
@@ -94,41 +94,41 @@ end
 watch:SetScript("OnEvent", function(_, event, unit) ask(NAMES[event] or unit) end)
 
 local function stop()
-  Hold.ticker:Cancel()
-  Hold.ticker = nil
+  Holds.ticker:Cancel()
+  Holds.ticker = nil
   for _, event in ipairs(EVENTS) do watch:UnregisterEvent(event) end
 end
 
 -- After a cast of the player. Nothing of this runs at any other time.
-function Hold.Cast(spell)
-  if not Hold.containers or Needs.IsSecret(spell) then return end
+function Holds.Cast(spell)
+  if not Holds.containers or Needs.IsSecret(spell) then return end
   local ours = false
   for _, hold in ipairs(holds()) do ours = ours or tContains(hold.spells, spell) end
   if not ours then return end
-  Hold.ends = GetTime() + LONGEST
-  if Hold.ticker then return end
+  Holds.ends = GetTime() + LONGEST
+  if Holds.ticker then return end
   for _, event in ipairs(EVENTS) do watch:RegisterEvent(event) end
-  Hold.ticker = C_Timer.NewTicker(0.2, function()
+  Holds.ticker = C_Timer.NewTicker(0.2, function()
     checkDead()
-    if GetTime() > Hold.ends then stop() end
+    if GetTime() > Holds.ends then stop() end
   end)
 end
 
 -- Showing it ---------------------------------------------------------------------------
 
 -- While the settings are open, the bar is there to see, with a made-up time.
-function Hold.Preview()
-  if not Hold.place then return end
+function Holds.Preview()
+  if not Holds.place then return end
   local shown = wanted() and ns.Settings.IsOpen() and not ns.Button.fighting
-  Hold.looks = Hold.looks or {}
+  Holds.looks = Holds.looks or {}
   for row, hold in ipairs(holds()) do
-    local f = Hold.looks[row]
+    local f = Holds.looks[row]
     if shown and not f then
-      f = dress(Hold.place, hold, row)
+      f = dress(Holds.place, hold, row)
       f.Time:SetText("32s")
       f.Bar:SetMinMaxValues(0, 50)
       f.Bar:SetValue(32)
-      Hold.looks[row] = f
+      Holds.looks[row] = f
     end
     if f then f:SetShown(shown and isLearned(hold)) end
   end
@@ -136,7 +136,7 @@ end
 
 -- Right above the button, and it moves with it. Near the top of the screen it is below.
 local function settle()
-  local ui, place = ns.DB.ui, Hold.place
+  local ui, place = ns.DB.ui, Holds.place
   place:SetScale(ui.scale)
   place:ClearAllPoints()
   if ui.y > UIParent:GetHeight() / 2 - 140 then
@@ -147,23 +147,23 @@ local function settle()
 end
 
 -- Outside combat only. Nothing is made before the player has learned such a spell.
-function Hold.Refresh()
+function Holds.Refresh()
   local list, learned = holds(), false
   for _, hold in ipairs(list) do learned = learned or isLearned(hold) end
   if not learned then return end
-  if not Hold.place then
-    Hold.place = CreateFrame("Frame", "PressPlayHold", UIParent)
-    Hold.place:SetSize(WIDTH, #list * (HEIGHT + GAP) - GAP)
-    Hold.place:SetFrameStrata("MEDIUM")
+  if not Holds.place then
+    Holds.place = CreateFrame("Frame", "PressPlayHold", UIParent)
+    Holds.place:SetSize(WIDTH, #list * (HEIGHT + GAP) - GAP)
+    Holds.place:SetFrameStrata("MEDIUM")
   end
   settle()
-  if wanted() and not Hold.containers then xpcall(build, geterrorhandler()) end -- the button works without it
-  for _, c in pairs(Hold.containers or {}) do c:SetEnabled(wanted()) end
-  Hold.Preview()
+  if wanted() and not Holds.containers then xpcall(build, geterrorhandler()) end -- the button works without it
+  for _, c in pairs(Holds.containers or {}) do c:SetEnabled(wanted()) end
+  Holds.Preview()
 end
 
 -- The word for it in the settings. Nil when the class has nothing of the sort.
-function Hold.Title()
+function Holds.Title()
   local list = holds()
   if #list > 0 then return #list == 1 and ns.Copy.holdOne:format(list[1].name) or ns.Copy.holdMany end
 end

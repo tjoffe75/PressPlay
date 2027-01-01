@@ -30,6 +30,11 @@ def arc(n, r=.9, half=.055, gap=.085):
         if n == 1: return WHITE
         return WHITE if gap <= t <= 2 * math.pi / n - gap else None
     return f
+def arcs(x, y):
+    """Two arcs in nine parts, left and right of the character. Shown 3:2, so y is made that much less."""
+    y *= 2 / 3; a = math.degrees(math.atan2(y, abs(x)))
+    top = math.degrees(math.asin(2 / 3 / .96))
+    return WHITE if abs(math.hypot(x, y) - .95) <= .035 and abs(a) <= top and .6 < (a + top) % (2 * top / 9) else None
 def seg(px, py, ax, ay, bx, by):
     t = max(0, min(1, ((px-ax)*(bx-ax)+(py-ay)*(by-ay)) / ((bx-ax)**2+(by-ay)**2)))
     return math.hypot(px-ax-t*(bx-ax), py-ay-t*(by-ay))
@@ -66,6 +71,7 @@ def shadow(x, y):
 OUT.mkdir(exist_ok=True)
 write("disc", 128, disc)
 for n in range(1, 9): write(f"ring{n}", 256, arc(n))
+write("gauge", 128, arc(1, .88, .1)); write("arcs", 256, arcs)
 write("check", 64, check); write("travel", 64, travel)
 write("cross", 64, cross); write("pencil", 32, pencil)
 for r in (6, 10, 16): write(f"round{r}", 2 * r + 4, rounded(2 * r + 4, r))

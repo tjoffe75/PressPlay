@@ -1,7 +1,7 @@
 -- The small buttons while a trade window is open, and the runes in Travel.
 for _, id in ipairs({ 5506, 990, 3552 }) do known[id] = true end
 bags[5350], bags[2288], bags[2136], bags[1113] = 4, 30, 20, 5 refresh()
-local water, food, gem = ns.Quick.list[1], ns.Quick.list[2], ns.Quick.list[3]
+local water, food, gem = ns.SmallButtons.list[1], ns.SmallButtons.list[2], ns.SmallButtons.list[3]
 local function does(b, mouse) return tostring(b:GetAttribute("type" .. mouse)) .. " " .. tostring(b:GetAttribute("spell" .. mouse) or b:GetAttribute("item" .. mouse)) end
 local function tips(b) local lines = {} b:GetScript("OnEnter")(b) for i = 1, GameTooltip:NumLines() do lines[i] = _G["GameTooltipTextLeft" .. i]:GetText() end b:GetScript("OnLeave")(b) return table.concat(lines, "|") end
 check("no trade: drink the best", does(water, 1), "item item:2136")
@@ -35,7 +35,7 @@ check("combat: the key neither", does(PressPlayKey_water_use, 1), "item item:213
 ns.Button.LeaveCombat() check("after combat the trade goes on", does(water, 1), "item 1 2288")
 trading = false refresh() check("trade closed: drink again", does(water, 1), "item item:2136") check("and make the best", does(water, 2), "spell 5506")
 ns.DB.ui.look = "bar" ns.Button.Dress() trading = true refresh()
-check("bar: the number left to give", ns.Button.looks.bar.frame.Cells[3].Text:GetText(), 30 .. "") trading = false ns.DB.ui.look = "ring" ns.Button.Dress()
+check("bar: the number left to give", ns.Button.looks.bar.frame.Cells[3].Text:GetText(), 30 .. "") trading = false ns.DB.ui.look = "circle" ns.Button.Dress()
 -- The real thing behind it, with the game's own functions.
 check("a bag can be read", pcall(C_Container.GetContainerNumSlots, 0), true) check("the slots are known", type(NUM_BAG_SLOTS), "number")
 check("the trade window exists", type(TradeFrame), "table") check("a partner has a level", pcall(UnitLevel, "npc"), true)

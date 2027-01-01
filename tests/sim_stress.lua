@@ -1,6 +1,6 @@
 -- class: each
 -- Random play: whatever the player does, in any order, nothing may break. Then the cost of it.
-local B, Q, K, M, S, DB = ns.Button, ns.Quick, ns.Keys, ns.Move, ns.Settings, ns.DB
+local B, Q, K, M, S, DB = ns.Button, ns.SmallButtons, ns.Keys, ns.Move, ns.Settings, ns.DB
 local seed = 7
 local function rnd(n) seed = (seed * 16807) % 2147483647 return seed % n + 1 end
 local function pick(list) return list[rnd(#list)] end
@@ -31,7 +31,7 @@ for i = #tiles, 1, -1 do local t = tiles[i].Label and tiles[i].Label:GetText() i
 
 local function hover(b) if b:GetScript("OnEnter") then b:GetScript("OnEnter")(b) b:GetScript("OnLeave")(b) end end
 local function hoverAll()
-  hover(B.action) hover(M.cover) hover(ns.Map.button)
+  hover(B.action) hover(M.cover) hover(ns.MinimapIcon.button)
   for _, list in ipairs({ Q.list, Q.casts, Travel.frame.Tiles, tiles }) do for _, b in ipairs(list) do hover(b) end end
 end
 local fight = false
@@ -84,16 +84,16 @@ for _, locked in ipairs({ true, false }) do DB.ui.locked = locked try("tips, loc
 -- The commands say what they do.
 DB.ui.locked = false SlashCmdList.PRESSPLAY("unlock") check("/pp unlock never locks", DB.ui.locked, false)
 -- A collection of icons that only takes the icon, and does not stop us from moving it.
-local map, bag = ns.Map.button, CreateFrame("Frame", nil, UIParent)
-map:SetParent(bag) map:ClearAllPoints() map:SetPoint("CENTER", bag) ns.Map.Refresh()
+local map, bag = ns.MinimapIcon.button, CreateFrame("Frame", nil, UIParent)
+map:SetParent(bag) map:ClearAllPoints() map:SetPoint("CENTER", bag) ns.MinimapIcon.Refresh()
 check("a collected icon is left where it is", (select(2, map:GetPoint(1))), bag)
-map:SetParent(Minimap) ns.Map.Refresh()
+map:SetParent(Minimap) ns.MinimapIcon.Refresh()
 ns.Print = say
 
 -- The cost of a refresh when nothing has changed, which is what nearly all of them are.
 for _, id in ipairs(spells) do known[id] = true end
 bags, auras, riding, pet, weapons = {}, {}, false, false, { [16] = false, [17] = false } DB.class.off, DB.ui.hide = {}, {}
-for _, look in ipairs({ "ring", "bar", "free" }) do
+for _, look in ipairs({ "circle", "bar", "free" }) do
   DB.ui.look = look B.Dress() refresh()
   local calls = 0
   local secure = { B.action }

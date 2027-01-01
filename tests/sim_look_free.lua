@@ -1,6 +1,6 @@
 -- The look "free": three parts, each moved by itself.
 known[3552] = true auras[1459] = true bags[2288], bags[1113], bags[5514] = 20, 14, 1
-local B, Q, M, DB, T = ns.Button, ns.Quick, ns.Move, ns.DB, ns.Travel
+local B, Q, M, DB, T = ns.Button, ns.SmallButtons, ns.Move, ns.DB, ns.Travel
 DB.ui.look, DB.ui.x, DB.ui.y = "free", 0, 40 B.Dress() refresh()
 local f = B.looks.free.frame
 local function at(frame) local x, y = frame:GetCenter() local px, py = UIParent:GetCenter() local s = frame:GetEffectiveScale() / UIParent:GetEffectiveScale() return math.floor(x * s - px + 0.5), math.floor(y * s - py + 0.5) end
@@ -24,8 +24,8 @@ check("the button is in the middle", where(B.action), "0 40")
 check("Travel to the left", B.side:IsVisible() and B.side:GetRight() < B.action:GetLeft(), true)
 check("the small ones to the right", Q.list[1]:GetLeft() > B.action:GetRight(), true)
 check("in a row", shown(), "meal water food gem")
-for _, q in ipairs(f.Quick) do check("the picture is there: " .. q.button.need.key, q:IsVisible(), true) end
-check("the other looks are gone", B.looks.ring.frame ~= nil and B.looks.ring.frame:IsVisible(), false)
+for _, q in ipairs(f.Buttons) do check("the picture is there: " .. q.button.need.key, q:IsVisible(), true) end
+check("the other looks are gone", B.looks.circle.frame ~= nil and B.looks.circle.frame:IsVisible(), false)
 
 -- Each is moved by itself, and stays when the others are moved.
 ns.Settings.Toggle()
@@ -53,7 +53,7 @@ check("still in the middle of its place", where(f.Small), "210 -60")
 -- Controls only has what goes with the look.
 local function line(text) for _, c in ipairs(settingsParts()) do if c.text == text then return c:IsVisible() end end end
 openPage("Controls") check("no other side in Free: it is moved by hand", line("Travel on the other side"), false)
-DB.ui.look = "ring" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel on the other side"), true)
+DB.ui.look = "circle" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel on the other side"), true)
 DB.ui.look = "free" B.Dress() ns.Settings.Refresh() openPage("Look")
 -- Travel as a row: every city at once.
 check("Travel as a row", switch("Travel", 2), true)

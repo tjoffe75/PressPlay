@@ -9,17 +9,17 @@ local PAD, GAP, INNER, EDGE, CHIP = Widgets.PAD, Widgets.GAP, Page.INNER, Page.E
 -- After a change of what is on the screen.
 local function showAll()
   ns.Classes.Tell("Refresh")
-  ns.Map.Refresh()
+  ns.MinimapIcon.Refresh()
   changed(true)
 end
 
 -- One chip for each small button. All of them together are one line.
-local function quickChips(card)
+local function smallChips(card)
   local f, chips = CreateFrame("Frame", nil, card), {}
-  local n, width, gap = #ns.Quick.column, 250, 6
+  local n, width, gap = #ns.SmallButtons.column, 250, 6
   local each = math.min(90, (width - (n - 1) * gap) / n)
   f:SetSize(n * each + (n - 1) * gap, CHIP)
-  for i, b in ipairs(ns.Quick.column) do
+  for i, b in ipairs(ns.SmallButtons.column) do
     local need, chip = b.need, Widgets.Chip(f, b.need.short)
     chip.hides = need.key
     chip:SetSize(each, CHIP)
@@ -42,9 +42,9 @@ local function showRows()
   local side, hide, rows = ns.Classes.side and ns.Classes.side.button or {}, function() return DB.ui.hide end, {}
   for _, t in ipairs({
     { key = side.key, text = side.label, has = side.key ~= nil },
-    { text = ns.Quick.Title(), has = #ns.Quick.column > 0, control = quickChips },
-    { key = "hold", text = ns.Hold.Title(), has = ns.Hold.Title() ~= nil },
-    { key = "procs", text = Copy.procs, has = ns.Class.procs ~= nil },
+    { text = ns.SmallButtons.Title(), has = #ns.SmallButtons.column > 0, control = smallChips },
+    { key = "hold", text = ns.Holds.Title(), has = ns.Holds.Title() ~= nil },
+    { key = "procs", text = Copy.alerts, has = #ns.Alerts.All() > 0 },
     { key = "minimap", text = Copy.showMinimap, has = true },
   }) do
     if t.has then

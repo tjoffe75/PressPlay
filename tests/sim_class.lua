@@ -1,6 +1,6 @@
 -- class: each
 -- What every class must manage, with nothing but its own folder.
-local DB, N, B, Q = ns.DB, ns.Needs, ns.Button, ns.Quick
+local DB, N, B, Q = ns.DB, ns.Needs, ns.Button, ns.SmallButtons
 local class = ns.Class
 check("its own part is in use", class and class.token, select(2, UnitClass("player")))
 for token in pairs(ns.Classes.list) do check("no other class is loaded", token, class.token) end
@@ -121,6 +121,14 @@ DB.ui.look, DB.ui.y = "bar", -330 auras, bags, pet = {}, {}, false
 for _, need in ipairs(class.needs) do if need.kind == "weapon" and need.items then bags[need.items[1]] = 5 weapons[need.hand] = false end end
 B.Dress() ns.Settings.Refresh()
 -- The procs of the class, if it has any.
-check("procs: one picture for each", #(ns.Procs.looks or {}), #(ns.Class.procs or {}))
+for _, item in ipairs(ns.Class.reminders or {}) do
+  for _, id in ipairs(item.spells) do check("reminder " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) end
+  known[item.spells[1]] = true B.Dress() ns.Needs.api.Shield = function() return 0 end B.EnterCombat()
+  check(item.key .. ": it reminds", ns.Reminders.Look(item, 2):IsVisible(), true)
+  ns.Needs.api.Shield = function() return 50 end ns.Reminders.Cast(item.spells[1])
+  check(item.key .. ": how much is left", ns.ShieldGauge.View(item, "ring", 2).Look.Amount:GetText(), "50") B.LeaveCombat()
+end
+for _, proc in ipairs(ns.Class.procs or {}) do known[proc.talent[1]] = true end B.Dress() -- made when there is a talent for one
+check("procs: one picture for each", #(ns.Procs.looks[1] or {}), #(ns.Class.procs or {}))
 for _, proc in ipairs(ns.Class.procs or {}) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end
 report()

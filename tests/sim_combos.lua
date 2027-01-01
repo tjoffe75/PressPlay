@@ -1,5 +1,5 @@
 -- Eat and drink with one click, and hiding the small buttons one by one.
-local Q, DB, B = ns.Quick, ns.DB, ns.Button
+local Q, DB, B = ns.SmallButtons, ns.DB, ns.Button
 local both, water, food = Q.combos[1], Q.list[1], Q.list[2]
 local function left() return both:GetAttribute("type1") == "macro" and both:GetAttribute("macrotext1") or both:GetAttribute("type1") end
 local function right() return both:GetAttribute("spell2") end
@@ -7,7 +7,7 @@ bags[2288], bags[1113] = 20, 14 refresh()
 check("both at once", left(), "/use item:2288\n/use item:1113") check("the number that is enough for both", both.count, 14)
 check("less food: make food", right(), 597) bags[2288] = 3 refresh() check("less water: make water", right(), 5505)
 check("the key does the same", PressPlayKey_meal_use:GetAttribute("macrotext1"), left()) check("and makes the same", PressPlayKey_meal_make:GetAttribute("spell1"), 5505)
-local ring = B.looks.ring.frame.Quick[4]
+local ring = B.looks.circle.frame.Buttons[4]
 check("two pictures", ring.Icon.Halves[1]:GetTexture() ~= ring.Icon.Halves[2]:GetTexture(), true)
 bags[1113] = nil refresh() check("no food: it still drinks", left(), "/use item:2288") check("zero of both", ring.Count:GetText(), "0")
 check("the food half is grey, and only that", ring.Icon.Halves[2]:IsDesaturated() and not ring.Icon.Halves[1]:IsDesaturated(), true)
@@ -45,7 +45,7 @@ for _, look in ipairs(DB.LOOKS) do
   local wide, tall = room:GetWidth(), room:GetHeight()
   for key, button in pairs({ meal = both, water = water, food = food }) do
     chip[key]:Click() check(look .. ": hidden " .. key, button:IsShown(), false)
-    for _, q in ipairs(B.looks[look].frame.Quick or {}) do if q.button == button then check(look .. ": and its picture " .. key, q:IsVisible(), false) end end
+    for _, q in ipairs(B.looks[look].frame.Buttons or {}) do if q.button == button then check(look .. ": and its picture " .. key, q:IsVisible(), false) end end
     local n = 0 for _, other in ipairs({ both, water, food }) do if other:IsShown() then n = n + 1 end end
     check(look .. ": only " .. key, n, 2) check(look .. ": it takes no room", room:GetWidth() < wide or room:GetHeight() < tall, true)
     chip[key]:Click() check(look .. ": back " .. key, button:IsShown(), true)
@@ -55,6 +55,6 @@ end
 chip.water:Click() check("hidden, but still kept ready", ns.Needs.One(water.need) ~= nil, true) check("and its key works", PressPlayKey_water_use:GetAttribute("item1"), "item:2288") chip.water:Click()
 -- Those who had turned all of them off.
 local function load(look) PressPlayDB.hide.quick, PressPlayDB.look = true, look DB.Load() local n = 0 for _ in pairs(DB.class.hidden) do n = n + 1 end return n end
-check("all off before, in the bar: it had no meaning", load("bar"), 0) check("all off before, in the ring: all hidden", load("ring"), 4) check("moved only once", DB.ui.hide.quick, nil)
+check("all off before, in the bar: it had no meaning", load("bar"), 0) check("all off before, in the ring: all hidden", load("circle"), 4) check("moved only once", DB.ui.hide.quick, nil)
 DB.class.hidden = {} DB.ui.look = "bar" DB.ui.y = -330 B.Dress() ns.Settings.Refresh()
 report()

@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Look "bar": everything in one row, with words.
-local Style, Copy, Wear = ns.Style, ns.Copy, ns.Live.Wear
+local Style, Copy, Wear = ns.Style, ns.Copy, ns.Feedback.Wear
 local Look = { label = "Bar" }
 ns.Button.RegisterLook("bar", Look)
 
@@ -55,7 +55,7 @@ function Look.Build(holder, action)
   f.Cells = {}
   for i = 1, #ns.Class.needs do f.Cells[i] = cell(f, action, i, Style.Icon) end
   f.Extras = {} -- after them, for things used together
-  for i, button in ipairs(ns.Quick.combos) do
+  for i, button in ipairs(ns.SmallButtons.combos) do
     local c = cell(f, action, i, Style.Split)
     Style.Paint(c.Back, "empty")
     c.button, f.Extras[i] = button, c
@@ -127,14 +127,14 @@ local function cover(buttons, cells, states)
 end
 
 -- Every cell can be clicked. Those with something from the bags also show its icon and number.
-local function placeQuick(cells, states)
+local function placeSmall(cells, states)
   for _, c in ipairs(cells) do
     c.button = nil
     c:SetIgnoreParentAlpha(false)
   end
-  cover(ns.Quick.casts, cells, states)
-  cover(ns.Quick.list, cells, states)
-  for _, b in ipairs(ns.Quick.list) do
+  cover(ns.SmallButtons.casts, cells, states)
+  cover(ns.SmallButtons.list, cells, states)
+  for _, b in ipairs(ns.SmallButtons.list) do
     if b:IsShown() then
       b.cell.button = b
       b.cell:SetIgnoreParentAlpha(b.need.inCombat == true)
@@ -146,7 +146,7 @@ end
 local function placeExtras(n)
   for _, c in ipairs(Look.frame.Extras) do
     local b = c.button
-    local on = ns.Quick.Wanted(b)
+    local on = ns.SmallButtons.Wanted(b)
     c:SetShown(on)
     b:SetShown(on)
     if on then
@@ -161,11 +161,11 @@ local function placeExtras(n)
   return n
 end
 
-function Look.PaintQuick()
+function Look.PaintSmall()
   for _, list in ipairs({ Look.frame.Cells, Look.frame.Extras }) do
     for _, c in ipairs(list) do
       if c.button then
-        ns.Quick.Paint(c.Icon, c.button)
+        ns.SmallButtons.Paint(c.Icon, c.button)
         c.Text:SetText(c.button.count)
       end
     end
@@ -176,7 +176,7 @@ end
 local function notHidden(states)
   local list = {}
   for _, state in ipairs(states) do
-    if not ns.Quick.Hidden(state.key) then list[#list + 1] = state end
+    if not ns.SmallButtons.Hidden(state.key) then list[#list + 1] = state end
   end
   return list
 end
@@ -186,8 +186,8 @@ function Look.Paint(all, following, label)
   local f, states = Look.frame, notHidden(all)
   resize(placeExtras(#states))
   for i, c in ipairs(f.Cells) do paintCell(c, states[i], following) end
-  placeQuick(f.Cells, states)
-  Look.PaintQuick()
+  placeSmall(f.Cells, states)
+  Look.PaintSmall()
   local a = f.Action
   a.Icon:SetShown(following ~= nil)
   a.Done:SetShown(following == nil)

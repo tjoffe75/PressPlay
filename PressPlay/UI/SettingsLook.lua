@@ -29,7 +29,7 @@ end
 -- Small pictures of the looks.
 local preview = {}
 
-function preview.ring(tile)
+function preview.circle(tile)
   local f = CreateFrame("Frame", nil, tile)
   f:SetSize(38, 38)
   f:SetPoint("TOP", 0, -24)
@@ -87,11 +87,11 @@ end
 -- What can be chosen in the look "free". Only what the class has.
 local function freeRows()
   local side, rows = ns.Classes.side, {}
-  local together, rest = ns.Quick.Groups()
+  local together, rest = ns.SmallButtons.Groups()
   if side and side.Row then
     rows[1] = { side.button.label, "sideRow", Copy.asButton, Copy.asRow }
   end
-  if #together + #rest > 1 then rows[#rows + 1] = { ns.Quick.Title(), "column", Copy.asRow, Copy.asColumn } end
+  if #together + #rest > 1 then rows[#rows + 1] = { ns.SmallButtons.Title(), "column", Copy.asRow, Copy.asColumn } end
   if #together > 0 and #rest > 0 then
     rows[#rows + 1] = { Copy.first, "restFirst", together[1].need.name, rest[1].need.short }
   end

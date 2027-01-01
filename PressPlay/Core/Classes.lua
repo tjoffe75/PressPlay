@@ -8,9 +8,10 @@ local _, ns = ...
 --   color   { r, g, b }, used for what is done
 --   needs   what to keep ready, in order (see Core/Needs.lua)
 --   small   optional: what the player calls the small buttons, such as "Food and gems"
---   combos  optional: things to use with one click, such as food and water (see Core/Combo.lua)
---   holds   optional: spells that hold an enemy, such as Polymorph (see UI/Hold.lua)
+--   combos  optional: things to use with one click, such as food and water (see Core/Combos.lua)
+--   holds   optional: spells that hold an enemy, such as Polymorph (see UI/Holds.lua)
 --   procs   optional: what lights up for a while, such as a free spell (see UI/Procs.lua)
+--   reminders optional: shields to keep up (see UI/Reminders.lua)
 -- Anything else in the table is the class's own business.
 local Classes = { list = {}, parts = {} }
 ns.Classes = Classes
@@ -33,9 +34,12 @@ local function checkNeed(token, need, seen)
   assert(not need.use or need.make and need.items and need.spells, where .. "use needs make, items and spells")
 end
 
--- Each thing in the list must have all of these.
-local function checkList(token, list, fields)
+-- Each thing in the list must have all of these, and a key of its own.
+local function checkList(token, list, fields, seen)
   for _, thing in ipairs(list or {}) do
+    local key = tostring(thing.key)
+    assert(not seen[key], token .. "." .. key .. ": this key is used twice")
+    seen[key] = true
     for _, field in ipairs(fields) do
       assert(thing[field], token .. "." .. tostring(thing.key) .. ": " .. field .. " is missing")
     end
@@ -48,11 +52,13 @@ function Classes.Register(class)
   local seen = {}
   for _, need in ipairs(class.needs) do checkNeed(class.token, need, seen) end
   for _, combo in ipairs(class.combos or {}) do
-    local problem = ns.Combo.Check(combo, class.needs)
+    local problem = ns.Combos.Check(combo, class.needs)
     assert(not problem, class.token .. "." .. tostring(combo.key) .. ": " .. tostring(problem))
   end
-  checkList(class.token, class.holds, { "key", "name", "icon", "spells" })
-  checkList(class.token, class.procs, { "key", "name", "icon", "talent" })
+  checkList(class.token, class.holds, { "key", "name", "icon", "spells" }, {})
+  local lights = {} -- the choices for both are saved together
+  checkList(class.token, class.procs, { "key", "name", "icon", "talent" }, lights)
+  checkList(class.token, class.reminders, { "key", "name", "icon", "spells" }, lights)
   Classes.list[class.token] = class
 end
 

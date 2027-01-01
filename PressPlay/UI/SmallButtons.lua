@@ -2,12 +2,12 @@ local _, ns = ...
 
 -- The small buttons. The looks decide where they are and dress them.
 --   list   one for each thing the player can use up, such as water: left-click uses it, right-click makes more
---   combos one for things used together, such as food and water (see Core/Combo.lua)
+--   combos one for things used together, such as food and water (see Core/Combos.lua)
 --   column those two, in the order the ring shows them
 --   casts  one for everything else, such as a buff: a click does it. Only the bar has room for those
-local Quick = { list = {}, combos = {}, column = {}, casts = {} }
-ns.Quick = Quick
-local Secure, Needs, Copy, Combo = ns.Secure, ns.Needs, ns.Copy, ns.Combo
+local SmallButtons = { list = {}, combos = {}, column = {}, casts = {} }
+ns.SmallButtons = SmallButtons
+local Secure, Needs, Copy, Combos = ns.Secure, ns.Needs, ns.Copy, ns.Combos
 
 local function giveTip(need)
   local level = ns.Trade.Level()
@@ -32,31 +32,31 @@ local function add(list, need, holder, tip)
   local b = Secure.Create(nil, holder)
   b.need, b.count = need, 0
   ns.Widgets.Tooltip(b, function() return tip(need) end)
-  ns.Live.Add(b, not need.inCombat and ns.Button.Free or nil):SetIgnoreParentAlpha(need.inCombat == true)
+  ns.Feedback.Add(b, not need.inCombat and ns.Button.Free or nil):SetIgnoreParentAlpha(need.inCombat == true)
   list[#list + 1] = b
   return b
 end
 
-function Quick.Build(holder)
+function SmallButtons.Build(holder)
   for _, combo in ipairs(ns.Class.combos or {}) do
-    add(Quick.combos, combo, holder, useTip).parts = combo.parts
+    add(SmallButtons.combos, combo, holder, useTip).parts = combo.parts
   end
   for _, need in ipairs(ns.Class.needs) do
-    if need.use then add(Quick.list, need, holder, useTip) else add(Quick.casts, need, holder, castTip) end
+    if need.use then add(SmallButtons.list, need, holder, useTip) else add(SmallButtons.casts, need, holder, castTip) end
   end
-  for _, list in ipairs({ Quick.combos, Quick.list }) do
-    for _, b in ipairs(list) do Quick.column[#Quick.column + 1] = b end
+  for _, list in ipairs({ SmallButtons.combos, SmallButtons.list }) do
+    for _, b in ipairs(list) do SmallButtons.column[#SmallButtons.column + 1] = b end
   end
 end
 
-function Quick.Title() return ns.Class.small or Copy.showQuick end
+function SmallButtons.Title() return ns.Class.small or Copy.smallButtons end
 
 -- The small buttons in two groups: what is used together, such as food and water, and the rest.
-function Quick.Groups()
+function SmallButtons.Groups()
   local together, rest = {}, {}
-  for _, b in ipairs(Quick.column) do
+  for _, b in ipairs(SmallButtons.column) do
     local list = b.parts and together or rest
-    for _, combo in ipairs(Quick.combos) do
+    for _, combo in ipairs(SmallButtons.combos) do
       if tContains(combo.need.of, b.need.key) then list = together end
     end
     list[#list + 1] = b
@@ -64,14 +64,14 @@ function Quick.Groups()
   return together, rest
 end
 
-function Quick.InOrder(restFirst)
-  local first, last = Quick.Groups()
+function SmallButtons.InOrder(restFirst)
+  local first, last = SmallButtons.Groups()
   if restFirst then first, last = last, first end
   tAppendAll(first, last)
   return first
 end
 
-function Quick.Hidden(key) return ns.DB.class.hidden[key] == true end
+function SmallButtons.Hidden(key) return ns.DB.class.hidden[key] == true end
 
 local hasUse
 function hasUse(b)
@@ -83,37 +83,37 @@ end
 
 -- Has the player a use for it, and not turned it off? Nobody needs a gem button before the first gem
 -- is learned.
-function Quick.Wanted(b) return not Quick.Hidden(b.need.key) and hasUse(b) end
+function SmallButtons.Wanted(b) return not SmallButtons.Hidden(b.need.key) and hasUse(b) end
 
 -- Before another look is put on. It shows the ones it has a place for.
-function Quick.Hide()
-  for _, b in ipairs(Quick.column) do b:Hide() end
-  for _, b in ipairs(Quick.casts) do b:Hide() end
+function SmallButtons.Hide()
+  for _, b in ipairs(SmallButtons.column) do b:Hide() end
+  for _, b in ipairs(SmallButtons.casts) do b:Hide() end
 end
 
 -- What is in the bags now. Also in combat, unless the game hides it then.
-function Quick.Read()
-  for _, b in ipairs(Quick.list) do
+function SmallButtons.Read()
+  for _, b in ipairs(SmallButtons.list) do
     local item, count = Needs.Carried(b.need)
     if count then b.item, b.count = item, count end
   end
-  for _, b in ipairs(Quick.combos) do b.count = Combo.Read(b.need) end
+  for _, b in ipairs(SmallButtons.combos) do b.count = Combos.Read(b.need) end
 end
 
 -- Gives every button what it does. Outside combat only.
-function Quick.Refresh()
-  Quick.Read()
-  for _, b in ipairs(Quick.list) do
+function SmallButtons.Refresh()
+  SmallButtons.Read()
+  for _, b in ipairs(SmallButtons.list) do
     b.spell = Needs.Maker(b.need)
     Secure.Set(b, Secure.LEFT, Needs.User(b.need))
     Secure.Set(b, Secure.RIGHT, "spell", b.spell)
   end
-  for _, b in ipairs(Quick.combos) do
-    Combo.Plan(b.need)
+  for _, b in ipairs(SmallButtons.combos) do
+    Combos.Plan(b.need)
     Secure.Set(b, Secure.LEFT, "macro", b.need.text)
     Secure.Set(b, Secure.RIGHT, "spell", b.need.spell)
   end
-  for _, b in ipairs(Quick.casts) do
+  for _, b in ipairs(SmallButtons.casts) do
     local state = Needs.One(b.need)
     Secure.Set(b, Secure.RIGHT, Needs.Action(state))
     if state and b.need.onOthers then
@@ -125,9 +125,9 @@ function Quick.Refresh()
 end
 
 -- The icon is the thing the next click uses. With none left it is grey, and what can be made.
-function Quick.Paint(icon, b)
+function SmallButtons.Paint(icon, b)
   if b.parts then
-    for i, part in ipairs(b.parts) do Quick.Paint(icon.Halves[i], part) end
+    for i, part in ipairs(b.parts) do SmallButtons.Paint(icon.Halves[i], part) end
     return
   end
   icon:Set(b.item, b.spell or b.need.spells[1], b.need.icon)

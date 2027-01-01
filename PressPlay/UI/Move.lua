@@ -63,6 +63,7 @@ local function setPlace(part, snap)
 end
 
 function Move.Place()
+  if Move.dragging then return end -- it is placed when it is let go
   local ui = ns.DB.ui
   for _, part in ipairs(parts) do
     local x, y = ui[part.x], ui[part.y]

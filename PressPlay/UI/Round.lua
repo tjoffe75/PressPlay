@@ -2,7 +2,7 @@ local _, ns = ...
 
 -- What the round looks share: the big button in its ring, the small ones, and how they are painted. A look only
 -- says where they stand.
-local Style, Wear = ns.Style, ns.Live.Wear
+local Style, Wear = ns.Style, ns.Feedback.Wear
 local Round = { SIZE = 84, SMALL = 38, SPACE = 12 }
 ns.Round = Round
 local SIZE, SMALL = Round.SIZE, Round.SMALL
@@ -13,7 +13,7 @@ function Round.Disc(parent, size)
 end
 
 -- Water, food or the like: a small round button with the number in the bags.
-local function quickButton(f, button)
+local function smallButton(f, button)
   local q = CreateFrame("Frame", nil, f)
   q:SetAllPoints(button)
   q:SetFrameLevel(button:GetFrameLevel() + 1)
@@ -43,9 +43,9 @@ local function build(holder, action)
   f.Note:SetPoint("TOP", f.Label, "BOTTOM", 0, -3)
   f.Note:SetAlpha(0.8)
 
-  f.Quick = {}
-  for _, list in ipairs({ ns.Quick.list, ns.Quick.combos }) do
-    for _, button in ipairs(list) do f.Quick[#f.Quick + 1] = quickButton(f, button) end
+  f.Buttons = {}
+  for _, list in ipairs({ ns.SmallButtons.list, ns.SmallButtons.combos }) do
+    for _, button in ipairs(list) do f.Buttons[#f.Buttons + 1] = smallButton(f, button) end
   end
 
   local side = ns.Classes.side
@@ -66,15 +66,15 @@ end
 function Round.Wanted(buttons)
   local list = {}
   for _, b in ipairs(buttons) do
-    if ns.Quick.Wanted(b) then list[#list + 1] = b else b:Hide() end
+    if ns.SmallButtons.Wanted(b) then list[#list + 1] = b else b:Hide() end
   end
   return list
 end
 
 -- A new spell may add a small button. Moving everything is slow, so it is only done then.
 local function outOfDate()
-  for _, b in ipairs(ns.Quick.column) do
-    if b:IsShown() ~= ns.Quick.Wanted(b) then return true end
+  for _, b in ipairs(ns.SmallButtons.column) do
+    if b:IsShown() ~= ns.SmallButtons.Wanted(b) then return true end
   end
   return false
 end
@@ -92,10 +92,10 @@ function Round.Look(name, label, arrange)
   local Look = { label = label, Build = build }
   ns.Button.RegisterLook(name, Look)
 
-  function Look.PaintQuick()
-    for _, q in ipairs(Look.frame.Quick) do
+  function Look.PaintSmall()
+    for _, q in ipairs(Look.frame.Buttons) do
       q:SetShown(q.button:IsShown()) -- the picture is always there together with its button
-      ns.Quick.Paint(q.Icon, q.button)
+      ns.SmallButtons.Paint(q.Icon, q.button)
       q.Count:SetText(q.button.count)
     end
   end
@@ -108,8 +108,8 @@ function Round.Look(name, label, arrange)
       f.Side:SetShown(side:IsShown())
       Wear(side, "round", side, f.Side.Icon)
     end
-    for _, q in ipairs(f.Quick) do Wear(q.button, "round", q.button, q.Icon) end
-    Look.PaintQuick()
+    for _, q in ipairs(f.Buttons) do Wear(q.button, "round", q.button, q.Icon) end
+    Look.PaintSmall()
   end
 
   function Look.Paint(states, following, text, note)
@@ -120,7 +120,7 @@ function Round.Look(name, label, arrange)
     f.Done:SetShown(following == nil)
     if following then f.Icon:Set(following.item, following.spell, following.icon) end
     if outOfDate() then Look.Layout(ns.Button.holder, ns.Button.action, ns.Button.side) end
-    Look.PaintQuick()
+    Look.PaintSmall()
     f.Label:SetText(text)
     f.Note:SetText(note)
   end

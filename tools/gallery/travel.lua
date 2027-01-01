@@ -2,8 +2,8 @@
 for _, id in ipairs({ 3561, 3562, 3565, 10059 }) do known[id] = nil end
 for _, id in ipairs({ 3567, 3563, 3566, 11417, 11418, 11420 }) do known[id] = true end
 bags[17031], bags[17032] = 12, 8
-look("ring") ns.Travel.Toggle()
-world("3_travel")
+look("circle") ns.Travel.Toggle()
+world("right")
 caption("Every city, one click away", "All the teleports and portals you have learned, in one small row.")
 place(PressPlayTravel, -380, 130, 4)
 local n = 0

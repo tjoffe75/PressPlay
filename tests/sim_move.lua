@@ -30,6 +30,9 @@ if e.Grid:IsVisible() then
   check("grid: between the lines it stays", drop(k + 30, -251), math.floor(k + 30.5) .. " -251")
   e.Grid:Hide()
 else check("grid can be shown", false, true) end
+-- Something new is learned in the middle of a drag: it is not taken out of the hand.
+cover:GetScript("OnDragStart")(cover) holder:ClearAllPoints() holder:SetPoint("CENTER", UIParent, "CENTER", 77, -251) ns.Move.Place()
+check("it stays in the hand", math.floor(holder:GetCenter() - UIParent:GetCenter() + 0.5), 77) cover:GetScript("OnDragStop")(cover)
 -- Combat begins in the middle of a drag.
 cover:GetScript("OnDragStart")(cover) ns.Button.EnterCombat()
 check("combat ends the drag", ns.Move.dragging, false) ns.Button.LeaveCombat()

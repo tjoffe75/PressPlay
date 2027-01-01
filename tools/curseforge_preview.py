@@ -27,4 +27,4 @@ blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid #f16436;backgro
 body = "\n".join(block(b) for b in re.split(r"\n\n+", text.strip()))
 (ROOT / "dist").mkdir(exist_ok=True)
 (ROOT / "dist/page.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>PressPlay</title><style>{STYLE}</style>'
-    f'<main><img alt="Always prepared" src="gallery/1_ready.png">{body}</main></html>', encoding="utf-8")
+    f'<main>{body}</main></html>', encoding="utf-8")

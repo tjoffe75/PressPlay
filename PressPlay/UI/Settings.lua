@@ -88,8 +88,8 @@ local function build()
 
   local function opened()
     ns.Move.Refresh()
-    ns.Hold.Preview()
-    ns.Procs.Preview()
+    ns.Holds.Preview()
+    ns.Alerts.Preview()
   end
   f:SetScript("OnShow", opened)
   f:SetScript("OnHide", opened)

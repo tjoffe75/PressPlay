@@ -50,7 +50,7 @@ DB.class.off.intellect = nil refresh() check("on again", unit(), "party1")
 check("the old choice is forgotten", DB.Clean({ classes = { MAGE = { alone = { intellect = true } } } }).classes.MAGE.alone, nil)
 -- The small button in the bar still works on the target, and on the player.
 DB.ui.look = "bar" B.Dress()
-local cell for _, b in ipairs(ns.Quick.casts) do if b.need.key == "intellect" then cell = b end end
+local cell for _, b in ipairs(ns.SmallButtons.casts) do if b.need.key == "intellect" then cell = b end end
 check("right-click in the bar: still on me", cell:GetAttribute("unit2"), "player")
 check("right-click in the bar: my rank", cell:GetAttribute("spell2"), 10157)
 -- Combat.

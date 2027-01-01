@@ -33,29 +33,29 @@ map:Click("LeftButton")
 local function drag() map:GetScript("OnDragStart")(map) local moving = map:GetScript("OnUpdate") ~= nil map:GetScript("OnDragStop")(map) return moving end
 local function at() local _, rel, _, x, y = map:GetPoint(1) return x, y, rel end
 local half = Minimap:GetWidth() / 2 + 5
-ns.DB.ui.angle = 225 ns.Map.Refresh()
+ns.DB.ui.angle = 225 ns.MinimapIcon.Refresh()
 local x, y, rel = at()
 check("it is on the minimap", rel, Minimap)
 check("round: on the circle", math.abs(math.sqrt(x * x + y * y) - half) < 0.1, true)
 local shape = GetMinimapShape
-GetMinimapShape = function() return "SQUARE" end ns.Map.Refresh()
+GetMinimapShape = function() return "SQUARE" end ns.MinimapIcon.Refresh()
 x, y = at() check("square: in the corner", math.abs(x + half) < 0.1 and math.abs(y + half) < 0.1, true)
-GetMinimapShape = shape ns.Map.Refresh()
+GetMinimapShape = shape ns.MinimapIcon.Refresh()
 check("it can be dragged", drag(), true)
 -- In a collection, the way OneForAll does it: another parent, and it may not move itself.
-ns.DB.ui.angle = 200 ns.Map.Refresh()
+ns.DB.ui.angle = 200 ns.MinimapIcon.Refresh()
 local bar, function_ = CreateFrame("Frame", nil, UIParent), function() end
 map.SetPoint, map.ClearAllPoints, map.SetParent = function_, function_, nil
 getmetatable(map).__index.SetParent(map, bar)
 check("collected: a drag there is left alone", drag(), false)
 check("collected: the place at the minimap is kept", ns.DB.ui.angle, 200)
 map:Click("RightButton") check("collected: a click works", ns.Menu.page:IsVisible(), true) map:Click("RightButton")
-ns.Map.Refresh() check("collected: it stays there", map:GetParent(), bar)
-map.SetPoint, map.ClearAllPoints = nil, nil map:SetParent(Minimap) ns.Map.Refresh()
+ns.MinimapIcon.Refresh() check("collected: it stays there", map:GetParent(), bar)
+map.SetPoint, map.ClearAllPoints = nil, nil map:SetParent(Minimap) ns.MinimapIcon.Refresh()
 x, y, rel = at() check("put back: on the minimap again", rel == Minimap and math.abs(math.sqrt(x * x + y * y) - half) < 0.1, true)
-ns.DB.ui.hide.minimap = true ns.Map.Refresh()
+ns.DB.ui.hide.minimap = true ns.MinimapIcon.Refresh()
 check("it can be hidden", map:IsShown(), false)
-ns.DB.ui.hide = {} ns.Map.Refresh()
+ns.DB.ui.hide = {} ns.MinimapIcon.Refresh()
 ns.Travel.Toggle()
 check("Travel is as small as three standard buttons and a line of runes", ns.Travel.frame:GetWidth() <= 3 * 45 and ns.Travel.frame:GetHeight() <= 50 + 18, true)
 ns.Travel.Toggle()

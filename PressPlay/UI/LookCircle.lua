@@ -1,6 +1,6 @@
 local _, ns = ...
 
--- Look "ring": a round button. The ring has one part for each thing to keep ready, and the small buttons stand around it.
+-- Look "circle": a round button. The ring has one part for each thing to keep ready, and the small buttons stand around it.
 local Round = ns.Round
 local SIZE, SMALL, SPACE, STEP = Round.SIZE, Round.SMALL, Round.SPACE, 43
 
@@ -21,8 +21,8 @@ local function arrange(_, holder, action, side)
   local edge, x = "LEFT", 1
   if ns.DB.ui.swap then edge, x = "RIGHT", -1 end
   local room = side:IsShown() and SMALL + SPACE or 0
-  local quick = Round.Wanted(ns.Quick.column)
-  local n = #quick
+  local small = Round.Wanted(ns.SmallButtons.column)
+  local n = #small
   holder:SetSize(room + SIZE + (n > 0 and SPACE + SMALL or 0), math.max(SIZE, n > 0 and 2 * select(2, spot(1, n)) + SMALL or 0))
   action:ClearAllPoints()
   action:SetPoint(edge, x * room, 0)
@@ -30,10 +30,10 @@ local function arrange(_, holder, action, side)
   side:ClearAllPoints()
   side:SetPoint(edge)
   side:SetSize(SMALL, SMALL)
-  for i, b in ipairs(quick) do
+  for i, b in ipairs(small) do
     local across, up = spot(i, n)
     Round.Put(b, SMALL, action, x * across, up)
   end
 end
 
-Round.Look("ring", "Circle", arrange)
+Round.Look("circle", "Circle", arrange)

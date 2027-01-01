@@ -40,6 +40,9 @@ ns.Classes.Register({
     { key = "polymorph", name = "Polymorph", icon = "Spell_Nature_Polymorph",
       spells = { 118, 12824, 12825, 12826, 28271, 28272, 28270 } },
   },
+  reminders = {
+    { key = "barrier", name = "Ice Barrier", icon = "Spell_Ice_Lament", spells = { 11426, 13031, 13032, 13033, 1213278 } },
+  },
   -- What lights up in a fight, for all three trees of talents.
   procs = {
     { key = "clearcasting", name = "Clearcasting", icon = "Spell_Shadow_ManaBurn", auras = { 12536 },
@@ -47,7 +50,8 @@ ns.Classes.Register({
     { key = "barrage", name = "Missile Barrage", icon = "Spell_Nature_StarFall", press = { 5143 },
       auras = { 400589, 1326083 }, talent = { 400588 } },
     { key = "blast", name = "Arcane Blast", icon = "Spell_Arcane_Blast", press = { 400574 }, longest = 20, stacks = true,
-      talent = { 400574, 1239696, 1239697, 1239699, 1239700 } },
+      talent = { 400574, 1239696, 1239697, 1239699, 1239700 },
+      counts = { spells = { 400574, 1239696, 1239697, 1239699, 1239700 }, most = 4, within = 18 } },
     { key = "presence", name = "Presence of Mind", icon = "Spell_Nature_EnchantArmor", auras = { 12043 }, timeless = true,
       talent = { 12043 } },
     { key = "heating", name = "Heating Up", icon = "Spell_Fire_Fireball02", press = { 11366 }, auras = { 400625 }, stacks = true,

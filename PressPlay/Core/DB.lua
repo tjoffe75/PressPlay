@@ -8,10 +8,12 @@ local _, ns = ...
 local DB = {}
 ns.DB = DB
 
-DB.LOOKS = { "ring", "bar", "free" }
+DB.LOOKS = { "circle", "bar", "free" }
 DB.AMOUNTS = { 20, 40, 60 }
 DB.OWN, DB.MOST = 100, 1000 -- an amount of your own, until the player types another
 DB.SCALES = { 0.8, 1, 1.25 }
+DB.GROUPS = 3 -- how many rows the procs and reminders can be put in
+DB.GAUGES = { "arcs", "off" } -- how a shield is shown, when it is not as a ring
 DB.SOUNDS = { "soft", "clear" } -- the files in Media
 
 local function oneOf(value, list, default)
@@ -34,7 +36,8 @@ local function asTable(v) return type(v) == "table" and v or {} end
 -- off: what not to keep ready. amounts: how many to carry of each thing. own: the last number the
 -- player typed for it. weakest: the sets, such as mana gems, where the weakest one is used first.
 -- procs: the choices for each proc, see DB.Proc. hidden: the small buttons not to show.
-local CLASS = { "off", "amounts", "own", "weakest", "procs", "hidden" }
+-- offGroups: the groups of procs that are turned off, by number.
+local CLASS = { "off", "amounts", "own", "weakest", "procs", "hidden", "offGroups" }
 
 -- Until beta5 the amount of your own began at 400, and was saved though nobody had typed it. Forgets it once,
 -- but not where it is the amount in use.
@@ -46,11 +49,21 @@ local function forget400(s)
   end
 end
 
+-- The groups it is in, as { [1] = true, .. }. The test versions of beta6 had only one, in group.
+local function cleanGroups(groups, one)
+  local clean = {}
+  for i = 1, DB.GROUPS do clean[i] = (asTable(groups)[i] == true or type(groups) ~= "table" and one == i) or nil end
+  return next(clean) and clean or nil
+end
+
 local function cleanProc(saved)
   local p = asTable(saved)
-  for _, key in ipairs({ "off", "noName", "noTime", "noCount" }) do p[key] = p[key] == true or nil end
+  for _, key in ipairs({ "off", "noName", "noTime", "noCount", "always" }) do p[key] = p[key] == true or nil end
   p.size = oneOf(p.size, DB.SCALES, 1)
+  p.gauge = oneOf(p.gauge, DB.GAUGES, nil)
   p.sound = oneOf(p.sound, DB.SOUNDS, nil)
+  p.at = oneOf(p.at, { 1, 2, 3, 4 }, nil)
+  p.groups, p.group = cleanGroups(p.groups, p.group), nil
   return p
 end
 
@@ -75,6 +88,7 @@ function DB.Clean(saved)
   local s = asTable(saved)
   moveOld(s)
   for token, class in pairs(s.classes) do s.classes[token] = cleanClass(class) end
+  if s.look == "ring" then s.look = "circle" end -- its name until beta5
   s.look = oneOf(s.look, DB.LOOKS, DB.LOOKS[1])
   s.theme = oneOf(s.theme, ns.Themes.order, ns.Themes.order[1])
   s.amount = amount(s.amount, 20) -- for everything without an amount of its own
@@ -86,7 +100,10 @@ function DB.Clean(saved)
   for _, key in ipairs({ "sideX", "sideY", "smallX", "smallY" }) do s[key] = number(s[key], nil) end -- once moved, in Free
   -- In Free: the class's own button as a row, the small ones as a column, and food and the like after the rest.
   for _, key in ipairs({ "sideRow", "column", "restFirst" }) do s[key] = s[key] == true end
-  s.procX, s.procY = number(s.procX, 0), number(s.procY, 190) -- the middle of the row of procs
+  s.procX, s.procY = number(s.procX, 0), number(s.procY, 190) -- the middle of the first group of procs
+  s.group2X, s.group2Y = number(s.group2X, 0), number(s.group2Y, 60)
+  s.group3X, s.group3Y = number(s.group3X, 240), number(s.group3Y, 60)
+  s.arcsX, s.arcsY = number(s.arcsX, 0), number(s.arcsY, 0) -- round the character
   s.hide = asTable(s.hide) -- buttons the player has turned off
   return s
 end
@@ -104,7 +121,7 @@ end
 
 -- Until beta5 all the small buttons were hidden at once, and only in the ring.
 local function hideEach()
-  if DB.ui.hide.quick and DB.ui.look == "ring" and ns.Class then
+  if DB.ui.hide.quick and DB.ui.look == "circle" and ns.Class then
     for _, list in ipairs({ ns.Class.needs, ns.Class.combos or {} }) do
       for _, thing in ipairs(list) do
         if thing.use then DB.class.hidden[thing.key] = true end
@@ -137,7 +154,10 @@ function DB.Amount(key)
   return amount(DB.class.amounts[key], DB.ui.amount)
 end
 
--- The choices for one proc: off, size, noName, noTime and noCount for what not to show, and sound, nil for none.
+-- The choices for one proc or reminder: off, size, groups (nil for where it is from the start), noName, noTime and
+-- noCount for what not to show, and sound, nil for none. at: how many there are when a
+-- counted one sounds, nil for the most. always: a reminder also outside combat. gauge: how a
+-- shield is shown, nil for the ring.
 function DB.Proc(key)
   local all = DB.class.procs
   all[key] = all[key] or cleanProc()

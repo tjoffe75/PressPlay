@@ -35,8 +35,11 @@ Files below are in `PressPlay`.
 
 | Part | Job |
 |---|---|
+| `Core/Main.lua` | The events of the game, the start and the word /pp. |
 | `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
-| `Core/Combo.lua` | One button for two things at once, such as food and water. A class lists them in `combos`. |
+| `Core/Combos.lua` | One button for two things at once, such as food and water. A class lists them in `combos`. |
+| `Core/Trade.lua` | What the small buttons do while a trade window is open. |
+| `Core/Reagents.lua` | What a spell uses up, such as runes, and how many are left. |
 | `Core/Kinds.lua` | The kinds of needs: buff, item, set, pet, weapon. |
 | `Core/Group.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
@@ -44,18 +47,25 @@ Files below are in `PressPlay`.
 | `Core/Combat.lua` | The only place that asks if the game has locked the buttons. |
 | `UI/Themes.lua` | The themes: only colours, each named by what it is for. |
 | `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
-| `UI/Live.lua` | The light under the mouse on everything that casts. |
+| `UI/Feedback.lua` | The light under the mouse on everything that casts. |
 | `UI/Secure.lua` | Buttons that cast. |
-| `UI/Hold.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
-| `UI/Procs.lua` | The icons that light up for a proc, such as a free spell. A class lists them in `procs`. |
-| `UI/Watch.lua` | The game's own frame that shows a buff in combat. Hold and Procs use it. |
+| `UI/Button.lua` | The big button: what it does now, and the look it wears. |
+| `UI/SmallButtons.lua` | The small ones, such as food and gems. |
+| `UI/Keys.lua` | The key bindings. |
+| `UI/MinimapIcon.lua`, `UI/Menu.lua` | The icon at the minimap, and our page in the game's options. |
+| `UI/Holds.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
+| `UI/Alerts.lua` | The icons that light up: how they look, which of them go with the talents, and the groups they stand in. |
+| `UI/Procs.lua` | Those for a proc, such as a free spell. A class lists them in `procs`. |
+| `UI/ShieldGauge.lua` | How much is left of a shield: a ring round the icon, or two arcs round the character. |
+| `UI/Reminders.lua` | Those for a shield that is missing. A class lists them in `reminders`. |
+| `UI/AuraWatch.lua` | The game's own frame that shows a buff in combat. Holds and Procs use it. |
 | `UI/Move.lua` | Moving and locking it. |
 | `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/Round.lua`. |
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
 | `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
 
 **A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list; `tests/classes` has a first draft for each of the other eight. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel. Nothing in `PressPlay` changes.
-A class without such a folder gets a small window that says so, once (`UI/Soon.lua`).
+A class without such a folder gets a small window that says so, once (`UI/ComingSoon.lua`).
 **A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
 **A new page in the settings:** add `UI/Settings<Name>.lua` with `ns.Settings.AddPage`, and a line in the `.toc` where it should stand.
 **A new theme:** add one `add(...)` in `UI/Themes.lua`. The tests check that its words can be read with every class colour they try.

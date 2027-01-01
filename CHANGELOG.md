@@ -2,7 +2,12 @@
 
 ## 0.1.0-beta6
 
-- **New: procs.** When you get one, it lights up above your character: the icon of the spell to press, the name of the proc, the time left to the tenth of a second and how many you have. For all three mage trees: Clearcasting, Missile Barrage, Presence of Mind, Arcane Blast, Heating Up and Fingers of Frost. Open the settings to see yours and drag them where you want. The new page Procs has choices for each one: on or off, its size, what to show, and a sound (none from the start). All of them can be turned off at once under Controls.
+- **New: procs.** When you get one, it lights up above your character: the icon of the spell to press, the name of the proc, the time left to the tenth of a second and how many you have. For all three mage trees: Clearcasting, Missile Barrage, Presence of Mind, Arcane Blast, Heating Up and Fingers of Frost. Open the settings to see yours and drag them where you want. The new page Alerts has choices for each one: on or off, its group, its size, what to show, and a sound (none from the start). All of them can be turned off at once under Controls.
+- **New: a reminder for Ice Barrier.** It lights up in a fight when you have no shield and can cast it. You can also have it outside fights, or turn it off. Another shield on you, such as a ward, counts as a shield too.
+- **How much is left of your shield:** a ring round the icon of Ice Barrier, or two arcs round your character, that empty as it takes damage, and the number. You choose which, or turn it off.
+- **Procs follow your talents:** only those of your own tree are on the screen and in the settings.
+- **A sound for Arcane Blast** when you have 1, 2, 3 or 4 of it. You choose the number, 4 from the start.
+- **Your own groups:** in the settings the top row has all your alerts. Drag one to each group you want it in: the same one can be in more than one. Drag it from one group to another to move it, or out of the window to take it away. Each group can be turned off without losing what is in it. Drag the group itself where you want it on the screen.
 - **New: eat and drink with one click.** A small button for both, with a key of its own. Right-click conjures what you have least of.
 - Your own buffs light up five minutes before they end, so that you can cast them again in time. Also the ones you have cast on others.
 - **A third look, Free:** the big button, Travel and the small buttons are three parts, and you put each of them where you want. Travel can be one button or a row with every city, the small buttons a row or a column, and you choose if food or the gem comes first. Choose it under Look.
@@ -17,7 +22,7 @@
 - **Right-click always works:** it conjures, or opens a portal. The choices to turn it off are gone.
 - **Your own number of water and food** starts at 100, and no longer at 400. A number you use or have typed stays. An edge and a small pencil show that you can type in it.
 - **Cleaner icons:** the thin white lines around the round icons are gone.
-- **New order in the settings:** Ready, Controls, Procs and last Look.
+- **New order in the settings:** Ready, Controls, Alerts and last Look.
 
 ## 0.1.0-beta5
 

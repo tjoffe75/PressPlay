@@ -7,7 +7,7 @@ local Style, Widgets, Copy = ns.Style, ns.Widgets, ns.Copy
 
 Menu.Open = ns.Combat.Guard(function()
   HideUIPanel(SettingsPanel)
-  local window = ns.Class and ns.Settings or ns.Soon
+  local window = ns.Class and ns.Settings or ns.ComingSoon
   if not window.IsOpen() then window.Toggle() end
 end, true)
 

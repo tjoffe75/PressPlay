@@ -7,7 +7,7 @@ ns.Button = Button
 local Copy, Combat = ns.Copy, ns.Combat
 
 -- A look: { label, Build(holder, action), Layout(holder, action, side), Paint(states, following, label, note),
--- PaintQuick(), and optional Beside(), the frame a window of the class opens beside }
+-- PaintSmall(), and optional Beside(), the frame a window of the class opens beside }
 function Button.RegisterLook(name, look) Button.looks[name] = look end
 
 -- In combat the buttons are dimmed and wait, all but those with something to use then.
@@ -23,15 +23,15 @@ local function build()
     if mouse == "RightButton" and not down then ns.Settings.Toggle() end
   end)
   ns.Widgets.Tooltip(b, function() return Button.tip or Button.label or Copy.title, Copy.rightClick:format(Copy.settings) end)
-  ns.Live.Add(b, Button.Free)
+  ns.Feedback.Add(b, Button.Free)
   Button.action = b
 
   -- For the part of the class that has a button of its own, such as Travel.
   local side = CreateFrame("Button", nil, holder)
   side:SetScript("OnClick", function() ns.Classes.side.Toggle() end)
-  ns.Live.Add(side, Button.Free)
+  ns.Feedback.Add(side, Button.Free)
   Button.side = side
-  ns.Quick.Build(holder)
+  ns.SmallButtons.Build(holder)
   ns.Keys.Build(holder)
   ns.Move.Build(holder)
 end
@@ -61,13 +61,13 @@ Button.Dress = Combat.Guard(function()
   local look = Button.looks[ns.DB.ui.look]
   if not look.frame then look.frame = look.Build(Button.holder, Button.action) end
   Button.side:SetShown(Button.SideShown())
-  ns.Quick.Hide()
+  ns.SmallButtons.Hide()
   look.Layout(Button.holder, Button.action, Button.side)
   look.frame:Show()
   Button.look = look
   Button.Place()
-  ns.Hold.Refresh()
-  ns.Procs.Refresh()
+  ns.Holds.Refresh()
+  ns.Alerts.Refresh()
   Button.Refresh()
 end)
 
@@ -94,8 +94,8 @@ end
 function Button.Refresh()
   if not Button.look then return end
   if Combat.Locked() or Button.fighting then -- the looks of the small buttons are free, what they do is not
-    ns.Quick.Read()
-    Button.look.PaintQuick()
+    ns.SmallButtons.Read()
+    Button.look.PaintSmall()
     return
   end
   local states, following = ns.Needs.Read(ns.Class.needs, ns.DB.class.off)
@@ -106,7 +106,7 @@ function Button.Refresh()
   arm(following)
   wake(states)
   ns.Group.Follow(following)
-  ns.Quick.Refresh()
+  ns.SmallButtons.Refresh()
   ns.Keys.Refresh()
   Button.label = label
   Button.tip = following and following.brief and label .. "\n" .. note or nil -- the bar has no room for all of it
@@ -122,15 +122,17 @@ function Button.EnterCombat()
     ns.Move.Stop()
     arm(nil)
     ns.Group.Follow(nil)
-    ns.Quick.Refresh() -- an open trade does not count in combat
+    ns.SmallButtons.Refresh() -- an open trade does not count in combat
     ns.Keys.Refresh()
   end
   ns.Move.Refresh()
   Button.label, Button.tip = Copy.combat, nil
   Button.holder:SetAlpha(0.35)
+  ns.Reminders.Update()
 end
 
 function Button.LeaveCombat()
   Button.fighting = false
   if not Button.look then Button.Dress() else Button.Refresh() end
+  ns.Reminders.Update()
 end

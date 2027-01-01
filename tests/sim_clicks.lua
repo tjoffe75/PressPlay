@@ -5,7 +5,7 @@ local function click(what, b, mouse, kind, id)
   check(what .. " kind", k, kind) check(what, v, id)
 end
 bags[5350], bags[1113] = 4, 7 refresh()
-local water, food = ns.Quick.list[1], ns.Quick.list[2]
+local water, food = ns.SmallButtons.list[1], ns.SmallButtons.list[2]
 click("water right: conjure", water, 2, "spell", 5505)
 click("water left: drink, also a lower rank", water, 1, "item", "item:5350")
 click("food right: conjure", food, 2, "spell", 597)
@@ -14,13 +14,13 @@ bags[2288] = 2 refresh()
 click("the best water first", water, 1, "item", "item:2288")
 bags[2288], bags[5350] = nil, nil refresh()
 click("no water: nothing to drink", water, 1, nil, nil)
-local gem = ns.Quick.list[3]
+local gem = ns.SmallButtons.list[3]
 local ALL = "/use item:8008\n/use item:8007\n/use item:5513\n/use item:5514"
 local function uses() return gem:GetAttribute("type1") == "macro" and gem:GetAttribute("macrotext1") end
 check("gem left: every rank, the strongest first", uses(), ALL)
 click("gem right: conjure", gem, 2, "spell", 759)
 known[3552] = true bags[5514], bags[5513] = 1, 1 refresh()
-local ring = ns.Button.looks.ring.frame.Quick[3]
+local ring = ns.Button.looks.circle.frame.Buttons[3]
 local AGATE, JADE = C_Item.GetItemIconByID(5514), C_Item.GetItemIconByID(5513)
 check("the two gems look different", AGATE ~= nil and JADE ~= nil and AGATE ~= JADE, true)
 check("the icon is the best gem", ring.Icon:GetTexture(), JADE)
@@ -36,7 +36,7 @@ ns.Button.LeaveCombat() bags[5514] = 1 ns.DB.class.weakest.gem = nil refresh()
 check("strongest first again", uses(), ALL)
 ns.Button.EnterCombat()
 check("in combat the gem button is not dimmed", ring:IsIgnoringParentAlpha(), true)
-check("but the water button is", ns.Button.looks.ring.frame.Quick[1]:IsIgnoringParentAlpha(), false)
+check("but the water button is", ns.Button.looks.circle.frame.Buttons[1]:IsIgnoringParentAlpha(), false)
 bags[5513] = nil refresh()
 check("jade used in combat: the icon is agate", ring.Icon:GetTexture(), AGATE)
 check("and the number", ring.Count:GetText(), "1")
@@ -69,7 +69,7 @@ ns.Travel.Toggle()
 check("the old choices for right-click are forgotten", ns.DB.Clean({ classes = { MAGE = { noRight = { make = true, portal = true } } } }).classes.MAGE.noRight, nil)
 bags[2288] = 5 refresh()
 local wide = ns.Button.holder:GetWidth()
-for _, b in ipairs(ns.Quick.column) do ns.DB.class.hidden[b.need.key] = true end ns.DB.ui.hide.travel = true ns.Button.Dress()
+for _, b in ipairs(ns.SmallButtons.column) do ns.DB.class.hidden[b.need.key] = true end ns.DB.ui.hide.travel = true ns.Button.Dress()
 check("water button hidden", water:IsShown(), false)
 check("Travel button hidden", ns.Button.side:IsShown(), false)
 check("only the ring is left", ns.Button.holder:GetWidth(), 84)
@@ -78,7 +78,7 @@ check("everything is back", ns.Button.holder:GetWidth(), wide)
 ns.DB.ui.look = "bar" ns.Button.Dress()
 check("bar: water can be clicked", water:IsShown(), true)
 check("bar: it lies on the third cell", select(2, water:GetPoint(1)), ns.Button.looks.bar.frame.Cells[3])
-local cells, casts = ns.Button.looks.bar.frame.Cells, ns.Quick.casts
+local cells, casts = ns.Button.looks.bar.frame.Cells, ns.SmallButtons.casts
 click("bar: intellect right", casts[1], 2, "spell", 1460)
 check("bar: on yourself", casts[1]:GetAttribute("unit2"), "player")
 local text = casts[1]:GetAttribute("macrotext1")
@@ -94,12 +94,12 @@ click("bar: armor is cast", casts[2], 1, "spell", 6117)
 ns.DB.char.choice.armor = "ice" refresh() click("bar: armor, the picked kind", casts[2], 1, "spell", 7302) ns.DB.char.choice.armor = nil refresh()
 for i = 1, 5 do
   local over
-  for _, list in ipairs({ casts, ns.Quick.list }) do
+  for _, list in ipairs({ casts, ns.SmallButtons.list }) do
     for _, b in ipairs(list) do if b:IsVisible() and select(2, b:GetPoint(1)) == cells[i] then over = b end end
   end
   check("bar: cell " .. i .. " can be clicked", over ~= nil and over:IsMouseEnabled(), true)
 end
-ns.DB.ui.look = "ring" ns.Button.Dress()
+ns.DB.ui.look = "circle" ns.Button.Dress()
 check("ring: no buff buttons", casts[1]:IsShown() or casts[2]:IsShown(), false)
 ns.DB.ui.look = "bar" ns.Button.Dress()
 local cell = ns.Button.looks.bar.frame.Cells[5]

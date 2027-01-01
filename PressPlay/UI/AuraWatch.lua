@@ -4,10 +4,10 @@ local _, ns = ...
 -- container: it is told which spells to look for on which unit, and then the game itself shows what we put in
 -- it, counts it down, and takes it away when the spell is gone. So what is shown is never a guess. Such a
 -- frame can only be made and changed outside combat.
-local Watch = {}
-ns.Watch = Watch
+local AuraWatch = {}
+ns.AuraWatch = AuraWatch
 
-function Watch.Container(parent, unit)
+function AuraWatch.Container(parent, unit)
   C_AddOns.LoadAddOn("Blizzard_AuraContainer")
   local c = CreateFrame("AuraContainer", nil, parent, "CustomAuraContainerTemplate")
   c:SetUnit(unit)
@@ -17,7 +17,7 @@ end
 -- Adds one thing to look for. what = { spells, longest }: the spells that count, or nil for any, and the
 -- longest it can last in seconds. fill(b) puts what we draw in the game's frame b. Its own place does not
 -- matter: what we draw in it has a place of its own, near parent.
-function Watch.Add(container, key, filter, what, fill)
+function AuraWatch.Add(container, key, filter, what, fill)
   local ids = what.spells and {} or nil -- the game wants them as keys
   for _, id in ipairs(what.spells or {}) do ids[id] = true end
   container:AddAuraSlot(key, filter, {
@@ -32,9 +32,9 @@ function Watch.Add(container, key, filter, what, fill)
 end
 
 -- Asks the game to play a sound file when one of the spells comes on the player, and with more also when the number
--- of it goes up. It does so in combat too. Gives back what to hand to Watch.Silence, and whether the game said yes to
+-- of it goes up. It does so in combat too. Gives back what to hand to AuraWatch.Silence, and whether the game said yes to
 -- all of them: it says no during a boss fight.
-function Watch.Sound(spells, file, more)
+function AuraWatch.Sound(spells, file, more)
   local when = Enum.UnitAuraSoundTrigger or { Added = 0, ApplicationsIncreased = 1 }
   local handles = {}
   for _, trigger in ipairs({ when.Added, more and when.ApplicationsIncreased or nil }) do
@@ -49,7 +49,7 @@ function Watch.Sound(spells, file, more)
 end
 
 -- Takes them away again, and says whether the game let us.
-function Watch.Silence(handles)
+function AuraWatch.Silence(handles)
   while #handles > 0 do
     if not pcall(ns.Needs.api.RemoveSound, handles[#handles]) then return false end
     handles[#handles] = nil

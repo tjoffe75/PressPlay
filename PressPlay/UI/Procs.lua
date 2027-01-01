@@ -7,56 +7,19 @@ local _, ns = ...
 --     auras    the buffs that are the proc
 --     longest  in place of auras for a harmful effect the player has on itself, which the game does not let
 --              us look for by its number: the longest it can last. Only for a class with no other such effect
---     talent   what gives the proc. The player's own stand in the middle, and the others outside them
+--     talent   what gives the proc. Without it in the player's own tree, the proc is not shown
 --     stacks   optional, true when there can be more than one
 --     timeless optional, true when it stays until it is used
--- The game shows and hides them (see UI/Watch.lua), so nothing of ours runs in a fight.
-local Procs = {}
+--     counts   optional, when there is one more for each cast of the player: { spells, most, within }. within: the
+--              seconds from the first one until all are gone. With it the player picks at how many the sound comes
+-- The game shows and hides them (see UI/AuraWatch.lua), so nothing of ours runs in a fight. Where it stands and how it
+-- is drawn is in UI/Alerts.lua.
+local Procs = { sounds = {}, containers = {}, looks = {} } -- by group
 ns.Procs = Procs
-local Style, Combat, Copy, DB, Watch = ns.Style, ns.Combat, ns.Copy, ns.DB, ns.Watch
-
-local SIZE, STEP, HEIGHT = 64, 112, 110
+local DB, AuraWatch, Alerts = ns.DB, ns.AuraWatch, ns.Alerts
 
 local function procs() return ns.Class.procs or {} end
-local function wanted() return not DB.ui.hide.procs end
-function Procs.IsOwn(proc) return ns.Needs.Best(proc.talent) ~= nil end
-local isOwn = Procs.IsOwn
 function Procs.SoundFile(name) return "Interface\\AddOns\\PressPlay\\Media\\" .. name .. ".mp3" end
-
--- What the player has chosen to see of it. What is not wanted is made clear, because the game itself writes and shows it.
-local function fit(f, proc)
-  local p = DB.Proc(proc.key)
-  f:SetScale(p.size)
-  f.Name:SetAlpha(p.noName and 0 or 1)
-  f.Time:SetAlpha(p.noTime and 0 or 1)
-  f.Count:SetAlpha(p.noCount and 0 or 1)
-  -- The digits change all the time and are not equally wide, so its left edge stands still.
-  f.Time:SetPoint("TOPLEFT", f, "BOTTOM", -12, p.noName and -6 or -22)
-end
-
--- The icon, its light and its words.
-local function dress(spot, parent, proc)
-  local f = CreateFrame("Frame", nil, parent)
-  f:SetSize(SIZE, SIZE)
-  f:SetPoint("CENTER", spot)
-  local light = Style.Picture(f, 124, "glow", "accent", "BACKGROUND")
-  light:SetPoint("CENTER")
-  light:SetBlendMode("ADD")
-  light:SetAlpha(0.45)
-  Style.Picture(f, SIZE, "disc", "panel", "BORDER"):SetPoint("CENTER")
-  f.Icon = Style.Icon(f, 50)
-  f.Icon:SetPoint("CENTER")
-  f.Icon:Set(nil, proc.press and proc.press[1], proc.icon)
-  Style.Picture(f, SIZE + 2, "ring1", "accent", "OVERLAY"):SetPoint("CENTER")
-  f.Name = Style.Text(f, 13, "white", true)
-  f.Name:SetPoint("TOP", f, "BOTTOM", 0, -6)
-  f.Name:SetText(proc.name)
-  f.Time = Style.Text(f, 13, "white", true)
-  f.Count = Style.Text(f, 20, "white", true)
-  f.Count:SetPoint("BOTTOMRIGHT", 5, -3)
-  fit(f, proc)
-  return f
-end
 
 -- How the game is to write a number: nothing below the first step, and then in this format. Without it the game writes
 -- the time in whole seconds, and how many there are from two and up.
@@ -68,121 +31,29 @@ local function written(step, format)
   return f
 end
 
-local function build()
-  local c = Watch.Container(Procs.place, "player")
-  Procs.container, Procs.looks = c, {}
+-- Each group has a frame of the game of its own, made when the group gets its first proc.
+local function build(group)
+  local c, looks = AuraWatch.Container(Alerts.root, "player"), {}
+  Procs.containers[group], Procs.looks[group] = c, looks
   local time, count = written(0.1, "%.1f"), written(1, "%.0f")
   for i, proc in ipairs(procs()) do
     local filter = proc.longest and "HARMFUL|PLAYER" or "HELPFUL"
-    Watch.Add(c, proc.key, filter, { spells = proc.auras, longest = proc.longest }, function(b)
-      local f = dress(Procs.spots[i], b, proc)
+    AuraWatch.Add(c, proc.key, filter, { spells = proc.auras, longest = proc.longest }, function(b)
+      local f = Alerts.Dress(b, proc, group)
       b:SetDurationText(f.Time, { textFormatter = time })
       if proc.stacks then b:SetApplicationCount(f.Count, { formatter = count }) end
-      Procs.looks[i] = f
+      looks[i] = f
     end)
   end
 end
 
--- Own side by side around the middle, and the others outside them, on each side in turn.
-local function line(own, other)
-  local width = 0
-  for _, spot in ipairs(own) do width = width + spot.room end
-  local x = -width / 2
-  for _, spot in ipairs(own) do
-    spot:SetPoint("CENTER", x + spot.room / 2, 0)
-    x = x + spot.room
-  end
-  local ends = { [1] = width / 2, [-1] = width / 2 } -- how far the row reaches on each side
-  for i, spot in ipairs(other) do
-    local side = i % 2 == 1 and 1 or -1
-    spot:SetPoint("CENTER", side * (ends[side] + spot.room / 2), 0)
-    ends[side] = ends[side] + spot.room
-  end
-  Procs.place:SetSize(math.max(width, 1), HEIGHT)
-end
-
--- Places the spots in a row: each proc has a place of its own, because nothing can be moved in combat. The player's
--- own stand in the middle. The others go outside them, so that one is never lost if the game does not tell about
--- its talent. One that is turned off takes no room.
-local function arrange()
-  local own, other = {}, {}
+-- Tells the game which of them to show.
+local function choose(group)
+  local c, looks = Procs.containers[group], Procs.looks[group]
+  c:SetEnabled(Alerts.Any(procs(), group))
   for i, proc in ipairs(procs()) do
-    local spot, p = Procs.spots[i], DB.Proc(proc.key)
-    spot.own, spot.room = isOwn(proc), p.off and 0 or STEP * p.size
-    local list = spot.own and own or other
-    list[#list + 1] = spot
-  end
-  if #own == 0 then
-    own, other = other, own
-    for _, spot in ipairs(own) do spot.own = true end
-  end
-  line(own, other)
-end
-
-local function example(spot, proc)
-  local f = dress(spot, Procs.place, proc)
-  f.Time:SetText(proc.timeless and "" or "8.2")
-  f.Count:SetText(proc.stacks and "2" or "")
-  return f
-end
-
--- While the settings are open, the player's own are there to see and to drag, with a made-up time.
-function Procs.Preview()
-  local place = Procs.place
-  if not place then return end
-  local shown = wanted() and ns.Settings.IsOpen() and not ns.Button.fighting
-  for i, proc in ipairs(procs()) do
-    local spot = Procs.spots[i]
-    local show = shown and spot.own and not DB.Proc(proc.key).off
-    if show and not spot.Example then spot.Example = example(spot, proc) end
-    if spot.Example then
-      fit(spot.Example, proc)
-      spot.Example:SetShown(show)
-    end
-  end
-  if not Combat.Locked() then place:EnableMouse(shown) end
-end
-
-local function settle()
-  local ui, place = DB.ui, Procs.place
-  place:SetScale(ui.scale)
-  place:ClearAllPoints()
-  place:SetPoint("CENTER", UIParent, "CENTER", ui.procX / ui.scale, ui.procY / ui.scale)
-end
-
-local function drop(place)
-  place:StopMovingOrSizing()
-  local x, y = place:GetCenter()
-  local px, py = UIParent:GetCenter()
-  local ui = DB.ui
-  if x and px then ui.procX, ui.procY = x * ui.scale - px, y * ui.scale - py end
-  settle()
-end
-
-local function make()
-  local place = CreateFrame("Frame", "PressPlayProcs", UIParent)
-  place:SetFrameStrata("MEDIUM")
-  place:SetMovable(true)
-  place:SetClampedToScreen(true)
-  place:RegisterForDrag("LeftButton")
-  place:SetScript("OnDragStart", Combat.Guard(function()
-    if not DB.ui.locked then place:StartMoving() end
-  end))
-  place:SetScript("OnDragStop", Combat.Guard(drop))
-  ns.Widgets.Tooltip(place, function() return Copy.procs, not DB.ui.locked and Copy.moveHelp or nil end)
-  Procs.place, Procs.spots, Procs.sounds = place, {}, {}
-  for i = 1, #procs() do
-    Procs.spots[i] = CreateFrame("Frame", nil, place)
-    Procs.spots[i]:SetSize(SIZE, SIZE)
-  end
-end
-
--- Tells the game what the player has chosen to see.
-local function choose()
-  Procs.container:SetEnabled(wanted())
-  for i, proc in ipairs(procs()) do
-    if Procs.looks[i] then fit(Procs.looks[i], proc) end
-    Procs.container:SetAuraSlotEnabled(proc.key, not DB.Proc(proc.key).off)
+    if looks[i] then Alerts.Fit(looks[i], proc) end
+    c:SetAuraSlotEnabled(proc.key, Alerts.IsOn(proc, group))
   end
 end
 
@@ -190,12 +61,12 @@ end
 local function setSounds()
   for _, proc in ipairs(procs()) do
     local p, now = DB.Proc(proc.key), Procs.sounds[proc.key] or { handles = {} }
-    local sound = wanted() and not p.off and proc.auras and p.sound or nil
-    if sound ~= now.sound and Watch.Silence(now.handles) then
+    local sound = Alerts.IsOn(proc) and proc.auras and p.sound or nil
+    if sound ~= now.sound and AuraWatch.Silence(now.handles) then
       now.sound = nil
       if sound then
         local done
-        now.handles, done = Watch.Sound(proc.auras, Procs.SoundFile(sound), proc.stacks)
+        now.handles, done = AuraWatch.Sound(proc.auras, Procs.SoundFile(sound), proc.stacks)
         now.sound = done and sound or nil
       end
     end
@@ -203,17 +74,34 @@ local function setSounds()
   end
 end
 
--- Outside combat only.
+-- The game plays no sound at a certain number, and hides the number in combat. So the casts are counted.
+local counted = {}
+
+-- After a cast of the player, also in combat.
+function Procs.Cast(spell)
+  if ns.Needs.IsSecret(spell) then return end
+  for _, proc in ipairs(procs()) do
+    local counts = proc.counts
+    if counts and tContains(counts.spells, spell) then
+      local now, c, p = GetTime(), counted[proc.key], DB.Proc(proc.key)
+      if not c or now >= c.ends then c = { number = 0, ends = now + counts.within } end
+      counted[proc.key] = c
+      c.number = c.number + 1 -- more casts than the most are not the most once more
+      if c.number == (p.at or counts.most) and p.sound and Alerts.IsOn(proc) then
+        PlaySoundFile(Procs.SoundFile(p.sound), "Master")
+      end
+    end
+  end
+end
+
+-- Called by Alerts.Refresh, outside combat only.
 function Procs.Refresh()
   if #procs() == 0 then return end
-  if not Procs.place then
-    if not wanted() then return end
-    make()
+  for group = 1, DB.GROUPS do
+    if not Procs.containers[group] and Alerts.Any(procs(), group) then
+      xpcall(build, geterrorhandler(), group) -- the button works without it
+    end
+    if Procs.containers[group] then choose(group) end
   end
-  arrange()
-  settle()
-  if wanted() and not Procs.container then xpcall(build, geterrorhandler()) end -- the button works without it
-  if Procs.container then choose() end
   setSounds()
-  Procs.Preview()
 end

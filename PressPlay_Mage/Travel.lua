@@ -61,8 +61,8 @@ local function cityButton(parent, city, kind)
     if not b.portal then return city.name, left, Copy.rightClick:format(WORDS.notLearned) end
     return city.name, left, help(Copy.rightClick, city, "group")
   end)
-  ns.Live.Add(b, kind.round and ns.Button.Free or nil)
-  ns.Live.Wear(b, "round", b, icon)
+  ns.Feedback.Add(b, kind.round and ns.Button.Free or nil)
+  ns.Feedback.Wear(b, "round", b, icon)
   Travel.spells[city.me] = true
   if city.group then Travel.spells[city.group] = true end
   return b

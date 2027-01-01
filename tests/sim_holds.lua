@@ -1,5 +1,5 @@
 -- The bar for Polymorph.
-local H, DB = ns.Hold, ns.DB
+local H, DB = ns.Holds, ns.DB
 local poly = ns.Class.holds[1]
 H.place, H.containers, H.slots = nil, nil, {}
 H.Refresh() check("nothing is made before it is learned", H.place, nil)
@@ -34,6 +34,6 @@ for _, look in ipairs(DB.LOOKS) do
 end
 DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.Button.Dress), true) DB.ui.theme = "slate"
 -- For the picture: with the bar, next to where the settings would be.
-DB.ui.look, DB.ui.y = "ring", 0 ns.Button.Dress()
+DB.ui.look, DB.ui.y = "circle", 0 ns.Button.Dress()
 local open = ns.Settings.IsOpen ns.Settings.IsOpen = function() return true end H.Preview() ns.Settings.IsOpen = open
 report()

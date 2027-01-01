@@ -24,8 +24,8 @@ end
 on.BAG_UPDATE_DELAYED = soon
 function on.SPELLS_CHANGED()
   if not ns.Combat.Locked() and ns.Button.look then
-    ns.Hold.Refresh()
-    ns.Procs.Refresh()
+    ns.Holds.Refresh()
+    ns.Alerts.Refresh()
   end
   soon()
 end
@@ -43,8 +43,10 @@ function on.UNIT_SPELLCAST_START(_, _, spell)
 end
 
 function on.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
-  ns.Hold.Cast(spell)
+  ns.Holds.Cast(spell)
   ns.Group.Cast(spell)
+  ns.Reminders.Cast(spell)
+  ns.Procs.Cast(spell)
 end
 
 -- Events about a unit are only asked for when it is the player.
@@ -86,7 +88,7 @@ local function start()
   ns.DB.Load()
   ns.Menu.Register()
   if not ready then
-    ns.Soon.FirstTime()
+    ns.ComingSoon.FirstTime()
     return
   end
   for _, need in ipairs(ns.Class.needs) do
@@ -97,7 +99,7 @@ local function start()
   for event in pairs(on) do listen(event) end
   on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)
-  ns.Map.Refresh()
+  ns.MinimapIcon.Refresh()
   if ns.Combat.Locked() then ns.Button.fighting = true else ns.Button.Dress() end
 end
 
@@ -107,7 +109,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
 end)
 
 function _G.PressPlay_OnCompartmentClick()
-  if ns.Class then ns.Settings.Toggle() else ns.Soon.Toggle() end
+  if ns.Class then ns.Settings.Toggle() else ns.ComingSoon.Toggle() end
 end
 
 _G.SLASH_PRESSPLAY1, _G.SLASH_PRESSPLAY2 = "/pressplay", "/pp"

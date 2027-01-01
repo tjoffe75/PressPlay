@@ -2,14 +2,14 @@ local _, ns = ...
 
 -- A small window for a class that has no profile yet. It comes by itself once for each character,
 -- and after that only when the player asks for it.
-local Soon = {}
-ns.Soon = Soon
+local ComingSoon = {}
+ns.ComingSoon = ComingSoon
 local Style, Widgets, Copy = ns.Style, ns.Widgets, ns.Copy
 
 local WIDTH, TEXT = 340, 92
 
 -- The title, the text and a last line, which may be empty.
-function Soon.Words()
+function ComingSoon.Words()
   local Classes = ns.Classes
   local class = LOCALIZED_CLASS_NAMES_MALE[Classes.token] or Classes.token
   if Classes.turnedOff then return Copy.offTitle:format(class), Copy.offText:format(Classes.turnedOff), "" end
@@ -19,7 +19,7 @@ end
 
 local function build()
   Style.UseTheme(ns.DB.ui.theme)
-  local title, text, ready = Soon.Words()
+  local title, text, ready = ComingSoon.Words()
   local f = Widgets.Window("PressPlaySoon", Copy.title, WIDTH)
   f:SetPoint("CENTER", 0, 120)
 
@@ -46,21 +46,21 @@ local function build()
   ok:SetPoint("BOTTOMRIGHT", -Widgets.PAD, Widgets.PAD)
   ok:SetScript("OnClick", function() f:Hide() end)
   f:SetHeight(52 + f.Head:GetStringHeight() + f.Body:GetStringHeight() + f.Ready:GetStringHeight() + 78)
-  Soon.frame = f
+  ComingSoon.frame = f
 end
 
-function Soon.IsOpen() return Soon.frame ~= nil and Soon.frame:IsShown() end
+function ComingSoon.IsOpen() return ComingSoon.frame ~= nil and ComingSoon.frame:IsShown() end
 
-function Soon.Toggle()
-  if not Soon.frame then build() end
-  Soon.frame:SetShown(not Soon.frame:IsShown())
+function ComingSoon.Toggle()
+  if not ComingSoon.frame then build() end
+  ComingSoon.frame:SetShown(not ComingSoon.frame:IsShown())
 end
 
 -- A little after the login, because the game closes open windows while it starts.
-function Soon.FirstTime()
+function ComingSoon.FirstTime()
   if ns.DB.char.told then return end
   C_Timer.After(2, function()
     ns.DB.char.told = true
-    if not Soon.IsOpen() then Soon.Toggle() end
+    if not ComingSoon.IsOpen() then ComingSoon.Toggle() end
   end)
 end

@@ -3,8 +3,8 @@ local _, ns = ...
 -- The icon at the edge of the minimap. Left-click opens the settings, right-click our page in the game's menu.
 -- It is a named child of Minimap, which is what addons that collect such icons look for. Such an addon
 -- gives it another parent and decides where it is, and may put it back later.
-local Map = {}
-ns.Map = Map
+local MinimapIcon = {}
+ns.MinimapIcon = MinimapIcon
 local Copy = ns.Copy
 
 -- Along the edge. An addon that makes the minimap square says so with GetMinimapShape.
@@ -55,17 +55,17 @@ local function build()
     if not b:GetScript("OnUpdate") then return end
     b:SetScript("OnUpdate", nil)
     ns.DB.ui.angle = toMouse()
-    Map.Refresh()
+    MinimapIcon.Refresh()
   end)
   ns.Widgets.Tooltip(b, function()
     return Copy.title, Copy.leftClick:format(Copy.settings), Copy.rightClick:format(Copy.gameMenu)
   end)
-  Map.button = b
-  C_Timer.After(3, Map.Refresh) -- other addons may change the shape of the minimap while they start
+  MinimapIcon.button = b
+  C_Timer.After(3, MinimapIcon.Refresh) -- other addons may change the shape of the minimap while they start
 end
 
-function Map.Refresh()
-  if not Map.button then build() end
-  Map.button:SetShown(not ns.DB.ui.hide.minimap)
-  if Map.button:GetParent() == Minimap then place(Map.button, ns.DB.ui.angle) end -- not in a collection
+function MinimapIcon.Refresh()
+  if not MinimapIcon.button then build() end
+  MinimapIcon.button:SetShown(not ns.DB.ui.hide.minimap)
+  if MinimapIcon.button:GetParent() == Minimap then place(MinimapIcon.button, ns.DB.ui.angle) end -- not in a collection
 end

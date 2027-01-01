@@ -10,7 +10,7 @@ import check_rules
 # what is added to which file, and a word from the answer. None: nothing may be found.
 BREAKS = [
     ("PressPlay/UI/Move.lua", "if InCombatLockdown() then return end", "Combat.Locked"),
-    ("PressPlay/UI/Quick.lua", 'b:SetAttribute("type1", "spell")', "Secure.Set"),
+    ("PressPlay/UI/SmallButtons.lua", 'b:SetAttribute("type1", "spell")', "Secure.Set"),
     ("PressPlay_Mage/Travel.lua", 'b:SetAttribute("type1", "spell")', "Secure.Set"),
     ("PressPlay/UI/LookBar.lua", "t:SetVertexColor(1, 0, 0)", "Style.Paint"),
     ("PressPlay/UI/Settings.lua", 'local a = C_UnitAuras.GetPlayerAuraBySpellID(1)', "Needs.api"),

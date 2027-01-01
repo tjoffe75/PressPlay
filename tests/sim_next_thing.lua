@@ -43,7 +43,8 @@ ns.Button.LeaveCombat()
 check("after combat: water again", armed(), 5505)
 known = {} refresh()
 check("nothing learned: nothing to cast", armed(), nil)
-check("bad saved data is replaced", ns.DB.Clean({ look = 7, scale = "x", x = 0/0, off = 1, amount = 3 }).look, "ring")
+check("the first name of the circle still works", ns.DB.Clean({ look = "ring" }).look, "circle") check("and the bar stays", ns.DB.Clean({ look = "bar" }).look, "bar")
+check("bad saved data is replaced", ns.DB.Clean({ look = 7, scale = "x", x = 0/0, off = 1, amount = 3 }).look, "circle")
 check("default amount", ns.DB.Clean("rubbish").amount, 20)
 check("an old choice counts for both", ns.DB.Clean({ amount = 40 }).amount, 40)
 for id in pairs({ [1459] = 1, [168] = 1, [5505] = 1, [597] = 1 }) do known[id] = true end
@@ -60,7 +61,7 @@ for k, v in pairs(_G) do
   end
 end
 check("the commands are free", free, true)
-for _, look in ipairs({ "bar", "ring" }) do
+for _, look in ipairs({ "bar", "circle" }) do
   ns.DB.ui.look = look ns.Button.Dress()
   check(look .. " is shown", ns.Button.looks[look].frame:IsShown(), true)
 end

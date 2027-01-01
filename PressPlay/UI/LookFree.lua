@@ -44,12 +44,12 @@ local function arrange(f, holder, action, side)
   holder:SetSize(SIZE, SIZE)
   Round.Put(action, SIZE, holder, 0, 0)
   arrangeSide(f, side)
-  f.Small = f.Small or newPart(f, ns.Quick.Title(), "small", false)
-  local quick = Round.Wanted(ns.Quick.InOrder(DB.ui.restFirst))
-  local long = math.max(0, #quick - 1) * STEP
-  f.Small:SetShown(#quick > 0)
+  f.Small = f.Small or newPart(f, ns.SmallButtons.Title(), "small", false)
+  local small = Round.Wanted(ns.SmallButtons.InOrder(DB.ui.restFirst))
+  local long = math.max(0, #small - 1) * STEP
+  f.Small:SetShown(#small > 0)
   f.Small:SetSize(SMALL + (DB.ui.column and 0 or long), SMALL + (DB.ui.column and long or 0))
-  for i, b in ipairs(quick) do
+  for i, b in ipairs(small) do
     local along = (i - 1) * STEP - long / 2
     if DB.ui.column then Round.Put(b, SMALL, f.Small, 0, -along) else Round.Put(b, SMALL, f.Small, along, 0) end
   end

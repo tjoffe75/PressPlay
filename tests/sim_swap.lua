@@ -1,6 +1,6 @@
 -- Travel on the other side: it changes places with the small buttons, and in the bar it moves to the other end.
 auras[1459], auras[168] = true, true bags[2288], bags[1113], bags[5514] = 8, 4, 1 refresh()
-local B, Q = ns.Button, ns.Quick
+local B, Q = ns.Button, ns.SmallButtons
 local function order()
   local list = {}
   for name, f in pairs({ travel = B.side, big = B.action, water = Q.list[1] }) do list[#list + 1] = { name, (f:GetCenter()) } end
@@ -19,12 +19,12 @@ for _, c in ipairs(settingsParts()) do if c.text == "Travel on the other side" t
 check("ring, from the start", order(), "travel big water")
 local wide = B.holder:GetWidth()
 toggle:Click()
-check("ring, swapped", order(), "water big travel") inside("ring") check("as wide as before", B.holder:GetWidth(), wide)
+check("ring, swapped", order(), "water big travel") inside("circle") check("as wide as before", B.holder:GetWidth(), wide)
 ns.DB.ui.look = "bar" B.Dress()
 check("bar, swapped", order(), "travel big water") inside("bar")
 toggle:Click()
 check("bar, as from the start", order(), "big water travel") inside("bar back")
-ns.DB.ui.look = "ring" B.Dress()
+ns.DB.ui.look = "circle" B.Dress()
 check("ring, back", order(), "travel big water")
 toggle:Click() ns.DB.ui.hide.travel = true B.Dress()
 check("swapped without travel", Q.list[1]:GetCenter() < B.action:GetCenter(), true)
@@ -35,5 +35,5 @@ ns.DB.ui.hide.travel = nil
 check("odd saved data is mended", ns.DB.Clean({ swap = "x" }).swap, false)
 local locked = ns.Combat.Locked
 ns.Combat.Locked = function() return true end toggle:Click() check("not in combat", ns.DB.ui.swap, true) ns.Combat.Locked = locked
-ns.DB.ui.look = "ring" B.Dress()
+ns.DB.ui.look = "circle" B.Dress()
 report()

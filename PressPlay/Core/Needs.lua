@@ -94,7 +94,17 @@ function api.Usable(spell) return C_Spell.IsSpellUsable(spell) end
 
 function api.HasPet() return UnitExists("pet") end
 function api.Mounted() return IsMounted() end
--- A sound the game plays by itself when a buff comes (see UI/Watch.lua).
+-- How long until the spell can be cast, or nil when it can. Whether it waits is told in combat too, how long is not:
+-- then it is the time the spell always has.
+function api.Cooling(spell)
+  local c = C_Spell.GetSpellCooldown(spell)
+  if not c or not Needs.Open(c.isActive) or Needs.Open(c.isOnGCD) then return end
+  local start, long = Needs.Open(c.startTime), Needs.Open(c.duration)
+  if start and long then return math.max(0, start + long - GetTime()) end
+  return (GetSpellBaseCooldown(spell) or 0) / 1000
+end
+function api.Shield() return UnitGetTotalAbsorbs("player") end -- hidden in combat
+-- A sound the game plays by itself when a buff comes (see UI/AuraWatch.lua).
 function api.AddSound(trigger, sound) return C_UnitAuras.AddAuraSound(trigger, sound) end
 function api.RemoveSound(handle) C_UnitAuras.RemoveAuraSound(handle) end
 

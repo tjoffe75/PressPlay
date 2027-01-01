@@ -15,7 +15,7 @@ check("all is well", B.label, "Ready") local n, t = waiting() check("one timer",
 refresh() refresh() check("still one", #timers, 1)
 left[1460], t.done = 299, true t.fn()
 check("it lights up by itself", B.label, "Arcane Intellect") check("and casts it", armed(), 1460)
-check("it says why", B.looks.ring.frame.Note:GetText(), "Ends soon")
+check("it says why", B.looks.circle.frame.Note:GetText(), "Ends soon")
 bags[1113] = nil refresh() check("what is missing comes first", B.label, "Food") bags[1113] = 20
 left[1460] = 1800 refresh() check("cast again: done", B.label, "Ready")
 left[6117] = 100 refresh() check("armor too", B.label, "Armor") left[6117] = 1800 refresh()
