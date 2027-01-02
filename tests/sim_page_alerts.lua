@@ -87,7 +87,7 @@ do
   toggle:Click() check("turned off: silent", becomes(0.25), false) becomes(1) toggle:Click()
   -- What another class could have: two steps of a half each.
   local own = heat.counts heat.counts = { most = 2, faster = 11366, beside = 133, part = 0.5 } DB.Proc("heating").at = nil
-  becomes(1) check("another class: 1 of 2", becomes(0.5), false) check("another class: 2 of 2", becomes(0), false) check("2 of 2, as a part of the rest", becomes(0.25), true)
+  becomes(1) check("another class: 1 of 2", becomes(0.5), false) check("another class: 2 of 2, at once", becomes(0), true) becomes(1) check("2 of 2, as a part of the rest", becomes(0.25), true)
   becomes(1) heat.counts = own control("Sound").Buttons[1]:Click() C_Timer.After, api.CastTime = after, cast
 end
 -- One the game has a number for: it plays the sound itself.

@@ -2,12 +2,22 @@
 
 ## Next
 
+- **Shamans are in,** with a first part.
+  - **The big button** sees when your shield or the magic on your weapon is missing. Pick Lightning Shield or Water Shield, and Windfury, Flametongue, Rockbiter or Frostbrand. An oil on your weapon is left alone.
+  - With one charge left on your shield it offers a new one between the fights.
+  - **In a fight** you see your shield with its charges, and how long your Flame Shock and Stormstrike have left on the target. With a friend as target you see your Riptide.
+  - **Maelstrom Weapon lights up** with how many you have, and you can have a sound at five, or at the number you choose. Clearcasting and Nature's Swiftness light up too, and you see how long Lightning Mastery and Rage of the Farseer last.
+  - **A row with your totems:** one button each for Earth, Fire, Water and Air. Left-click puts down the one you have chosen. Right-click opens a list of those you have learned, in a fight too: press one and it is put down, and the button remembers it.
+  - You see which totems stand and how long each has left. From level 20 there is a button for Call of the Elements, which puts down what you have picked in the game's own totem bar.
+  - Each of the five can have a key binding. In the look Free you can move the row, and you can turn it off on the page Controls.
+  - **Do you know shamans well?** Tell me what is missing or could be better, in the comments on CurseForge.
 - **Make your own themes.** On the page Look, press New beside the theme, give it a name and pick two colors: the background and the accent. Everything on your screen follows while you pick.
   - PressPlay works out the rest, so that all words can be read. A background that is too bright is made darker.
   - You can have six of your own. All your characters can use them, and each profile remembers which one it has.
   - You now choose the theme from a list with its colors, just as you choose a profile.
 - **A new theme: Arcane,** deep violet and silver. It takes the place of Light, which was far too bright beside the game. If you had Light you now have Arcane; all else is as you left it.
 - **Where the Travel button is, in plain words.** On the page Look you now choose Left or Right, where it said "Travel on the right" before. The same for Blessings.
+- **Long names have room.** Where two things light up side by side, such as Sweeping Strikes and Reckless Swings, their names no longer run into each other.
 
 ## 0.1.0-beta16
 

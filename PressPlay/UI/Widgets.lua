@@ -154,8 +154,9 @@ function Widgets.Allow(button, can)
 end
 
 -- One of several to choose from, in a switch or a list. The chosen one is filled. Its words are placed by who made it.
-function Widgets.Part(parent)
-  local b = CreateFrame("Button", nil, parent)
+-- button: optional, one that is already made, such as one that casts.
+function Widgets.Part(parent, button)
+  local b = button or CreateFrame("Button", nil, parent)
   b.Fill = Style.Box(b, "round6", "chosen")
   Style.Hover(b, "round6")
   b.Label = Style.Text(b, 11)

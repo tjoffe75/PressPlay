@@ -124,7 +124,7 @@ end
 
 -- A round look. arrange(frame, holder, action, side) places the buttons.
 function RoundLooks.Look(name, label, arrange)
-  local Look = { label = label, Build = build }
+  local Look = { label = label, Build = build, BELOW = 48 }
   ns.BigButton.RegisterLook(name, Look)
 
   function Look.PaintSmall()

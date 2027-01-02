@@ -57,11 +57,16 @@ local function actions()
   return list
 end
 
+-- For a button that has a key binding of its own: its words in the menu. Gives back the name the button must have.
+function Keys.Name(id, text)
+  _G["BINDING_NAME_" .. binding(id)] = text
+  return "PressPlayKey_" .. id
+end
+
 function Keys.Build(holder)
   for i, action in ipairs(actions()) do
-    local b = Secure.Create("PressPlayKey_" .. action.id, holder)
+    local b = Secure.Create(Keys.Name(action.id, action.name), holder)
     b.read = action.read
-    _G["BINDING_NAME_" .. binding(action.id)] = action.name -- for the menu
     Keys.list[i] = b
   end
 end

@@ -177,6 +177,9 @@ local Copy = {
   keyNext = "Next thing to cast",
   keySettings = "Open or close the settings",
   castKey = "Cast",
+  totems = "Totems",
+  totem = "%s totem", -- such as "Earth totem"
+  pickOther = "choose another",
   keyItem = "%s %s", -- such as "Drink Water"
 }
 ns.Copy = Copy

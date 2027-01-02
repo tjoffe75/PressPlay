@@ -22,6 +22,8 @@ end
 for _, dot in ipairs(ns.Class.dots or {}) do for _, id in ipairs(dot.spells) do spells[#spells + 1] = id end end
 for _, list in ipairs({ ns.Class.extras or {}, ns.Class.warnings or {}, ns.Class.reminders or {}, { ns.Class.counter, ns.Class.announce } }) do for _, thing in pairs(list) do for _, part in ipairs(thing.choices or { thing }) do for _, id in ipairs(part.spells) do spells[#spells + 1] = id end end end end
 for _, city in ipairs(ns.Class.travel and ns.Class.travel.cities or {}) do spells[#spells + 1] = city.me spells[#spells + 1] = city.group end
+for _, e in ipairs(ns.Class.totems or {}) do for _, part in ipairs(e.choices) do for _, id in ipairs(part.spells) do spells[#spells + 1] = id end end end
+local R = ns.TotemRow.row
 local own = ns.BlessingsWindow or { Toggle = function() end, Hide = function() end }
 local Travel = ns.Travel or { Toggle = own.Toggle, Hide = own.Hide, frame = { Tiles = {} } }
 S.Toggle() S.Toggle() Travel.Toggle() Travel.Toggle()
@@ -68,6 +70,9 @@ local steps = {
   band = function() local on = rnd(2) == 1 IsInGroup = function() return on end ns.Signals.Update() end,
   petcast = function() local on = pick({ 1, 2, 3 }) ns.Game.PetCasts = function() if on < 3 then return on == 1 end end ns.Signals.Update() end,
   trade = function() trading = not trading partner = pick({ 1, 7, 30, 60, 0, -1 }) end,
+  totem = function() local slot = rnd(4) standing[slot] = not standing[slot] and { 136098, rnd(300) } or nil ns.TotemRow.Paint() end,
+  totems = function() if R then local b = pick(R.Buttons) hover(b) secureClick(b, "RightButton") local t = pick(b.Menu.Tiles) if t:IsVisible() then secureClick(t, "LeftButton") end end end,
+  learned = function() if not fight then ns.TotemRow.Refresh() end end,
   give = function() locked[pick(items)] = rnd(20) end,
 }
 if #spells == 0 then steps.learn, steps.forget, steps.aura = nil, nil, nil end -- a rogue's poison is no spell
@@ -116,7 +121,7 @@ for _, look in ipairs({ "circle", "bar", "free" }) do
   DB.ui.look = look B.Dress() refresh()
   local calls = 0
   local secure = { B.action }
-  for _, list in ipairs({ Q.list, Q.casts, Q.extras, K.list }) do for _, b in ipairs(list) do secure[#secure + 1] = b end end
+  for _, list in ipairs({ Q.list, Q.casts, Q.extras, K.list, R and R.Buttons or {} }) do for _, b in ipairs(list) do secure[#secure + 1] = b end end
   for _, b in ipairs(secure) do
     local real = b.SetAttribute
     b.SetAttribute = function(...) calls = calls + 1 return real(...) end

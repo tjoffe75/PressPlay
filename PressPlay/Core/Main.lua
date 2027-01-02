@@ -31,6 +31,7 @@ function on.SPELLS_CHANGED()
     ns.Holds.Refresh()
     ns.Dots.Refresh()
     ns.Alerts.Refresh()
+    ns.TotemRow.Refresh()
   end
   soon()
 end
@@ -115,6 +116,10 @@ end
 -- What only some classes have.
 local function followMore()
   if ns.Counter.Follows() then on.UNIT_INVENTORY_CHANGED = soon end
+  if ns.Totems.Any() then
+    on.PLAYER_TOTEM_UPDATE = ns.TotemRow.Paint
+    also("PLAYER_ENTERING_WORLD", ns.TotemRow.Paint)
+  end
   if ns.Forms.Any() then on.UPDATE_SHAPESHIFT_FORM = soon end
   if ns.Needs.Any("power") then
     function on.SPELL_UPDATE_USABLE()

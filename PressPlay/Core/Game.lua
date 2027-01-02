@@ -131,6 +131,9 @@ function Game.CastTime(spell)
   local info = C_Spell.GetSpellInfo(spell)
   return info and Game.Open(info.castTime)
 end
+-- What stands of one element: the time it has left, as a thing the game can count down by itself also when it hides the numbers,
+-- and its picture. Both may be secret: hand them on and do not look.
+function Game.Totem(slot) return GetTotemDuration(slot), (select(5, GetTotemInfo(slot))) end
 function Game.Shield() return UnitGetTotalAbsorbs("player") end -- hidden in combat
 -- A sound the game plays by itself when a buff comes (see UI/AuraWatch.lua).
 function Game.AddSound(trigger, sound) return C_UnitAuras.AddAuraSound(trigger, sound) end

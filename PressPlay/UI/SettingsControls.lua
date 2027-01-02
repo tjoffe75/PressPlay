@@ -82,6 +82,7 @@ local function showRows()
     { key = side.key, text = side.label, has = side.key ~= nil },
     { text = ns.SmallButtons.Title(), has = #ns.SmallButtons.column > 0, control = smallChips },
     { key = "counter", text = ns.Counter.Title(), has = ns.Counter.Title() ~= nil },
+    { key = "totems", text = ns.Totems.Title(), has = ns.Totems.Any() },
     { key = "hold", text = ns.Holds.Title(), has = ns.Holds.Title() ~= nil },
     { text = ns.Dots.Title(), has = ns.Dots.Title() ~= nil, control = dotsSwitch },
     { text = Copy.dotsWhich, has = #(ns.Class.dots or {}) > 1, control = dotIcons },

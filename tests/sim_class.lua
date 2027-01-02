@@ -76,6 +76,15 @@ check("all done: nothing to cast", a:GetAttribute("type1"), nil)
 
 check("dots: made only for a class that has them", ns.Dots.place ~= nil, class.dots ~= nil)
 
+-- What lights up: no name runs into the one beside it.
+for _, item in ipairs(ns.Alerts.All()) do
+  local look = ns.Alerts.Dress(UIParent, UIParent, item, 1)
+  local name, scale = look.Name, look:GetScale()
+  check("room for the name: " .. item.name, name:GetWidth() * scale < ns.Alerts.Room(item, 1) and name:GetNumLines() <= 2, true)
+  check("the time is under it: " .. item.name, look.Time:GetTop() <= name:GetTop() - name:GetStringHeight() + 1, true)
+  look:Hide()
+end
+
 -- What it keeps to itself.
 DB.class.off[class.needs[1].key] = true
 check("turned off for this class", PressPlayDB.classes[class.token].off[class.needs[1].key], true)

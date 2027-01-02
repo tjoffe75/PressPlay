@@ -8,7 +8,7 @@ local Copy, Combat = ns.Copy, ns.Combat
 
 -- A look: { label, Build(holder, action), Layout(holder, action, side), Paint(states, following, label, note),
 -- PaintSmall(), PaintFight(state, label, note) for the big button alone in a fight, and optional
--- Beside(), the frame a window of the class opens beside }
+-- Beside(), the frame a window of the class opens beside, and BELOW, how far down its words under the big button go }
 function BigButton.RegisterLook(name, look) BigButton.looks[name] = look end
 
 -- In combat the buttons are dimmed and wait, all but those with something to use then.
@@ -40,12 +40,14 @@ local function build()
   ns.SmallButtons.Build(holder)
   ns.Keys.Build(holder)
   ns.Move.Build(holder)
+  ns.TotemRow.Build(holder)
 end
 
 function BigButton.Place()
   BigButton.holder:SetScale(ns.DB.ui.scale)
   ns.Holds.Scale()
   ns.Move.Place()
+  ns.TotemRow.PlaceLists()
 end
 
 function BigButton.Beside()
@@ -101,6 +103,7 @@ BigButton.Dress = Combat.Guard(function()
   ns.Holds.Refresh()
   ns.Dots.Refresh()
   ns.Alerts.Refresh()
+  ns.TotemRow.Refresh()
   BigButton.Refresh()
 end)
 

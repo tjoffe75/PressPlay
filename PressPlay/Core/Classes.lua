@@ -18,6 +18,7 @@ local _, ns = ...
 --   warnings optional: what should not be on, such as what a pet must not do in a group (see UI/Signals.lua)
 --   openings optional: spells that can only be cast for a moment, such as after a dodge (see UI/Signals.lua)
 --   counter optional: one thing whose number is always shown (see UI/Counter.lua)
+--   totems  optional: the elements, each with its totems, for a row of their own (see Core/Totems.lua)
 --   announce optional: a spell the group is told about (see Core/Announce.lua)
 -- Anything else in the table is the class's own business.
 local Classes = { list = {}, parts = {} }
@@ -27,6 +28,12 @@ _G.PressPlay = ns -- how the part for a class reaches the shared code
 
 Classes.MAX_NEEDS = 8 -- one picture for each number of parts in the ring
 
+local function checkChoices(where, choices)
+  for _, choice in ipairs(choices or {}) do
+    assert(choice.key and choice.name and choice.spells, where .. "a choice needs key, name and spells")
+  end
+end
+
 local function checkNeed(token, need, seen)
   local where = token .. "." .. tostring(need.key) .. ": "
   assert(need.key and need.name and need.short and need.icon, where .. "key, name, short or icon is missing")
@@ -35,9 +42,7 @@ local function checkNeed(token, need, seen)
   local kind = assert(ns.Needs.kinds[need.kind], where .. "unknown kind")
   local problem = kind.Check and kind.Check(need)
   assert(not problem, where .. tostring(problem))
-  for _, choice in ipairs(need.choices or {}) do
-    assert(choice.key and choice.name and choice.spells, where .. "a choice needs key, name and spells")
-  end
+  checkChoices(where, need.choices)
   assert(not need.use or need.make and need.items and need.spells, where .. "use needs make, items and spells")
 end
 
@@ -53,6 +58,13 @@ local function checkList(token, list, fields, seen)
   end
 end
 
+local function checkTotems(token, totems, seen)
+  if not totems then return end
+  checkList(token, totems, { "key", "name", "slot", "choices" }, seen)
+  for _, element in ipairs(totems) do checkChoices(token .. "." .. element.key .. ": ", element.choices) end
+  checkList(token, { totems.call }, { "key", "name", "short", "does", "icon", "spells" }, seen)
+end
+
 function Classes.Register(class)
   assert(class.token and class.color and class.needs, "a class needs token, color and needs")
   assert(#class.needs <= Classes.MAX_NEEDS, class.token .. ": too many needs")
@@ -66,6 +78,7 @@ function Classes.Register(class)
   for _, extra in ipairs(class.extras or {}) do
     assert(extra.spells or extra.choices, class.token .. "." .. extra.key .. ": spells or choices is missing")
   end
+  checkTotems(class.token, class.totems, seen)
   checkList(class.token, class.holds, { "key", "name", "icon", "spells" }, {})
   checkList(class.token, class.dots, { "key", "name", "icon", "spells" }, {})
   local lights = {} -- the choices for both are saved together

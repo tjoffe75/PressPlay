@@ -36,6 +36,20 @@ local function onPlayer(name, own) for id, on in pairs(auras) do if on and not (
 ns.Game.UnitHas = function(unit, name) if unit == "player" then return onPlayer(name) end return member(unit).has[name] == true end
 ns.Game.Mine = function(unit, name) if unit == "player" then return onPlayer(name, true), mineLater end local m = member(unit).mine or {} return m[name] ~= nil, tonumber(m[name]) end
 ns.Game.Who = function(unit) local m = member(unit) if not m then return real.Who(unit) end return m.name, m.class, m.level end
+-- The totems that stand, by the game's number for the element: { icon, seconds left }. In a fight (hidden) the game keeps them secret.
+standing, hidden = {}, false
+if ns.Game.Totem then ns.Game.Totem = function(slot)
+  local t, d = standing[slot], C_DurationUtil.CreateDuration() if t then d:SetTimeFromStart(GetTime(), t[2]) end
+  if not hidden then return d, t and t[1] end
+  return { IsZero = function() return secretwrap(d:IsZero()) end, real = d }, secretwrap(t and t[1] or 0)
+end end
+-- What the game does at a click on a button with a list (UI/Secure.lua). The simulator cannot do it from a test, so it is run here.
+function secureClick(b, mouse)
+  local snippet = b.isPick and ns.Secure.PICKED or ns.Secure.OPEN
+  SecureHandlerSetFrameRef(b.home, "test", b)
+  SecureHandlerExecute(b.home, ('local owner, button, down = self, "%s", false local self = owner:GetFrameRef("test") '):format(mouse) .. snippet)
+  if b:GetScript("PostClick") then b:GetScript("PostClick")(b, mouse, false) end
+end
 -- Everything in the settings window, also inside its pages and cards.
 function settingsParts(from, list)
   list = list or {}

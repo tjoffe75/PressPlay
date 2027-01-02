@@ -94,7 +94,7 @@ function DB.CleanLook(s, account)
   s.swap = s.swap == true -- the class's own button on the other side
   s.x, s.y = number(s.x, 0), number(s.y, -180)
   -- Once moved, in Free.
-  for _, part in ipairs({ "side", "small", "hold", "count" }) do
+  for _, part in ipairs({ "side", "small", "hold", "count", "totem" }) do
     for _, key in ipairs({ part .. "X", part .. "Y" }) do s[key] = number(s[key], nil) end
   end
   -- In Free: the class's own button as a row, the small ones as a column, and food and the like after the rest.

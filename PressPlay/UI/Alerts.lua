@@ -8,7 +8,7 @@ local Alerts = {}
 ns.Alerts = Alerts
 local Style, Copy, DB = ns.Style, ns.Copy, ns.DB
 
-local SIZE, ROOM = 64, 112 -- the icon, and the room it has with its light and words
+local SIZE, ROOM, LINE = 64, 112, 16 -- the icon, the room it has with its light and words, and a line of its name
 local all, own, places = nil, nil, {} -- every item of the class, those that are no proc, and the row of each group
 local spots, ends = {}, {} -- in each group: the spot of each item when all are lit, and where each reminder is in a fight
 
@@ -104,7 +104,7 @@ function Alerts.Fit(f, item, group)
   f.Name:SetAlpha(p.noName and 0 or 1)
   f.Time:SetAlpha(p.noTime and 0 or 1)
   f.Count:SetAlpha(p.noCount and 0 or 1)
-  local y = p.noName and -6 or -22
+  local y = p.noName and -6 or -6 - LINE * f.Name:GetNumLines()
   if Alerts.IsReminder(item) then
     f.Time:SetPoint("TOP", f, "BOTTOM", 0, y)
   else -- the digits change all the time and are not equally wide, so its left edge stands still
@@ -141,6 +141,7 @@ function Alerts.Dress(parent, at, item, group, other)
   f.Ring:SetPoint("CENTER")
   f.Name = Style.Text(f, 13, "white", true)
   f.Name:SetPoint("TOP", f, "BOTTOM", 0, -6)
+  f.Name:SetWidth(ROOM - 4) -- a long name gets two lines
   f.Name:SetText(item.name)
   f.Time = Style.Text(f, 13, remind and "next" or "white", true)
   f.Time:SetText(remind and (Alerts.IsWarning(item) and Copy.isOn or Copy.missing) or "")

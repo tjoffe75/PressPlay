@@ -40,3 +40,59 @@ function Secure.Set(button, mouse, kind, id, unit, on)
   if on ~= now.on then aim(button, on) end
   now.kind, now.id, now.unit, now.on = kind, id, unit, on
 end
+
+-- A list that opens at a right-click on a button, also in combat. Then only these words may do it: the game runs them itself,
+-- and our code is not allowed to. self is the button that was pressed, and owner the home of all the lists.
+
+-- One is open at a time, and it closes when the mouse has been away from it for a second.
+Secure.OPEN = [[
+  if button ~= "RightButton" then return end
+  if down then return false end
+  local menu = self:GetFrameRef("menu")
+  if open and open ~= menu then open:Hide() end
+  open = menu
+  if menu:IsShown() then
+    menu:Hide()
+    return false
+  end
+  menu:Show()
+  menu:RegisterAutoHide(1)
+  menu:AddToAutoHide(self)
+  return false
+]]
+
+-- After a click in the list has cast, the button casts the same from then on.
+Secure.PICKED = [[
+  if button ~= "LeftButton" or down then return end
+  local opener = self:GetFrameRef("opener")
+  opener:SetAttribute("type1", "spell")
+  opener:SetAttribute("spell1", self:GetAttribute("spell1"))
+  opener:GetFrameRef("menu"):Hide()
+]]
+
+-- The frame that all lists which close each other belong to.
+function Secure.MenuHome(parent) return CreateFrame("Frame", nil, parent, "SecureHandlerBaseTemplate") end
+
+-- Its size and place are up to the caller, outside combat.
+function Secure.AddMenu(home, button)
+  local menu = CreateFrame("Frame", nil, button, "SecureHandlerBaseTemplate")
+  menu:SetFrameStrata("DIALOG")
+  menu:EnableMouse(true)
+  menu:Hide()
+  button.home = home
+  SecureHandlerSetFrameRef(button, "menu", menu)
+  SecureHandlerWrapScript(button, "OnClick", home, Secure.OPEN)
+  return menu
+end
+
+-- pick: a button made with Secure.Create, in the list of the other one. picked() is called after a click on it.
+function Secure.AddPick(pick, button, picked)
+  pick.home, pick.isPick = button.home, true
+  SecureHandlerSetFrameRef(pick, "opener", button)
+  SecureHandlerWrapScript(pick, "OnClick", button.home, "return nil, true", Secure.PICKED)
+  pick:SetScript("PostClick", function(_, mouse, down)
+    if mouse ~= "LeftButton" or down then return end
+    button.does[Secure.LEFT] = CopyTable(pick.does[Secure.LEFT]) -- or the next Set would not know
+    picked()
+  end)
+end

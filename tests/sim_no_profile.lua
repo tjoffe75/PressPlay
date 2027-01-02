@@ -22,7 +22,7 @@ pass() check("seen: counted", ns.DB.char.told, true) check("and nothing more to 
 local f = ns.ComingSoon.frame
 check("the window comes by itself", f and f:IsShown(), true)
 check("it names the class", f.Head:GetText(), "Rogue is coming")
-check("it names what is ready", f.Ready:GetText(), "Ready now: Druid, Hunter, Mage, Paladin, Priest, Warlock, Warrior")
+check("it names what is ready", f.Ready:GetText(), "Ready now: Druid, Hunter, Mage, Paladin, Priest, Shaman, Warlock, Warrior")
 f:Hide() ns.ComingSoon.FirstTime() pass()
 C_Timer.After = After
 check("only once", f:IsShown(), false)
@@ -30,15 +30,15 @@ SlashCmdList.PRESSPLAY("") check("the command shows it again", f:IsShown(), true
 SlashCmdList.PRESSPLAY("travel") check("and hides it", f:IsShown(), false)
 check("no settings", ns.Settings.frame, nil)
 local n = 0
-for _, token in ipairs({ "ROGUE", "SHAMAN" }) do
+for _, token in ipairs({ "ROGUE" }) do
   check(token .. " has no profile yet", ns.Classes.Use(token), false)
   check(token .. " is named", ns.ComingSoon.Words(), LOCALIZED_CLASS_NAMES_MALE[token] .. " is coming")
   check(token .. " has an icon", C_Texture.GetAtlasInfo("classicon-" .. token:lower()) ~= nil, true)
   for _, name in ipairs(ns.Themes.order) do if ns.Themes.Colors(name).accent then n = n + 1 end end
 end
-check("every class has colours in every theme", n, 2 * 4)
-ns.Classes.turnedOff = "PressPlay_Shaman"
-check("a part that is off is told apart", ns.ComingSoon.Words(), "Shaman is turned off")
+check("every class has colours in every theme", n, 1 * 4)
+ns.Classes.turnedOff = "PressPlay_Rogue"
+check("a part that is off is told apart", ns.ComingSoon.Words(), "Rogue is turned off")
 ns.Classes.turnedOff = nil
 PressPlay_OnCompartmentClick() f:Hide()
 ns.OptionsPage.Open() check("the game's menu opens the same window", f:IsShown(), true)

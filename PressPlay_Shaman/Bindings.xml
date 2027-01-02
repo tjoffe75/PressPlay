@@ -1,0 +1,8 @@
+<!-- The names the player sees are made in PressPlay/UI/TotemRow.lua. -->
+<Bindings>
+  <Binding name="CLICK PressPlayKey_earth_totem:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_fire_totem:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_water_totem:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_air_totem:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_call:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+</Bindings>
