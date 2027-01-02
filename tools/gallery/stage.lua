@@ -15,11 +15,12 @@ end
 fill(0, { 0.075, 0.078, 0.086, 1 }, { 0.20, 0.205, 0.22, 1 }, 1)
 -- A picture from the game, from the folder back. It is darker behind the words. close: only its left part, larger, so that
 -- who stands in the middle stands to the right; the number is where that part begins, from the top (0 to 0.39).
-local function world(name, close)
+-- share: how much of it is left, when it is not 0.61. With 0.44 nobody is there.
+local function world(name, close, share)
   local t = stage:CreateTexture(nil, "BACKGROUND", nil, 1)
   t:SetAllPoints()
   t:SetTexture("Interface\\AddOns\\PressPlay\\Media\\" .. name .. ".png")
-  if close then t:SetTexCoord(0, 0.61, close, close + 0.61) end
+  if close then t:SetTexCoord(0, share or 0.61, close, close + (share or 0.61)) end
   t:SetVertexColor(0.72, 0.72, 0.76)
   fill(2, { 0.03, 0.03, 0.05, 0 }, { 0.03, 0.03, 0.05, 0.92 }, 0.55)
   local top = stage:CreateTexture(nil, "BACKGROUND", nil, 2)

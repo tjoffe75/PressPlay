@@ -5,7 +5,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 - **Name:** PressPlay
 - **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage, Priest and Warlock are ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all ten to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as `hero_priest.jpg` and `hero_warlock.jpg`.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for priests and warlocks.
 
 | File | Title | Description |
 |---|---|---|
@@ -16,7 +16,10 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `trade.png` | Drink, eat, conjure | And when you open a trade, the same buttons serve the other player. |
 | `group.png` | Look after your group | See who misses Arcane Intellect, and give it with one press. |
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
-| `settings.png` | Make it yours | Only what you want, where you want it. |
+| `settings.png` | Make it yours | Three looks, four themes, your size, where you want it. |
+| `settings_mage.png` | The settings for mages | Only what you want, and how much of it. |
+| `settings_priest.jpg` | The settings for priests | Only what you want, for you and your group. |
+| `settings_warlock.jpg` | The settings for warlocks | Your demon, your stones, and only what you want. |
 | `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
 | `hero_warlock.jpg` | PressPlay for warlocks | Your procs, how long Fear holds and one button for the next thing to do. |
 
@@ -89,6 +92,12 @@ Close the trade, and the buttons are yours again.
 
 Left-click to teleport, right-click to open a portal for the group. You see how many runes you have left.
 
+### Make it yours
+
+![The settings of a mage: armor, water, food and mana gems](https://media.forgecdn.net/attachments/2586/720/settings_mage-png.png)
+
+Turn off what you do not need, choose your armor, and say how much water and food to carry.
+
 ### Good to know
 
 **The Polymorph timer does not show.** Keep enemy nameplates on. It follows your target, your focus and every enemy with a nameplate.
@@ -99,7 +108,7 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ![Holy Purpose, the shield as two arcs round the priest, and the button, side by side](https://media.forgecdn.net/attachments/2585/794/hero_priest-jpg.jpg)
 
-**Ready.** Power Word: Shield, procs for all three trees, timers for Shackle Undead and Mind Control, and the buffs for you and your group. Open the box for all the details.
+**Ready.** Power Word: Shield, procs for all three trees, your dots on the target, timers for Shackle Undead and Mind Control, and the buffs for you and your group. Open the box for all the details.
 
 <div class="spoiler">
 
@@ -108,6 +117,7 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 - **How much is left of Power Word: Shield.** A ring round the icon or two arcs round your character empty as it takes damage. You choose which.
 - **A reminder when the shield is gone.** It waits until Weakened Soul is over, so it comes when you can cast it again.
 - **Holy Purpose** tells you when Holy Nova is free. **Inner Focus, Power Infusion and Spirit Tap** light up too. Only those of your own talents are there.
+- **Your dots on the target.** See how long Shadow Word: Pain and Devouring Plague have left, and which one is missing. Round icons or bars, or off.
 - **A timer for Shackle Undead and Mind Control,** so that you know how long they hold.
 - **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
 
@@ -115,12 +125,22 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 - **It sees what is missing:** Fortitude, Inner Fire, Divine Spirit and Shadowform. Press until everything is lit.
 - **Your buffs light up before they end,** so that you can cast them again in time.
-- **Shadow Protection when you need it.** It is off from the start. Turn it on in the settings.
+- **Inner Fire is asked for again** when few of its hits are left.
+- **Shadow Protection and Touch of Weakness when you need them.** They are off from the start. Turn them on in the settings.
+
+### Fear Ward and Desperate Prayer
+
+- **A small button for each,** also in a fight. It is grey until the spell is ready again.
+- **Fear Ward:** left-click for your target or you, right-click for you.
 
 ### Look after your group
 
 - **One at a time:** you see who misses Fortitude or Divine Spirit, and how many are left.
 - **Or all at once:** with three or more without it, you are offered the prayer instead, if you know it.
+
+### Make it yours
+
+![The settings of a priest: Fortitude, Inner Fire, Divine Spirit and more](https://media.forgecdn.net/attachments/2586/721/settings_priest-jpg.jpg)
 
 ### Good to know
 
@@ -136,7 +156,7 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ![Nightfall, the time left of Fear, and the button with the demon and the stones, side by side](https://media.forgecdn.net/attachments/2586/313/hero_warlock-jpg.jpg)
 
-**Ready.** Your demon, your stones, procs, and timers for Fear and Banish. Open the box for all the details.
+**Ready.** Your demon, your stones, your Soul Shards, procs, dots on the target, and timers for Fear and Banish. Open the box for all the details.
 
 <div class="spoiler">
 
@@ -159,16 +179,29 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 ### Healthstone and Soulstone
 
 - **Left-click to use, right-click to make.** Soulstone goes on your target, or on you.
+- **See who has your Soulstone** and for how long. It turns yellow for the last five minutes.
 - **Open a trade,** and a Healthstone that fits the other player's level goes in with one click.
 
 ### See it when it counts
 
 - **Nightfall** tells you when Shadow Bolt is instant, and **Decimation** when Soul Fire is faster. **Amplify Curse and Fel Domination** light up too. Only those of your own talents are there.
+- **Your dots on the target.** See how long Immolate, Corruption, Siphon Life, your bane and your curse have left, and which one is missing. Round icons or bars, or off.
+- **How much is left of Sacrifice and Shadow Ward.**
+- **The number of your Soul Shards,** always on the screen.
 - **A timer for Fear and Banish,** so that you know how long they hold.
+
+### With a group
+
+- **Torment?** A yellow alert tells you when your demon uses it by itself in a group.
+- **Ritual of Summoning** tells your group who is summoned, and asks for help with the portal. You can turn it off.
+
+### Make it yours
+
+![The settings of a warlock: armor, demon, Healthstones, weapon stone and more](https://media.forgecdn.net/attachments/2586/726/settings_warlock-jpg.jpg)
 
 ### Good to know
 
-- **Only the armor is tried in the real game so far.** Tell me in the comments if something is wrong with the rest.
+- **Most of this is not tried in the real game yet, only on a low level.** Tell me in the comments if something is wrong.
 - **Soulstone on the big button and Unending Breath are off from the start.** Turn them on in the settings. In the look Bar, Soulstone is there first when it is on.
 - **A timer does not show?** Keep enemy nameplates on.
 
@@ -178,13 +211,15 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ## Three looks, the same help
 
-![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2586/545/three-looks-the-same-help-png.png)
+![The looks Circle, Bar and Free, each in a box of its own](https://media.forgecdn.net/attachments/2586/731/looks-png.png)
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
 
 ## Make it yours
 
-![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2586/546/make-it-yours-png.png)
+![The page Look in the settings: looks, themes, size and position](https://media.forgecdn.net/attachments/2586/730/settings-png.png)
+
+This page is the same for everyone. What each class can choose is in its own box above.
 
 - **Turn off** what you do not need.
 - **Choose how much** to carry, such as water and food, and when PressPlay tells you to make more.
