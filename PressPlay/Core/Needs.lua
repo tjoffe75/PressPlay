@@ -21,6 +21,7 @@ local _, ns = ...
 --   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
 --     spells } for each. The first one learned is cast, always in its highest rank, or the one the player
 --     has picked
+--   offAtFirst: optional, true for what only some players want: it is off until the player turns it on
 --   levels: optional, the level a player must have to use each of the items. With it, the small button hands
 --     them over while a trade window is open (see Core/Trade.lua)
 --   click: optional, the word for what a click does when it is not casting, such as "apply"
@@ -57,6 +58,18 @@ function Needs.Renew(aura)
   if aura == nil or Needs.IsSecret(aura) or Needs.Open(aura.sourceUnit) ~= "player" then return end
   local ends, long = Needs.Open(aura.expirationTime), Needs.Open(aura.duration)
   if ends and long and long > 0 then return ends - GetTime() - math.min(EARLY, long / PART) end
+end
+
+-- Does the game hide which buffs there are now, as it does in combat?
+function api.AurasHidden()
+  local ask = C_Secrets and C_Secrets.ShouldAurasBeSecret
+  return ask ~= nil and ask() == true
+end
+
+-- When something on the player ends, or nil when it is not there. Only to be asked while the game does not hide it.
+function api.AuraEnds(id)
+  local aura = C_UnitAuras.GetPlayerAuraBySpellID(id)
+  return aura and Needs.Open(aura.expirationTime)
 end
 
 -- The second value is from Needs.Renew.
@@ -268,12 +281,12 @@ function Needs.Action(state)
   if state then return state.kind or "spell", state.id or state.spell, state.unit end
 end
 
--- Everything the player has learned and has not turned off, and the one to do next. That is the first
+-- Everything the player has learned and wants, and the one to do next. That is the first
 -- one the player has nothing of. Filling up what there already is some of can wait (see state.wait).
-function Needs.Read(list, off)
+function Needs.Read(list)
   local states, following = {}, nil
   for _, need in ipairs(list) do
-    local state = not off[need.key] and Needs.One(need)
+    local state = not ns.DB.IsOff(need) and Needs.One(need)
     if state then
       ns.Group.Add(need, state)
       states[#states + 1] = state

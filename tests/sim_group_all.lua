@@ -6,7 +6,7 @@ known[10157], auras[168] = true, true
 local function add(name, class, level) group[#group + 1] = { unit = "party" .. #group + 1, name = name, class = class, level = level or 60, has = {} } return group[#group] end
 local anna, gorm, skugga = add("Anna", "PRIEST"), add("Gorm", "WARRIOR"), add("Skugga", "ROGUE")
 local function unit() return B.action:GetAttribute("unit1") end
-local function read() return (N.Read(ns.Class.needs, DB.class.off))[1] end
+local function read() return (N.Read(ns.Class.needs))[1] end
 for _, need in ipairs(ns.Class.needs) do for _, item in ipairs(need.items or {}) do bags[item] = 1 end end
 refresh() check("not learned: the player first", armed(), 10157) check("on the player", unit(), "player")
 auras[1459] = true refresh() check("not learned: one by one", unit(), "party1")

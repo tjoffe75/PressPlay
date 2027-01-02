@@ -4,7 +4,7 @@ local gem = ns.Class.needs[5]
 auras[1459], auras[168] = true, true bags[2288], bags[1113] = 20, 20
 known[AGATE] = nil refresh()
 check("no gem learned: ready without one", armed(), nil)
-check("no gem learned: no part in the ring", #ns.Needs.Read(ns.Class.needs, {}), 4)
+check("no gem learned: no part in the ring", #ns.Needs.Read(ns.Class.needs), 4)
 known[AGATE] = true refresh()
 check("first gem learned", armed(), AGATE)
 check("its name is shown", ns.Button.label, "Agate")
@@ -18,7 +18,7 @@ local function pick(rank) ns.Needs.Pick(gem, rank) refresh() end
 check("from the start: the best one", picked(), "2")
 pick(1)
 check("best and agate: jade is missing", armed(), JADE)
-check("best and agate: 1 of 2", select(2, ns.Needs.Read(ns.Class.needs, {})).progress, "1 / 2")
+check("best and agate: 1 of 2", select(2, ns.Needs.Read(ns.Class.needs)).progress, "1 / 2")
 known[CITRINE] = true
 check("the best one moves up, agate stays", picked(), "3 1")
 known[CITRINE] = nil

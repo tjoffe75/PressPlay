@@ -16,15 +16,10 @@ local tried, gave = {}, nil -- when a cast on a unit failed, such as behind a wa
 
 -- The game functions. The tests replace these too.
 
-local function hidden()
-  local ask = C_Secrets and C_Secrets.ShouldAurasBeSecret
-  return ask ~= nil and ask() == true
-end
-
 -- The others in the party or raid. Nobody while the game hides their buffs.
 function api.Members()
   local units = {}
-  if not IsInGroup() or hidden() then return units end
+  if not IsInGroup() or api.AurasHidden() then return units end
   local raid = IsInRaid()
   for i = 1, raid and GetNumGroupMembers() or GetNumSubgroupMembers() do
     local unit = (raid and "raid" or "party") .. i
@@ -96,7 +91,7 @@ local function turn(unit, need, class)
   return (late and 2 or 0) + (need.last and need.last[class] and 1 or 0)
 end
 
-local function wanted(need) return need.onOthers and not ns.DB.class.off[need.key] end
+local function wanted(need) return need.onOthers and not ns.DB.IsOff(need) end
 
 -- How many of the others miss it, and who is next: the unit, the name and the level.
 local function missing(need, spell)

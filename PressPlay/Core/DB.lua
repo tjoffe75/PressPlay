@@ -34,7 +34,7 @@ end
 
 local function asTable(v) return type(v) == "table" and v or {} end
 
--- off: what not to keep ready. amounts: how many to carry of each thing. low: at how many it is
+-- off: what not to keep ready, see DB.IsOff. amounts: how many to carry of each thing. low: at how many it is
 -- time to make more. weakest: the sets, such as mana gems, where the weakest one is used first.
 -- procs: the choices for each proc, see DB.Proc. hidden: the small buttons not to show.
 -- offGroups, groupSizes and columns: the groups of procs that are turned off, the size of each, and those that go
@@ -143,6 +143,21 @@ function DB.Reset()
   classes[ns.Classes.token] = nil
   _G.PressPlayDB, _G.PressPlayCharDB = { classes = classes }, {}
   DB.Load()
+end
+
+-- Has the player no wish for this need? One with offAtFirst is off until it is turned on. Only what is not as from the
+-- start is saved.
+function DB.IsOff(need)
+  local saved = DB.class.off[need.key]
+  if saved == nil then return need.offAtFirst == true end
+  return saved
+end
+
+-- On when it was off, and off when it was on.
+function DB.Turn(need)
+  local off = not DB.IsOff(need)
+  if off == (need.offAtFirst == true) then off = nil end
+  DB.class.off[need.key] = off
 end
 
 -- How many the player wants of one thing, such as "water".

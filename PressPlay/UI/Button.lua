@@ -99,7 +99,7 @@ function Button.Refresh()
     Button.look.PaintSmall()
     return
   end
-  local states, following = ns.Needs.Read(ns.Class.needs, ns.DB.class.off)
+  local states, following = ns.Needs.Read(ns.Class.needs)
   local label, note = Copy.ready, ""
   if following then
     label, note = following.name, following.progress or Copy.press

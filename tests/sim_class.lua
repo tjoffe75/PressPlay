@@ -22,6 +22,8 @@ for _, need in ipairs(class.needs) do
   if need.kind == "weapon" and need.items then bags[need.items[#need.items]] = 5 end -- poison to put on
 end
 
+for _, need in ipairs(class.needs) do if need.offAtFirst then check(need.key .. ": off from the start", DB.IsOff(need), true) DB.Turn(need) end end
+
 for _, hold in ipairs(class.holds or {}) do
   for _, id in ipairs(hold.spells) do check("hold " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) known[id] = true end
 end
@@ -39,7 +41,7 @@ DB.ui.look = "bar" B.Dress()
 local a = B.action
 for i, need in ipairs(class.needs) do
   refresh()
-  local states, following = N.Read(class.needs, {})
+  local states, following = N.Read(class.needs)
   check(need.key .. ": it is next", following and following.key, need.key)
   check(need.key .. ": a part in the bar", states[i] and states[i].key, need.key)
   local kind, id = N.Action(following)
@@ -55,6 +57,11 @@ for i, need in ipairs(class.needs) do
   check(need.key .. ": its own button in the bar", over and over:IsVisible(), true)
   check(need.key .. ": it does something", over:GetAttribute("type1") ~= nil or over:GetAttribute("type2") ~= nil, true)
   meet(need, following)
+end
+for _, cell in ipairs(B.looks.bar.frame.Cells) do
+  for _, fs in ipairs({ cell:GetRegions() }) do
+    if fs.GetStringWidth and cell:IsShown() then check("the word fits its place in the bar: " .. (fs:GetText() or ""), fs:GetStringWidth() <= cell:GetWidth(), true) end
+  end
 end
 refresh()
 check("all done: ready", B.label, "Ready")

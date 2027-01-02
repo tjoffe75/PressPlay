@@ -6,7 +6,7 @@ local function add(name, class, level) group[#group + 1] = { unit = "party" .. #
 local war, anna, rogue, bo = add("Gorm", "WARRIOR"), add("Anna", "PRIEST"), add("Skugga", "ROGUE"), add("Bo", "DRUID", 20)
 local a = B.action
 local function unit() return a:GetAttribute("unit1") end
-local function read() local states, following = N.Read(ns.Class.needs, DB.class.off) return states[1], following end
+local function read() local states, following = N.Read(ns.Class.needs) return states[1], following end
 refresh()
 check("the player first", unit(), "player")
 auras[1459] = true refresh()

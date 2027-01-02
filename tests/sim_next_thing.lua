@@ -55,7 +55,7 @@ check("default amount", ns.DB.Clean("rubbish").amount, 20)
 check("an old choice counts for both", ns.DB.Clean({ amount = 40 }).amount, 40)
 for id in pairs({ [1459] = 1, [168] = 1, [5505] = 1, [597] = 1 }) do known[id] = true end
 bags = {} ns.DB.class.amounts = { water = 40, food = 400 } refresh()
-local states = ns.Needs.Read(ns.Class.needs, {})
+local states = ns.Needs.Read(ns.Class.needs)
 check("water has its own amount", states[3].progress, "0 / 40")
 check("food has its own amount", states[4].progress, "0 / 400")
 ns.DB.class.amounts = { water = 7.5 }
@@ -78,7 +78,7 @@ do
   known, auras = {}, {}
   for _, id in ipairs({ 1459, 6117, 168, 7302 }) do known[id] = true end
   auras[1459], auras[6117] = true, true
-  local function met() for _, s in ipairs(ns.Needs.Read(ns.Class.needs, {})) do if s.key == "armor" then return s.met end end end
+  local function met() for _, s in ipairs(ns.Needs.Read(ns.Class.needs)) do if s.key == "armor" then return s.met end end end
   check("mage armor on: done", met(), true)
   ns.DB.char.choice.armor = "ice" refresh() check("ice picked: not done", met(), false) check("ice picked: it is next", armed(), 7302)
   auras[6117], auras[7302] = nil, true refresh() check("ice on: done", met(), true)

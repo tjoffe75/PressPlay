@@ -18,7 +18,7 @@ local function pickChip(f, need, part)
     changed()
   end))
   onUpdate(f, function()
-    local usable = part.learned() and not DB.class.off[need.key]
+    local usable = part.learned() and not DB.IsOff(need)
     chip:SetOn(part.on())
     chip:SetEnabled(usable)
     chip:SetAlpha(usable and 1 or 0.4)
@@ -113,7 +113,7 @@ local function needCard(f, y, need)
   local toggle = Widgets.Toggle(card, need.short)
   toggle:SetPoint("TOPRIGHT", -EDGE, -12)
   toggle:SetScript("OnClick", Combat.Guard(function()
-    DB.class.off[need.key] = not DB.class.off[need.key] or nil
+    DB.Turn(need)
     changed()
   end))
 
@@ -135,7 +135,7 @@ local function needCard(f, y, need)
   card:SetHeight(height)
 
   onUpdate(f, function()
-    local on = not DB.class.off[need.key]
+    local on = not DB.IsOff(need)
     toggle:SetOn(on)
     icon:SetDesaturated(not on)
     icon:SetAlpha(on and 1 or 0.5)

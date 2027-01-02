@@ -5,7 +5,7 @@ ns.Classes.Register({
   color = { 1, 1, 1 },
   reminders = {
     { key = "shield", name = "Power Word: Shield", icon = "Spell_Holy_PowerWordShield",
-      spells = { 17, 592, 600, 3747, 6065, 6066, 10898, 10899, 10900, 10901 } },
+      spells = { 17, 592, 600, 3747, 6065, 6066, 10898, 10899, 10900, 10901 }, after = { aura = 6788, seconds = 15 } },
   },
   holds = {
     { key = "control", name = "Mind Control", icon = "Spell_Shadow_ShadowWordDominate", spells = { 605, 10911, 10912 } },
