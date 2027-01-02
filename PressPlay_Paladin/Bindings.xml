@@ -1,0 +1,7 @@
+<!-- The names the player sees are made in PressPlay/UI/Keys.lua. -->
+<Bindings>
+  <Binding name="CLICK PressPlayKey_seal_1:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_seal_2:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_shield:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_hands:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+</Bindings>

@@ -1,5 +1,22 @@
 # PressPlay
 
+## 0.1.0-beta12
+
+- **Paladins are in.**
+  - The button keeps your aura and your blessing up, and then blesses your group: Might for those who fight with weapons, Wisdom for those who use mana, Kings when somebody else already gave that one. It never takes away a blessing you gave.
+  - Pick your aura and your own blessing under Ready, or let PressPlay take the first one that is missing. Righteous Fury is there too. It is off from the start.
+  - A small button for your Seals: left-click for one and right-click for another, also in a fight. Pick the two under Ready.
+  - Small buttons for Divine Shield (Divine Protection until you learn it) and Lay on Hands on yourself. They are grey until they are ready again.
+  - See how long your Seal and your Judgement last, and when one is missing.
+  - Alerts for Unsealed Wrath (Change Seal), Infusion of Light and Divine Favor, and the time left of Repentance and Turn Undead.
+  - **Blessings: who gives what.** A window for the whole group, beside the button or with /pp blessings. A row for each paladin, and a column for each class and the aura.
+    - It understands PallyPower: paladins with PallyPower and with PressPlay see the same and can change the same.
+    - "Share out for me" gives every class what it has most use for, and nobody the same twice. Or click a blessing to change it, and right-click to give one player another.
+    - The button then gives exactly that, one press at a time. With Symbols of Kings and three or more of a class without it, it gives the greater blessing to all of them at once.
+    - Are you the leader or an assistant? Then you decide for every paladin, also their auras. "Tell in chat" writes it to the group, for paladins without either addon. Everybody else only changes what is their own.
+  - **Do you know paladins well?** Tell me what is missing or could be better, in the comments on CurseForge.
+- **/pp works beside other addons.** When another addon, such as PallyPower, already has /pp, PressPlay uses /ppl, and the help texts say so. /pressplay always works.
+
 ## 0.1.0-beta11
 
 - **Profiles.** Save how PressPlay looks, where it is and what it shows under a name, and change between them with two clicks. You find it at the top of the page Look.

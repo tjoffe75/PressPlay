@@ -47,6 +47,12 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 - **Small buttons** for what you use often.
 - **Your best rank, always.** Learn a new one, and PressPlay uses it.
 
+## Three looks, the same help
+
+![The looks Circle, Bar and Free, each in a box of its own](https://media.forgecdn.net/attachments/2586/731/looks-png.png)
+
+**Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
+
 ---
 
 ## Mage
@@ -239,12 +245,6 @@ See how long Immolate, Corruption, Siphon Life, your bane and your curse have le
 
 ---
 
-## Three looks, the same help
-
-![The looks Circle, Bar and Free, each in a box of its own](https://media.forgecdn.net/attachments/2586/731/looks-png.png)
-
-**Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
-
 ## Choose how it looks
 
 ![The page Look in the settings: profile, looks, themes, size and position](https://media.forgecdn.net/attachments/2586/940/settings-png.png)
@@ -264,7 +264,7 @@ The page **Look** is the same for every class. What you see is changed at once.
 
 1. Log in on a class that is ready. PressPlay is already on the screen.
 2. Press the button until everything is lit.
-3. Right-click it, or type `/pp`, for the settings.
+3. Right-click it, or type `/pp` (`/ppl` when another addon has it), for the settings.
 
 ## Questions
 

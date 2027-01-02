@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: PressPlay Paladin
+## Notes: The paladin part of PressPlay. It is loaded by PressPlay on a paladin only.
+## Author: Hukos
+## Version: @project-version@
+## X-Website: https://github.com/tjoffe75/PressPlay
+## X-License: All Rights Reserved
+## Category: Class
+## Group: PressPlay
+## IconTexture: Interface\AddOns\PressPlay\Media\icon
+## Dependencies: PressPlay
+## LoadOnDemand: 1
+
+Paladin.lua
+Core\Blessings.lua
+Core\PallyPower.lua
+UI\BlessingsWindow.lua
