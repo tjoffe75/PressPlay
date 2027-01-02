@@ -1,5 +1,17 @@
 # PressPlay
 
+## Next version
+
+- **Druids are in,** for every role: bear, cat, moonkin and healer.
+  - **The big button** sees when you miss Mark of the Wild or Thorns, and then goes on with those in your group who miss Mark of the Wild. With three or more without it you are offered Gift of the Wild.
+  - **It does not disturb you in a form.** You see what is missing, but nothing asks you to leave it.
+  - A small button for each form, with a ring round the one you are in. Each can have a key of its own.
+  - **On your target, only what goes with your form:** Moonfire and Insect Swarm, Rake and Rip as a cat, Lacerate and Demoralizing Roar as a bear, and always Faerie Fire.
+  - **With a friend as target** you see how long your Rejuvenation and Regrowth have left.
+  - Clearcasting, Eclipse and Nature's Swiftness light up, and you see how long Barkskin, Frenzied Regeneration, Tiger's Fury and Innervate last.
+  - The time left of Entangling Roots, Hibernate and Bash.
+  - **Do you know druids well?** Tell me what is missing or could be better, in the comments on CurseForge.
+
 ## 0.1.0-beta15
 
 - **Warriors are in.**

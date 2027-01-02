@@ -1,6 +1,6 @@
 # PressPlay
 
-PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. It also lights up when you get a proc, and shows how much is left of your shield. **Mage**, **Priest**, **Warlock**, **Paladin**, **Hunter** and **Warrior** are there; more classes are planned.
+PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. It also lights up when you get a proc, and shows how much is left of your shield. **Mage**, **Priest**, **Warlock**, **Paladin**, **Hunter**, **Warrior** and **Druid** are there; more classes are planned.
 
 - `/pressplay` (or `/pp`; when another addon has that one it is `/ppl` or `/prp`) or a right-click on the button opens the settings. They are also in the game's menu under Options, AddOns. `/pressplay travel` opens Travel.
 - The button and Travel can be bound under Key Bindings, AddOns.
@@ -21,7 +21,7 @@ Put the folder `PressPlay` and those that begin with `PressPlay_` in `World of W
 | Anything, with Shift held | drag to move it | locks it where it is (`/pp lock` too) |
 | Water and food, with a trade window open | puts a stack of the best the other player can use in the trade | conjures for their level |
 | A hunter's pet | calls it, or revives it | revives it |
-| A warrior's stance | changes to it | |
+| A warrior's stance, a druid's form | changes to it | |
 | Food for the pet | feeds it | opens the list of what it may eat |
 | A city in Travel | teleport | portal |
 | A blessing in the row of blessings | your target, or you | their whole class |
@@ -44,6 +44,8 @@ Files below are in `PressPlay`.
 | `Core/Main.lua` | The events of the game, and the start. |
 | `Core/Game.lua` | What the addon asks the game: spells, bags, buffs, the pet and the group. The tests put their own answers there. |
 | `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
+| `Core/Forms.lua` | Which form or stance the player is in. A need says with `noForm` that it waits there. |
+| `Core/DotSets.lua` | Which of the `dots` it is time for: those of the form the player is in, or those for a friend. |
 | `Core/Combos.lua` | One button for two things at once, such as food and water. A class lists them in `combos`. |
 | `Core/Trade.lua` | What the small buttons do while a trade window is open. |
 | `Core/CastTarget.lua` | Who the last cast of the player is for. |
@@ -72,7 +74,7 @@ Files below are in `PressPlay`.
 | `UI/Keys.lua` | The key bindings. |
 | `UI/MinimapIcon.lua`, `UI/OptionsPage.lua` | The icon at the minimap, and our page in the game's options. |
 | `UI/Holds.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
-| `UI/Dots.lua` | The player's own spells on the target, or on the player, with the time left and how many there are, as icons or bars. Each can be taken away. A class lists them in `dots`. |
+| `UI/Dots.lua` | The player's own spells on the target, or on the player, with the time left and how many there are, as icons or bars. Each can be taken away. Which of them it is time for is in `Core/DotSets.lua`. A class lists them in `dots`. |
 | `UI/Alerts.lua` | The icons that light up: how they look, which of them go with the talents, and the groups: their size, their direction, and no gaps. |
 | `UI/Procs.lua` | Those for a proc, such as a free spell. A class lists them in `procs`. |
 | `UI/ShieldGauge.lua` | How much is left of a shield: a ring round the icon, or two arcs round the character. |
@@ -83,6 +85,7 @@ Files below are in `PressPlay`.
 | `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/RoundLooks.lua`. |
 | `UI/Picker.lua` | A list to pick one from, for every page that has more to choose from than a switch has room for. |
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
+| `../PressPlay_Druid` | Everything only druids have: one list, and the keys. |
 | `../PressPlay_Hunter` | Everything only hunters have: `Hunter.lua` is the list, `Core/PetFood.lua` what the pet can eat of what is in the bags and which to give, `UI/FoodButton.lua` the button that feeds it, and `UI/FoodList.lua` the window where food is saved. |
 | `../PressPlay_Mage` | Everything only mages have: `Mage.lua` is the list, `UI/Travel.lua` the cities and their window, and the keys. |
 | `../PressPlay_Paladin` | Everything only paladins have: `Paladin.lua` is the list, `Core/Blessings.lua` who in the group gives which blessing and who may change it, `Core/PallyPower.lua` the talk with other paladins, also those with the addon PallyPower, `UI/BlessingsWindow.lua` the window for it, and `UI/BlessingsRow.lua` what is in the row of blessings. |
@@ -90,7 +93,7 @@ Files below are in `PressPlay`.
 | `../PressPlay_Warlock` | Everything only warlocks have: one list, and the keys. |
 | `../PressPlay_Warrior` | Everything only warriors have: one list, and the keys. |
 
-**A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list, as for the priest; `tests/classes` has a first draft for each of the other three. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel, and a small button that does something of its own with `ns.SmallButtons.AddSort`, like the one that feeds a pet. Nothing in `PressPlay` changes.
+**A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list, as for the priest; `tests/classes` has a first draft for each of the other two. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel, and a small button that does something of its own with `ns.SmallButtons.AddSort`, like the one that feeds a pet. Nothing in `PressPlay` changes.
 A class without such a folder gets a small window that says so, once (`UI/ComingSoon.lua`).
 **A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
 **A new page in the settings:** add `UI/Settings<Name>.lua` with `ns.Settings.AddPage`, and a line in the `.toc` where it should stand.
