@@ -41,5 +41,5 @@ ns.Classes.turnedOff = "PressPlay_Warrior"
 check("a part that is off is told apart", ns.ComingSoon.Words(), "Warrior is turned off")
 ns.Classes.turnedOff = nil
 PressPlay_OnCompartmentClick() f:Hide()
-ns.Menu.Open() check("the game's menu opens the same window", f:IsShown(), true)
+ns.OptionsPage.Open() check("the game's menu opens the same window", f:IsShown(), true)
 report()

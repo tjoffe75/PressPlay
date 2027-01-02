@@ -7,9 +7,9 @@ check("looking again changes nothing", Command.Choose() or Command.short, "/pp")
 SLASH_SOMEBODY1, SLASH_SOMEBODY2, SlashCmdList.SOMEBODY = "/somebody", "/PP", function() end
 Command.Choose() check("taken, also in capitals: another one", Command.short, "/ppl") check("the game knows it", SLASH_PRESSPLAY2, "/ppl") check("the long one stays", SLASH_PRESSPLAY1, "/pressplay")
 ns.Settings.Hide() SlashCmdList.PRESSPLAY("lock") check("the help says the one that works", said[#said], "Locked. Type /ppl lock to unlock it.") SlashCmdList.PRESSPLAY("unlock")
-ns.Menu.Toggle() local found = false
+ns.OptionsPage.Toggle() local found = false
 local function look(f) for _, r in ipairs({ f:GetRegions() }) do if r.GetText and r:GetText() == "You can also type /ppl." then found = true end end for _, c in ipairs({ f:GetChildren() }) do look(c) end end
-look(ns.Menu.page) check("and so does the page in the game's menu", found, true) ns.Menu.Toggle()
+look(ns.OptionsPage.page) check("and so does the page in the game's menu", found, true) ns.OptionsPage.Toggle()
 -- One that the game has already read, and then left out of the list.
 local known_ = hash_SlashCmdList hash_SlashCmdList = { ["/PPL"] = function() end } Command.Choose() check("known to the game only: the next", Command.short, "/prp")
 -- All of them.

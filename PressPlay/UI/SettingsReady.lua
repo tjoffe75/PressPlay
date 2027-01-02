@@ -30,7 +30,7 @@ local function rankChips(f, need)
   local chips = {}
   for rank, spell in ipairs(need.spells) do
     chips[#need.spells + 1 - rank] = pickChip(f, need, { name = need.names[rank], help = Copy.pickHelp,
-      learned = function() return ns.Needs.api.Known(spell) end,
+      learned = function() return ns.Game.Known(spell) end,
       on = function() return ns.Needs.IsPicked(need, rank) end,
       press = function() ns.Needs.Pick(need, rank) end })
   end

@@ -1,5 +1,5 @@
 -- Eat and drink with one click, and hiding the small buttons one by one.
-local Q, DB, B = ns.SmallButtons, ns.DB, ns.Button
+local Q, DB, B = ns.SmallButtons, ns.DB, ns.BigButton
 local both, water, food = Q.combos[1], Q.list[1], Q.list[2]
 local function left() return both:GetAttribute("type1") == "macro" and both:GetAttribute("macrotext1") or both:GetAttribute("type1") end
 local function right() return both:GetAttribute("spell2") end

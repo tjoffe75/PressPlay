@@ -10,7 +10,7 @@ local _, ns = ...
 local Weapon = {}
 ns.Weapon = Weapon
 local Needs = ns.Needs
-local api = Needs.api
+local Game = ns.Game
 
 local function putOn(item, hand) return ("/use item:%d\n/use %d"):format(item, hand) end
 
@@ -18,20 +18,20 @@ local function putOn(item, hand) return ("/use item:%d\n/use %d"):format(item, h
 -- made already. Nothing when it is there, when none of it is learned, and without a weapon.
 function Weapon.Step(need, choice)
   local _, best = Needs.Best(choice.spells)
-  local weapon, treated, mark = api.Weapon(need.hand)
+  local weapon, treated, mark = Game.Weapon(need.hand)
   if not weapon or not best then return end
   local on = treated and tIndexOf(choice.marks, mark) or 0
   if on >= best then return end
   for rank = #choice.items, on + 1, -1 do
     local item = choice.items[rank]
-    if api.Count(item) > 0 then return "macro", putOn(item, need.hand), item end
+    if Game.Count(item) > 0 then return "macro", putOn(item, need.hand), item end
   end
   return "spell", choice.spells[best]
 end
 
 -- The choice that is on the weapon now, or nil.
 function Weapon.On(need)
-  local _, treated, mark = api.Weapon(need.hand)
+  local _, treated, mark = Game.Weapon(need.hand)
   for _, choice in ipairs(treated and need.choices or {}) do
     if tContains(choice.marks, mark) then return choice end
   end
@@ -60,7 +60,7 @@ Needs.kinds.weapon = {
   Check = wrong,
   events = { "UNIT_INVENTORY_CHANGED" },
   Read = function(need, state)
-    local weapon, treated = api.Weapon(need.hand)
+    local weapon, treated = Game.Weapon(need.hand)
     if not weapon then return false end
     if need.swap then return readSwap(need, state, treated) end
     state.met = treated

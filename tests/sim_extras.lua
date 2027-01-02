@@ -1,6 +1,6 @@
 -- class: PRIEST
 -- Spells with a small button of their own, such as Fear Ward: in every look, grey until they are ready, also in a fight.
-local B, Q, DB, api = ns.Button, ns.SmallButtons, ns.DB, ns.Needs.api
+local B, Q, DB, api = ns.BigButton, ns.SmallButtons, ns.DB, ns.Game
 known = { [6346] = true } local wait = {}
 api.Cooling = function(id) return wait[id] end
 local later = {} C_Timer.NewTimer = function(s, fn) local t = { s = s, fn = fn } function t:Cancel() self.off = true end later[#later + 1] = t return t end

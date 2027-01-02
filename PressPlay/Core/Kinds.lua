@@ -13,14 +13,14 @@ local _, ns = ...
 --   events       optional: more of the game's events after which it is looked at again. What is in the
 --                bags, the buffs and the spells are always followed
 local Needs = ns.Needs
-local api = Needs.api
+local Game = ns.Game
 local kinds = Needs.kinds
 
 local function sameLength(a, b) return type(a) == "table" and type(b) == "table" and #a == #b end
 
 local function anyAura(list)
   for _, id in ipairs(list or {}) do
-    local has, later, uses = api.HasAura(id)
+    local has, later, uses = Game.HasAura(id)
     if has then return true, later, uses end
   end
   return false
@@ -64,12 +64,12 @@ kinds.buff = {
       if part.taught and not sameLength(part.taught, part.spells) then return "one level for each rank" end
       if part.many and not sameLength(part.many.spells, part.many.items) then return "one item for each spell in many" end
     end
-    return needsSpells(need) or need.own and ns.Own.Check(need)
+    return needsSpells(need) or need.own and ns.OnePerGiver.Check(need)
       or need.together and not sameLength(need.together.spells, need.together.items) and "one item for each spell in together"
   end,
   Read = function(need, state)
-    if need.withPet and not api.HasPet() then return false end
-    local read = need.own and ns.Own.Read or readBuff
+    if need.withPet and not Game.HasPet() then return false end
+    local read = need.own and ns.OnePerGiver.Read or readBuff
     read(need, state)
   end,
 }
@@ -93,7 +93,7 @@ kinds.item = {
   end,
   Read = function(need, state, rank)
     state.want = need.want == "amount" and ns.DB.Amount(need.key) or need.want
-    state.have = api.Count(need.items[rank])
+    state.have = Game.Count(need.items[rank])
     state.met = enough(need.key, state.have, state.want)
     state.wait = state.have == 0 and 0 or state.have * 2 < state.want and 1 or 2
   end,
@@ -121,7 +121,7 @@ kinds.pet = {
   Check = needsSpells,
   events = { "UNIT_PET", "PLAYER_MOUNT_DISPLAY_CHANGED", "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED" },
   Read = function(need, state)
-    if api.Mounted() then return false end
-    state.met = api.HasPet() or anyAura(need.auras)
+    if Game.Mounted() then return false end
+    state.met = Game.HasPet() or anyAura(need.auras)
   end,
 }

@@ -6,7 +6,7 @@ local function party(...)
 end
 party({ "Anna", "MAGE" }, { "Bo", "DRUID" })
 look("circle")
-local ring = ns.Button.holder
+local ring = ns.BigButton.holder
 another()
 party({ "Anna", "MAGE" }, { "Bo", "DRUID" }, { "Gorm", "WARRIOR" }, { "Skugga", "ROGUE" })
 known[21562], bags[17028] = true, 12
@@ -14,7 +14,7 @@ look("bar")
 world("priest")
 caption("Look after your group", "See who misses Fortitude or Divine Spirit, and give it with one press.")
 place(ring, -610, 60, 2.2)
-place(ns.Button.holder, 570, 75, 1.7)
+place(ns.BigButton.holder, 570, 75, 1.7)
 for x, rows in pairs({ [-610] = { "One at a time", "You see who is next,", "and how many are left." },
   [570] = { "Or all at once", "With three or more without it,", "you are offered the prayer." } }) do
   text(38, x, -210, rows[1], BLUE) text(27, x, -264, rows[2], SOFT) text(27, x, -304, rows[3], SOFT)

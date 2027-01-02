@@ -1,6 +1,6 @@
 -- class: PRIEST
 -- A shield that leaves something behind, so that it cannot be had again for a while, such as Weakened Soul.
-local B, R, DB, api = ns.Button, ns.Reminders, ns.DB, ns.Needs.api
+local B, R, DB, api = ns.BigButton, ns.Reminders, ns.DB, ns.Game
 local shield, now, hidden, left = 0, 1000, false, nil
 local clock = GetTime GetTime = function() return now end
 api.Shield = function() return shield end api.Cooling = function() return nil end
@@ -8,11 +8,11 @@ api.AurasHidden = function() return hidden end api.AuraEnds = function() return 
 local later = {} C_Timer.NewTimer = function(s, fn) local t = { s = s, fn = fn } function t:Cancel() self.off = true end later[#later + 1] = t return t end
 local item = ns.Class.reminders[1]
 known[17] = true DB.Proc(item.key).gauge = "off" B.Dress()
-check("the game is asked to tell who a cast is for", ns.Aimed.Wanted(), true)
+check("the game is asked to tell who a cast is for", ns.CastTarget.Wanted(), true)
 local gate = R.Look(item, 2)
 local function open() return gate:IsVisible() and gate.Gauge:GetValue() == 0 end
 local me = UnitName("player")
-local function cast(target, spell) ns.Aimed.Sent(target) R.Cast(spell or 17) end
+local function cast(target, spell) ns.CastTarget.Sent(target) R.Cast(spell or 17) end
 B.EnterCombat() hidden = true R.Update() check("no shield in a fight: there", open(), true)
 -- In the fight the game hides what is on the player, so our own cast is counted from.
 cast("Anna") check("the shield went to somebody else: still there", open(), true)

@@ -1,6 +1,6 @@
 -- Every icon shows that it is a button: light under the mouse, and it gives way when it is pressed.
 auras[1459], auras[168] = true, true bags[2288], bags[1113], bags[5514] = 8, 4, 1 refresh()
-local B, Q = ns.Button, ns.SmallButtons
+local B, Q = ns.BigButton, ns.SmallButtons
 local function try(what, b, icon)
   local live, size = b.Light, icon:GetWidth()
   check(what .. ": dark from the start", live:IsShown(), false)

@@ -3,7 +3,7 @@ known = { [1243] = true, [588] = true, [14752] = true }
 auras[1243] = true refresh()
 check("the priest's own class is in use", ns.Class.token, "PRIEST")
 check("next is Inner Fire", armed(), 588)
-check("no Travel button", ns.Button.side:IsShown(), false)
+check("no Travel button", ns.BigButton.side:IsShown(), false)
 check("the mage part is not loaded", C_AddOns.IsAddOnLoaded("PressPlay_Mage"), false)
 check("no mage data", ns.Classes.list.MAGE, nil)
 check("no Travel", ns.Travel, nil)
@@ -26,7 +26,7 @@ for key, id in pairs({ purpose = 14909, focus = 14751, infusion = 10060, tap = 1
   end end
 end
 check("what the shield leaves is in the game", C_Spell.GetSpellName(ns.Class.reminders[1].after.aura), "Weakened Soul")
-ns.DB.ui.look = "bar" ns.Button.Dress()
+ns.DB.ui.look = "bar" ns.BigButton.Dress()
 check("the bar works too", armed(), 588)
 ns.Settings.Toggle()
 check("no mage setting", #ns.Settings.frame.Updates, 2 + 3 + 5 + 3 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + (1 + 3 + 5 + 2) + 3 * 2 + 3 + 1) -- the first: the profile, then Touch of Weakness and the small buttons; the last: the dots, before it three: the cards with lines

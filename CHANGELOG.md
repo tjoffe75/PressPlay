@@ -1,5 +1,12 @@
 # PressPlay
 
+## 0.1.0-beta13
+
+- **Paladins: every blessing as a button of its own.** In the look Free, choose Blessings as a row under Look, as mages can with Travel.
+  - Left-click gives it to your target, or to you. Right-click gives the greater blessing to the whole class of your target, or to yours.
+  - A ring shows which one you have now. Under the row is how many Symbols of Kings are left.
+  - The buttons can be used in a fight too. The last one opens the window for who gives what.
+
 ## 0.1.0-beta12
 
 - **Paladins are in.**

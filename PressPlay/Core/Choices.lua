@@ -80,7 +80,7 @@ function Choices.Follow(need) return need.swap ~= nil or need.kind == "pet" end
 
 -- The player has cast something. Was it a pet, or something for the weapon? Then that is the one to keep from now on.
 function Choices.Cast(spell)
-  if Needs.IsSecret(spell) then return end
+  if ns.Game.IsSecret(spell) then return end
   for _, need in ipairs(ns.Class.needs) do
     for _, choice in ipairs(Choices.Follow(need) and need.choices or {}) do
       if tContains(choice.spells, spell) or tContains(choice.applies or choice.spells, spell) then
@@ -91,4 +91,4 @@ function Choices.Cast(spell)
 end
 
 -- Is the pet that is out the one it is now?
-function Choices.IsOut(need) return Needs.api.HasPet() and ns.DB.char.called[need.key] == Choices.Now(need).key end
+function Choices.IsOut(need) return ns.Game.HasPet() and ns.DB.char.called[need.key] == Choices.Now(need).key end

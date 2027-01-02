@@ -45,7 +45,7 @@ local function build()
   b:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
 
   b:SetScript("OnClick", function(_, mouse)
-    if mouse == "RightButton" then ns.Menu.Toggle() else ns.Settings.Toggle() end
+    if mouse == "RightButton" then ns.OptionsPage.Toggle() else ns.Settings.Toggle() end
   end)
   b:SetScript("OnDragStart", function()
     if b:GetParent() ~= Minimap then return end -- it is in a collection, which has its own way to move it

@@ -79,8 +79,8 @@ end
 --   Keys(add)   calls add(id, name, read) for each key binding it has (see UI/Keys.lua)
 --   button      { key, label, picture }: a button beside the big one, which calls Toggle().
 --               key is also its word after /pp. One part can have it
---   Row         { Build(parent), Show(on) }: everything that Toggle() opens, as a row that is always there. Build
---               gives back its frame, once. The part keeps its size and what is in it up to date
+--   Spells()    a list of spells that can be a row of buttons, in place of the button, in a look with room for it. What is in
+--               the list is in UI/SpellRow.lua
 function Classes.AddPart(part)
   Classes.parts[#Classes.parts + 1] = part
   if part.button then

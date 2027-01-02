@@ -5,7 +5,7 @@ local _, ns = ...
 -- text may be given the hidden number. The game counts all shields together.
 local ShieldGauge = {}
 ns.ShieldGauge = ShieldGauge
-local Style, Needs, DB, Alerts = ns.Style, ns.Needs, ns.DB, ns.Alerts
+local Style, DB, Alerts = ns.Style, ns.DB, ns.Alerts
 
 local RING, WIDE, HIGH = 76, 300, 200 -- the ring, and the arcs
 local ROOM = 420 -- more than the arcs in the largest size. What is outside it is cut off
@@ -75,13 +75,13 @@ local top, known, fresh = 1, false, 0
 
 -- A number the game hides can be kept and handed on, but not compared.
 function ShieldGauge.Changed()
-  local now = Needs.api.Shield()
-  local plain, more = not Needs.IsSecret(now), GetTime() < fresh
+  local now = ns.Game.Shield()
+  local plain, more = not ns.Game.IsSecret(now), GetTime() < fresh
   if plain and (now or 0) == 0 then
     known = false
     return
   end
-  if plain and not Needs.IsSecret(top) then more = now > top end
+  if plain and not ns.Game.IsSecret(top) then more = now > top end
   if more or not known then top, known, fresh = now, true, 0 end
 end
 
@@ -90,7 +90,7 @@ function ShieldGauge.Forget() known = false end
 
 -- The game may tell of the new shield before the cast or after it, so it is read now and at the next change.
 function ShieldGauge.Cast(item, spell)
-  if Needs.IsSecret(spell) or not tContains(item.spells, spell) then return end
+  if ns.Game.IsSecret(spell) or not tContains(item.spells, spell) then return end
   known = false
   ShieldGauge.Changed()
   fresh = GetTime() + JUST

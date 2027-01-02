@@ -33,7 +33,7 @@ end
 -- f has an Icon and a Text. What the game hides in combat stays as it was.
 function Counter.Paint(f)
   local own = ns.Class.counter
-  local n, hidden = Needs.api.Count(own.item)
+  local n, hidden = ns.Game.Count(own.item)
   if hidden or f.number == n then return end
   f.number = n
   f.Icon:Set(own.item, nil, own.icon)

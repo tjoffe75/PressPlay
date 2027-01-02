@@ -50,7 +50,7 @@ end
 
 -- After a change, by the player or by somebody else in the group.
 function Blessings.changed()
-  ns.Button.Refresh()
+  ns.BigButton.Refresh()
   Window.Refresh()
 end
 

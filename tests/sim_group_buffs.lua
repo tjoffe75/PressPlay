@@ -1,5 +1,5 @@
 -- Arcane Intellect for the party and the raid.
-local DB, N, B, G, api = ns.DB, ns.Needs, ns.Button, ns.Group, ns.Needs.api
+local DB, N, B, G, api = ns.DB, ns.Needs, ns.BigButton, ns.GroupBuffs, ns.Game
 local AI, AB = C_Spell.GetSpellName(1459), C_Spell.GetSpellName(23028)
 for _, id in ipairs({ 1461, 10156, 10157 }) do known[id] = true end
 local function add(name, class, level) group[#group + 1] = { unit = "party" .. #group + 1, name = name, class = class, level = level or 60, has = {} } return group[#group] end

@@ -5,15 +5,15 @@ local _, ns = ...
 -- need with levels, in any class. Nothing here is saved or runs by itself; the game is asked when it matters.
 local Trade = {}
 ns.Trade = Trade
-local api = ns.Needs.api
+local Game = ns.Game
 
 -- Not in combat. The buttons are locked then, and a place in the bags may get something else in it.
-function Trade.For(need) return need.levels ~= nil and not ns.Button.fighting and api.Trading() end
+function Trade.For(need) return need.levels ~= nil and not ns.BigButton.fighting and Game.Trading() end
 
 -- The level of the other player. Nil when the game does not tell, such as for one far above the player.
 function Trade.Level()
-  local level = api.PartnerLevel()
-  if not ns.Needs.IsSecret(level) and type(level) == "number" and level > 0 then return level end
+  local level = Game.PartnerLevel()
+  if not Game.IsSecret(level) and type(level) == "number" and level > 0 then return level end
 end
 
 -- The ranks the other player can use, the best one first.
@@ -29,7 +29,7 @@ end
 function Trade.Carried(need)
   for _, rank in ipairs(ranks(need)) do
     for _, item in ipairs(ns.Needs.Same(need, need.items[rank])) do
-      local place, count = api.Stack(item)
+      local place, count = Game.Stack(item)
       if place then return item, count, place end
     end
   end
@@ -39,6 +39,6 @@ end
 -- The spell that makes the best one the other player can use.
 function Trade.Maker(need)
   for _, rank in ipairs(ranks(need)) do
-    if api.Known(need.spells[rank]) then return need.spells[rank] end
+    if Game.Known(need.spells[rank]) then return need.spells[rank] end
   end
 end

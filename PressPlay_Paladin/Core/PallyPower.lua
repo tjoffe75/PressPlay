@@ -21,7 +21,7 @@ local PAUSE, WAIT = 0.4, 2 -- seconds between two messages, and before an answer
 local SIX = 6 -- PallyPower has room for blessings that are not in this game
 
 -- The game function. The tests replace it.
-function Needs.api.TellAddons(text)
+function ns.Game.TellAddons(text)
   local channel = IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and "INSTANCE_CHAT" or IsInRaid() and "RAID" or "PARTY"
   C_ChatInfo.SendAddonMessage(PREFIX, text, channel)
 end
@@ -36,7 +36,7 @@ local function sendNext()
     wipe(Talk.queue)
     return
   end
-  Needs.api.TellAddons(first.text)
+  ns.Game.TellAddons(first.text)
   C_Timer.After(PAUSE, sendNext)
 end
 
@@ -109,7 +109,7 @@ function Talk.TellAll()
     local key = Blessings.Row(me).people[one.name]
     if key and one.class then Talk.TellPerson(me, one.class, one.name, key) end
   end
-  send("FREE", ("FREEASSIGN NO | SYMCOUNT %d | COOLDOWNS:n:n:n:n"):format((Needs.api.Count(21177))))
+  send("FREE", ("FREEASSIGN NO | SYMCOUNT %d | COOLDOWNS:n:n:n:n"):format((ns.Game.Count(21177))))
 end
 
 -- Listening --------------------------------------------------------------------
@@ -205,7 +205,7 @@ end
 function hear.FREEASSIGN(from, rest) Blessings.Row(from).free = rest:find("^YES") ~= nil end
 
 function Talk.Hear(sender, text)
-  if Needs.IsSecret(sender) or Needs.IsSecret(text) then return end
+  if ns.Game.IsSecret(sender) or ns.Game.IsSecret(text) then return end
   local from = plain(Ambiguate(sender, "none"))
   local word, rest = text:match("^(%u+) ?(.*)$")
   if from == Blessings.Me() or not hear[word] then return end

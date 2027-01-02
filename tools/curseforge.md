@@ -3,7 +3,7 @@
 Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
-- **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage, Paladin, Priest and Warlock are ready, more classes will follow.
+- **Summary:** One lightweight class addon, made for every class. It loads only the part for yours: the next buff, procs, shields and timers in one clean place. Ready for Mage, Paladin, Priest and Warlock, with the rest on the way.
 - **License:** All Rights Reserved
 - **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for paladins, priests and warlocks.
 
@@ -36,6 +36,12 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `dots_warlock.jpg` | Warlock: your dots on the target | How long each has left, and which one is missing. |
 | `buttons_warlock.jpg` | Warlock: one button for the next thing | Your demon, your stones and your Soul Shards. |
 | `trade_warlock.jpg` | Warlock: a Healthstone for everyone | Open a trade, and the same button serves the other player. |
+| `demons_warlock.jpg` | Warlock: change demon in two clicks | Right-click for the next demon, left-click to call it. |
+| `stones_warlock.jpg` | Warlock: Spellstone or Firestone | One small button for both. |
+| `healthstone_warlock.jpg` | Warlock: Healthstone and Soulstone | Left-click to use, right-click to make. See who has your Soulstone. |
+| `group_warlock.jpg` | Warlock: with a group | An alert for Torment, and help with the portal. |
+| `seals_paladin.jpg` | Paladin: Seals, Divine Shield and Lay on Hands | A small button for each, also in a fight. |
+| `ward_priest.jpg` | Priest: Fear Ward and Desperate Prayer | A small button for each, also in a fight. |
 
 ## Description
 
@@ -162,6 +168,8 @@ Open it with the button Blessings, or type `/pp blessings`.
 
 ### Your Seals, Divine Shield and Lay on Hands
 
+![The small buttons for two Seals, Divine Shield and Lay on Hands](https://media.forgecdn.net/attachments/2590/632/seals_paladin-jpg.jpg)
+
 - **Two Seals on one small button,** also in a fight: left-click for one, right-click for the other. You pick which.
 - **Divine Shield and Lay on Hands,** on yourself. They are grey until they are ready again. Until you learn Divine Shield, you get Divine Protection.
 
@@ -232,6 +240,8 @@ See how long Shadow Word: Pain and Devouring Plague have left, and which one is 
 
 ### Fear Ward and Desperate Prayer
 
+![The small buttons for Fear Ward and Desperate Prayer](https://media.forgecdn.net/attachments/2590/634/ward_priest-jpg.jpg)
+
 - **A small button for each,** also in a fight. It is grey until the spell is ready again.
 - **Fear Ward:** left-click for your target or you, right-click for you.
 
@@ -248,7 +258,6 @@ See how long Shadow Word: Pain and Devouring Plague have left, and which one is 
 
 ### Good to know
 
-- **Shadowform and Power Infusion are not tried in the real game yet.** Tell me in the comments if something is wrong with them.
 - **The reminder comes too early?** The game hides Weakened Soul in a fight. PressPlay counts from your own shield, so it does not know of one that another priest gives you there.
 - **A timer does not show?** Keep enemy nameplates on.
 
@@ -276,15 +285,21 @@ See how long Shadow Word: Pain and Devouring Plague have left, and which one is 
 
 ### Change demon in two clicks
 
+![The small button with the Imp, with the next demon in grey, and with the Voidwalker called](https://media.forgecdn.net/attachments/2590/623/demons_warlock-jpg.jpg)
+
 - **Right-click** the small button for the next demon, **left-click** to call it.
 - **PressPlay remembers** the one you had last. Each demon can have a key of its own.
 
 ### Spellstone or Firestone
 
+![The small button with the Spellstone and with the Firestone, and what each click does](https://media.forgecdn.net/attachments/2590/624/stones_warlock-jpg.jpg)
+
 - **Left-click for Spellstone, right-click for Firestone.** If you have none, the click makes it, and the next one puts it on.
 - **A new weapon without the stone?** PressPlay tells you, and also when you have learned a better one.
 
 ### Healthstone and Soulstone
+
+![The Healthstone, and the Soulstone with who has it and for how long](https://media.forgecdn.net/attachments/2590/625/healthstone_warlock-jpg.jpg)
 
 - **Left-click to use, right-click to make.** Soulstone goes on your target, or on you.
 - **See who has your Soulstone** and for how long. It turns yellow for the last five minutes.
@@ -309,6 +324,8 @@ See how long Immolate, Corruption, Siphon Life, your bane and your curse have le
 
 ### With a group
 
+![The alert for Torment, and what your group reads at a Ritual of Summoning](https://media.forgecdn.net/attachments/2590/631/group_warlock-jpg.jpg)
+
 - **Torment?** A yellow alert tells you when your demon uses it by itself in a group.
 - **Ritual of Summoning** tells your group who is summoned, and asks for help with the portal. You can turn it off.
 
@@ -318,7 +335,6 @@ See how long Immolate, Corruption, Siphon Life, your bane and your curse have le
 
 ### Good to know
 
-- **Most of this is not tried in the real game yet, only on a low level.** Tell me in the comments if something is wrong.
 - **Soulstone on the big button and Unending Breath are off from the start.** Turn them on in the settings. In the look Bar, Soulstone is there first when it is on.
 - **A timer does not show?** Keep enemy nameplates on.
 

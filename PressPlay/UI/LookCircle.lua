@@ -1,8 +1,8 @@
 local _, ns = ...
 
 -- Look "circle": a round button. The ring has one part for each thing to keep ready, and the small buttons stand around it.
-local Round = ns.Round
-local SIZE, SMALL, SPACE, STEP = Round.SIZE, Round.SMALL, Round.SPACE, 43
+local RoundLooks = ns.RoundLooks
+local SIZE, SMALL, SPACE, STEP = RoundLooks.SIZE, RoundLooks.SMALL, RoundLooks.SPACE, 43
 
 -- The small buttons stand in an arc around the ring. AWAY is from the middle of the ring to the middle of each. The
 -- arc has its middle straight out from the ring, but never goes lower than LOW: the words are under the ring.
@@ -21,7 +21,7 @@ local function arrange(f, holder, action, side)
   local edge, x = "LEFT", 1
   if ns.DB.ui.swap then edge, x = "RIGHT", -1 end
   local room = side:IsShown() and SMALL + SPACE or 0
-  local small = Round.Wanted(ns.SmallButtons.column)
+  local small = RoundLooks.Wanted(ns.SmallButtons.column)
   local n = #small
   holder:SetSize(room + SIZE + (n > 0 and SPACE + SMALL or 0), math.max(SIZE, n > 0 and 2 * select(2, spot(1, n)) + SMALL or 0))
   action:ClearAllPoints()
@@ -36,8 +36,8 @@ local function arrange(f, holder, action, side)
   end
   for i, b in ipairs(small) do
     local across, up = spot(i, n)
-    Round.Put(b, SMALL, action, x * across, up)
+    RoundLooks.Put(b, SMALL, action, x * across, up)
   end
 end
 
-Round.Look("circle", "Circle", arrange)
+RoundLooks.Look("circle", "Circle", arrange)

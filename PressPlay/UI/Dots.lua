@@ -84,10 +84,10 @@ end
 local watch = CreateFrame("Frame")
 Dots.watch = watch
 
-local function isPreview() return ns.Settings.IsOpen() and not ns.Button.fighting end
+local function isPreview() return ns.Settings.IsOpen() and not ns.BigButton.fighting end
 
 -- Made clear and not hidden, because the game's own frame is in it, and this is also done in combat.
-local function update() Dots.body:SetAlpha(not isPreview() and Needs.api.IsFoe("target") and 1 or 0) end
+local function update() Dots.body:SetAlpha(not isPreview() and ns.Game.IsFoe("target") and 1 or 0) end
 
 watch:SetScript("OnEvent", function(_, event)
   -- The game's frame does not notice by itself that the target is somebody else now.

@@ -1,6 +1,6 @@
 -- The look "free": three parts, each moved by itself.
 known[3552] = true auras[1459] = true bags[2288], bags[1113], bags[5514] = 20, 14, 1
-local B, Q, M, DB, T = ns.Button, ns.SmallButtons, ns.Move, ns.DB, ns.Travel
+local B, Q, M, DB, T = ns.BigButton, ns.SmallButtons, ns.Move, ns.DB, ns.Travel
 DB.ui.look, DB.ui.x, DB.ui.y = "free", 0, 40 B.Dress() refresh()
 local f = B.looks.free.frame
 local function at(frame) local x, y = frame:GetCenter() local px, py = UIParent:GetCenter() local s = frame:GetEffectiveScale() / UIParent:GetEffectiveScale() return math.floor(x * s - px + 0.5), math.floor(y * s - py + 0.5) end
@@ -67,15 +67,15 @@ local function cities() local n = 0 for _, b in ipairs(f.Row.Tiles) do if b:IsVi
 local function learned() local n = 0 for _, c in ipairs(ns.Class.travel.cities) do if known[c.me] or known[c.group] then n = n + 1 end end return n end
 check("all that are learned", cities(), learned())
 check("a click teleports", f.Row.Tiles[1]:GetAttribute("spell1"), 3561) check("a right-click opens a portal", f.Row.Tiles[1]:GetAttribute("spell2"), 10059)
-local wide, before = f.Row:GetWidth(), cities() known[3561], known[10059] = nil, nil T.Refresh()
-check("one less, and no hole", cities() == before - 1 and f.Row:GetWidth() < wide, true) known[3561], known[10059] = true, true T.Refresh()
+local wide, before = f.Row:GetWidth(), cities() known[3561], known[10059] = nil, nil refresh()
+check("one less, and no hole", cities() == before - 1 and f.Row:GetWidth() < wide, true) known[3561], known[10059] = true, true refresh()
 check("back when it is learned", cities(), before)
 T.CastStart(3561) check("it stays after a cast", f.Row:IsVisible(), true)
 ns.Settings.Hide() B.EnterCombat() ns.Classes.Tell("Hide") check("and in combat", f.Row:IsVisible(), true) check("dimmed there", f.Row:GetEffectiveAlpha() < 0.5, true) B.LeaveCombat()
-local all = known known = {} T.Refresh() check("none learned: nothing there", f.Row:IsVisible(), false) known = all T.Refresh() check("and back", f.Row:IsVisible(), true)
-DB.ui.hide.travel = true B.Dress() check("Travel turned off", f.Row:IsVisible() or B.side:IsVisible(), false) T.Refresh() check("it stays off", f.Row:IsVisible(), false)
+local all = known known = {} refresh() check("none learned: nothing there", f.Row:IsVisible(), false) known = all refresh() check("and back", f.Row:IsVisible(), true)
+DB.ui.hide.travel = true B.Dress() check("Travel turned off", f.Row:IsVisible() or B.side:IsVisible(), false) refresh() check("it stays off", f.Row:IsVisible(), false)
 DB.ui.hide.travel = nil B.Dress()
-DB.ui.look = "bar" B.Dress() check("the bar has its button, not the row", B.side:IsVisible() and not f.Row:IsVisible(), true) T.Refresh() check("and not the row", f.Row:IsVisible(), false)
+DB.ui.look = "bar" B.Dress() check("the bar has its button, not the row", B.side:IsVisible() and not f.Row:IsVisible(), true) refresh() check("and not the row", f.Row:IsVisible(), false)
 ns.Settings.Toggle() check("no choices for it with the bar", switch("First", 1), false)
 DB.ui.look = "free" DB.ui.sideRow = false B.Dress()
 T.Toggle() check("the window opens beside Travel", select(2, T.frame:GetPoint(1)), f.Own) T.Toggle()

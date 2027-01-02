@@ -1,5 +1,5 @@
 -- The timers of Polymorph and the like are a part of their own in the look "free", and only there.
-local B, H, M, DB = ns.Button, ns.Holds, ns.Move, ns.DB
+local B, H, M, DB = ns.BigButton, ns.Holds, ns.Move, ns.DB
 known[118] = true DB.ui.look, DB.ui.x, DB.ui.y = "free", 0, 0 B.Dress() refresh()
 local function where(frame) local x, y = frame:GetCenter() local px, py = UIParent:GetCenter() local s = DB.ui.scale return math.floor(x * s - px + 0.5) .. " " .. math.floor(y * s - py + 0.5) end
 local function cover(frame) for _, c in ipairs({ frame:GetChildren() }) do if c:GetScript("OnDragStart") then return c end end end

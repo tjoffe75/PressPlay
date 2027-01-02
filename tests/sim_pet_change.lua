@@ -1,6 +1,6 @@
 -- class: WARLOCK
 -- A small button to change pet: a left-click calls the one shown, a right-click shows the next one the player knows.
-local DB, N, B, Q = ns.DB, ns.Needs, ns.Button, ns.SmallButtons
+local DB, N, B, Q = ns.DB, ns.Needs, ns.BigButton, ns.SmallButtons
 known = { [688] = true } bags[6265] = 5 refresh()
 local b for _, x in ipairs(Q.list) do if x.need.kind == "pet" then b = x end end
 local function tips() local l = {} b:GetScript("OnEnter")(b) for i = 1, GameTooltip:NumLines() do l[i] = _G["GameTooltipTextLeft" .. i]:GetText() end b:GetScript("OnLeave")(b) return table.concat(l, "|") end

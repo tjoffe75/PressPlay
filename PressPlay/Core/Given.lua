@@ -7,8 +7,7 @@ local _, ns = ...
 -- after a reload, and forgotten when it is used.
 local Given = {}
 ns.Given = Given
-local Needs, Aimed, Copy = ns.Needs, ns.Aimed, ns.Copy
-local api = Needs.api
+local CastTarget, Copy, Game = ns.CastTarget, ns.Copy, ns.Game
 
 local SOON = 300 -- seconds before the end when it is time to think of a new one
 local has = {} -- by key: { name, me, ends }
@@ -41,40 +40,40 @@ end
 
 -- After a cast of the player, also in combat.
 function Given.Cast(spell)
-  if Needs.IsSecret(spell) then return end
+  if Game.IsSecret(spell) then return end
   each(function(need)
     if not tContains(need.leaves.auras, spell) then return end
-    has[need.key] = { name = Aimed.Name(), me = Aimed.AtMe(), ends = GetTime() + need.leaves.seconds }
+    has[need.key] = { name = CastTarget.Name(), me = CastTarget.AtMe(), ends = GetTime() + need.leaves.seconds }
     wait(need)
-    ns.Button.Refresh()
+    ns.BigButton.Refresh()
   end)
 end
 
 local function isHolder(given, me, name)
   if me or given.me then return me == given.me end
-  return name ~= nil and given.name ~= nil and Aimed.Same(given.name, name)
+  return name ~= nil and given.name ~= nil and CastTarget.Same(given.name, name)
 end
 
 -- Does this one have it? A player too far away to be seen may have it without the game telling.
 local function look(need, unit, buff)
-  local given, name = has[need.key], api.Who(unit)
+  local given, name = has[need.key], Game.Who(unit)
   local me = unit == "player"
-  local ends = api.Gave(unit, buff)
+  local ends = Game.Gave(unit, buff)
   if ends then
     has[need.key] = { name = name, me = me, ends = ends }
-  elseif given and api.Sees(unit) and isHolder(given, me, name) then
+  elseif given and Game.Sees(unit) and isHolder(given, me, name) then
     has[need.key] = nil
   end
 end
 
 function Given.Look()
-  if not api.AurasHidden() then
+  if not Game.AurasHidden() then
     each(function(need)
       local buff = C_Spell.GetSpellName(need.leaves.auras[1])
       look(need, "player", buff)
-      for _, unit in ipairs(api.Members()) do look(need, unit, buff) end
+      for _, unit in ipairs(Game.Members()) do look(need, unit, buff) end
     end)
   end
   each(wait)
-  ns.Button.Refresh()
+  ns.BigButton.Refresh()
 end

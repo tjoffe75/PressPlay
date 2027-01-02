@@ -20,7 +20,7 @@ S.Page = Page
 
 -- After a change: shows it on the button and in this window. dress when the look itself has changed.
 function Page.Changed(dress)
-  if dress then ns.Button.Dress() else ns.Button.Refresh() end
+  if dress then ns.BigButton.Dress() else ns.BigButton.Refresh() end
   S.Refresh()
 end
 
@@ -182,7 +182,7 @@ function S.Hide()
 end
 
 S.Toggle = Combat.Guard(function()
-  if not ns.Button.look then return end
+  if not ns.BigButton.look then return end
   if not S.frame then build() end
   S.Refresh()
   S.frame:SetShown(not S.frame:IsShown())

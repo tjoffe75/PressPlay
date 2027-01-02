@@ -63,7 +63,7 @@ end
 -- It does not notice either that the enemy died in combat.
 local function checkDead()
   for _, slot in ipairs(Holds.slots) do
-    local on = Needs.Open(UnitIsDead(slot.unit)) ~= true
+    local on = ns.Game.Open(UnitIsDead(slot.unit)) ~= true
     if on ~= slot.on then
       slot.on = on
       slot.container:SetAuraSlotEnabled(slot.key, on)
@@ -81,7 +81,7 @@ end
 
 -- After a cast of the player. Nothing of this runs at any other time.
 function Holds.Cast(spell)
-  if not Holds.containers or Needs.IsSecret(spell) then return end
+  if not Holds.containers or ns.Game.IsSecret(spell) then return end
   local ours = false
   for _, hold in ipairs(holds()) do ours = ours or tContains(hold.spells, spell) end
   if not ours then return end
@@ -99,7 +99,7 @@ end
 -- While the settings are open, the bar is there to see, with a made-up time.
 function Holds.Preview()
   if not Holds.place then return end
-  local shown = wanted() and ns.Settings.IsOpen() and not ns.Button.fighting
+  local shown = wanted() and ns.Settings.IsOpen() and not ns.BigButton.fighting
   Holds.looks = Holds.looks or {}
   for row, hold in ipairs(holds()) do
     local f = Holds.looks[row]
@@ -120,9 +120,9 @@ local function isAlone() return ns.DB.ui.look == "free" and wanted() end
 -- Until then, and in the other looks: right above the button, and it moves with it. Near the top of the screen it is below.
 local function home(place)
   if ns.DB.ui.y > UIParent:GetHeight() / 2 - 140 then
-    place:SetPoint("TOP", ns.Button.action, "BOTTOM", 0, -BELOW)
+    place:SetPoint("TOP", ns.BigButton.action, "BOTTOM", 0, -BELOW)
   else
-    place:SetPoint("BOTTOM", ns.Button.holder, "TOP", 0, ABOVE)
+    place:SetPoint("BOTTOM", ns.BigButton.holder, "TOP", 0, ABOVE)
   end
 end
 

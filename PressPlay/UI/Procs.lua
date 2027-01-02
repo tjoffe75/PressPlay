@@ -98,7 +98,7 @@ end
 
 -- After a cast of the player, also in combat.
 function Procs.Cast(spell)
-  if ns.Needs.IsSecret(spell) then return end
+  if ns.Game.IsSecret(spell) then return end
   for _, proc in ipairs(procs()) do
     local counts = proc.counts
     if counts and counts.spells and tContains(counts.spells, spell) then
@@ -123,12 +123,12 @@ local function stacks(now, part, most)
 end
 
 local function measure(proc)
-  local counts, api = proc.counts, ns.Needs.api
-  local fast, beside = api.CastTime(counts.faster), api.CastTime(counts.beside)
+  local counts, Game = proc.counts, ns.Game
+  local fast, beside = Game.CastTime(counts.faster), Game.CastTime(counts.beside)
   if not fast or not beside or fast == 0 or beside == 0 then return end -- something else makes the next one instant
   local c = counted[proc.key] or { number = 0 }
   counted[proc.key] = c
-  if not ns.Combat.Locked() and not api.HasAura(proc.auras[1]) then c.without = fast / beside end
+  if not ns.Combat.Locked() and not Game.HasAura(proc.auras[1]) then c.without = fast / beside end
   if not c.without then return end
   local number = stacks(fast / beside / c.without, counts.part, counts.most)
   sound(proc, c.number, number)

@@ -7,7 +7,7 @@ local _, ns = ...
 -- Where it stands and how it is drawn is in UI/Alerts.lua.
 local Warnings = { watch = nil } -- watch: the frame that listens
 ns.Warnings = Warnings
-local DB, Alerts, api = ns.DB, ns.Alerts, ns.Needs.api
+local DB, Alerts, Game = ns.DB, ns.Alerts, ns.Game
 
 local looks, casts = {}, {} -- looks: of each item, by group. casts: what the game said last
 
@@ -17,7 +17,7 @@ local function warnings() return ns.Class.warnings or {} end
 function Warnings.Update()
   for _, item in ipairs(warnings()) do
     if looks[item.key] then
-      local now = api.PetCasts(item.spells)
+      local now = Game.PetCasts(item.spells)
       if now ~= nil then casts[item.key] = now end
       local shown = casts[item.key] and IsInGroup() and Alerts.IsOn(item) and not ns.Settings.IsOpen()
       for group, f in pairs(looks[item.key]) do f:SetShown(shown and Alerts.Active(item, group)) end

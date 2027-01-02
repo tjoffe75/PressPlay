@@ -1,5 +1,5 @@
 -- Arcane Brilliance: for the whole group at once.
-local DB, N, B, G = ns.DB, ns.Needs, ns.Button, ns.Group
+local DB, N, B, G = ns.DB, ns.Needs, ns.BigButton, ns.GroupBuffs
 local AI = C_Spell.GetSpellName(1459)
 local AB, POWDER, PERK = 23028, 17020, 1225503
 known[10157], auras[168] = true, true

@@ -1,6 +1,6 @@
 -- class: PALADIN
 -- Who gives which blessing: the plan, the words PallyPower uses, the big button and the window.
-local DB, N, B, P, T, W, api = ns.DB, ns.Needs, ns.Button, ns.Blessings, ns.PallyPower, ns.BlessingsWindow, ns.Needs.api
+local DB, N, B, P, T, W, api = ns.DB, ns.Needs, ns.BigButton, ns.Blessings, ns.PallyPower, ns.BlessingsWindow, ns.Game
 local function name(id) return C_Spell.GetSpellName(id) end
 local function unit() return B.action:GetAttribute("unit1") end
 -- What is sent, and the clock.
@@ -61,7 +61,7 @@ T.Hear("Bo Ek", "ASSIGN Me Myself 5 1") refresh() check("for me too: what paladi
 gorm.mine = {} local more = { add("Ulf A", "WARRIOR"), add("Siv B", "WARRIOR") } for _, m in ipairs(group) do m.far = m.class ~= "WARRIOR" end
 refresh() check("three warriors, no symbols: one by one", armed(), 19742) known[25894], bags[21177] = true, 9 refresh()
 check("with symbols: all at once", armed(), 25894) check("on one of them", unit(), "party3") check("says so", N.Read(ns.Class.needs)[2].progress, LOCALIZED_CLASS_NAMES_MALE.WARRIOR .. "  ·  3 left")
-ns.Group.Cast(25894) refresh() check("just given: those it missed get it one by one", armed(), 19742) ns.Group.Forget() refresh() check("again later", armed(), 25894)
+ns.GroupBuffs.Cast(25894) refresh() check("just given: those it missed get it one by one", armed(), 19742) ns.GroupBuffs.Forget() refresh() check("again later", armed(), 25894)
 gorm.mine[name(25894)] = true refresh() check("only two left: one by one", armed(), 19742) check("the one for all counts", unit(), "party5")
 known[25894], bags[21177] = nil, nil lead.party2 = nil table.remove(group) table.remove(group) for _, m in ipairs(group) do m.far = nil end
 -- Share out.

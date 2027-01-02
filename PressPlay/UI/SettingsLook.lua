@@ -59,7 +59,7 @@ function preview.free(tile)
 end
 
 local function lookTile(f, name)
-  local tile = choiceTile(f, "look", name, ns.Button.looks[name].label)
+  local tile = choiceTile(f, "look", name, ns.BigButton.looks[name].label)
   preview[name](tile)
   return tile
 end
@@ -96,7 +96,7 @@ local function freeRows()
         function() return DB.ui[key] end, function(v) save(key, v) end), text)
     end }
   end
-  if side and side.Row then add(side.button.label, "sideRow", Copy.asButton, Copy.asRow) end
+  if side and side.Spells then add(side.button.label, "sideRow", Copy.asButton, Copy.asRow) end
   if #together + #rest > 1 then add(ns.SmallButtons.Title(), "column", Copy.asRow, Copy.asColumn) end
   if #together > 0 and #rest > 0 then add(Copy.first, "restFirst", together[1].need.name, rest[1].need.short) end
   return rows

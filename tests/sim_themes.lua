@@ -25,11 +25,11 @@ end
 ns.Classes.color = own
 ns.Settings.Toggle()
 for _, name in ipairs(ns.Themes.order) do
-  ns.DB.ui.theme = name ns.Button.Dress()
+  ns.DB.ui.theme = name ns.BigButton.Dress()
   local r = ns.Settings.frame.Title:GetTextColor()
   check(name .. " paints the title", math.abs(r - ns.Themes.list[name].text[1]) < 0.01, true)
 end
 check("an unknown theme becomes the first", ns.DB.Clean({ theme = "pink" }).theme, "midnight")
 ns.Settings.Hide()
-ns.DB.ui.theme = "light" ns.DB.ui.look = "bar" ns.Button.Dress() ns.Travel.Toggle()
+ns.DB.ui.theme = "light" ns.DB.ui.look = "bar" ns.BigButton.Dress() ns.Travel.Toggle()
 report()

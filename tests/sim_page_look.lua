@@ -7,7 +7,7 @@ check("where it is, here", words("Position") and words("Lock position") and word
 local lock for _, c in ipairs(settingsParts()) do if c.text == "Lock position" then lock = c end end
 check("how to move it", words("Hold Shift and drag to move it."), true) lock:Click() check("locked", ns.DB.ui.locked and words("Locked. Turn off Lock position to move it."), true) lock:Click() check("and not", ns.DB.ui.locked, false)
 local size for _, c in ipairs(settingsParts()) do if c.text == "Size" and c.Slider and c:IsVisible() then size = c end end
-local DB, B, slider = ns.DB, ns.Button, size.Slider
+local DB, B, slider = ns.DB, ns.BigButton, size.Slider
 local wheel, drag = size:GetScript("OnMouseWheel"), slider:GetScript("OnValueChanged")
 check("from the start", size.Label:GetText() .. " " .. slider:GetValue(), "100% 100")
 drag(slider, 135, true) check("dragged", size.Label:GetText() .. " " .. DB.ui.scale, "135% 1.35") check("the button follows at once", math.floor(B.holder:GetScale() * 100 + 0.5), 135)

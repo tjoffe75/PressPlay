@@ -3,7 +3,7 @@ local _, ns = ...
 -- Look "bar": everything in one row, with words.
 local Style, Copy, Wear = ns.Style, ns.Copy, ns.Feedback.Wear
 local Look = { label = "Bar" }
-ns.Button.RegisterLook("bar", Look)
+ns.BigButton.RegisterLook("bar", Look)
 
 local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 134, 48, 64, 7
 local WORDS = ACTION - 49 -- what the icon leaves for the words
@@ -69,7 +69,7 @@ function Look.Build(holder, action)
   if not side then return f end
   local t = CreateFrame("Frame", nil, f)
   f.Side = t
-  t:SetAllPoints(ns.Button.side)
+  t:SetAllPoints(ns.BigButton.side)
   Style.Box(t, "round10", "tile")
   t.Icon = Style.Picture(t, 18, side.button.picture, "accent")
   t.Icon:SetPoint("TOP", 0, -8)
@@ -81,8 +81,8 @@ end
 
 -- The bar is as long as the number of things the player can keep ready.
 local function resize(n)
-  local side = ns.Button.SideShown() and SIDE + PAD or 0
-  ns.Button.holder:SetSize(PAD + ACTION + PAD + n * CELL + PAD + side, HEIGHT)
+  local side = ns.BigButton.SideShown() and SIDE + PAD or 0
+  ns.BigButton.holder:SetSize(PAD + ACTION + PAD + n * CELL + PAD + side, HEIGHT)
 end
 
 -- The class's own button is at the right end, or at the left one when it is swapped.
@@ -154,7 +154,7 @@ local function placeExtras(n)
     c:SetShown(on)
     b:SetShown(on)
     if on then
-      c:SetPoint("LEFT", ns.Button.action, "RIGHT", PAD + n * CELL, 0)
+      c:SetPoint("LEFT", ns.BigButton.action, "RIGHT", PAD + n * CELL, 0)
       b:ClearAllPoints()
       b:SetAllPoints(c)
       b:SetFrameLevel(c:GetFrameLevel() + 2)
@@ -165,7 +165,7 @@ local function placeExtras(n)
   local counter = Look.frame.Counter
   if not counter then return n end
   counter:SetShown(ns.Counter.Shown())
-  counter:SetPoint("LEFT", ns.Button.action, "RIGHT", PAD + n * CELL, 0)
+  counter:SetPoint("LEFT", ns.BigButton.action, "RIGHT", PAD + n * CELL, 0)
   return counter:IsShown() and n + 1 or n
 end
 

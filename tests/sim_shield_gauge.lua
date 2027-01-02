@@ -1,5 +1,5 @@
 -- How much is left of a shield, as a ring or as arcs.
-local B, L, R, G, DB, api = ns.Button, ns.Alerts, ns.Reminders, ns.ShieldGauge, ns.DB, ns.Needs.api
+local B, L, R, G, DB, api = ns.BigButton, ns.Alerts, ns.Reminders, ns.ShieldGauge, ns.DB, ns.Game
 local shield = 0
 api.Shield = function() return shield end
 auras[1459] = true B.Dress() local item = ns.Class.reminders[1]
@@ -19,8 +19,8 @@ R.Cast(11426) change(900) check("told after the cast", left(ring), "900/900 900"
 change(200) shield = 700 G.Changed() R.Cast(11426) check("a new one while the old is up, told before the cast", left(ring), "700/700 700")
 R.Cast(133) change(500) check("another spell changes nothing", left(ring), "500/700 500")
 -- In a fight the numbers are hidden: they are kept and handed on, and never compared.
-local real = ns.Needs.IsSecret local hidden = true ns.Needs.IsSecret = function(v) return hidden and type(v) == "number" and v < 10000 and v ~= 11426 or real(v) end
-change(0) R.Cast(11426) change(600) check("hidden: the new one is full", left(ring), "600/600 600") change(100) check("hidden: and then less", left(ring), "100/600 100") hidden = false ns.Needs.IsSecret = real
+local real = ns.Game.IsSecret local hidden = true ns.Game.IsSecret = function(v) return hidden and type(v) == "number" and v < 10000 and v ~= 11426 or real(v) end
+change(0) R.Cast(11426) change(600) check("hidden: the new one is full", left(ring), "600/600 600") change(100) check("hidden: and then less", left(ring), "100/600 100") hidden = false ns.Game.IsSecret = real
 B.LeaveCombat() check("after the fight: gone", ring:IsShown(), false)
 -- The choices.
 ns.Settings.Toggle() openPage("Alerts")

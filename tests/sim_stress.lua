@@ -1,6 +1,6 @@
 -- class: each
 -- Random play: whatever the player does, in any order, nothing may break. Then the cost of it.
-local B, Q, K, M, S, DB = ns.Button, ns.SmallButtons, ns.Keys, ns.Move, ns.Settings, ns.DB
+local B, Q, K, M, S, DB = ns.BigButton, ns.SmallButtons, ns.Keys, ns.Move, ns.Settings, ns.DB
 local seed = 7
 local function rnd(n) seed = (seed * 16807) % 2147483647 return seed % n + 1 end
 local function pick(list) return list[rnd(#list)] end
@@ -59,12 +59,12 @@ local steps = {
   lock = function() M.ToggleLock() end,
   drag = function() if not fight then M.cover:GetScript("OnDragStart")(M.cover) if rnd(2) == 1 then M.Stop() end end end,
   hover = hoverAll,
-  target = function() local foe = rnd(2) == 1 ns.Needs.api.IsFoe = function() return foe end if ns.Dots.place then local w = ns.Dots.watch if w:IsEventRegistered("PLAYER_TARGET_CHANGED") then w:GetScript("OnEvent")(w, "PLAYER_TARGET_CHANGED") end end end,
-  cast = function() local id = pick(spells) ns.Aimed.Sent(pick({ "", "Anna", "Bo Smith", UnitName("player") })) ns.Given.Cast(id) ns.Announce.Cast(id) ns.Reminders.Cast(id) Q.Cast(id) end,
-  give2 = function() for _, n in ipairs(ns.Class.needs) do if n.leaves then ns.Aimed.Sent(pick({ "", "Anna" })) ns.Given.Cast(pick(n.leaves.auras)) end end end,
+  target = function() local foe = rnd(2) == 1 ns.Game.IsFoe = function() return foe end if ns.Dots.place then local w = ns.Dots.watch if w:IsEventRegistered("PLAYER_TARGET_CHANGED") then w:GetScript("OnEvent")(w, "PLAYER_TARGET_CHANGED") end end end,
+  cast = function() local id = pick(spells) ns.CastTarget.Sent(pick({ "", "Anna", "Bo Smith", UnitName("player") })) ns.Given.Cast(id) ns.Announce.Cast(id) ns.Reminders.Cast(id) Q.Cast(id) end,
+  give2 = function() for _, n in ipairs(ns.Class.needs) do if n.leaves then ns.CastTarget.Sent(pick({ "", "Anna" })) ns.Given.Cast(pick(n.leaves.auras)) end end end,
   look = function() ns.Given.Look() end,
   band = function() local on = rnd(2) == 1 IsInGroup = function() return on end ns.Warnings.Update() end,
-  petcast = function() local on = pick({ 1, 2, 3 }) ns.Needs.api.PetCasts = function() if on < 3 then return on == 1 end end ns.Warnings.Update() end,
+  petcast = function() local on = pick({ 1, 2, 3 }) ns.Game.PetCasts = function() if on < 3 then return on == 1 end end ns.Warnings.Update() end,
   trade = function() trading = not trading partner = pick({ 1, 7, 30, 60, 0, -1 }) end,
   give = function() locked[pick(items)] = rnd(20) end,
 }

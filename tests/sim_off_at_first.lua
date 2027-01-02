@@ -1,5 +1,5 @@
 -- A need that is off from the start, for what only some players want.
-local N, DB, B = ns.Needs, ns.DB, ns.Button
+local N, DB, B = ns.Needs, ns.DB, ns.BigButton
 local need = ns.Class.needs[1] need.offAtFirst = true
 known = { [1459] = true } refresh()
 check("off from the start", DB.IsOff(need), true) check("the button does not ask for it", armed(), nil)

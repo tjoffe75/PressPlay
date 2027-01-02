@@ -235,7 +235,7 @@ end
 -- While the settings are open, the player's own are there to see and to drag, with a made-up time.
 function Alerts.Preview()
   if not Alerts.root then return end
-  local shown = ns.Settings.IsOpen() and not ns.Button.fighting
+  local shown = ns.Settings.IsOpen() and not ns.BigButton.fighting
   for _, item in ipairs(Alerts.All()) do
     local other = Alerts.IsShield(item) and ns.ShieldGauge.Preview(item, shown) or item.quiet
     for group, list in pairs(spots) do

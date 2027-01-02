@@ -1,6 +1,6 @@
 -- class: PALADIN
 -- A paladin: what only the first class with its own buffs, two seals and a judgement needs.
-local DB, N, B, Q, C, D, K = ns.DB, ns.Needs, ns.Button, ns.SmallButtons, ns.Choices, ns.Dots, ns.Keys
+local DB, N, B, Q, C, D, K = ns.DB, ns.Needs, ns.BigButton, ns.SmallButtons, ns.Choices, ns.Dots, ns.Keys
 local function name(id) return C_Spell.GetSpellName(id) end
 local function unit() return B.action:GetAttribute("unit1") end
 local function add(who, class, level) group[#group + 1] = { unit = "party" .. #group + 1, name = who, class = class, level = level or 60, has = {}, mine = {} } return group[#group] end
@@ -66,7 +66,7 @@ check("only the learned ones", #C.Learned(need), 3) lists[1]:Click() for _, b in
 check("picked in the list", seal:GetAttribute("spell1"), 21082) check("the list shows it", lists[1].Label:GetText(), "The Crusader")
 DB.Reset() B.Dress() check("Reset all forgets it", DB.char.choice.seal_second or DB.char.choice.seal, nil)
 -- The time left for the seal and the judgement.
-local foe = false N.api.IsFoe = function(u) return u == "target" and foe end
+local foe = false ns.Game.IsFoe = function(u) return u == "target" and foe end
 check("their name", D.Title(), "Seal and Judgement") check("the seal is looked for on the player", D.mine.icons ~= nil and D.mine.icons:IsEnabled(), true)
 check("both have a place", D.looks.icons.seal ~= nil and D.looks.icons.judgement ~= nil, true)
 DB.ui.dots = "off" D.Refresh() check("off: the game does not look", D.mine.icons:IsEnabled(), false) DB.ui.dots = "icons" D.Refresh()

@@ -25,7 +25,7 @@ for _, b in ipairs(ns.Keys.list) do check(b:GetName() .. " is in the menu", list
 check("number of keys", #ns.Keys.list, 6 + 5)
 for _, id in ipairs({ 688, 697, 712, 691, 19028, 6201, 6202, 2362, 6366, 693, 5782, 710 }) do known[id] = true end
 bags[6265], bags[5511], bags[5232], pet, auras[19028] = 5, 1, 1, true, true
-DB.ui.look = "circle" ns.Button.Dress() ns.Settings.Toggle()
+DB.ui.look = "circle" ns.BigButton.Dress() ns.Settings.Toggle()
 -- The big button says which stone it is.
 for _, need in ipairs(ns.Class.needs) do if need.names then local s = {} for k, v in pairs({ key = need.key }) do s[k] = v end check(need.key .. ": its full name", need.full:format(need.names[1]), "Minor " .. need.name) end end
 report()

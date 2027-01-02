@@ -1,5 +1,5 @@
 -- The reminder of a shield. What is let through by the gauge cannot be read, so look at the picture too.
-local B, L, R, DB, api = ns.Button, ns.Alerts, ns.Reminders, ns.DB, ns.Needs.api
+local B, L, R, DB, api = ns.BigButton, ns.Alerts, ns.Reminders, ns.DB, ns.Game
 local shield, wait = 0, nil
 api.Shield = function() return shield end api.Cooling = function() return wait end
 local later = {} local real = C_Timer.NewTimer

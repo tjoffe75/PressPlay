@@ -71,7 +71,7 @@ function AuraWatch.Sound(spells, file, more)
   local handles = {}
   for _, trigger in ipairs({ when.Added, more and when.ApplicationsIncreased or nil }) do
     for _, id in ipairs(spells) do
-      local ok, handle = pcall(ns.Needs.api.AddSound, trigger,
+      local ok, handle = pcall(ns.Game.AddSound, trigger,
         { unitToken = "player", spellID = id, soundFileName = file, outputChannel = "Master", throttleSeconds = 0.5 })
       if not ok or not handle then return handles, false end
       handles[#handles + 1] = handle
@@ -83,7 +83,7 @@ end
 -- Takes them away again, and says whether the game let us.
 function AuraWatch.Silence(handles)
   while #handles > 0 do
-    if not pcall(ns.Needs.api.RemoveSound, handles[#handles]) then return false end
+    if not pcall(ns.Game.RemoveSound, handles[#handles]) then return false end
     handles[#handles] = nil
   end
   return true

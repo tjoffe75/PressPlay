@@ -9,7 +9,7 @@ world("paladin")
 caption("Less to remember, more time to play", "PressPlay for paladins, in WoW: Forever.")
 place(infusion, -590, -60, 1.9)
 place(repentance, -32, 150, 1.7)
-place(ns.Button.holder, 550, -75, 1.7)
+place(ns.BigButton.holder, 550, -75, 1.7)
 local function point(x, title, line) text(38, x, -315, title, BLUE) text(27, x, -363, line, SOFT) end
 point(-590, "See your procs", "The spell to press, and the time left")
 point(-32, "See how long it holds", "A timer for Repentance and Turn Undead")

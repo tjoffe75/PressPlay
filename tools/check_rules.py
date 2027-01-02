@@ -15,7 +15,7 @@ ONLY_IN = [
     (r"\bInCombatLockdown\b", {"Core/Combat.lua"}, "ask Combat.Locked instead"),
     (r"SecureActionButtonTemplate|:SetAttribute\(", {"UI/Secure.lua"}, "use Secure.Create and Secure.Set"),
     (r":Set(TextColor|VertexColor|ColorTexture|BackdropColor)\(", {"UI/Style.lua"}, "ask for a color by name with Style.Paint"),
-    (r"\bC_UnitAuras\b|\bUnitBuff\b|\bIsPlayerSpell\b", {"Core/Needs.lua", "Core/Group.lua", "UI/Holds.lua"}, "ask through Needs.api"),
+    (r"\bC_UnitAuras\b|\bUnitBuff\b|\bIsPlayerSpell\b", {"Core/Game.lua", "UI/Holds.lua"}, "ask through Core/Game.lua"),
     (r"[\"']OnUpdate[\"']", {"UI/MinimapIcon.lua"}, "it runs on every frame; use an event or a ticker"),
 ]
 # file: text on the line, why

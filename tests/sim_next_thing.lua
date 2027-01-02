@@ -1,5 +1,5 @@
 check("first is Intellect, highest rank", armed(), 1460)
-check("buff is cast on yourself", ns.Button.action:GetAttribute("unit1"), "player")
+check("buff is cast on yourself", ns.BigButton.action:GetAttribute("unit1"), "player")
 auras[1459] = true refresh()
 check("then armor, mage armor first", armed(), 6117)
 known[22782] = true refresh() check("in the highest rank", armed(), 22782)
@@ -15,7 +15,7 @@ ns.DB.char.choice.armor = nil refresh() check("the first one again", armed(), 61
 auras[7302] = true refresh() check("ice armor on: counts too", armed(), 5505) auras[7302] = nil
 auras[6117] = true refresh()
 check("any armor counts, then water", armed(), 5505)
-check("water has no unit", ns.Button.action:GetAttribute("unit1"), nil)
+check("water has no unit", ns.BigButton.action:GetAttribute("unit1"), nil)
 bags[2288] = 19 refresh()
 check("19 of 20 water can wait: food first", armed(), 597)
 bags[1113] = 19 refresh()
@@ -33,13 +33,13 @@ check("food off: gem", armed(), 759)
 ns.DB.class.off.food = nil
 bags[1113], bags[5514] = 20, 1 refresh()
 check("ready: nothing to cast", armed(), nil)
-check("ready: label", ns.Button.label, "Ready")
+check("ready: label", ns.BigButton.label, "Ready")
 bags[2288] = 3 refresh()
-ns.Button.EnterCombat()
+ns.BigButton.EnterCombat()
 check("combat: harmless", armed(), nil)
 refresh()
 check("combat: stays harmless", armed(), nil)
-ns.Button.LeaveCombat()
+ns.BigButton.LeaveCombat()
 check("after combat: water again", armed(), 5505)
 -- It says so at 5 or less, and then until there is as much as the player wants.
 local function water(n) bags[2288] = n refresh() return armed() end
@@ -68,10 +68,10 @@ for k, v in pairs(_G) do
 end
 check("the commands are free", free, true)
 for _, look in ipairs({ "bar", "circle" }) do
-  ns.DB.ui.look = look ns.Button.Dress()
-  check(look .. " is shown", ns.Button.looks[look].frame:IsShown(), true)
+  ns.DB.ui.look = look ns.BigButton.Dress()
+  check(look .. " is shown", ns.BigButton.looks[look].frame:IsShown(), true)
 end
-check("the other look is hidden", ns.Button.looks.bar.frame:IsShown(), false)
+check("the other look is hidden", ns.BigButton.looks.bar.frame:IsShown(), false)
 -- Another armor is picked while one is on: it is cast at once, and not when the old one is gone.
 do
   local was, aura = known, auras

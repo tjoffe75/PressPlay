@@ -4,10 +4,10 @@ look("circle")
 world("mage_right")
 caption("One button for the next thing", "It sees what is missing. Press until everything is lit.")
 local X, Y = -260, -40
-place(ns.Button.holder, X, Y, 3.3)
+place(ns.BigButton.holder, X, Y, 3.3)
 for i, b in ipairs(ns.SmallButtons.list) do
   mark(b, ({ "Drink", "Eat", "Mana gem" })[i], ({ "Right-click conjures more", "Right-click conjures more", "Right-click makes a new one" })[i])
 end
 for _, b in ipairs(ns.SmallButtons.combos) do mark(b, "Eat and drink", "Both with one click", true) end
-mark(ns.Button.side, "Teleport", "Or open a portal", true)
+mark(ns.BigButton.side, "Teleport", "Or open a portal", true)
 colors(X)

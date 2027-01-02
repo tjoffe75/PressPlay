@@ -1,8 +1,8 @@
 -- class: WARLOCK
 -- The warlock's own spells on the target: round icons or bars, and a dim one for what is missing.
-local D, DB, B, M = ns.Dots, ns.DB, ns.Button, ns.Move
+local D, DB, B, M = ns.Dots, ns.DB, ns.BigButton, ns.Move
 local foe, asked = false, 0
-ns.Needs.api.IsFoe = function(unit) return unit == "target" and foe end
+ns.Game.IsFoe = function(unit) return unit == "target" and foe end
 known = {} if D.place then D.place:Hide() end
 D.place, D.containers, D.looks, D.lacks, D.examples, D.spots = nil, {}, {}, {}, {}, {}
 B.Dress() check("nothing is made before one is learned", D.place, nil)

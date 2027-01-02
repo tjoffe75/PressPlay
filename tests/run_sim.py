@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(prefix="play-") as tmp:
         folder.mkdir()
         shutil.copy(draft, folder)
         toc = (ROOT / "PressPlay_Mage" / "PressPlay_Mage.toc").read_text()
-        (folder / f"{folder.name}.toc").write_text(toc.replace("Mage.lua\nTravel.lua", draft.name).replace("Mage", draft.stem))
+        (folder / f"{folder.name}.toc").write_text(toc.replace("Mage.lua\nUI\\Travel.lua", draft.name).replace("Mage", draft.stem))
 
     def run(job):
         path, token = job

@@ -11,7 +11,7 @@ local _, ns = ...
 -- which the game does not tell in combat. The game counts all shields together, so one from another player also counts.
 local Reminders = { watch = nil } -- watch: the frame that listens
 ns.Reminders = Reminders
-local Needs, DB, Alerts, ShieldGauge, Aimed = ns.Needs, ns.DB, ns.Alerts, ns.ShieldGauge, ns.Aimed
+local Needs, DB, Alerts, ShieldGauge, CastTarget = ns.Needs, ns.DB, ns.Alerts, ns.ShieldGauge, ns.CastTarget
 
 local ROOM = 320 -- more than the largest icon, in the largest group, with its light and words
 
@@ -32,8 +32,8 @@ end
 local function stops(item)
   if not item.after then return end
   local key, now = item.key, GetTime()
-  if not Needs.api.AurasHidden() then
-    local ends = Needs.api.AuraEnds(item.after.aura)
+  if not ns.Game.AurasHidden() then
+    local ends = ns.Game.AuraEnds(item.after.aura)
     if ends or now > (late[key] or 0) then stopped[key] = ends end
   end
   return stopped[key] and stopped[key] > now and stopped[key] - now or nil
@@ -42,7 +42,7 @@ end
 -- When the spell can be cast again the game does not always say so, and then a timer looks.
 local function isReady(item)
   if item.quiet then return false end
-  local left, stop = Needs.api.Cooling(Needs.Best(item.spells)), stops(item)
+  local left, stop = ns.Game.Cooling(Needs.Best(item.spells)), stops(item)
   left = stop and math.max(stop, left or 0) or left
   ns.Later.Look(item, left, Reminders.Update)
   return not left
@@ -50,11 +50,11 @@ end
 
 -- Also in combat: none of this is a button.
 function Reminders.Update()
-  local shield = Needs.api.Shield()
-  local told = Needs.IsSecret(shield) or shield ~= nil
+  local shield = ns.Game.Shield()
+  local told = ns.Game.IsSecret(shield) or shield ~= nil
   for _, item in ipairs(reminders()) do
     if looks[item.key] then
-      local now = ns.Button.fighting or DB.Proc(item.key).always and not ns.Settings.IsOpen()
+      local now = ns.BigButton.fighting or DB.Proc(item.key).always and not ns.Settings.IsOpen()
       local shown = Alerts.IsOn(item) and now
       local ready = shown and isReady(item)
       for group, gate in pairs(looks[item.key]) do
@@ -116,7 +116,7 @@ function Reminders.Cast(spell)
   if not Reminders.watch then return end
   for _, item in ipairs(reminders()) do
     ShieldGauge.Cast(item, spell)
-    if item.after and not Needs.IsSecret(spell) and tContains(item.spells, spell) and Aimed.AtMe() then
+    if item.after and not ns.Game.IsSecret(spell) and tContains(item.spells, spell) and CastTarget.AtMe() then
       stopped[item.key], late[item.key] = GetTime() + item.after.seconds, GetTime() + LATE
     end
   end

@@ -1,6 +1,6 @@
 -- Travel on the other side: it changes places with the small buttons, and in the bar it moves to the other end.
 auras[1459], auras[168] = true, true bags[2288], bags[1113], bags[5514] = 8, 4, 1 refresh()
-local B, Q = ns.Button, ns.SmallButtons
+local B, Q = ns.BigButton, ns.SmallButtons
 local function order()
   local list = {}
   for name, f in pairs({ travel = B.side, big = B.action, water = Q.list[1] }) do list[#list + 1] = { name, (f:GetCenter()) } end

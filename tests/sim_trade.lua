@@ -29,20 +29,20 @@ known[587] = nil partner = 1 bags[5349] = nil refresh()
 check("nothing to make for it: nothing, but the button stays", does(food, 2) .. tostring(food:IsShown()), "nil niltrue") known[587] = true
 partner = 14 refresh()
 check("the big button is still for the player", armed(), big)
-ns.Button.EnterCombat()
+ns.BigButton.EnterCombat()
 check("combat: no place in the bags is used", does(water, 1), "item item:2136")
 check("combat: the key neither", does(PressPlayKey_water_use, 1), "item item:2136")
-ns.Button.LeaveCombat() check("after combat the trade goes on", does(water, 1), "item 1 2288")
+ns.BigButton.LeaveCombat() check("after combat the trade goes on", does(water, 1), "item 1 2288")
 trading = false refresh() check("trade closed: drink again", does(water, 1), "item item:2136") check("and make the best", does(water, 2), "spell 5506")
-ns.DB.ui.look = "bar" ns.Button.Dress() trading = true refresh()
-check("bar: the number left to give", ns.Button.looks.bar.frame.Cells[3].Text:GetText(), 30 .. "") trading = false ns.DB.ui.look = "circle" ns.Button.Dress()
+ns.DB.ui.look = "bar" ns.BigButton.Dress() trading = true refresh()
+check("bar: the number left to give", ns.BigButton.looks.bar.frame.Cells[3].Text:GetText(), 30 .. "") trading = false ns.DB.ui.look = "circle" ns.BigButton.Dress()
 -- The real thing behind it, with the game's own functions.
 check("a bag can be read", pcall(C_Container.GetContainerNumSlots, 0), true) check("the slots are known", type(NUM_BAG_SLOTS), "number")
 check("the trade window exists", type(TradeFrame), "table") check("a partner has a level", pcall(UnitLevel, "npc"), true)
 -- Runes.
 bags[17031], bags[17032] = 12, 3 ns.Travel.Toggle()
 local f = ns.Travel.frame
-local function shown() local t = {} for _, r in ipairs(f.Runes) do t[#t + 1] = r:IsShown() and r.Text:GetText() or "-" end return table.concat(t, " ") end
+local function shown() local t = {} for _, r in ipairs(f.Costs) do t[#t + 1] = r:IsShown() and r.Text:GetText() or "-" end return table.concat(t, " ") end
 check("runes: both", shown(), "12 3")
 local high = f:GetHeight()
 bags[17031] = nil ns.Travel.Refresh() check("none left: 0", shown(), "0 3")

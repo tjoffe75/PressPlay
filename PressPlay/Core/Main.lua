@@ -10,7 +10,7 @@ local function soon()
   waiting = true
   C_Timer.After(0, function()
     waiting = false
-    ns.Button.Refresh()
+    ns.BigButton.Refresh()
     ns.Classes.Tell("Refresh")
     if ns.Settings.IsOpen() then ns.Settings.Refresh() end
   end)
@@ -20,11 +20,11 @@ end
 -- They change all the time in a fight.
 function on.UNIT_AURA()
   ns.Procs.Auras()
-  if not ns.Button.fighting then soon() end
+  if not ns.BigButton.fighting then soon() end
 end
 on.BAG_UPDATE_DELAYED = soon
 function on.SPELLS_CHANGED()
-  if not ns.Combat.Locked() and ns.Button.look then
+  if not ns.Combat.Locked() and ns.BigButton.look then
     ns.Holds.Refresh()
     ns.Dots.Refresh()
     ns.Alerts.Refresh()
@@ -36,17 +36,17 @@ on.PLAYER_ENTERING_WORLD = soon
 function on.PLAYER_REGEN_DISABLED()
   ns.Classes.Tell("Hide")
   ns.Settings.Hide()
-  ns.Button.EnterCombat()
+  ns.BigButton.EnterCombat()
 end
-function on.PLAYER_REGEN_ENABLED() ns.Button.LeaveCombat() end
+function on.PLAYER_REGEN_ENABLED() ns.BigButton.LeaveCombat() end
 
 function on.UNIT_SPELLCAST_START(_, _, spell)
-  if not ns.Needs.IsSecret(spell) then ns.Classes.Tell("CastStart", spell) end
+  if not ns.Game.IsSecret(spell) then ns.Classes.Tell("CastStart", spell) end
 end
 
 function on.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
   ns.Holds.Cast(spell)
-  ns.Group.Cast(spell)
+  ns.GroupBuffs.Cast(spell)
   ns.Choices.Cast(spell)
   ns.Reminders.Cast(spell)
   ns.Procs.Cast(spell)
@@ -75,16 +75,16 @@ end
 -- The buffs of the others, for a class that has any to give.
 local function followGroup()
   local function look()
-    ns.Group.Watch(soon)
+    ns.GroupBuffs.Watch(soon)
     soon()
   end
   function on.GROUP_ROSTER_UPDATE()
-    ns.Group.Forget()
+    ns.GroupBuffs.Forget()
     look()
   end
   on.PLAYER_ENTERING_WORLD = look
   function on.UNIT_SPELLCAST_FAILED(_, _, spell)
-    if ns.Group.Failed(spell) then soon() end
+    if ns.GroupBuffs.Failed(spell) then soon() end
   end
 end
 
@@ -108,7 +108,7 @@ local function start()
   local _, class = UnitClass("player")
   local ready = ns.Classes.Use(class)
   ns.DB.Load()
-  ns.Menu.Register()
+  ns.OptionsPage.Register()
   if not ready then
     ns.ComingSoon.FirstTime()
     return
@@ -119,12 +119,12 @@ local function start()
   if ns.Needs.Any("levels") then followTrade() end
   if ns.Needs.Any("onOthers") then followGroup() end
   if ns.Needs.Any("leaves") then followGiven() end
-  if ns.Aimed.Wanted() then function on.UNIT_SPELLCAST_SENT(_, name) ns.Aimed.Sent(name) end end
+  if ns.CastTarget.Wanted() then function on.UNIT_SPELLCAST_SENT(_, name) ns.CastTarget.Sent(name) end end
   for event in pairs(on) do listen(event) end
   on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)
   ns.MinimapIcon.Refresh()
-  if ns.Combat.Locked() then ns.Button.fighting = true else ns.Button.Dress() end
+  if ns.Combat.Locked() then ns.BigButton.fighting = true else ns.BigButton.Dress() end
 end
 
 frame:RegisterEvent("PLAYER_LOGIN")

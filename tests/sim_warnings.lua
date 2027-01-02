@@ -1,6 +1,6 @@
 -- class: WARLOCK
 -- A warning when the pet draws enemies to it in a group. And a shield that is only shown while it is there.
-local W, L, B, DB, api = ns.Warnings, ns.Alerts, ns.Button, ns.DB, ns.Needs.api
+local W, L, B, DB, api = ns.Warnings, ns.Alerts, ns.BigButton, ns.DB, ns.Game
 local casts, grouped = true, true IsInGroup = function() return grouped end local real = api.PetCasts
 check("a pet without the spell", real({ 3716 }), false)
 local slots = {} GetPetActionInfo = function(i) return unpack(slots[i] or {}, 1, 7) end

@@ -1,6 +1,6 @@
 -- class: each
 -- What every class must manage, with nothing but its own folder.
-local DB, N, B, Q = ns.DB, ns.Needs, ns.Button, ns.SmallButtons
+local DB, N, B, Q = ns.DB, ns.Needs, ns.BigButton, ns.SmallButtons
 local class = ns.Class
 check("its own part is in use", class and class.token, select(2, UnitClass("player")))
 for token in pairs(ns.Classes.list) do check("no other class is loaded", token, class.token) end
@@ -139,10 +139,10 @@ B.Dress() ns.Settings.Refresh()
 -- The procs of the class, if it has any.
 for _, item in ipairs(ns.Class.reminders or {}) do
   for _, id in ipairs(item.spells) do check("reminder " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) end
-  known[(item.talent or item.spells)[1]] = true B.Dress() ns.Needs.api.Shield = function() return 0 end B.EnterCombat()
+  known[(item.talent or item.spells)[1]] = true B.Dress() ns.Game.Shield = function() return 0 end B.EnterCombat()
   if item.quiet then check(item.key .. ": it never says that it is missing", ns.Reminders.Look(item, 2), nil)
   else check(item.key .. ": it reminds", ns.Reminders.Look(item, 2):IsVisible(), true) end
-  ns.Needs.api.Shield = function() return 50 end ns.Reminders.Cast(item.spells[1])
+  ns.Game.Shield = function() return 50 end ns.Reminders.Cast(item.spells[1])
   check(item.key .. ": how much is left", ns.ShieldGauge.View(item, "ring", 2).Look.Amount:GetText(), "50") B.LeaveCombat()
 end
 for _, list in ipairs({ class.warnings or {}, class.extras or {} }) do for _, thing in ipairs(list) do for _, part in ipairs(thing.choices or { thing }) do

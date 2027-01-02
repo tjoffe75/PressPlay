@@ -1,6 +1,6 @@
 -- class: WARLOCK
 -- The number of Soul Shards, in every look.
-local B, C, DB, M = ns.Button, ns.Counter, ns.DB, ns.Move
+local B, C, DB, M = ns.BigButton, ns.Counter, ns.DB, ns.Move
 known = { [687] = true, [6201] = true } bags[6265] = 7
 local function shown() local f = B.looks[DB.ui.look].frame.Counter return f:IsVisible() and tonumber(f.Text:GetText()) end
 for _, look in ipairs(DB.LOOKS) do
@@ -17,5 +17,5 @@ cover:GetScript("OnDragStart")(cover) part:ClearAllPoints() part:SetPoint("CENTE
 check("moved by itself", math.floor(DB.ui.countX + 0.5) .. " " .. math.floor(DB.ui.countY + 0.5), "90 80") check("mended", DB.Clean({ countX = "x" }).countX, nil)
 openPage("Controls") local function has(text) for _, c in ipairs(settingsParts()) do if c.text == text and c:IsVisible() then return true end end end check("a switch for it", has("Soul Shards"), true)
 ns.Settings.Toggle() DB.ui.look = "circle" DB.ui.swap = true B.Dress() check("swapped: on the other side", B.looks.circle.frame.Counter:GetLeft() > B.action:GetRight(), true)
-DB.ui.swap = false B.Dress() for _, id in ipairs({ 688, 697, 2362, 693 }) do known[id] = true end bags[5512], bags[5232] = 1, 1 ns.Aimed.Sent("Anna") ns.Given.Cast(20707) refresh()
+DB.ui.swap = false B.Dress() for _, id in ipairs({ 688, 697, 2362, 693 }) do known[id] = true end bags[5512], bags[5232] = 1, 1 ns.CastTarget.Sent("Anna") ns.Given.Cast(20707) refresh()
 report()

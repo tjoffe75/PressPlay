@@ -1,11 +1,11 @@
-local cover, holder, e = ns.Move.cover, ns.Button.holder, EditModeManagerFrame
-auras[1459], bags[2288] = true, 8 ns.DB.ui.look, ns.DB.ui.x, ns.DB.ui.y = "bar", 0, -200 ns.Button.Dress()
+local cover, holder, e = ns.Move.cover, ns.BigButton.holder, EditModeManagerFrame
+auras[1459], bags[2288] = true, 8 ns.DB.ui.look, ns.DB.ui.x, ns.DB.ui.y = "bar", 0, -200 ns.BigButton.Dress()
 check("closed: nothing lies over the button", cover:IsShown(), false)
 ShowUIPanel(e)
 check("edit mode: it can be dragged", cover:IsVisible(), true)
 check("edit mode: the blue box", ns.Move.box:IsVisible(), true)
 check("the box has its pictures", ns.Move.box.Center ~= nil and ns.Move.box.Center:GetAtlas() ~= nil, true)
-check("it lies over the casting button", cover:GetFrameLevel() > ns.Button.action:GetFrameLevel(), true)
+check("it lies over the casting button", cover:GetFrameLevel() > ns.BigButton.action:GetFrameLevel(), true)
 cover:Click("LeftButton") check("a click opens our settings", ns.Settings.IsOpen(), true)
 cover:Click("LeftButton") check("closed again: still edit mode", cover:IsVisible(), true)
 -- A drag, by hand: the frame is put somewhere else between start and stop.
@@ -20,8 +20,8 @@ end
 check("dropped in the open: stays there", drop(133, -251), "133 -251")
 check("near the middle: jumps to it", drop(5, -251), "0 -251")
 snap = false check("snap off: stays", drop(5, -251), "5 -251") snap = true
-ns.DB.ui.scale = 1.25 ns.Button.Place() check("the same in another size", drop(133, -251), "133 -251")
-ns.DB.ui.scale = 1 ns.Button.Place()
+ns.DB.ui.scale = 1.25 ns.BigButton.Place() check("the same in another size", drop(133, -251), "133 -251")
+ns.DB.ui.scale = 1 ns.BigButton.Place()
 e.Grid:Show()
 if e.Grid:IsVisible() then
   local k = e.Grid.gridSpacing * e.Grid:GetEffectiveScale() / UIParent:GetEffectiveScale()
@@ -34,8 +34,8 @@ else check("grid can be shown", false, true) end
 cover:GetScript("OnDragStart")(cover) holder:ClearAllPoints() holder:SetPoint("CENTER", UIParent, "CENTER", 77, -251) ns.Move.Place()
 check("it stays in the hand", math.floor(holder:GetCenter() - UIParent:GetCenter() + 0.5), 77) cover:GetScript("OnDragStop")(cover)
 -- Combat begins in the middle of a drag.
-cover:GetScript("OnDragStart")(cover) ns.Button.EnterCombat()
-check("combat ends the drag", ns.Move.dragging, false) ns.Button.LeaveCombat()
+cover:GetScript("OnDragStart")(cover) ns.BigButton.EnterCombat()
+check("combat ends the drag", ns.Move.dragging, false) ns.BigButton.LeaveCombat()
 HideUIPanel(e)
 check("edit mode closed: the button casts again", cover:IsShown(), false)
 ns.Settings.Toggle() check("settings open: can be dragged", cover:IsShown(), true)
@@ -50,8 +50,8 @@ check("shift: dropped where it was let go", drop(133, -251), "133 -251")
 cover:GetScript("OnDragStart")(cover) press(false)
 check("shift let go in a drag: goes on", cover:IsShown() and ns.Move.dragging, true)
 cover:GetScript("OnDragStop")(cover) check("and ends at the drop", cover:IsShown(), false)
-press(true) ns.Button.EnterCombat() check("combat: not in the way", cover:IsShown(), false)
-press(true) check("combat: shift does nothing", cover:IsShown(), false) ns.Button.LeaveCombat()
+press(true) ns.BigButton.EnterCombat() check("combat: not in the way", cover:IsShown(), false)
+press(true) check("combat: shift does nothing", cover:IsShown(), false) ns.BigButton.LeaveCombat()
 -- The lock.
 press(true) cover:Click("RightButton") check("shift and right-click: locked", ns.DB.ui.locked, true)
 check("locked: shift does nothing", cover:IsShown(), false) press(false)
@@ -65,4 +65,4 @@ SlashCmdList.PRESSPLAY("lock") check("/pp lock again", ns.DB.ui.locked, false)
 check("the lock is saved", ns.DB.Clean({ locked = true }).locked, true)
 check("the place did not change", ns.DB.ui.x, before)
 IsShiftKeyDown = real
-ns.DB.ui.x, ns.DB.ui.y = 0, -200 ns.Button.Place() ShowUIPanel(e) report()
+ns.DB.ui.x, ns.DB.ui.y = 0, -200 ns.BigButton.Place() ShowUIPanel(e) report()

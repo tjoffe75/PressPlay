@@ -1,19 +1,19 @@
 -- The procs: the game shows them, and our part is the data, the groups and the settings.
 local P, L, DB = ns.Procs, ns.Alerts, ns.DB
-known = { [1459] = true, [5504] = true } auras[1459] = true ns.Button.Dress()
+known = { [1459] = true, [5504] = true } auras[1459] = true ns.BigButton.Dress()
 check("no talent: nothing is made", L.root == nil and P.containers[1] == nil, true)
-known[11213] = true ns.Button.Dress() known[11213] = nil
+known[11213] = true ns.BigButton.Dress() known[11213] = nil
 local made = 0 for i in pairs(P.looks[1]) do made = made + 1 end check("the game has our picture only of what the player has", made, 1)
 local at, slots = {}, {} for _, item in ipairs(L.All()) do at[item.key] = L.Spot(item, 1) end
 local set = P.containers[1].SetAuraGroupEnabled P.containers[1].SetAuraGroupEnabled = function(c, key, on) slots[key] = on return set(c, key, on) end
 local function x(key, group) local cx = at[key]:GetCenter() return math.floor(cx - L.Place(group or 1):GetCenter() + 0.5) end
 local function on() local t = {} for key, v in pairs(slots) do if v then t[#t + 1] = key end end table.sort(t) return table.concat(t, " ") end
-ns.Button.Dress() check("no talent: the game shows none", on(), "")
+ns.BigButton.Dress() check("no talent: the game shows none", on(), "")
 -- It follows the talents.
-known[400624] = true ns.Button.Dress() check("a fire mage: only Heating Up", on(), "heating") check("in the middle", x("heating"), 0)
-known[11213] = true ns.Button.Dress() check("with Clearcasting too", on(), "clearcasting heating") check("side by side", x("clearcasting"), -x("heating"))
-known[400624], known[11213], known[400647] = nil, nil, true ns.Button.Dress() check("another spec: only its own", on(), "fingers") check("and it stands in the middle", x("fingers"), 0)
-known[400624], known[11213], known[400647] = true, true, nil ns.Button.Dress()
+known[400624] = true ns.BigButton.Dress() check("a fire mage: only Heating Up", on(), "heating") check("in the middle", x("heating"), 0)
+known[11213] = true ns.BigButton.Dress() check("with Clearcasting too", on(), "clearcasting heating") check("side by side", x("clearcasting"), -x("heating"))
+known[400624], known[11213], known[400647] = nil, nil, true ns.BigButton.Dress() check("another spec: only its own", on(), "fingers") check("and it stands in the middle", x("fingers"), 0)
+known[400624], known[11213], known[400647] = true, true, nil ns.BigButton.Dress()
 -- The settings show the player's own, and only those.
 check("nothing before the settings are open", at.heating.Example, nil)
 ns.Settings.Toggle()
@@ -29,8 +29,8 @@ toggle:Click() check("on again", at.heating.Example:IsVisible() and P.containers
 -- Moving it.
 local function drag(f, dx, dy) local c, s = cover(f), DB.ui.scale c:GetScript("OnDragStart")(c) f:ClearAllPoints() f:SetPoint("CENTER", UIParent, "CENTER", dx / s, dy / s) c:GetScript("OnDragStop")(c) end
 drag(one, 120, -40) check("the new place is saved", math.floor(DB.ui.procX + 0.5) .. " " .. math.floor(DB.ui.procY + 0.5), "120 -40")
-DB.ui.scale = 1.25 ns.Button.Dress()
-local cx, px = one:GetCenter(), UIParent:GetCenter() check("it stays there in another size", math.floor(cx * 1.25 - px + 0.5), 120) DB.ui.scale = 1 ns.Button.Dress()
+DB.ui.scale = 1.25 ns.BigButton.Dress()
+local cx, px = one:GetCenter(), UIParent:GetCenter() check("it stays there in another size", math.floor(cx * 1.25 - px + 0.5), 120) DB.ui.scale = 1 ns.BigButton.Dress()
 -- Groups: one that is put in another group leaves its row, and is moved with the other.
 openPage("Alerts")
 local icons = setmetatable({}, { __index = function(_, key) for _, c in ipairs(settingsParts()) do if c.item and c.group == 0 and c.item.key == key then return c end end end })
@@ -64,7 +64,7 @@ put(icons.heating, "out") put(icons.heating, 0) check("out from the top row: not
 put(icons.heating, 2) check("from the top row: in both", groups("heating"), "12") check("and back in the top row", select(2, icons.heating:GetPoint()), row(0))
 check("both are on the screen", at.heating.Example:IsVisible() and L.Spot(heating, 2).Example:IsVisible(), true)
 local shows = {} for g = 1, 2 do local c = P.containers[g] local real = c.SetAuraGroupEnabled c.SetAuraGroupEnabled = function(s, key, yes) shows[g .. key] = yes return real(s, key, yes) end end
-ns.Button.Dress() check("the game shows both", shows["1heating"] and shows["2heating"], true) check("and the other only once", shows["1clearcasting"] and not shows["2clearcasting"], true)
+ns.BigButton.Dress() check("the game shows both", shows["1heating"] and shows["2heating"], true) check("and the other only once", shows["1clearcasting"] and not shows["2clearcasting"], true)
 put(icons.heating, 2) check("once more: not doubled", groups("heating"), "12")
 put(chip("heating", 1), 2) check("moved to where it is: only there", groups("heating"), "2") put(icons.heating, 1)
 -- A group can be turned off, and keeps what is in it.
@@ -79,11 +79,11 @@ local function mended(saved) local g = DB.Clean({ classes = { MAGE = { procs = {
 check("odd data is mended", mended({ groups = { true, "x", 3, [7] = true } }) .. " " .. mended({ group = 7 }) .. mended({ groups = 4 }), "1 ") check("one group, as it was saved before", mended({ group = 3 }), "3")
 -- The page follows the talents too.
 check("only the player's own", icons.clearcasting:IsVisible() and not icons.fingers and not icons.barrier, true)
-known[400624], known[400647] = nil, true ns.Button.Dress() ns.Settings.Refresh() check("another spec, other icons", icons.fingers:IsVisible() and not icons.heating:IsVisible(), true)
+known[400624], known[400647] = nil, true ns.BigButton.Dress() ns.Settings.Refresh() check("another spec, other icons", icons.fingers:IsVisible() and not icons.heating:IsVisible(), true)
 known[400624], known[400647] = true, nil
-DB.Reset() check("back to the first place", DB.ui.procX .. " " .. DB.ui.procY, "0 190") ns.Button.Dress()
+DB.Reset() check("back to the first place", DB.ui.procX .. " " .. DB.ui.procY, "0 190") ns.BigButton.Dress()
 ns.Settings.Toggle() check("closed: gone", at.heating.Example:IsVisible(), false) check("and lets clicks through", cover(one):IsVisible(), false)
 -- Each proc has what the game needs: buffs to look for, or how long a harmful one lasts.
 for _, proc in ipairs(ns.Class.procs) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end
-DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.Button.Dress), true) DB.ui.theme = "midnight" ns.Button.Dress()
+DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.BigButton.Dress), true) DB.ui.theme = "midnight" ns.BigButton.Dress()
 report()

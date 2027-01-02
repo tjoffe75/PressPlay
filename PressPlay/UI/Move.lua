@@ -84,7 +84,7 @@ function Move.Stop()
   Move.dragging = false
   moving.frame:StopMovingOrSizing()
   setPlace(moving, true)
-  ns.Button.Place()
+  ns.BigButton.Place()
   Move.Refresh()
 end
 
@@ -94,13 +94,13 @@ local function start(part)
   for _, other in ipairs(parts) do
     if not ns.DB.ui[other.x] and isAlone(other) and other.frame:IsVisible() then setPlace(other) end
   end
-  ns.Button.Place()
+  ns.BigButton.Place()
   Move.dragging, moving = true, part
   part.frame:StartMoving()
   Move.Refresh()
 end
 
-local function shift() return IsShiftKeyDown() and not ns.Button.fighting and not Combat.Locked() end
+local function shift() return IsShiftKeyDown() and not ns.BigButton.fighting and not Combat.Locked() end
 
 local function held(part) return Move.dragging and moving == part or part.cover:IsMouseOver() end
 
@@ -130,7 +130,7 @@ end
 local function newCover(part)
   local cover = CreateFrame("Button", nil, part.frame)
   cover:SetAllPoints()
-  cover:SetFrameLevel(ns.Button.holder:GetFrameLevel() + 50)
+  cover:SetFrameLevel(ns.BigButton.holder:GetFrameLevel() + 50)
   cover:RegisterForDrag("LeftButton")
   cover:RegisterForClicks("LeftButtonUp", "RightButtonUp")
   cover:SetScript("OnDragStart", Combat.Guard(function() start(part) end))

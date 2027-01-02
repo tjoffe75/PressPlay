@@ -21,6 +21,7 @@ Put the folder `PressPlay` and those that begin with `PressPlay_` in `World of W
 | Anything, with Shift held | drag to move it | locks it where it is (`/pp lock` too) |
 | Water and food, with a trade window open | puts a stack of the best the other player can use in the trade | conjures for their level |
 | A city in Travel | teleport | portal |
+| A blessing in the row of blessings | your target, or you | their whole class |
 
 The small buttons can be turned off in the settings, and Travel can change sides with them (in the bar it moves to the other end). Keys for everything, also each teleport and portal, are in the game's own menu for key bindings under **PressPlay**. A class with new water, food or cities adds its keys to its own `Bindings.xml`; the tests say so if one is missing.
 
@@ -38,10 +39,11 @@ Files below are in `PressPlay`.
 |---|---|
 | `Core/Command.lua` | What the player can type: /pressplay, and the first short one that is free. |
 | `Core/Main.lua` | The events of the game, and the start. |
+| `Core/Game.lua` | What the addon asks the game: spells, bags, buffs, the pet and the group. The tests put their own answers there. |
 | `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
 | `Core/Combos.lua` | One button for two things at once, such as food and water. A class lists them in `combos`. |
 | `Core/Trade.lua` | What the small buttons do while a trade window is open. |
-| `Core/Aimed.lua` | Who the last cast of the player is for. |
+| `Core/CastTarget.lua` | Who the last cast of the player is for. |
 | `Core/Given.lua` | Who has what the player gave away, and for how long, such as a soul stored. A need says it in `leaves`. |
 | `Core/Announce.lua` | Tells the group about a spell that others must help with. A class names it in `announce`. |
 | `Core/Later.lua` | Looks at something again when some time has passed. |
@@ -49,8 +51,8 @@ Files below are in `PressPlay`.
 | `Core/Choices.lua` | Which one it is when there are several, such as armors, pets or stones. |
 | `Core/Kinds.lua` | The kinds of needs: buff, item, set and pet. |
 | `Core/Weapon.lua` | The kind weapon: what is put on a weapon, also when it is made first and there are two to change between. |
-| `Core/Own.lua` | Buffs of which each giver can have only one on each player, such as blessings: which one to give, after class or after what is agreed in the group. |
-| `Core/Group.lua` | Who in the party or raid misses a buff. |
+| `Core/OnePerGiver.lua` | Buffs of which each giver can have only one on each player, such as blessings: which one to give, after class or after what is agreed in the group. |
+| `Core/GroupBuffs.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
 | `Core/Profiles.lua` | The look, the places and what is shown, under a name: make, copy, change between, rename, delete. |
 | `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
@@ -59,11 +61,12 @@ Files below are in `PressPlay`.
 | `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
 | `UI/Feedback.lua` | The light under the mouse on everything that casts. |
 | `UI/Secure.lua` | Buttons that cast. |
-| `UI/Button.lua` | The big button: what it does now, and the look it wears. |
+| `UI/BigButton.lua` | The big button: what it does now, and the look it wears. |
 | `UI/SmallButtons.lua` | The small ones, such as food and gems, and single spells: a class lists those in `extras`. One with `choices` has two spells, one for each click. |
+| `UI/SpellRow.lua` | A row of buttons with a spell for each click, such as cities or blessings: in a window of the class, or always there in the look Free. A class gives the list in `Spells`. |
 | `UI/Counter.lua` | How many the player has of one thing, always shown. A class names it in `counter`. |
 | `UI/Keys.lua` | The key bindings. |
-| `UI/MinimapIcon.lua`, `UI/Menu.lua` | The icon at the minimap, and our page in the game's options. |
+| `UI/MinimapIcon.lua`, `UI/OptionsPage.lua` | The icon at the minimap, and our page in the game's options. |
 | `UI/Holds.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
 | `UI/Dots.lua` | The player's own spells on the target, or on the player, with the time left, as icons or bars. A class lists them in `dots`. |
 | `UI/Alerts.lua` | The icons that light up: how they look, which of them go with the talents, and the groups: their size, their direction, and no gaps. |
@@ -73,11 +76,11 @@ Files below are in `PressPlay`.
 | `UI/Warnings.lua` | Those for something a pet does by itself and should not in a group. A class lists them in `warnings`. |
 | `UI/AuraWatch.lua` | The game's own frame that shows a buff in combat, and its row without gaps. Holds, Dots and Procs use it. |
 | `UI/Move.lua` | Moving and locking it. |
-| `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/Round.lua`. |
+| `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/RoundLooks.lua`. |
 | `UI/Picker.lua` | A list to pick one from, for every page that has more to choose from than a switch has room for. |
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
-| `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
-| `../PressPlay_Paladin` | Everything only paladins have: `Paladin.lua` is the list, `Core/Blessings.lua` who in the group gives which blessing and who may change it, `Core/PallyPower.lua` the talk with other paladins, also those with the addon PallyPower, and `UI/BlessingsWindow.lua` the window for it. |
+| `../PressPlay_Mage` | Everything only mages have: `Mage.lua` is the list, `UI/Travel.lua` the cities and their window, and the keys. |
+| `../PressPlay_Paladin` | Everything only paladins have: `Paladin.lua` is the list, `Core/Blessings.lua` who in the group gives which blessing and who may change it, `Core/PallyPower.lua` the talk with other paladins, also those with the addon PallyPower, `UI/BlessingsWindow.lua` the window for it, and `UI/BlessingsRow.lua` what is in the row of blessings. |
 | `../PressPlay_Priest` | Everything only priests have: one list. |
 | `../PressPlay_Warlock` | Everything only warlocks have: one list, and the keys. |
 

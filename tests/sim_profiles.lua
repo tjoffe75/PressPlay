@@ -1,5 +1,5 @@
 -- Profiles: a look, a place and what is shown, under a name. What a player had before is Default, and is not touched.
-local P, DB, B = ns.Profiles, ns.DB, ns.Button
+local P, DB, B = ns.Profiles, ns.DB, ns.BigButton
 -- A player from before there were profiles.
 PressPlayDB = { look = "bar", theme = "light", scale = 1.2, x = 50, hide = { minimap = true }, classes = { MAGE = { off = { food = true } } } } PressPlayCharDB = { choice = { armor = "ice" } }
 DB.Load() check("nothing is moved", DB.ui == PressPlayDB and DB.ui.look .. DB.ui.theme .. DB.ui.scale .. DB.ui.x, "barlight1.250") check("it is Default", P.Id(), P.DEFAULT) check("the class is as it was", DB.class.off.food, true)

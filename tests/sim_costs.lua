@@ -1,6 +1,6 @@
 -- class: WARLOCK
 -- What costs something that no vendor sells is not asked for without it, but it is still shown as missing.
-local N, B = ns.Needs, ns.Button
+local N, B = ns.Needs, ns.BigButton
 local a = B.action
 known = { [687] = true, [697] = true, [6201] = true } auras[687] = true refresh()
 check("nothing to pay with: nothing to click", a:GetAttribute("type1"), nil)

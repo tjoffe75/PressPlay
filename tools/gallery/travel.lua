@@ -8,7 +8,7 @@ caption("Every city, one click away", "All the teleports and portals you have le
 place(PressPlayTravel, -380, 130, 4)
 local n = 0
 for _, b in ipairs(PressPlayTravel.Tiles) do
-  if b:IsShown() then n = n + 1 text(22, -380 + (n - 2) * 160, -35, b.city.name) end
+  if b:IsShown() then n = n + 1 text(22, -380 + (n - 2) * 160, -35, b.tile.name) end
 end
 text(36, -540, -150, "Left-click") text(26, -540, -200, "Teleport", SOFT)
 text(26, -380, -300, "The numbers are your runes.", SOFT)

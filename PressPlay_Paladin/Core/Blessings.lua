@@ -11,7 +11,7 @@ local ns = PressPlay
 -- UI/BlessingsWindow.lua shows it. changed() is called after every change.
 local Blessings = { rows = {}, changed = function() end }
 ns.Blessings = Blessings
-local api, Best = ns.Needs.api, ns.Needs.Best
+local Game, Best = ns.Game, ns.Needs.Best
 local LETTERS = 255 -- the longest the game sends
 
 -- In the order PallyPower numbers them.
@@ -32,7 +32,7 @@ function Blessings.Choice(what, key)
   end
 end
 
-function Blessings.Me() return api.FullName("player") end
+function Blessings.Me() return Game.FullName("player") end
 
 -- What is saved of the player's own. The file can be edited by hand.
 local function saved()
@@ -82,8 +82,8 @@ end
 -- Everybody else in the group, as { name, class }.
 function Blessings.Others()
   local list = {}
-  for _, unit in ipairs(api.Others()) do
-    local name, _, class = api.FullName(unit), api.Who(unit)
+  for _, unit in ipairs(Game.Others()) do
+    local name, _, class = Game.FullName(unit), Game.Who(unit)
     if name then list[#list + 1] = { name = name, class = class, unit = unit } end
   end
   return list
@@ -119,13 +119,14 @@ function Blessings.IsSet(name)
   return next(row.classes) ~= nil or next(row.people) ~= nil
 end
 
--- For the big button, see assigned in Core/Own.lua. In a raid it is asked about everybody, so it asks the game for little.
+-- For the big button, see assigned in Core/OnePerGiver.lua. In a raid it is asked about everybody, so
+-- it asks the game for little.
 function Blessings.Agreed(unit, class)
   if not IsInGroup() then return nil end
   local row = ownRow(Blessings.Me())
   local single = next(row.people) ~= nil
   if not single and next(row.classes) == nil then return nil end
-  local name = single and api.FullName(unit)
+  local name = single and Game.FullName(unit)
   return name and row.people[name] or row.classes[class] or false
 end
 
@@ -299,7 +300,7 @@ function Blessings.Say()
   end
   for _, name in ipairs(Blessings.Paladins()) do
     local text = sentence(name, others, there)
-    if text then api.TellGroup(text) end
+    if text then Game.TellGroup(text) end
   end
 end
 

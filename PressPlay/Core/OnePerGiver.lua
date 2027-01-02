@@ -7,10 +7,10 @@ local _, ns = ...
 --   many, in a choice   { spells, items }: every rank of a spell that gives it to one class in the group, and what each uses up
 --   assigned(unit, class)   optional: the key of what the player has agreed to give this one. It goes before suits, and takes
 --     the place of another one from the player. False when it is nothing, nil when nothing is agreed
-local Own = {}
-ns.Own = Own
+local OnePerGiver = {}
+ns.OnePerGiver = OnePerGiver
 local Needs, Choices = ns.Needs, ns.Choices
-local api = Needs.api
+local Game = ns.Game
 
 -- The names it can have: all ranks have the same, and the one for many has its own. In a raid they are asked for often.
 local names = {}
@@ -31,16 +31,19 @@ local function look(ask, unit, choice)
   return false
 end
 
+-- Has this one it now, from anybody?
+function OnePerGiver.Has(unit, choice) return (look(Game.UnitHas, unit, choice)) end
+
 -- What to give this one, or nil when nothing is missing. Then the other values are what the player gave, and when it must be
 -- given again. wanted: the choices, best first. only: no other of the player's own will do.
-function Own.Next(need, unit, wanted, only)
+function OnePerGiver.Next(need, unit, wanted, only)
   for _, choice in ipairs(only and wanted or need.choices) do
-    local mine, later = look(api.Mine, unit, choice)
+    local mine, later = look(Game.Mine, unit, choice)
     if mine and later and later <= 0 then return choice, nil, later end
     if mine then return nil, choice, later end
   end
   for _, choice in ipairs(wanted) do
-    if Needs.Best(choice.spells) and not look(api.UnitHas, unit, choice) then return choice end
+    if Needs.Best(choice.spells) and not look(Game.UnitHas, unit, choice) then return choice end
   end
 end
 
@@ -74,7 +77,7 @@ local function agreed(need, class, unit)
 end
 
 -- What this one is to have: a list, the best first. The second value is true when nothing else of the player's will do.
-function Own.For(need, class, unit)
+function OnePerGiver.For(need, class, unit)
   local list = agreed(need, class, unit)
   if list then return list, true end
   local keys = need.suits and need.suits[class]
@@ -82,10 +85,10 @@ function Own.For(need, class, unit)
 end
 
 -- The player's own. Without a pick it is the first one that nobody else gives.
-function Own.Read(need, state)
+function OnePerGiver.Read(need, state)
   local one = Choices.Picked(need)
   local only = agreed(need, ns.Classes.token, "player") or one and { one }
-  local give, has, later = Own.Next(need, "player", only or need.choices, only ~= nil)
+  local give, has, later = OnePerGiver.Next(need, "player", only or need.choices, only ~= nil)
   state.unit, state.met, state.later = "player", not give, not give and later or nil
   state.spell = Needs.Best((give or has or Choices.Now(need)).spells) or state.spell
   state.name = C_Spell.GetSpellName(state.spell) or state.name
@@ -93,7 +96,7 @@ function Own.Read(need, state)
 end
 
 -- What is wrong with the data of a class, if anything.
-function Own.Check(need)
+function OnePerGiver.Check(need)
   if not need.choices then return "own needs choices" end
   for _, keys in pairs(need.suits or {}) do
     if #pick(need, keys) ~= #keys then return "suits has a key that is not a choice" end

@@ -64,10 +64,10 @@ local function place(frame, x, y, scale)
 end
 -- The addon only has one look at a time. After this the next look gets a button of its own, and the first one stays.
 local function another()
-  ns.Button.looks[ns.DB.ui.look].frame, ns.Button.holder, ns.SmallButtons.list, ns.SmallButtons.casts = nil, nil, {}, {}
+  ns.BigButton.looks[ns.DB.ui.look].frame, ns.BigButton.holder, ns.SmallButtons.list, ns.SmallButtons.casts = nil, nil, {}, {}
   ns.SmallButtons.combos, ns.SmallButtons.extras, ns.SmallButtons.column = {}, {}, {}
 end
-local function look(name) ns.DB.ui.look = name ns.Button.Dress() end
+local function look(name) ns.DB.ui.look = name ns.BigButton.Dress() end
 -- Something that lights up, with its words under it.
 local function column(frame, x, title, one, two, color)
   place(frame, x, 170, 2.4)
@@ -103,7 +103,7 @@ local function dots(missing)
   local D, all = ns.Dots, {}
   for _, dot in ipairs(ns.Class.dots) do known[dot.spells[1]] = true end
   ns.DB.ui.dots = "bars" look("circle") ns.Settings.Toggle() openPage("Controls") D.Preview()
-  ns.DB.ui.dots = "icons" ns.Button.Dress()
+  ns.DB.ui.dots = "icons" ns.BigButton.Dress()
   for _, way in ipairs({ "icons", "bars" }) do
     for i, dot in ipairs(ns.Class.dots) do all[#all + 1] = { (dot.key == missing and D.lacks or D.examples)[way][dot.key], way, i } end
   end
@@ -126,5 +126,24 @@ local function settingsPage(page, small, rows, big)
     local y = 190 - (i - 1) * 155
     text(38, -190, y, row[1], nil, "LEFT") text(25, -190, y - 46, row[2], SOFT, "LEFT")
   end
+end
+-- One small button, drawn large on a card, with what its clicks do. key: the need it is for. wide: half the width of the card.
+-- rows: { title, line } twice, and last, the words at the bottom.
+local function card(key, x, wide, edge, title, color, rows)
+  local f = CreateFrame("Frame", nil, stage)
+  f:SetSize(wide, 290)
+  Style.Box(f, "round10", "panel"):SetAlpha(0.88)
+  if edge then Style.Box(f, "edge10", "next", "ARTWORK") end
+  place(f, x, -45, 2)
+  f:SetFrameStrata("LOW") -- below the button
+  text(36, x, 190, title, color)
+  for _, q in ipairs(ns.BigButton.look.frame.Buttons) do
+    if q.button.need.key == key then q:SetSize(38, 38) place(q, x, 85, 3.6) else q:Hide() end
+  end
+  for i, row in ipairs(rows) do
+    local y = -50 - (i - 1) * 110
+    text(32, x, y, row[1]) text(27, x, y - 43, row[2], SOFT)
+  end
+  text(26, x, -285, rows.last, color)
 end
 UIParent:Hide()

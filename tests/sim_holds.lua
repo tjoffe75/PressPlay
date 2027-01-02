@@ -3,7 +3,7 @@ local H, DB = ns.Holds, ns.DB
 local poly = ns.Class.holds[1]
 H.place, H.containers, H.slots = nil, nil, {}
 H.Refresh() check("nothing is made before it is learned", H.place, nil)
-known[118] = true ns.Button.Dress()
+known[118] = true ns.BigButton.Dress()
 check("one frame for each unit", #H.slots, 42)
 check("it listens only after a cast", H.ticker, nil)
 H.Cast(133) check("another spell: nothing", H.ticker, nil)
@@ -20,25 +20,25 @@ check("the game has our frame", slot.look ~= nil and slot.look.Bar ~= nil, true)
 ns.Settings.Toggle()
 check("a picture of it in the settings", H.looks[1]:IsVisible(), true) check("the name", H.looks[1].Name:GetText(), "Polymorph")
 openPage("Controls")
-DB.ui.hide.hold = true ns.Button.Dress()
+DB.ui.hide.hold = true ns.BigButton.Dress()
 check("turned off", H.looks[1]:IsVisible(), false)
 check("also in the game's frame", H.containers.target:IsEnabled(), false)
-DB.ui.hide.hold = nil ns.Button.Dress()
+DB.ui.hide.hold = nil ns.BigButton.Dress()
 check("and on", H.looks[1]:IsVisible() and H.containers.target:IsEnabled(), true)
 ns.Settings.Toggle() check("closed: gone", H.looks[1]:IsVisible(), false)
 for _, look in ipairs(DB.LOOKS) do
-  DB.ui.look, DB.ui.y = look, 0 ns.Button.Dress()
-  check(look .. ": above the button", H.place:GetBottom() >= ns.Button.holder:GetTop() / 1, true)
-  DB.ui.y = 330 ns.Button.Dress()
-  check(look .. ": below it at the top of the screen", H.place:GetTop() <= ns.Button.action:GetBottom(), true)
+  DB.ui.look, DB.ui.y = look, 0 ns.BigButton.Dress()
+  check(look .. ": above the button", H.place:GetBottom() >= ns.BigButton.holder:GetTop() / 1, true)
+  DB.ui.y = 330 ns.BigButton.Dress()
+  check(look .. ": below it at the top of the screen", H.place:GetTop() <= ns.BigButton.action:GetBottom(), true)
 end
 -- Moved by hand to the top of the screen: it changes side at once.
-DB.ui.look, DB.ui.y = "circle", 0 ns.Button.Dress()
-local cover, holder = ns.Move.cover, ns.Button.holder
+DB.ui.look, DB.ui.y = "circle", 0 ns.BigButton.Dress()
+local cover, holder = ns.Move.cover, ns.BigButton.holder
 cover:GetScript("OnDragStart")(cover) holder:ClearAllPoints() holder:SetPoint("CENTER", UIParent, "CENTER", 0, 330) cover:GetScript("OnDragStop")(cover)
-check("dragged to the top: below it", H.place:GetTop() <= ns.Button.action:GetBottom(), true)
-DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.Button.Dress), true) DB.ui.theme = "slate"
+check("dragged to the top: below it", H.place:GetTop() <= ns.BigButton.action:GetBottom(), true)
+DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.BigButton.Dress), true) DB.ui.theme = "slate"
 -- For the picture: with the bar, next to where the settings would be.
-DB.ui.look, DB.ui.y = "circle", 0 ns.Button.Dress()
+DB.ui.look, DB.ui.y = "circle", 0 ns.BigButton.Dress()
 local open = ns.Settings.IsOpen ns.Settings.IsOpen = function() return true end H.Preview() ns.Settings.IsOpen = open
 report()

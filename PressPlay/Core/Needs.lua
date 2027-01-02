@@ -22,13 +22,13 @@ local _, ns = ...
 --   withPet: optional, for a buff that is only of use with a pet
 --   onTarget: optional, for an item that is used on the player's target, or on the player
 --   use, make: for an item: the words for it, such as "drink" and "conjure". It gets a small button
---   onOthers: optional, for a buff that can also be cast on other players (see Core/Group.lua). With it:
+--   onOthers: optional, for a buff that can also be cast on other players (see Core/GroupBuffs.lua). With it:
 --     last = { WARRIOR = true }: classes with little use for it, who get it after the others
 --     together = { spells, items, word }: spells that give it to the whole group at once, what each of them
 --       uses up, and a short word for that. Their IDs are in auras too
 --     taught = the level at which each rank is learned, to find one that works on a low player
 --   own: optional, true for a buff of which each giver can have only one on each player, with suits for which of them each
---     class gets (see Core/Own.lua)
+--     class gets (see Core/OnePerGiver.lua)
 --   few: optional, for a buff that is used up bit by bit: with this many uses left it is cast again
 --   leaves: optional, for what is given to one other player (see Core/Given.lua)
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
@@ -50,132 +50,12 @@ function Needs.Any(field)
   return false
 end
 
--- The game functions, in one table so that the tests can replace them.
-local api = {}
-Needs.api = api
-
-function Needs.IsSecret(v)
-  return type(issecretvalue) == "function" and issecretvalue(v) == true
-end
-
--- What the game hides becomes nil.
-function Needs.Open(v) if not Needs.IsSecret(v) then return v end end
-
-function api.Known(id)
-  return C_SpellBook.IsSpellKnown(id) == true or (type(IsPlayerSpell) == "function" and IsPlayerSpell(id) == true)
-end
-
--- How many seconds until a buff should be cast again: five minutes before it ends, or less for a short one. Zero or
--- below means now. Nil when the game does not tell, and for one that somebody else cast: that may be a better one.
-local EARLY, PART = 300, 6
-function Needs.Renew(aura)
-  if aura == nil or Needs.IsSecret(aura) or Needs.Open(aura.sourceUnit) ~= "player" then return end
-  local ends, long = Needs.Open(aura.expirationTime), Needs.Open(aura.duration)
-  if ends and long and long > 0 then return ends - GetTime() - math.min(EARLY, long / PART) end
-end
-
--- Does the game hide which buffs there are now, as it does in combat?
-function api.AurasHidden()
-  local ask = C_Secrets and C_Secrets.ShouldAurasBeSecret
-  return ask ~= nil and ask() == true
-end
-
--- When something on the player ends, or nil when it is not there. Only to be asked while the game does not hide it.
-function api.AuraEnds(id)
-  local aura = C_UnitAuras.GetPlayerAuraBySpellID(id)
-  return aura and Needs.Open(aura.expirationTime)
-end
-
--- How many times a buff still works, for one that is used up bit by bit. Nil when the game does not tell, and for others.
-function Needs.Uses(aura)
-  if aura == nil or Needs.IsSecret(aura) then return end
-  for _, n in ipairs({ Needs.Open(aura.charges) or 0, Needs.Open(aura.applications) or 0 }) do
-    if n > 0 then return n end
-  end
-end
-
--- The second value is from Needs.Renew, and the third from Needs.Uses.
-function api.HasAura(id)
-  local ok, aura = pcall(C_UnitAuras.GetPlayerAuraBySpellID, id)
-  if not ok then return false end
-  return Needs.IsSecret(aura) or aura ~= nil, Needs.Renew(aura), Needs.Uses(aura)
-end
-
--- The second value is true when the game hides the number, which it may do in combat.
-function api.Count(item)
-  local n = C_Item.GetItemCount(item)
-  if Needs.IsSecret(n) or type(n) ~= "number" then return 0, true end
-  return n
-end
-
--- Every stack of it in the bags that is not locked: "bag slot" of the biggest one, and how many in all.
-function api.Stack(item)
-  local place, most, all = nil, 0, 0
-  for bag = 0, NUM_BAG_SLOTS do
-    for slot = 1, C_Container.GetContainerNumSlots(bag) do
-      local info = C_Container.GetContainerItemID(bag, slot) == item and C_Container.GetContainerItemInfo(bag, slot)
-      if info and not info.isLocked then
-        all = all + info.stackCount
-        if info.stackCount > most then place, most = bag .. " " .. slot, info.stackCount end
-      end
-    end
-  end
-  return place, all
-end
-
-function api.Trading() return TradeFrame ~= nil and TradeFrame:IsShown() end
-function api.PartnerLevel() return UnitLevel("npc") end -- the game's own name for the other one in a trade
-function api.Usable(spell) return C_Spell.IsSpellUsable(spell) end
-
--- Can the player fight it? Dead ones do not count. What the game hides counts as yes.
-function api.IsFoe(unit)
-  return UnitExists(unit) and Needs.Open(UnitCanAttack("player", unit)) ~= false and Needs.Open(UnitIsDead(unit)) ~= true
-end
-function api.HasPet() return UnitExists("pet") end
--- Does the pet cast this by itself? Nil when the game hides it.
-function api.PetCasts(spells)
-  local name = C_Spell.GetSpellName(spells[1]) -- of every rank
-  for i = 1, NUM_PET_ACTION_SLOTS do
-    local this, _, _, _, _, auto = GetPetActionInfo(i)
-    if Needs.IsSecret(this) or Needs.IsSecret(auto) then return end
-    if this and this == name then return auto == true end
-  end
-  return false
-end
-function api.Mounted() return IsMounted() or UnitOnTaxi("player") end -- pets are away on a flight too
--- How long until the spell can be cast, or nil when it can. Whether it waits is told in combat too, how long is not:
--- then it is the time the spell always has.
-function api.Cooling(spell)
-  local c = C_Spell.GetSpellCooldown(spell)
-  if not c or not Needs.Open(c.isActive) or Needs.Open(c.isOnGCD) then return end
-  local start, long = Needs.Open(c.startTime), Needs.Open(c.duration)
-  if start and long then return math.max(0, start + long - GetTime()) end
-  return (GetSpellBaseCooldown(spell) or 0) / 1000
-end
--- How long it takes to cast now, in milliseconds, also in combat. 0 is at once, nil when the game does not tell.
-function api.CastTime(spell)
-  local info = C_Spell.GetSpellInfo(spell)
-  return info and Needs.Open(info.castTime)
-end
-function api.Shield() return UnitGetTotalAbsorbs("player") end -- hidden in combat
--- A sound the game plays by itself when a buff comes (see UI/AuraWatch.lua).
-function api.AddSound(trigger, sound) return C_UnitAuras.AddAuraSound(trigger, sound) end
-function api.RemoveSound(handle) C_UnitAuras.RemoveAuraSound(handle) end
-
--- Is there a weapon in this hand (16 or 17), and is there something on it? The third value is the game's number for that.
--- A shield is not a weapon.
-local WEAPON = 2 -- the game's number for that class of items
-function api.Weapon(hand)
-  local item = GetInventoryItemID("player", hand)
-  local class = item and select(6, C_Item.GetItemInfoInstant(item))
-  local treated, _, _, mark = select(hand == 16 and 1 or 5, GetWeaponEnchantInfo())
-  return class == WEAPON, treated == true, mark
-end
+local Game = ns.Game
 
 -- The highest rank the player knows, and its place in the list.
 function Needs.Best(spells)
   for i = spells and #spells or 0, 1, -1 do
-    if api.Known(spells[i]) then return spells[i], i end
+    if Game.Known(spells[i]) then return spells[i], i end
   end
 end
 
@@ -195,10 +75,10 @@ end
 -- The one of those that is in the bags, how many, and whether the game hides it.
 local NONE = {}
 local function carried(need, item)
-  local n, hidden = api.Count(item)
+  local n, hidden = Game.Count(item)
   if n > 0 or hidden then return item, n, hidden end
   for _, id in ipairs(need.same and need.same[item] or NONE) do
-    n = api.Count(id)
+    n = Game.Count(id)
     if n > 0 then return id, n end
   end
   return item, 0
@@ -267,7 +147,7 @@ function Needs.Picked(need)
   local _, best = Needs.Best(need.spells)
   for i = #need.spells, 1, -1 do
     local id = need.spells[i]
-    if (picks[id] and api.Known(id)) or (picks.best and i == best) then ranks[#ranks + 1] = i end
+    if (picks[id] and Game.Known(id)) or (picks.best and i == best) then ranks[#ranks + 1] = i end
   end
   if #ranks == 0 then ranks[1] = best end
   return ranks
@@ -341,7 +221,7 @@ function Needs.Read(list)
   for _, need in ipairs(list) do
     local state = not ns.DB.IsOff(need) and Needs.One(need)
     if state then
-      ns.Group.Add(need, state)
+      ns.GroupBuffs.Add(need, state)
       states[#states + 1] = state
       if not state.met and (not following or (state.wait or 0) < (following.wait or 0)) then following = state end
     end

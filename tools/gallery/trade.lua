@@ -13,7 +13,7 @@ local function card(x, width, edge, title, color, rows)
   place(f, x, -45, 2)
   f:SetFrameStrata("LOW") -- below the buttons
   text(38, x, 190, title, color)
-  for i, q in ipairs(ns.Button.look.frame.Buttons) do
+  for i, q in ipairs(ns.BigButton.look.frame.Buttons) do
     if i < 3 then q:SetSize(38, 38) place(q, x + (i - 1.5) * 200, 85, 3.6) else q:Hide() end
   end
   for i, row in ipairs(rows) do

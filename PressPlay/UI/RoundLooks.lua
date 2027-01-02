@@ -3,11 +3,11 @@ local _, ns = ...
 -- What the round looks share: the big button in its ring, the small ones, and how they are painted. A look only
 -- says where they stand.
 local Style, Wear = ns.Style, ns.Feedback.Wear
-local Round = { SIZE = 84, SMALL = 38, SPACE = 12 }
-ns.Round = Round
-local SIZE, SMALL = Round.SIZE, Round.SMALL
+local RoundLooks = { SIZE = 84, SMALL = 38, SPACE = 12 }
+ns.RoundLooks = RoundLooks
+local SIZE, SMALL = RoundLooks.SIZE, RoundLooks.SMALL
 
-function Round.Disc(parent, size)
+function RoundLooks.Disc(parent, size)
   Style.Picture(parent, size * 1.3, "glow", "shadow", "BACKGROUND"):SetPoint("CENTER", 0, -3)
   Style.Picture(parent, size, "disc", "panel", "BORDER"):SetPoint("CENTER")
 end
@@ -17,7 +17,7 @@ local function smallButton(f, button)
   local q = CreateFrame("Frame", nil, f)
   q:SetAllPoints(button)
   q:SetFrameLevel(button:GetFrameLevel() + 1)
-  Round.Disc(q, SMALL)
+  RoundLooks.Disc(q, SMALL)
   q.Icon = (button.parts and Style.Split or Style.Icon)(q, SMALL - 6)
   q.Icon:SetPoint("CENTER")
   q.Count = Style.Text(q, 12, "white", true)
@@ -54,7 +54,7 @@ local function build(holder, action)
   local f = CreateFrame("Frame", nil, holder)
   f:SetAllPoints(action)
   f:SetFrameLevel(action:GetFrameLevel() + 1)
-  Round.Disc(f, SIZE)
+  RoundLooks.Disc(f, SIZE)
   f.Icon = Style.Icon(f, 54)
   f.Icon:SetPoint("CENTER")
   f.Done = Style.Picture(f, 36, "check", "accent")
@@ -76,8 +76,8 @@ local function build(holder, action)
   if not side then return f end
   local s = CreateFrame("Frame", nil, f)
   f.Side = s
-  s:SetAllPoints(ns.Button.side)
-  Round.Disc(s, SMALL)
+  s:SetAllPoints(ns.BigButton.side)
+  RoundLooks.Disc(s, SMALL)
   s.Icon = Style.Picture(s, 18, side.button.picture, "accent")
   s.Icon:SetPoint("CENTER")
   local label = Style.Text(s, 11, "white", true)
@@ -87,7 +87,7 @@ local function build(holder, action)
 end
 
 -- Of these small buttons, the ones to show. The others are hidden.
-function Round.Wanted(buttons)
+function RoundLooks.Wanted(buttons)
   local list = {}
   for _, b in ipairs(buttons) do
     if ns.SmallButtons.Wanted(b) then list[#list + 1] = b else b:Hide() end
@@ -105,7 +105,7 @@ local function outOfDate(f)
 end
 
 -- Puts a button with its middle at x, y from the middle of another frame.
-function Round.Put(b, size, at, x, y)
+function RoundLooks.Put(b, size, at, x, y)
   b:ClearAllPoints()
   b:SetPoint("CENTER", at, "CENTER", x, y)
   b:SetSize(size, size)
@@ -113,9 +113,9 @@ function Round.Put(b, size, at, x, y)
 end
 
 -- A round look. arrange(frame, holder, action, side) places the buttons.
-function Round.Look(name, label, arrange)
+function RoundLooks.Look(name, label, arrange)
   local Look = { label = label, Build = build }
-  ns.Button.RegisterLook(name, Look)
+  ns.BigButton.RegisterLook(name, Look)
 
   function Look.PaintSmall()
     for _, q in ipairs(Look.frame.Buttons) do
@@ -147,7 +147,7 @@ function Round.Look(name, label, arrange)
     f.Icon:SetShown(following ~= nil)
     f.Done:SetShown(following == nil)
     if following then f.Icon:Set(following.item, following.spell, following.icon) end
-    if outOfDate(f) then Look.Layout(ns.Button.holder, ns.Button.action, ns.Button.side) end
+    if outOfDate(f) then Look.Layout(ns.BigButton.holder, ns.BigButton.action, ns.BigButton.side) end
     Look.PaintSmall()
     f.Label:SetText(text)
     f.Note:SetText(note)

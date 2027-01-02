@@ -84,10 +84,10 @@ function sorts.change.Wanted(b) return Choices.Next(b.need) ~= nil end
 
 -- The next pet is shown. Nothing is cast, so the game has no part in it.
 function sorts.change.PostClick(b, mouse, down)
-  local next = mouse == "RightButton" and not down and ns.Button.Free() and Choices.Next(b.need)
+  local next = mouse == "RightButton" and not down and ns.BigButton.Free() and Choices.Next(b.need)
   if not next then return end
   ns.DB.char.choice[b.need.key] = next.key
-  ns.Button.Refresh()
+  ns.BigButton.Refresh()
   if ns.Settings.IsOpen() then ns.Settings.Refresh() end
   if b:IsMouseOver() then b:GetScript("OnEnter")(b) end
 end
@@ -101,9 +101,9 @@ end
 -- The game does not say when the time is over, so it is looked at again then.
 function sorts.cast.Read(b)
   local spell = Needs.Best(b.need.spells)
-  local left = spell and Needs.api.Cooling(spell)
+  local left = spell and ns.Game.Cooling(spell)
   b.there = not left
-  ns.Later.Look(b, left, ns.Button.Refresh)
+  ns.Later.Look(b, left, ns.BigButton.Refresh)
 end
 
 function sorts.cast.Arm(b)
@@ -143,7 +143,7 @@ local function add(list, need, holder, tip)
   local b = Secure.Create(nil, holder)
   b.need = need
   ns.Widgets.Tooltip(b, function() return tip(need) end)
-  ns.Feedback.Add(b, not need.inCombat and ns.Button.Free or nil):SetIgnoreParentAlpha(need.inCombat == true)
+  ns.Feedback.Add(b, not need.inCombat and ns.BigButton.Free or nil):SetIgnoreParentAlpha(need.inCombat == true)
   list[#list + 1] = b
   return b
 end
@@ -223,9 +223,9 @@ end
 
 -- After a cast of the player. The game tells a moment later that the spell waits.
 function SmallButtons.Cast(spell)
-  if Needs.IsSecret(spell) then return end
+  if ns.Game.IsSecret(spell) then return end
   for _, b in ipairs(SmallButtons.extras) do
-    if b.need.spells and tContains(b.need.spells, spell) then C_Timer.After(0.2, ns.Button.Refresh) end
+    if b.need.spells and tContains(b.need.spells, spell) then C_Timer.After(0.2, ns.BigButton.Refresh) end
   end
 end
 

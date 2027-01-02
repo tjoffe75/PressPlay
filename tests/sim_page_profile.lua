@@ -1,5 +1,5 @@
 -- The profile in the settings: a list to pick from, and what lies over the page to make, rename and delete one.
-local P, DB, B, S, Copy = ns.Profiles, ns.DB, ns.Button, ns.Settings, ns.Copy
+local P, DB, B, S, Copy = ns.Profiles, ns.DB, ns.BigButton, ns.Settings, ns.Copy
 S.Toggle() openPage("Look")
 local function find(text, kind) for _, c in ipairs(settingsParts()) do if c:IsVisible() and (c.text == text or c.Label and c.Label:GetText() == text) and (not kind or c:GetObjectType() == kind) then return c end end end
 local function words(text) for _, c in ipairs(settingsParts()) do for _, t in ipairs({ c:GetRegions() }) do if t.GetText and t:GetText() == text and t:IsVisible() then return true end end end return false end
@@ -27,5 +27,5 @@ find("Edit"):Click() openPage("Ready") openPage("Look") check("another page: the
 find("Edit"):Click() local delete = find("Delete") delete:Click() check("it asks first", delete.Label:GetText() .. #P.List(), "Are you sure?3") delete:Click() check("deleted: Default", picker.Label:GetText() .. #P.List(), "Default2")
 local fight = InCombatLockdown InCombatLockdown = function() return true end picker:Click() list.Rows[2]:Click() InCombatLockdown = fight check("not in a fight", P.Id(), 0) list:Hide()
 for i = 1, 12 do P.New("Group number " .. i) end S.Refresh() check("full: New is grey", find("New"):IsEnabled(), false)
-P.Use(P.List()[4][2]) ns.Button.Dress() S.Refresh() picker:Click() check("ten fit on the screen", list:GetBottom() > 0, true)
+P.Use(P.List()[4][2]) ns.BigButton.Dress() S.Refresh() picker:Click() check("ten fit on the screen", list:GetBottom() > 0, true)
 report()

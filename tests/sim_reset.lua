@@ -6,7 +6,7 @@ DB.class.amounts.food, DB.class.amounts.water, DB.class.low.water = 400, 60, 9 D
 DB.char.picks.gem = { [10053] = true, [3552] = true, [759] = true } DB.char.choice.armor = "ice"
 DB.ui.look, DB.ui.theme, DB.ui.scale, DB.ui.x, DB.ui.y, DB.ui.locked = "bar", "light", 0.8, 300, -90, true
 DB.class.hidden.water, DB.ui.hide.minimap, DB.ui.angle, DB.ui.swap = true, true, 10, true
-ns.Button.Dress() ns.Settings.Toggle() openPage("Controls")
+ns.BigButton.Dress() ns.Settings.Toggle() openPage("Controls")
 local reset, first, food
 for _, c in ipairs(settingsParts()) do
   if c.Label and c.Label:GetText() == "Reset all" then reset = c end
@@ -29,8 +29,8 @@ check("armor: the first one", DB.char.choice.armor, nil)
 check("look, theme and size", DB.ui.look .. " " .. DB.ui.theme .. " " .. DB.ui.scale, "circle midnight 1")
 check("place", DB.ui.x .. " " .. DB.ui.y .. " " .. DB.ui.angle .. " " .. tostring(DB.ui.locked), "0 -180 200 false")
 check("travel on its first side", DB.ui.swap, false)
-check("the ring is on the screen", ns.Button.looks.circle.frame:IsVisible(), true)
-check("the bar is gone", ns.Button.looks.bar.frame:IsVisible(), false)
+check("the ring is on the screen", ns.BigButton.looks.circle.frame:IsVisible(), true)
+check("the bar is gone", ns.BigButton.looks.bar.frame:IsVisible(), false)
 check("another class keeps its own", PressPlayDB.classes.WARLOCK.off.pet, true)
 check("it is saved", PressPlayDB == DB.ui and PressPlayCharDB == DB.char, true)
 -- The controls that were there before still work, on what is saved now.

@@ -1,6 +1,6 @@
 -- class: WARLOCK
 -- Something for the weapon that is made first and then put on: kept there, also on another weapon, and changed with a small button.
-local DB, N, B, Q = ns.DB, ns.Needs, ns.Button, ns.SmallButtons
+local DB, N, B, Q = ns.DB, ns.Needs, ns.BigButton, ns.SmallButtons
 local need for _, n in ipairs(ns.Class.needs) do if n.swap then need = n end end
 local SPELL, FIRE = 1, 2
 known = { [6366] = true } bags[6265] = 5 refresh()
