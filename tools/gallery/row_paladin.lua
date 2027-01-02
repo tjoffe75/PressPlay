@@ -10,7 +10,7 @@ local row = ns.BigButton.looks.free.frame.Row
 place(row, -380, 120, 3.6)
 for i, name in ipairs({ "Might", "Wisdom", "Kings" }) do
   local x = row.Tiles[i]:GetCenter() * 3.6 - 960
-  text(26, x, 215, name)
+  text(26, x, 256, name)
 end
 text(36, -600, -130, "Left-click", BLUE) text(26, -600, -182, "For your target, or for you", SOFT)
 text(36, -160, -130, "Right-click", BLUE) text(26, -160, -182, "For the whole class", SOFT)

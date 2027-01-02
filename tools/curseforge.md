@@ -157,6 +157,17 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 
 Open it with the button Blessings, or type `/pp blessings`.
 
+### Every blessing as a button
+
+![A row with Might, Wisdom and Kings, a ring around the one you have, and the number of Symbols of Kings](https://media.forgecdn.net/attachments/2590/740/row_paladin-jpg.jpg)
+
+- **Left-click** gives it to your target, or to you.
+- **Right-click** gives the greater blessing to the whole class of your target, or to yours.
+- **A ring** shows which one you have now. Below is how many Symbols of Kings are left.
+- **Also in a fight.**
+
+Choose the look Free, and then Blessings as a row.
+
 ### One button for the next thing
 
 ![The round button, with a word at the Seals, Divine Shield and Lay on Hands](https://media.forgecdn.net/attachments/2590/305/buttons_paladin-jpg.jpg)
