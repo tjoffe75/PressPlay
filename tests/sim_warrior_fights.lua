@@ -2,7 +2,7 @@
 -- A small game: a warrior of each level, in every look, who walks, fights, changes stance, shouts and dies. Here the game's own
 -- functions are pretended and not ours, the events come as in the game, and in a fight it hides what it hides there.
 -- After each step what the addon shows is compared with how it is.
-local B, Q, DB, class, S = ns.BigButton, ns.SmallButtons, ns.DB, ns.Class, ns.Signals
+local B, Q, DB, class, S, D = ns.BigButton, ns.SmallButtons, ns.DB, ns.Class, ns.Signals, ns.Dots
 for name, fn in pairs(untouched) do ns.Game[name] = fn end
 local seed = 11
 local function rnd(n) seed = (seed * 16807) % 2147483647 return seed % n + 1 end
@@ -48,6 +48,12 @@ C_Spell.GetSpellCooldown = function(id)
 end
 GetSpellBaseCooldown = function() return 5000, 0 end
 
+local target
+local Exists, Attack, Dead = UnitExists, UnitCanAttack, UnitIsDead
+UnitExists = function(u) if u == "target" then return target ~= nil end return Exists(u) end
+UnitCanAttack = function(a, u) if u == "target" then return target == "foe" end return Attack(a, u) end
+UnitIsDead = function(u) if u == "target" then return target == "dead" end return Dead(u) end
+
 -- Time, and what waits for it.
 local waits = {}
 local function wait(left, fn, again) local t = { at = now + left, fn = fn, again = again } t.Cancel = function() t.off = true end t.IsCancelled = function() return t.off == true end waits[#waits + 1] = t return t end
@@ -71,7 +77,7 @@ local main, Create = nil, CreateFrame
 CreateFrame = function(...) main = Create(...) return main end loadstring(mainFile)("PressPlay", ns) CreateFrame = Create
 main:GetScript("OnEvent")(main, "PLAYER_LOGIN") pass(1)
 local function event(name, ...)
-  for _, f in ipairs({ main, S.watch }) do if f:IsEventRegistered(name) then f:GetScript("OnEvent")(f, name, ...) end end
+  for _, f in ipairs({ main, S.watch, D.watch }) do if f:IsEventRegistered(name) then f:GetScript("OnEvent")(f, name, ...) end end
 end
 
 -- In a fight the game forbids changing a button that casts. Here that is an error of ours.
@@ -106,6 +112,7 @@ function things.friend() -- another warrior shouts between the fights
   if fighting then return end
   shout = { id = best(class.needs[1].spells), ends = now + 180, mine = false } event("UNIT_AURA", "player", {})
 end
+function things.target() target = pick({ "foe", "foe", "friend", "dead", false }) or nil event("PLAYER_TARGET_CHANGED") end
 function things.opening()
   local key = pick({ "overpower", "revenge", "execute", "victory" })
   open[key] = not open[key] event("SPELL_UPDATE_USABLE")
@@ -150,6 +157,10 @@ local function look()
   elseif left <= 0 and rage < 10 then fault("peace: no rage", words, bar and "No rage" or "Needs rage")
   elseif left <= 0 then fault("peace: the shout", armed(), spell) fault("peace: the words", words, bar and "Next" or "Press to cast") end
   if not vague then for _, b in ipairs(Q.column) do if can(b.need.spells[1]) then fault("ring of " .. b.need.key, b.mark ~= nil, b.need.spells[1] == form) end end end
+  if D.place and D.place:IsShown() then
+    local pages = 0 for _ in pairs(D.pages) do pages = pages + 1 end
+    fault("one set of dots, for every stance", pages, 1) fault("dots with an enemy, target " .. tostring(target), D.pages.none:GetAlpha(), target == "foe" and 1 or 0)
+  end
   for _, item in ipairs(class.openings) do
     local icon = S.Look(item, 1)
     local id = best(item.press)
@@ -161,8 +172,8 @@ end
 local function play(times, list) for _ = 1, times do local name = pick(list) if name == "fight" and not fighting then atStart, levelStart = best(class.needs[1].spells), level end local ok, err = pcall(things[name]) if not ok then fault("error in " .. name .. ": " .. tostring(err), true, false) end look() end end
 
 local function begin(at, look)
-  things.peace() level, rage, form, shout, open, cools, vague = at, 0, 2457, nil, {}, {}, false
-  DB.ui.look = look B.Dress() event("SPELLS_CHANGED") event("UPDATE_SHAPESHIFT_FORM") pass(1)
+  things.peace() level, rage, form, shout, open, cools, vague, target = at, 0, 2457, nil, {}, {}, false, nil
+  DB.ui.look = look B.Dress() event("SPELLS_CHANGED") event("UPDATE_SHAPESHIFT_FORM") event("PLAYER_TARGET_CHANGED") pass(1)
 end
 B.Dress()
 guard(B.action) for _, b in ipairs(Q.column) do guard(b) end for _, b in ipairs(ns.Keys.list) do guard(b) end
@@ -170,7 +181,7 @@ guard(B.action) for _, b in ipairs(Q.column) do guard(b) end for _, b in ipairs(
 begin(11, "circle") local made, Make = 0, ns.Alerts.Refresh ns.Alerts.Refresh = function() made = made + 1 Make() end
 things.fight() level = 12 event("SPELLS_CHANGED") check("learned in a fight: not yet", made, 0) things.peace() pass(1) check("but after it", made, 1)
 things.fight() things.peace() pass(1) check("and only once", made, 1) ns.Alerts.Refresh = Make
-for at = 1, 60 do for _, look in ipairs(DB.LOOKS) do begin(at, look) play(45, names) end end
+for at = 1, 60 do for _, look in ipairs(DB.LOOKS) do DB.ui.dots = at % 2 == 0 and "icons" or "bars" begin(at, look) play(45, names) end end
 things.peace()
 -- From level 1 to 60 in one go, without a /reload.
 local all = { "up", "up" } for _, name in ipairs(names) do all[#all + 1] = name end
