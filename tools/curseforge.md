@@ -3,7 +3,7 @@
 Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
-- **Summary:** One lightweight class addon, made for every class. It loads only the part for yours: the next buff, procs, shields and timers in one clean place. Ready for Hunter, Mage, Paladin, Priest and Warlock, with the rest on the way.
+- **Summary:** One lightweight class addon, made for every class. It loads only the part for yours: the next buff, procs, shields and timers in one clean place. Ready for Mage, Priest, Warlock, Paladin, Hunter and Warrior, with the rest on the way.
 - **License:** All Rights Reserved
 - **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for every class but the mage.
 
@@ -20,12 +20,18 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `settings_mage.png` | The settings for mages | Only what you want, and how much of it. |
 | `settings_hunter.jpg` | The settings for hunters | Your aspect, your pet, and only what you want. |
 | `settings_paladin.jpg` | The settings for paladins | Your aura, your blessing and your two Seals. |
+| `settings_warrior.jpg` | The settings for warriors | Your stances, and only what you want to see. |
 | `settings_priest.jpg` | The settings for priests | Only what you want, for you and your group. |
 | `settings_warlock.jpg` | The settings for warlocks | Your demon, your stones, and only what you want. |
 | `hero_hunter.jpg` | PressPlay for hunters | Your procs, how long Freezing Trap holds and one button for the next thing to do. |
 | `hero_paladin.jpg` | PressPlay for paladins | Your procs, how long Repentance holds and one button for the next thing to do. |
+| `hero_warrior.jpg` | PressPlay for warriors | When to strike, how long Intimidating Shout holds, Battle Shout and your stances. |
 | `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
 | `hero_warlock.jpg` | PressPlay for warlocks | Your procs, how long Fear holds and one button for the next thing to do. |
+| `buttons_warrior.jpg` | Warrior: Battle Shout, also in a fight | The button tells you when the shout is over. |
+| `stances_warrior.jpg` | Warrior: your stances | A small button for each, with a ring round the one you are in. |
+| `alerts_warrior.jpg` | Warrior: see it when it counts | Overpower, Execute, Shield Wall, and how long Intimidating Shout holds. |
+| `dots_warrior.jpg` | Warrior: your shout and your target | How long each has left, and how many Sunder Armor. |
 | `food_hunter.jpg` | Hunter: feed your pet with one click | The simplest food that fills it well, from your own bags. You choose what is saved. |
 | `buttons_hunter.jpg` | Hunter: one button for the next thing | With your pet, its food, two aspects and your arrows. |
 | `pet_hunter.jpg` | Hunter: your pet and your aspects | A small button for each, also in a fight. |
@@ -55,7 +61,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-> **Ready for hunters, mages, paladins, priests and warlocks.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
+> **Ready for mages, priests, warlocks, paladins, hunters and warriors.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
 
@@ -71,72 +77,6 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 ![The looks Circle, Bar and Free, each in a box of its own](https://media.forgecdn.net/attachments/2586/731/looks-png.png)
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
-
----
-
-## Hunter
-
-![Quick Shots, the time left of Freezing Trap, and the button with the pet, its food and the arrows, side by side](https://media.forgecdn.net/attachments/2591/52/hero_hunter-jpg.jpg)
-
-**Ready.** Your pet fed with one click, your aspects, your arrows, Hunter's Mark and your sting on the target, procs, and timers for Freezing Trap, Scare Beast and Wyvern Sting. Open the box for pictures and all the details.
-
-**Do you know how to play a hunter?** Tell me in the comments what is missing, and what could be better.
-
-<div class="spoiler">
-
-### Feed your pet with one click
-
-![The small button with the food and a green ring, and the list of food in the bags](https://media.forgecdn.net/attachments/2591/54/food_hunter-jpg.jpg)
-
-- **It looks in your own bags** and asks the game what your pet eats. It takes the simplest food that fills it well, and leaves the better food for you.
-- **The ring shows how your pet feels:** red for unhappy, yellow for content, green for happy.
-- **Your good food is safe.** Food that gives you a buff, and food for a quest, is saved from the start.
-- **You decide.** Right-click for the list, and turn each food on or off. PressPlay remembers it.
-
-### One button for the next thing
-
-![The round button, with a word at the pet, the food, the aspects and the arrows](https://media.forgecdn.net/attachments/2591/58/buttons_hunter-jpg.jpg)
-
-- **It sees what is missing:** your aspect, Trueshot Aura and your pet. Press until everything is lit.
-- **A dead pet?** The button revives it instead of calling it.
-- **Lone Wolf?** With that talent you are not asked for a pet.
-- **Your arrows or bullets,** always on the screen. The number turns red at 200.
-
-### Your pet and your aspects
-
-![The small buttons for the pet and for two aspects, and what each click does](https://media.forgecdn.net/attachments/2591/68/pet_hunter-jpg.jpg)
-
-- **Your pet:** left-click calls it, or revives it. Right-click always revives.
-- **Two aspects on one small button:** left-click for one, right-click for the other, such as Hawk and Cheetah. You pick which.
-- **Also in a fight.**
-
-### See it when it counts
-
-![Quick Shots, Mongoose Bite, the warning for Growl, and the time left of Freezing Trap](https://media.forgecdn.net/attachments/2591/69/alerts_hunter-jpg.jpg)
-
-- **Quick Shots and Rapid Killing** light up with the time left. Only those of your own talents are there.
-- **Mongoose Bite and Counterattack** light up while you can use them.
-- **Growl in a group?** A yellow alert tells you when your pet uses it by itself.
-- **Cheetah or Pack on in a fight?** You are told, before you are dazed once more.
-- **A timer for Freezing Trap, Scare Beast and Wyvern Sting,** so that you know how long they hold.
-- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
-
-### Hunter's Mark and your sting
-
-![Hunter's Mark with the time left and the sting missing, as round icons and as bars](https://media.forgecdn.net/attachments/2591/70/dots_hunter-jpg.jpg)
-
-See how long Hunter's Mark and your sting have left, and when one is missing. Choose round icons or bars, or turn it off.
-
-### Make it yours
-
-![The settings of a hunter: aspect, Trueshot Aura, pet and the two aspects](https://media.forgecdn.net/attachments/2591/71/settings_hunter-jpg.jpg)
-
-### Good to know
-
-- **Why does feeding wait in a fight?** The game does not let anybody feed a pet there.
-- **A timer does not show?** Keep enemy nameplates on.
-
-</div>
 
 ---
 
@@ -202,86 +142,6 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 ### Good to know
 
 **The Polymorph timer does not show.** Keep enemy nameplates on. It follows your target, your focus and every enemy with a nameplate.
-
-</div>
-
----
-
-## Paladin
-
-![Infusion of Light, the time left of Repentance, and the button with your Seals, side by side](https://media.forgecdn.net/attachments/2590/299/hero_paladin-jpg.jpg)
-
-**Ready.** Your aura, blessings for you and your group, a window for who gives what that understands PallyPower, your Seals and Judgement, procs, and timers for Repentance and Turn Undead. Open the box for pictures and all the details.
-
-**Do you know how to play a paladin?** Tell me in the comments what is missing, and what could be better.
-
-<div class="spoiler">
-
-### Blessings: who gives what
-
-![The window with a row for each of three paladins, and a column for each class and for the aura](https://media.forgecdn.net/attachments/2590/304/blessings_paladin-jpg.jpg)
-
-- **One window for the whole group.** A row for each paladin, and a column for each class and for the aura.
-- **It understands PallyPower.** Paladins with PallyPower and with PressPlay see the same plan and can change it together.
-- **Share out for me** gives every class what it has most use for, and nobody the same twice.
-- **Or choose yourself.** Left-click a blessing for another one. Right-click to give one player something else.
-- **The leader decides.** As leader or assistant you choose for every paladin, also their auras. Everybody else changes only their own.
-- **Tell in chat** writes the plan to the group, for paladins with neither addon.
-
-Open it with the button Blessings, or type `/pp blessings`.
-
-### Every blessing as a button
-
-![A row with Might, Wisdom and Kings, a ring around the one you have, and the number of Symbols of Kings](https://media.forgecdn.net/attachments/2590/740/row_paladin-jpg.jpg)
-
-- **Left-click** gives it to your target, or to you.
-- **Right-click** gives the greater blessing to the whole class of your target, or to yours.
-- **A ring** shows which one you have now. Below is how many Symbols of Kings are left.
-- **Also in a fight.**
-
-Choose the look Free, and then Blessings as a row.
-
-### One button for the next thing
-
-![The round button, with a word at the Seals, Divine Shield and Lay on Hands](https://media.forgecdn.net/attachments/2590/305/buttons_paladin-jpg.jpg)
-
-- **It sees what is missing:** your aura, your blessing, and then those of your group. Press until everything is lit.
-- **It follows the plan.** Nothing agreed? Then fighters get Might and casters get Wisdom, or Kings when another paladin already gave that one.
-- **A whole class at once.** With Symbols of Kings and three or more of a class without it, you are offered the greater blessing.
-- **Righteous Fury when you need it.** It is off from the start. Turn it on in the settings.
-
-### Your Seals, Divine Shield and Lay on Hands
-
-![The small buttons for two Seals, Divine Shield and Lay on Hands](https://media.forgecdn.net/attachments/2590/632/seals_paladin-jpg.jpg)
-
-- **Two Seals on one small button,** also in a fight: left-click for one, right-click for the other. You pick which.
-- **Divine Shield and Lay on Hands,** on yourself. They are grey until they are ready again. Until you learn Divine Shield, you get Divine Protection.
-
-### Your Seal and your Judgement
-
-![The Seal with the time left and the Judgement missing, as round icons and as bars](https://media.forgecdn.net/attachments/2590/307/dots_paladin-jpg.jpg)
-
-See how long your Seal and your Judgement have left, and when one is missing. Choose round icons or bars, or turn it off.
-
-### See it when it counts
-
-![Change Seal, Infusion of Light, Divine Favor, and the time left of Repentance](https://media.forgecdn.net/attachments/2590/306/alerts_paladin-jpg.jpg)
-
-- **Unsealed Wrath** tells you to change Seal, and how many hits are stored.
-- **Infusion of Light and Divine Favor** light up too. Only those of your own talents are there.
-- **A timer for Repentance and Turn Undead,** so that you know how long they hold.
-- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
-
-### Make it yours
-
-![The settings of a paladin: aura, blessing, Righteous Fury and the two Seals](https://media.forgecdn.net/attachments/2590/308/settings_paladin-jpg.jpg)
-
-Pick your aura and your own blessing, or let PressPlay take the first one that is missing.
-
-### Good to know
-
-- **The window says "No PallyPower" for a paladin?** That one has neither addon. Press Tell in chat when you are done.
-- **A timer does not show?** Keep enemy nameplates on.
 
 </div>
 
@@ -426,6 +286,208 @@ See how long Immolate, Corruption, Siphon Life, your bane and your curse have le
 
 ---
 
+## Paladin
+
+![Infusion of Light, the time left of Repentance, and the button with your Seals, side by side](https://media.forgecdn.net/attachments/2590/299/hero_paladin-jpg.jpg)
+
+**Ready.** Your aura, blessings for you and your group, a window for who gives what that understands PallyPower, your Seals and Judgement, procs, and timers for Repentance and Turn Undead. Open the box for pictures and all the details.
+
+**Do you know how to play a paladin?** Tell me in the comments what is missing, and what could be better.
+
+<div class="spoiler">
+
+### Blessings: who gives what
+
+![The window with a row for each of three paladins, and a column for each class and for the aura](https://media.forgecdn.net/attachments/2590/304/blessings_paladin-jpg.jpg)
+
+- **One window for the whole group.** A row for each paladin, and a column for each class and for the aura.
+- **It understands PallyPower.** Paladins with PallyPower and with PressPlay see the same plan and can change it together.
+- **Share out for me** gives every class what it has most use for, and nobody the same twice.
+- **Or choose yourself.** Left-click a blessing for another one. Right-click to give one player something else.
+- **The leader decides.** As leader or assistant you choose for every paladin, also their auras. Everybody else changes only their own.
+- **Tell in chat** writes the plan to the group, for paladins with neither addon.
+
+Open it with the button Blessings, or type `/pp blessings`.
+
+### Every blessing as a button
+
+![A row with Might, Wisdom and Kings, a ring around the one you have, and the number of Symbols of Kings](https://media.forgecdn.net/attachments/2590/740/row_paladin-jpg.jpg)
+
+- **Left-click** gives it to your target, or to you.
+- **Right-click** gives the greater blessing to the whole class of your target, or to yours.
+- **A ring** shows which one you have now. Below is how many Symbols of Kings are left.
+- **Also in a fight.**
+
+Choose the look Free, and then Blessings as a row.
+
+### One button for the next thing
+
+![The round button, with a word at the Seals, Divine Shield and Lay on Hands](https://media.forgecdn.net/attachments/2590/305/buttons_paladin-jpg.jpg)
+
+- **It sees what is missing:** your aura, your blessing, and then those of your group. Press until everything is lit.
+- **It follows the plan.** Nothing agreed? Then fighters get Might and casters get Wisdom, or Kings when another paladin already gave that one.
+- **A whole class at once.** With Symbols of Kings and three or more of a class without it, you are offered the greater blessing.
+- **Righteous Fury when you need it.** It is off from the start. Turn it on in the settings.
+
+### Your Seals, Divine Shield and Lay on Hands
+
+![The small buttons for two Seals, Divine Shield and Lay on Hands](https://media.forgecdn.net/attachments/2590/632/seals_paladin-jpg.jpg)
+
+- **Two Seals on one small button,** also in a fight: left-click for one, right-click for the other. You pick which.
+- **Divine Shield and Lay on Hands,** on yourself. They are grey until they are ready again. Until you learn Divine Shield, you get Divine Protection.
+
+### Your Seal and your Judgement
+
+![The Seal with the time left and the Judgement missing, as round icons and as bars](https://media.forgecdn.net/attachments/2590/307/dots_paladin-jpg.jpg)
+
+See how long your Seal and your Judgement have left, and when one is missing. Choose round icons or bars, or turn it off.
+
+### See it when it counts
+
+![Change Seal, Infusion of Light, Divine Favor, and the time left of Repentance](https://media.forgecdn.net/attachments/2590/306/alerts_paladin-jpg.jpg)
+
+- **Unsealed Wrath** tells you to change Seal, and how many hits are stored.
+- **Infusion of Light and Divine Favor** light up too. Only those of your own talents are there.
+- **A timer for Repentance and Turn Undead,** so that you know how long they hold.
+- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
+
+### Make it yours
+
+![The settings of a paladin: aura, blessing, Righteous Fury and the two Seals](https://media.forgecdn.net/attachments/2590/308/settings_paladin-jpg.jpg)
+
+Pick your aura and your own blessing, or let PressPlay take the first one that is missing.
+
+### Good to know
+
+- **The window says "No PallyPower" for a paladin?** That one has neither addon. Press Tell in chat when you are done.
+- **A timer does not show?** Keep enemy nameplates on.
+
+</div>
+
+---
+
+## Hunter
+
+![Quick Shots, the time left of Freezing Trap, and the button with the pet, its food and the arrows, side by side](https://media.forgecdn.net/attachments/2591/52/hero_hunter-jpg.jpg)
+
+**Ready.** Your pet fed with one click, your aspects, your arrows, Hunter's Mark and your sting on the target, procs, and timers for Freezing Trap, Scare Beast and Wyvern Sting. Open the box for pictures and all the details.
+
+**Do you know how to play a hunter?** Tell me in the comments what is missing, and what could be better.
+
+<div class="spoiler">
+
+### Feed your pet with one click
+
+![The small button with the food and a green ring, and the list of food in the bags](https://media.forgecdn.net/attachments/2591/54/food_hunter-jpg.jpg)
+
+- **It looks in your own bags** and asks the game what your pet eats. It takes the simplest food that fills it well, and leaves the better food for you.
+- **The ring shows how your pet feels:** red for unhappy, yellow for content, green for happy.
+- **Your good food is safe.** Food that gives you a buff, and food for a quest, is saved from the start.
+- **You decide.** Right-click for the list, and turn each food on or off. PressPlay remembers it.
+
+### One button for the next thing
+
+![The round button, with a word at the pet, the food, the aspects and the arrows](https://media.forgecdn.net/attachments/2591/58/buttons_hunter-jpg.jpg)
+
+- **It sees what is missing:** your aspect, Trueshot Aura and your pet. Press until everything is lit.
+- **A dead pet?** The button revives it instead of calling it.
+- **Lone Wolf?** With that talent you are not asked for a pet.
+- **Your arrows or bullets,** always on the screen. The number turns red at 200.
+
+### Your pet and your aspects
+
+![The small buttons for the pet and for two aspects, and what each click does](https://media.forgecdn.net/attachments/2591/68/pet_hunter-jpg.jpg)
+
+- **Your pet:** left-click calls it, or revives it. Right-click always revives.
+- **Two aspects on one small button:** left-click for one, right-click for the other, such as Hawk and Cheetah. You pick which.
+- **Also in a fight.**
+
+### See it when it counts
+
+![Quick Shots, Mongoose Bite, the warning for Growl, and the time left of Freezing Trap](https://media.forgecdn.net/attachments/2591/69/alerts_hunter-jpg.jpg)
+
+- **Quick Shots and Rapid Killing** light up with the time left. Only those of your own talents are there.
+- **Mongoose Bite and Counterattack** light up while you can use them.
+- **Growl in a group?** A yellow alert tells you when your pet uses it by itself.
+- **Cheetah or Pack on in a fight?** You are told, before you are dazed once more.
+- **A timer for Freezing Trap, Scare Beast and Wyvern Sting,** so that you know how long they hold.
+- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
+
+### Hunter's Mark and your sting
+
+![Hunter's Mark with the time left and the sting missing, as round icons and as bars](https://media.forgecdn.net/attachments/2591/70/dots_hunter-jpg.jpg)
+
+See how long Hunter's Mark and your sting have left, and when one is missing. Choose round icons or bars, or turn it off.
+
+### Make it yours
+
+![The settings of a hunter: aspect, Trueshot Aura, pet and the two aspects](https://media.forgecdn.net/attachments/2591/71/settings_hunter-jpg.jpg)
+
+### Good to know
+
+- **Why does feeding wait in a fight?** The game does not let anybody feed a pet there.
+- **A timer does not show?** Keep enemy nameplates on.
+
+</div>
+
+---
+
+## Warrior
+
+![Overpower lit, the time left of Intimidating Shout, and the button with Battle Shout and the three stances, side by side](hero_warrior.jpg)
+
+**Ready.** Battle Shout on the big button, also in a fight, a small button for each stance, Overpower, Revenge, Execute and Victory Rush when you can use them, and how long everything lasts on you and your target. Open the box for pictures and all the details.
+
+**Do you know how to play a warrior?** Tell me in the comments what is missing, and what could be better.
+
+<div class="spoiler">
+
+### Battle Shout, also in a fight
+
+![The round button with Battle Shout, and a word at each of the three stances](buttons_warrior.jpg)
+
+- **The button tells you when the shout is over,** and casts your highest rank. In a fight too.
+- **No rage?** It says so, and does not ask for anything until you have it.
+- **Another warrior's shout counts too** when the fight begins.
+
+### Your stances
+
+![The three stances in the looks Circle, Free and Bar, with a ring round the one that is on](stances_warrior.jpg)
+
+- **A small button for each stance,** with a ring round the one you are in.
+- **Change in the middle of a fight,** with a click or a key of your own.
+- **Only those you have learned.** Take away the ones you do not use.
+
+### See it when it counts
+
+![Overpower, Execute and Shield Wall lit, and the time left of Intimidating Shout](alerts_warrior.jpg)
+
+- **Overpower, Revenge, Execute and Victory Rush** light up while you can use them, in the stance they need.
+- **See how long it lasts:** Shield Block, Shield Wall, Last Stand, Retaliation, Recklessness, Death Wish, Sweeping Strikes and Reckless Swings.
+- **A timer for Intimidating Shout, Concussion Blow and Disarm,** so that you know how long they hold.
+- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
+
+### Your shout and your target
+
+![Battle Shout, Rend, Sunder Armor with its number, Demoralizing Shout and Thunder Clap, as round icons and as bars](dots_warrior.jpg)
+
+- **How long each has left:** Battle Shout on you, and Rend, Sunder Armor, Demoralizing Shout and Thunder Clap on your target.
+- **How many Sunder Armor there are,** also those of other warriors.
+- **Click away what you do not need,** and choose round icons or bars.
+
+### Make it yours
+
+![The settings of a warrior: the stances, the timers, and an icon for each thing on the target](settings_warrior.jpg)
+
+### Good to know
+
+- **Why do I not see Revenge?** It needs Defensive Stance, and Overpower needs Battle Stance. They light up only there.
+- **A timer does not show?** Keep enemy nameplates on.
+
+</div>
+
+---
+
 ## Choose how it looks
 
 ![The page Look in the settings: profile, looks, themes, size and position](https://media.forgecdn.net/attachments/2586/940/settings-png.png)
@@ -451,7 +513,7 @@ The page **Look** is the same for every class. What you see is changed at once.
 
 **Does it play for me?** No. You press every spell yourself. PressPlay only shows you what is next.
 
-**Why does the big button wait in a fight?** The game does not let addons change such buttons in a fight. Procs, your shield and the timers do work there.
+**Why does the big button wait in a fight?** The game does not let addons change such buttons in a fight. A warrior's Battle Shout is there in a fight too, because it is the only thing that button has to cast. Procs, your shield and the timers do work there.
 
 **Why do I not see a proc?** Only those of your own talents are shown. Look under Alerts in the settings.
 

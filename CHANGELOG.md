@@ -1,5 +1,18 @@
 # PressPlay
 
+## 0.1.0-beta15
+
+- **Warriors are in.**
+  - **Battle Shout on the big button, also in a fight.** It tells you when the shout is over. Without rage it says so and does not ask for anything.
+  - A small button for each stance, with a ring round the one you are in. Each can have a key of its own.
+  - Overpower, Revenge, Execute and Victory Rush light up while you can use them, in the stance they need. Choose a sound for each if you want one.
+  - See how long Battle Shout lasts on you, and Rend, Sunder Armor, Demoralizing Shout and Thunder Clap on your target. For Sunder Armor you also see how many there are, also those of other warriors.
+  - See how long Shield Block, Shield Wall, Last Stand, Retaliation, Recklessness, Death Wish, Sweeping Strikes and Reckless Swings last.
+  - The time left of Intimidating Shout, Concussion Blow and Disarm.
+  - **Do you know warriors well?** Tell me what is missing or could be better, in the comments on CurseForge.
+- **Choose which ones you see on your target.** Under Controls there is an icon for each. Click it to take it away or back. For every class with more than one.
+- Fixed: an alert for a spell you learned in the middle of a fight is there when the fight is over.
+
 ## 0.1.0-beta14
 
 - **Hunters are in.**

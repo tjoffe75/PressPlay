@@ -98,9 +98,10 @@ local function colors(x)
     text(30, at + 28, -440, row[2], nil, "LEFT")
   end
 end
--- The player's dots both ways, round and as bars. missing: the key of the one that is not on the target.
-local function dots(missing)
-  local D, all = ns.Dots, {}
+-- The player's dots both ways, round and as bars. missing: the key of the one that is not on the target. right: how much
+-- further to the right, when nobody stands there.
+local function dots(missing, right)
+  local D, all, icons, bars = ns.Dots, {}, -580 + (right or 0), 130 + (right or 0)
   for _, dot in ipairs(ns.Class.dots) do known[dot.spells[1]] = true end
   ns.DB.ui.dots = "bars" look("circle") ns.Settings.Toggle() openPage("Controls") D.Preview()
   ns.DB.ui.dots = "icons" ns.BigButton.Dress()
@@ -111,11 +112,11 @@ local function dots(missing)
   local n = #ns.Class.dots
   local larger = n < 4 and 1.35 or 1
   for _, one in ipairs(all) do
-    if one[2] == "icons" then place(one[1], -580 + (one[3] - (n + 1) / 2) * 122 * larger, 20, 1.9 * larger)
-    else place(one[1], 130, 20 - (one[3] - (n + 1) / 2) * 76 * larger, math.min(2, 1.7 * larger)) end
+    if one[2] == "icons" then place(one[1], icons + (one[3] - (n + 1) / 2) * 122 * larger, 20, 1.9 * larger)
+    else place(one[1], bars, 20 - (one[3] - (n + 1) / 2) * 76 * larger, math.min(2, 1.7 * larger)) end
   end
-  text(36, -580, -260, "Round icons", BLUE) text(36, 130, -260, "Or bars", BLUE)
-  text(26, -580, -312, "What is missing is dim", SOFT) text(26, 130, -312, "With the name and the time left", SOFT)
+  text(36, icons, -260, "Round icons", BLUE) text(36, bars, -260, "Or bars", BLUE)
+  text(26, icons, -312, "What is missing is dim", SOFT) text(26, bars, -312, "With the name and the time left", SOFT)
 end
 -- A page of the settings to the left, and what it is good for beside it. rows: { title, line } for each.
 local function settingsPage(page, small, rows, big)
