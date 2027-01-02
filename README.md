@@ -61,10 +61,10 @@ Files below are in `PressPlay`.
 | `Core/GroupBuffs.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
 | `Core/NamedList.lua` | A list of the player's own things with names: make, rename, delete. Profiles and themes use it. |
+| `Core/Themes.lua` | The themes: only colours, each named by what it is for. Also the player's own, where all is worked out from two colours so that the words can be read. |
 | `Core/Profiles.lua` | The look, the places and what is shown, under a name: make, copy, change between, rename, delete. |
 | `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
 | `Core/Combat.lua` | The only place that asks if the game has locked the buttons, and knows if a fight goes on. |
-| `UI/Themes.lua` | The themes: only colours, each named by what it is for. Also the player's own, where all is worked out from two colours so that the words can be read. |
 | `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
 | `UI/Feedback.lua` | The light under the mouse on everything that casts. |
 | `UI/Secure.lua` | Buttons that cast. |
@@ -99,7 +99,7 @@ Files below are in `PressPlay`.
 A class without such a folder gets a small window that says so, once (`UI/ComingSoon.lua`).
 **A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
 **A new page in the settings:** add `UI/Settings<Name>.lua` with `ns.Settings.AddPage`, and a line in the `.toc` where it should stand.
-**A new ready-made theme:** add one `add(...)` in `UI/Themes.lua`. The tests check that its words can be read with every class colour they try.
+**A new ready-made theme:** add one `add(...)` in `Core/Themes.lua`. The tests check that its words can be read with every class colour they try.
 **A new kind of need:** one more in `Core/Kinds.lua`, or in the folder of the class if only that class has it.
 
 Rules: texts live in `Core/Copy.lua` or the class file, shared files never name a class, colours are asked for by name through `Style.Paint`, and code that is needed twice becomes a function.
