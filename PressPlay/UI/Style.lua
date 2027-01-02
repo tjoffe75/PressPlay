@@ -18,7 +18,7 @@ local FONT = OTHER_LETTERS[GetLocale()] and (GameFontNormal:GetFont()) or MEDIA 
 
 local painted = setmetatable({}, { __mode = "k" })
 local colors
-local FIXED = { white = { 1, 1, 1 }, shadow = { 0, 0, 0 } } -- the same in every theme
+local FIXED = { white = { 1, 1, 1 }, shadow = { 0, 0, 0 }, bad = { 1, 0.33, 0.28 } } -- the same in every theme
 
 local function put(object, name)
   local c = FIXED[name] or colors[name]

@@ -49,6 +49,31 @@ function BigButton.Beside()
   return look.Beside and look.Beside() or BigButton.holder
 end
 
+-- Is a window to be to the left of h? On the side where its button is, when that is shown, and otherwise where there is
+-- more room, also when it does not fit beside its button.
+local GAP = 10
+local function toLeft(f, h)
+  local scale, side = h:GetEffectiveScale() / UIParent:GetEffectiveScale(), BigButton.side
+  local left, right, need = h:GetLeft() * scale, UIParent:GetWidth() - h:GetRight() * scale, f:GetWidth() + GAP
+  local more = left > right - 2
+  if not side:IsShown() then return more end
+  local want = side:GetCenter() < BigButton.action:GetCenter()
+  if (want and left or right) < need then return more end
+  return want
+end
+
+-- Puts a window of the class there, and not over the counter.
+function BigButton.PutBeside(f)
+  local h, c = BigButton.Beside(), BigButton.look.frame.Counter
+  if BigButton.look.Beside or not (c and c:IsShown()) then c = h end
+  f:ClearAllPoints()
+  if toLeft(f, h) then
+    f:SetPoint("RIGHT", c:GetLeft() < h:GetLeft() and c or h, "LEFT", -GAP, 0)
+  else
+    f:SetPoint("LEFT", c:GetRight() > h:GetRight() and c or h, "RIGHT", GAP, 0)
+  end
+end
+
 function BigButton.SideShown()
   local side = ns.Classes.side
   return side ~= nil and not ns.DB.ui.hide[side.button.key]
@@ -136,10 +161,12 @@ function BigButton.EnterCombat()
   BigButton.label, BigButton.tip = Copy.combat, nil
   BigButton.holder:SetAlpha(0.35)
   ns.Reminders.Update()
+  ns.Signals.Update()
 end
 
 function BigButton.LeaveCombat()
   BigButton.fighting = false
   if not BigButton.look then BigButton.Dress() else BigButton.Refresh() end
   ns.Reminders.Update()
+  ns.Signals.Update()
 end

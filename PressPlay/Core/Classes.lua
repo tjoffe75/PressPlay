@@ -15,7 +15,8 @@ local _, ns = ...
 --   dotsName optional: what the player calls them, when they are not all on the target
 --   procs   optional: what lights up for a while, such as a free spell (see UI/Procs.lua)
 --   reminders optional: shields to keep up (see UI/Reminders.lua)
---   warnings optional: what a pet must not do in a group (see UI/Warnings.lua)
+--   warnings optional: what should not be on, such as what a pet must not do in a group (see UI/Signals.lua)
+--   openings optional: spells that can only be cast for a moment, such as after a dodge (see UI/Signals.lua)
 --   counter optional: one thing whose number is always shown (see UI/Counter.lua)
 --   announce optional: a spell the group is told about (see Core/Announce.lua)
 -- Anything else in the table is the class's own business.
@@ -71,6 +72,10 @@ function Classes.Register(class)
   checkList(class.token, class.procs, { "key", "name", "icon", "talent" }, lights)
   checkList(class.token, class.reminders, { "key", "name", "icon", "spells" }, lights)
   checkList(class.token, class.warnings, { "key", "name", "icon", "spells" }, lights)
+  for _, item in ipairs(class.warnings or {}) do
+    assert(not item.worn or item.ends, class.token .. "." .. item.key .. ": ends is missing")
+  end
+  checkList(class.token, class.openings, { "key", "name", "icon", "press" }, lights)
   Classes.list[class.token] = class
 end
 

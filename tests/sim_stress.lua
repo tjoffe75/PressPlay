@@ -63,8 +63,8 @@ local steps = {
   cast = function() local id = pick(spells) ns.CastTarget.Sent(pick({ "", "Anna", "Bo Smith", UnitName("player") })) ns.Given.Cast(id) ns.Announce.Cast(id) ns.Reminders.Cast(id) Q.Cast(id) end,
   give2 = function() for _, n in ipairs(ns.Class.needs) do if n.leaves then ns.CastTarget.Sent(pick({ "", "Anna" })) ns.Given.Cast(pick(n.leaves.auras)) end end end,
   look = function() ns.Given.Look() end,
-  band = function() local on = rnd(2) == 1 IsInGroup = function() return on end ns.Warnings.Update() end,
-  petcast = function() local on = pick({ 1, 2, 3 }) ns.Game.PetCasts = function() if on < 3 then return on == 1 end end ns.Warnings.Update() end,
+  band = function() local on = rnd(2) == 1 IsInGroup = function() return on end ns.Signals.Update() end,
+  petcast = function() local on = pick({ 1, 2, 3 }) ns.Game.PetCasts = function() if on < 3 then return on == 1 end end ns.Signals.Update() end,
   trade = function() trading = not trading partner = pick({ 1, 7, 30, 60, 0, -1 }) end,
   give = function() locked[pick(items)] = rnd(20) end,
 }

@@ -27,6 +27,16 @@ local function smallButton(f, button)
   return q
 end
 
+-- A ring in a color that says how it is, for a button that has a mark.
+local function paintMark(q)
+  local mark = q.button.mark
+  if not mark and not q.Mark then return end
+  q.Mark = q.Mark or Style.Picture(q, SMALL + 2, "ring1", mark, "OVERLAY")
+  q.Mark:SetPoint("CENTER")
+  q.Mark:SetShown(mark ~= nil)
+  if mark then Style.Paint(q.Mark, mark) end
+end
+
 -- Who has what the player gave away, and for how long, beside its small button. On the outer side.
 local function paintGiven(q)
   local who, left, soon = ns.Given.Now(q.button.need)
@@ -123,8 +133,9 @@ function RoundLooks.Look(name, label, arrange)
       ns.SmallButtons.Paint(q.Icon, q.button)
       q.Count:SetText(q.button.count or "")
       if q.button.need.leaves then paintGiven(q) end
+      paintMark(q)
     end
-    if Look.frame.Counter then ns.Counter.Paint(Look.frame.Counter) end
+    if Look.frame.Counter then ns.Counter.Paint(Look.frame.Counter, "white") end
   end
 
   function Look.Layout(holder, action, side)

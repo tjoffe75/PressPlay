@@ -59,18 +59,26 @@ function Game.Count(item)
   return n
 end
 
+-- Calls see(item, bag, slot) for everything in the bags.
+function Game.EachSlot(see)
+  for bag = 0, NUM_BAG_SLOTS do
+    for slot = 1, C_Container.GetContainerNumSlots(bag) do
+      local item = C_Container.GetContainerItemID(bag, slot)
+      if item then see(item, bag, slot) end
+    end
+  end
+end
+
 -- Every stack of it in the bags that is not locked: "bag slot" of the biggest one, and how many in all.
 function Game.Stack(item)
   local place, most, all = nil, 0, 0
-  for bag = 0, NUM_BAG_SLOTS do
-    for slot = 1, C_Container.GetContainerNumSlots(bag) do
-      local info = C_Container.GetContainerItemID(bag, slot) == item and C_Container.GetContainerItemInfo(bag, slot)
-      if info and not info.isLocked then
-        all = all + info.stackCount
-        if info.stackCount > most then place, most = bag .. " " .. slot, info.stackCount end
-      end
+  Game.EachSlot(function(id, bag, slot)
+    local info = id == item and C_Container.GetContainerItemInfo(bag, slot)
+    if info and not info.isLocked then
+      all = all + info.stackCount
+      if info.stackCount > most then place, most = bag .. " " .. slot, info.stackCount end
     end
-  end
+  end)
   return place, all
 end
 
@@ -83,6 +91,7 @@ function Game.IsFoe(unit)
   return UnitExists(unit) and Game.Open(UnitCanAttack("player", unit)) ~= false and Game.Open(UnitIsDead(unit)) ~= true
 end
 function Game.HasPet() return UnitExists("pet") end
+function Game.PetDead() return UnitExists("pet") and Game.Open(UnitIsDead("pet")) == true end
 -- Does the pet cast this by itself? Nil when the game hides it.
 function Game.PetCasts(spells)
   local name = C_Spell.GetSpellName(spells[1]) -- of every rank
@@ -112,6 +121,9 @@ function Game.Shield() return UnitGetTotalAbsorbs("player") end -- hidden in com
 -- A sound the game plays by itself when a buff comes (see UI/AuraWatch.lua).
 function Game.AddSound(trigger, sound) return C_UnitAuras.AddAuraSound(trigger, sound) end
 function Game.RemoveSound(handle) C_UnitAuras.RemoveAuraSound(handle) end
+
+-- What the player has on in one place, such as 0 for what is shot.
+function Game.Worn(slot) return GetInventoryItemID("player", slot) end
 
 -- Is there a weapon in this hand (16 or 17), and is there something on it? The third value is the game's number for that.
 -- A shield is not a weapon.

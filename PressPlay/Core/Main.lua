@@ -53,6 +53,7 @@ function on.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
   ns.Given.Cast(spell)
   ns.Announce.Cast(spell)
   ns.SmallButtons.Cast(spell)
+  ns.Signals.Cast(spell)
 end
 
 -- Events about a unit are only asked for when it is the player.
@@ -104,6 +105,15 @@ local function followGiven()
   end
 end
 
+-- What only some classes have.
+local function followMore()
+  if ns.Counter.Follows() then on.UNIT_INVENTORY_CHANGED = soon end
+  if ns.Needs.Any("levels") then followTrade() end
+  if ns.Needs.Any("onOthers") then followGroup() end
+  if ns.Needs.Any("leaves") then followGiven() end
+  if ns.CastTarget.Wanted() then function on.UNIT_SPELLCAST_SENT(_, name) ns.CastTarget.Sent(name) end end
+end
+
 local function start()
   local _, class = UnitClass("player")
   local ready = ns.Classes.Use(class)
@@ -116,10 +126,7 @@ local function start()
   for _, need in ipairs(ns.Class.needs) do
     for _, event in ipairs(ns.Needs.kinds[need.kind].events or {}) do on[event] = on[event] or soon end
   end
-  if ns.Needs.Any("levels") then followTrade() end
-  if ns.Needs.Any("onOthers") then followGroup() end
-  if ns.Needs.Any("leaves") then followGiven() end
-  if ns.CastTarget.Wanted() then function on.UNIT_SPELLCAST_SENT(_, name) ns.CastTarget.Sent(name) end end
+  followMore()
   for event in pairs(on) do listen(event) end
   on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)

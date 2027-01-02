@@ -152,8 +152,11 @@ end
 function SpellRow.Fill(f)
   local n, pad, step = 0, f.kind.pad, f.kind.size + f.kind.gap
   local function put(b)
-    b:ClearAllPoints()
-    b:SetPoint("TOPLEFT", pad + n * step, -pad)
+    if b.place ~= n then -- moving is slow
+      b:ClearAllPoints()
+      b:SetPoint("TOPLEFT", pad + n * step, -pad)
+      b.place = n
+    end
     n = n + 1
   end
   for _, r in pairs(f.Costs) do r.spell = nil end

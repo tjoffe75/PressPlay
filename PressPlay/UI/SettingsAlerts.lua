@@ -216,7 +216,9 @@ local function partChips(card, y)
   local chips = {}
   for i, part in ipairs({
     { text = Copy.procName, field = "noName", has = function() return not Alerts.IsReminder(picked) end },
-    { text = Copy.procTime, field = "noTime", has = function() return not picked.timeless and not Alerts.IsReminder(picked) end },
+    { text = Copy.procTime, field = "noTime", has = function()
+      return not picked.timeless and not Alerts.IsReminder(picked) and not Alerts.IsOpening(picked)
+    end },
     { text = Copy.procCount, field = "noCount", has = function() return picked.stacks end },
   }) do
     local chip = Widgets.Chip(card, part.text)
@@ -241,12 +243,18 @@ local function partChips(card, y)
 end
 
 -- "Lights up when it is time for Pyroblast.", when the name does not say so itself.
-local function helpText()
-  if not Alerts.IsOwn(picked) then return Copy.notYet end
-  if Alerts.IsWarning(picked) then return Copy.warnHelp end
-  if Alerts.IsShield(picked) then return picked.quiet and Copy.gaugeHelp or Copy.remindHelp end
+local function pressText()
   local spell = picked.press and C_Spell.GetSpellName(picked.press[1])
   return spell and spell ~= picked.name and Copy.procPress:format(spell) or ""
+end
+
+local function helpText()
+  if not Alerts.IsOwn(picked) then return Copy.notYet end
+  if picked.worn then return Copy.wornHelp end
+  if Alerts.IsWarning(picked) then return Copy.warnHelp end
+  if Alerts.IsOpening(picked) then return Copy.openHelp end
+  if Alerts.IsShield(picked) then return picked.quiet and Copy.gaugeHelp or Copy.remindHelp end
+  return pressText()
 end
 
 local function procCard(f, y)
@@ -295,8 +303,9 @@ local function procCard(f, y)
     name:SetText(picked.name)
     toggle:SetOn(not DB.Proc(picked.key).off)
     local remindOnly, counted = Alerts.IsShield(picked), picked.counts ~= nil
-    -- The game plays a sound only for what it can look for by its number, and we for what is counted.
-    local parts = { [sound] = picked.auras ~= nil or counted, [remind] = remindOnly, [gauge] = remindOnly }
+    -- The game plays a sound only for what it can look for by its number, and we for what is counted or lit by us.
+    local heard = picked.auras ~= nil or counted or Alerts.IsOpening(picked)
+    local parts = { [sound] = heard, [remind] = remindOnly, [gauge] = remindOnly }
     for most, at in pairs(ats) do parts[at] = counted and picked.counts.most == most end
     for control, shown in pairs(parts) do
       control:SetShown(shown)

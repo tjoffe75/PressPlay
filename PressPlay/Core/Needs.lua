@@ -13,6 +13,8 @@ local _, ns = ...
 --   kind "pet": the spells call it. auras = effects that count as one. The last of the choices called is called again
 --     change = the word for calling it: it gets a small button, which calls the one shown. A right-click shows the
 --     next one
+--     revive = the spells that bring a dead one back. It gets a small button, a left-click for what is needed now and a
+--     right-click to revive. unless = talents with which the player wants no pet
 --   kind "weapon": hand = 16 or 17. items in place of spells for something from the bags, such as poison.
 --     swap = the word for putting it on, when it is made first: see Core/Weapon.lua. It gets a small button, a
 --     left-click for the first of the choices and a right-click for the second. The last one put on is kept there

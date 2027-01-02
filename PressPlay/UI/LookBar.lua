@@ -182,11 +182,13 @@ function Look.PaintSmall()
       if c.button then
         ns.SmallButtons.Paint(c.Icon, c.button)
         if c.button.count then c.Text:SetText(c.button.count) end
+        if c.button.mark or c.marked then Style.Paint(c.Back, c.button.mark or "empty") end
+        c.marked = c.button.mark
         paintGiven(c)
       end
     end
   end
-  if Look.frame.Counter then ns.Counter.Paint(Look.frame.Counter) end
+  if Look.frame.Counter then ns.Counter.Paint(Look.frame.Counter, "muted") end
 end
 
 -- Without those whose button the player has hidden.

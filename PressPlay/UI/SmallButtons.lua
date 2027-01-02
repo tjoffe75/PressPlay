@@ -4,12 +4,14 @@ local _, ns = ...
 --   list   one for each thing the player can use up, such as water: left-click uses it, right-click makes more
 --          For a need with swap it puts on the first of the choices, and a right-click the second.
 --          With change it calls the pet shown, and a right-click shows the next one
+--          With revive it calls the pet or revives it, and a right-click always revives
 --   combos one for things used together, such as food and water (see Core/Combos.lua)
 --   extras one for each spell a class wants there, such as one with a long cooldown: a click casts it, and it is grey
 --          until it can be cast again. A class lists them:
 --            extras = { { key, name, short, icon, spells, onOthers, inCombat }, .. }   onOthers: cast on the target with a
 --            left-click, and on the player with a right-click
 --          With choices in place of spells it has two of them, one for each click. The player picks which
+--          With sort = "name" it does what the class has made for it with SmallButtons.AddSort(name, sort)
 --   column those three, in the order the ring shows them
 --   casts  one for everything else, such as a buff: a click does it. Only the bar has room for those
 local SmallButtons = { list = {}, combos = {}, extras = {}, column = {}, casts = {} }
@@ -18,12 +20,16 @@ local Secure, Needs, Copy, Combos, Choices = ns.Secure, ns.Needs, ns.Copy, ns.Co
 
 -- The sorts of buttons in list, by the word a need has for its left-click. Each one has:
 --   Tip(need)   the words under the mouse
---   Read(b)     what is there now: b.item and b.count, or b.there. Also in combat
+--   Read(b)     what is there now: b.item and b.count, or b.there. b.mark is a color for how it is. Also in combat
 --   Arm(b)      gives the two clicks what they do. Outside combat only
 --   Wanted(b), PostClick   optional: has the player a use for it, and what a click does besides
-local sorts = { use = {}, swap = {}, change = {}, cast = {}, pair = {} }
+local sorts = { use = {}, swap = {}, change = {}, revive = {}, cast = {}, pair = {} }
 
-local function sortOf(need) return need.use and sorts.use or need.swap and sorts.swap or need.change and sorts.change end
+function SmallButtons.AddSort(name, sort) sorts[name] = sort end
+
+local function sortOf(need)
+  return need.use and sorts.use or need.swap and sorts.swap or need.change and sorts.change or need.revive and sorts.revive
+end
 
 local function giveTip(need)
   local level = ns.Trade.Level()
@@ -92,6 +98,17 @@ function sorts.change.PostClick(b, mouse, down)
   if b:IsMouseOver() then b:GetScript("OnEnter")(b) end
 end
 
+function sorts.revive.Tip(need)
+  return need.name, ns.Keys.With(Copy.leftClick:format(Copy.callPet), need.key), Copy.rightClick:format(Copy.revivePet)
+end
+
+function sorts.revive.Read(b) b.there = ns.Game.HasPet() and not ns.Game.PetDead() end
+
+function sorts.revive.Arm(b)
+  Secure.Set(b, Secure.LEFT, Needs.CallPet(b.need))
+  Secure.Set(b, Secure.RIGHT, "spell", (Needs.Best(b.need.revive)))
+end
+
 function sorts.cast.Tip(need)
   local With = ns.Keys.With
   if not need.onOthers then return need.name, With(Copy.leftClick:format(Copy.cast), need.key) end
@@ -148,6 +165,12 @@ local function add(list, need, holder, tip)
   return b
 end
 
+local function addSorted(list, need, holder, sort)
+  local b = add(list, need, holder, sort.Tip)
+  b.sort = sort
+  if sort.PostClick then b:SetScript("PostClick", sort.PostClick) end
+end
+
 function SmallButtons.Build(holder)
   for _, combo in ipairs(ns.Class.combos or {}) do
     add(SmallButtons.combos, combo, holder, sorts.use.Tip).parts = combo.parts
@@ -155,16 +178,13 @@ function SmallButtons.Build(holder)
   for _, need in ipairs(ns.Class.needs) do
     local sort = sortOf(need)
     if sort then
-      local b = add(SmallButtons.list, need, holder, sort.Tip)
-      b.sort = sort
-      if sort.PostClick then b:SetScript("PostClick", sort.PostClick) end
+      addSorted(SmallButtons.list, need, holder, sort)
     else
       add(SmallButtons.casts, need, holder, castTip)
     end
   end
   for _, extra in ipairs(ns.Class.extras or {}) do
-    local sort = extra.choices and sorts.pair or sorts.cast
-    add(SmallButtons.extras, extra, holder, sort.Tip).sort = sort
+    addSorted(SmallButtons.extras, extra, holder, sorts[extra.sort] or extra.choices and sorts.pair or sorts.cast)
   end
   for _, list in ipairs({ SmallButtons.combos, SmallButtons.list, SmallButtons.extras }) do
     for _, b in ipairs(list) do SmallButtons.column[#SmallButtons.column + 1] = b end

@@ -47,18 +47,6 @@ function Travel.Spells()
   return list
 end
 
--- Opens beside the button, on the side with more room.
-local function place()
-  local f, h = Travel.frame, ns.BigButton.Beside()
-  local x = h:GetCenter()
-  f:ClearAllPoints()
-  if x and x * h:GetEffectiveScale() / UIParent:GetEffectiveScale() < UIParent:GetWidth() / 2 - 1 then
-    f:SetPoint("LEFT", h, "RIGHT", 10, 0)
-  else
-    f:SetPoint("RIGHT", h, "LEFT", -10, 0)
-  end
-end
-
 Travel.Hide = Combat.Guard(function()
   if Travel.frame then Travel.frame:Hide() end
 end)
@@ -73,7 +61,7 @@ Travel.Toggle = Combat.Guard(function()
     return
   end
   SpellRow.Fill(Travel.frame)
-  place()
+  ns.BigButton.PutBeside(Travel.frame)
   Travel.frame:Show()
 end, true)
 

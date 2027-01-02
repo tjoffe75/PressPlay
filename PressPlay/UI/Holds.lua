@@ -2,6 +2,7 @@ local _, ns = ...
 
 -- A bar that counts down while the player holds an enemy, such as with Polymorph. A class names the spells:
 --   holds = { { key, name, icon, spells = { every rank and form } }, .. }   one bar for each of them
+--   longest = optional: how many seconds after the cast it can still hold somebody, such as with a trap
 -- The game shows it and takes it away (see UI/AuraWatch.lua).
 local Holds = { slots = {} }
 ns.Holds = Holds
@@ -82,10 +83,12 @@ end
 -- After a cast of the player. Nothing of this runs at any other time.
 function Holds.Cast(spell)
   if not Holds.containers or ns.Game.IsSecret(spell) then return end
-  local ours = false
-  for _, hold in ipairs(holds()) do ours = ours or tContains(hold.spells, spell) end
-  if not ours then return end
-  Holds.ends = GetTime() + LONGEST
+  local long = 0
+  for _, hold in ipairs(holds()) do
+    if tContains(hold.spells, spell) then long = math.max(long, hold.longest or LONGEST) end
+  end
+  if long == 0 then return end
+  Holds.ends = math.max(Holds.ends or 0, GetTime() + long)
   if Holds.ticker then return end
   for _, event in ipairs(EVENTS) do watch:RegisterEvent(event) end
   Holds.ticker = C_Timer.NewTicker(0.2, function()

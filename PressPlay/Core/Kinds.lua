@@ -117,11 +117,30 @@ kinds.set = {
 
 -- A pet at the player's side, or one of auras: an effect that a new pet would take away. Nobody has one while
 -- riding or on a flight.
+local died = false -- it may be gone from the game's view, and is still dead
+
+-- Is the pet dead, as far as we know?
+function Needs.PetDied()
+  if Game.HasPet() then died = Game.PetDead() end
+  return died
+end
+
+-- What calls it, or revives it when it is dead, for Secure.Set. It can die in a fight, when a button cannot be changed, so
+-- then the game looks at the click.
+function Needs.CallPet(need)
+  local call, revive = Needs.Best(Needs.Spells(need)), Needs.Best(need.revive)
+  if not revive or not call then return "spell", call end
+  if Needs.PetDied() then return "spell", revive end
+  return "macro", ("/cast [@pet,dead] %s; %s"):format(C_Spell.GetSpellName(revive), C_Spell.GetSpellName(call))
+end
+
 kinds.pet = {
   Check = needsSpells,
   events = { "UNIT_PET", "PLAYER_MOUNT_DISPLAY_CHANGED", "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED" },
   Read = function(need, state)
-    if Game.Mounted() then return false end
-    state.met = Game.HasPet() or anyAura(need.auras)
+    if Game.Mounted() or Needs.Best(need.unless) then return false end
+    local revive = Needs.PetDied() and Needs.Best(need.revive)
+    state.met = not revive and (Game.HasPet() or anyAura(need.auras))
+    if revive then state.spell, state.name = revive, C_Spell.GetSpellName(revive) end
   end,
 }

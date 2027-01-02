@@ -17,7 +17,7 @@ local function addExtras(add)
         return "spell", choice and Needs.Best(choice.spells), "player"
       end)
     end
-    if extra.spells then
+    if extra.spells and not extra.sort then -- the class adds the key of its own sort
       add(extra.key, Copy.keyItem:format(Copy.castKey, extra.name), function()
         local spell = Needs.Best(extra.spells)
         if extra.onOthers then return Needs.OnTarget(spell) end
@@ -39,6 +39,7 @@ local function actions()
     end
   end
   for _, need in ipairs(ns.Class.needs) do
+    if need.revive then add(need.key, Copy.Capital(Copy.callPet), function() return Needs.CallPet(need) end) end
     local word = need.swap or need.change
     for _, choice in ipairs(word and need.choices or {}) do
       add(need.key .. "_" .. choice.key, Copy.keyItem:format(Copy.Capital(word), choice.name), function()
