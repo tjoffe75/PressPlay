@@ -3,9 +3,9 @@
 Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
-- **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage, Priest and Warlock are ready, more classes will follow.
+- **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage, Paladin, Priest and Warlock are ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for priests and warlocks.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for paladins, priests and warlocks.
 
 | File | Title | Description |
 |---|---|---|
@@ -18,10 +18,16 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
 | `settings.png` | Choose how it looks | Three looks, four themes, your size, where you want it. |
 | `settings_mage.png` | The settings for mages | Only what you want, and how much of it. |
+| `settings_paladin.jpg` | The settings for paladins | Your aura, your blessing and your two Seals. |
 | `settings_priest.jpg` | The settings for priests | Only what you want, for you and your group. |
 | `settings_warlock.jpg` | The settings for warlocks | Your demon, your stones, and only what you want. |
+| `hero_paladin.jpg` | PressPlay for paladins | Your procs, how long Repentance holds and one button for the next thing to do. |
 | `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
 | `hero_warlock.jpg` | PressPlay for warlocks | Your procs, how long Fear holds and one button for the next thing to do. |
+| `blessings_paladin.jpg` | Paladin: who gives what | One window for the blessings and auras of the whole group. It understands PallyPower. |
+| `buttons_paladin.jpg` | Paladin: one button for the next thing | With your two Seals, Divine Shield and Lay on Hands beside it. |
+| `alerts_paladin.jpg` | Paladin: see it when it counts | Unsealed Wrath, Infusion of Light, Divine Favor, and how long Repentance holds. |
+| `dots_paladin.jpg` | Paladin: your Seal and your Judgement | How long each has left, and when one is missing. |
 | `alerts_priest.jpg` | Priest: see it when it counts | Procs, your shield while it holds and when it is gone, and how long Shackle Undead holds. |
 | `dots_priest.jpg` | Priest: your dots on the target | How long each has left, and which one is missing. |
 | `buttons_priest.jpg` | Priest: one button for the next thing | With Fear Ward and Desperate Prayer beside it. |
@@ -36,7 +42,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-> **Ready for mages, priests and warlocks.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
+> **Ready for mages, paladins, priests and warlocks.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
 
@@ -60,6 +66,8 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 ![A proc, the shield as two arcs round the mage, and the button, side by side](https://media.forgecdn.net/attachments/2586/548/less-to-remember-more-time-to-play-png.png)
 
 **Ready.** Procs for arcane, fire and frost, Ice Barrier, a Polymorph timer, food, water and mana gems, Arcane Intellect for your group, and every teleport and portal. Open the box for pictures and all the details.
+
+**Do you know how to play a mage?** Tell me in the comments what is missing, and what could be better.
 
 <div class="spoiler">
 
@@ -118,11 +126,82 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 
 </div>
 
+---
+
+## Paladin
+
+![Infusion of Light, the time left of Repentance, and the button with your Seals, side by side](https://media.forgecdn.net/attachments/2590/299/hero_paladin-jpg.jpg)
+
+**Ready.** Your aura, blessings for you and your group, a window for who gives what that understands PallyPower, your Seals and Judgement, procs, and timers for Repentance and Turn Undead. Open the box for pictures and all the details.
+
+**Do you know how to play a paladin?** Tell me in the comments what is missing, and what could be better.
+
+<div class="spoiler">
+
+### Blessings: who gives what
+
+![The window with a row for each of three paladins, and a column for each class and for the aura](https://media.forgecdn.net/attachments/2590/304/blessings_paladin-jpg.jpg)
+
+- **One window for the whole group.** A row for each paladin, and a column for each class and for the aura.
+- **It understands PallyPower.** Paladins with PallyPower and with PressPlay see the same plan and can change it together.
+- **Share out for me** gives every class what it has most use for, and nobody the same twice.
+- **Or choose yourself.** Left-click a blessing for another one. Right-click to give one player something else.
+- **The leader decides.** As leader or assistant you choose for every paladin, also their auras. Everybody else changes only their own.
+- **Tell in chat** writes the plan to the group, for paladins with neither addon.
+
+Open it with the button Blessings, or type `/pp blessings`.
+
+### One button for the next thing
+
+![The round button, with a word at the Seals, Divine Shield and Lay on Hands](https://media.forgecdn.net/attachments/2590/305/buttons_paladin-jpg.jpg)
+
+- **It sees what is missing:** your aura, your blessing, and then those of your group. Press until everything is lit.
+- **It follows the plan.** Nothing agreed? Then fighters get Might and casters get Wisdom, or Kings when another paladin already gave that one.
+- **A whole class at once.** With Symbols of Kings and three or more of a class without it, you are offered the greater blessing.
+- **Righteous Fury when you need it.** It is off from the start. Turn it on in the settings.
+
+### Your Seals, Divine Shield and Lay on Hands
+
+- **Two Seals on one small button,** also in a fight: left-click for one, right-click for the other. You pick which.
+- **Divine Shield and Lay on Hands,** on yourself. They are grey until they are ready again. Until you learn Divine Shield, you get Divine Protection.
+
+### Your Seal and your Judgement
+
+![The Seal with the time left and the Judgement missing, as round icons and as bars](https://media.forgecdn.net/attachments/2590/307/dots_paladin-jpg.jpg)
+
+See how long your Seal and your Judgement have left, and when one is missing. Choose round icons or bars, or turn it off.
+
+### See it when it counts
+
+![Change Seal, Infusion of Light, Divine Favor, and the time left of Repentance](https://media.forgecdn.net/attachments/2590/306/alerts_paladin-jpg.jpg)
+
+- **Unsealed Wrath** tells you to change Seal, and how many hits are stored.
+- **Infusion of Light and Divine Favor** light up too. Only those of your own talents are there.
+- **A timer for Repentance and Turn Undead,** so that you know how long they hold.
+- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
+
+### Make it yours
+
+![The settings of a paladin: aura, blessing, Righteous Fury and the two Seals](https://media.forgecdn.net/attachments/2590/308/settings_paladin-jpg.jpg)
+
+Pick your aura and your own blessing, or let PressPlay take the first one that is missing.
+
+### Good to know
+
+- **The window says "No PallyPower" for a paladin?** That one has neither addon. Press Tell in chat when you are done.
+- **A timer does not show?** Keep enemy nameplates on.
+
+</div>
+
+---
+
 ## Priest
 
 ![Holy Purpose, the shield as two arcs round the priest, and the button, side by side](https://media.forgecdn.net/attachments/2585/794/hero_priest-jpg.jpg)
 
 **Ready.** Power Word: Shield, procs for all three trees, your dots on the target, timers for Shackle Undead and Mind Control, and the buffs for you and your group. Open the box for pictures and all the details.
+
+**Do you know how to play a priest?** Tell me in the comments what is missing, and what could be better.
 
 <div class="spoiler">
 
@@ -182,6 +261,8 @@ See how long Shadow Word: Pain and Devouring Plague have left, and which one is 
 ![Nightfall, the time left of Fear, and the button with the demon and the stones, side by side](https://media.forgecdn.net/attachments/2586/313/hero_warlock-jpg.jpg)
 
 **Ready.** Your demon, your stones, your Soul Shards, procs, dots on the target, and timers for Fear and Banish. Open the box for pictures and all the details.
+
+**Do you know how to play a warlock?** Tell me in the comments what is missing, and what could be better.
 
 <div class="spoiler">
 
