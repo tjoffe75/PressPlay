@@ -1,0 +1,6 @@
+<!-- The names the player sees are made in PressPlay/UI/Keys.lua. -->
+<Bindings>
+  <Binding name="CLICK PressPlayKey_battle:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_defensive:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_berserker:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+</Bindings>

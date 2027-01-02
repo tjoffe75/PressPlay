@@ -31,7 +31,9 @@ with tempfile.TemporaryDirectory(prefix="play-") as tmp:
         # Fonts are looked up here, not through --addons-path.
         env = dict(os.environ, WOW_SIM_ADDONS_PATH=str(addons), WOW_SIM_ADDONS_PATH_EXCLUSIVE="1")
         script = tmp / (name + ".lua")
-        script.write_text((ROOT / "tests" / "prelude.lua").read_text() + text)
+        # A test with a clock of its own starts Core/Main.lua again: what that waits for from before never comes.
+        main = "mainFile = [==[" + (ROOT / "PressPlay/Core/Main.lua").read_text() + "]==]\n" if "mainFile" in text else ""
+        script.write_text((ROOT / "tests" / "prelude.lua").read_text() + main + text)
         try:
             p = subprocess.run([str(a.sim / "wow-sim.exe"), "--allow-ui-version-mismatch", "--no-saved-vars", "--class", token,
                 "--addons-path", str(addons), "--session-wtf-path", str(tmp / "wtf" / name), "--exec-lua", "@" + str(script),

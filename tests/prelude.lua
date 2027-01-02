@@ -1,6 +1,7 @@
 -- A pretend character, a mage unless the test says otherwise. The tests change these tables and call refresh().
 ns = PressPlay
 known, auras, bags = {}, {}, {}
+untouched = {} for name, fn in pairs(ns.Game) do untouched[name] = fn end -- for a test that plays with the game's own answers
 ns.Game.Known = function(id) return known[id] == true end
 ns.Game.HasAura = function(id) return auras[id] == true end
 ns.Game.Count = function(id) return bags[id] or 0 end

@@ -12,6 +12,7 @@ move-folders:
   PressPlay/PressPlay_Paladin: PressPlay_Paladin
   PressPlay/PressPlay_Priest: PressPlay_Priest
   PressPlay/PressPlay_Warlock: PressPlay_Warlock
+  PressPlay/PressPlay_Warrior: PressPlay_Warrior
 
 ignore:
   - .github
