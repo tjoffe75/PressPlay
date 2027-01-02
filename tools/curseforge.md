@@ -5,7 +5,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 - **Name:** PressPlay
 - **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage and Priest are ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all nine to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture over 2 MB is not taken, without a word: save it as a .jpg first, as `hero_priest.jpg`.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all nine to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as `hero_priest.jpg`.
 
 | File | Title | Description |
 |---|---|---|
