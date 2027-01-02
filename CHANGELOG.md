@@ -7,6 +7,7 @@
   - See how much is left of Power Word: Shield, and when it is gone. The reminder waits until Weakened Soul is over.
   - Holy Purpose (a free Holy Nova), Inner Focus, Power Infusion and Spirit Tap light up, each only if you have the talent.
   - A bar shows how long Shackle Undead and Mind Control hold.
+  - Shadowform and Power Infusion are not tried in the real game yet. Tell me if something is wrong with them.
 - The timer for Polymorph goes below the button at once when you move the button to the top of the screen.
 
 ## 0.1.0-beta7
