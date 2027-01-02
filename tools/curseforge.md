@@ -17,7 +17,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `group.png` | Look after your group | See who misses Arcane Intellect, and give it with one press. |
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
 | `settings.png` | Choose how it looks | Three looks, four themes, your size, where you want it. |
-| `settings_mage.png` | The settings for mages | Only what you want, and how much of it. |
+| `settings_mage.jpg` | The settings for mages | Only what you want, and how much of it. |
 | `settings_hunter.jpg` | The settings for hunters | Your aspect, your pet, and only what you want. |
 | `settings_paladin.jpg` | The settings for paladins | Your aura, your blessing and your two Seals. |
 | `settings_warrior.jpg` | The settings for warriors | Your stances, and only what you want to see. |
@@ -141,7 +141,7 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ### Make it yours
 
-![The settings of a mage: armor, water, food and mana gems](https://media.forgecdn.net/attachments/2586/720/settings_mage-png.png)
+![The settings of a mage: armor, water, food and mana gems](https://media.forgecdn.net/attachments/2592/199/settings_mage-jpg.jpg)
 
 Turn off what you do not need, choose your armor, and say how much water and food to carry.
 
@@ -204,7 +204,7 @@ See how long Shadow Word: Pain and Devouring Plague have left, and which one is 
 
 ### Make it yours
 
-![The settings of a priest: Fortitude, Inner Fire, Divine Spirit and more](https://media.forgecdn.net/attachments/2586/721/settings_priest-jpg.jpg)
+![The settings of a priest: Fortitude, Inner Fire, Divine Spirit and more](https://media.forgecdn.net/attachments/2592/200/settings_priest-jpg.jpg)
 
 ### Good to know
 
@@ -238,7 +238,7 @@ See how long Shadow Word: Pain and Devouring Plague have left, and which one is 
 ![The small button with the Imp, with the next demon in grey, and with the Voidwalker called](https://media.forgecdn.net/attachments/2590/623/demons_warlock-jpg.jpg)
 
 - **Right-click** the small button for the next demon, **left-click** to call it.
-- **PressPlay remembers** the one you had last. Each demon can have a key of its own.
+- **PressPlay remembers** the one you had last. Each demon can have its own key binding.
 
 ### Spellstone or Firestone
 
@@ -281,7 +281,7 @@ See how long Immolate, Corruption, Siphon Life, your bane and your curse have le
 
 ### Make it yours
 
-![The settings of a warlock: armor, demon, Healthstones, weapon stone and more](https://media.forgecdn.net/attachments/2586/726/settings_warlock-jpg.jpg)
+![The settings of a warlock: armor, demon, Healthstones, weapon stone and more](https://media.forgecdn.net/attachments/2592/201/settings_warlock-jpg.jpg)
 
 ### Good to know
 
@@ -359,7 +359,7 @@ See how long your Seal and your Judgement have left, and when one is missing. Ch
 
 ### Make it yours
 
-![The settings of a paladin: aura, blessing, Righteous Fury and the two Seals](https://media.forgecdn.net/attachments/2590/308/settings_paladin-jpg.jpg)
+![The settings of a paladin: aura, blessing, Righteous Fury and the two Seals](https://media.forgecdn.net/attachments/2592/207/settings_paladin-jpg.jpg)
 
 Pick your aura and your own blessing, or let PressPlay take the first one that is missing.
 
@@ -427,7 +427,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Make it yours
 
-![The settings of a hunter: aspect, Trueshot Aura, pet and the two aspects](https://media.forgecdn.net/attachments/2591/71/settings_hunter-jpg.jpg)
+![The settings of a hunter: aspect, Trueshot Aura, pet and the two aspects](https://media.forgecdn.net/attachments/2592/211/settings_hunter-jpg.jpg)
 
 ### Good to know
 
@@ -461,7 +461,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 ![The three stances in the looks Circle, Free and Bar, with a ring round the one that is on](https://media.forgecdn.net/attachments/2591/630/stances_warrior-jpg.jpg)
 
 - **A small button for each stance,** with a ring round the one you are in.
-- **Change in the middle of a fight,** with a click or a key of your own.
+- **Change in the middle of a fight,** with a click or your own key binding.
 - **Only those you have learned.** Take away the ones you do not use.
 
 ### See it when it counts
@@ -483,7 +483,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Make it yours
 
-![The settings of a warrior: the stances, the timers, and an icon for each thing on the target](https://media.forgecdn.net/attachments/2591/646/settings_warrior-jpg.jpg)
+![The settings of a warrior: the stances, the timers, and an icon for each thing on the target](https://media.forgecdn.net/attachments/2592/213/settings_warrior-jpg.jpg)
 
 ### Good to know
 
@@ -517,7 +517,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 ![The five forms in the looks Circle, Free and Bar, with a ring round the one that is on](https://media.forgecdn.net/attachments/2592/131/forms_druid-jpg.jpg)
 
 - **A small button for each form,** with a ring round the one you are in.
-- **Change in the middle of a fight,** with a click or a key of your own.
+- **Change in the middle of a fight,** with a click or your own key binding.
 - **Only those you have learned.** Take away the ones you do not use.
 
 ### See it when it counts
@@ -541,7 +541,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Make it yours
 
-![The settings of a druid: the forms, the timers, and an icon for each thing on the target](https://media.forgecdn.net/attachments/2592/135/settings_druid-jpg.jpg)
+![The settings of a druid: the forms, the timers, and an icon for each thing on the target](https://media.forgecdn.net/attachments/2592/215/settings_druid-jpg.jpg)
 
 ### Good to know
 
@@ -562,7 +562,7 @@ The page **Look** is the same for every class. What you see is changed at once.
 - **Pick a look and a theme.** Three looks and four themes, in any mix.
 - **Make it as large as you like,** from half the size to double.
 - **Put it anywhere.** Hold Shift and drag, then lock it. It moves in the game's Edit Mode too.
-- **Give everything a key,** under Controls.
+- **Set your own key bindings,** under Controls.
 - **Changed your mind?** Reset all, under Controls, puts everything back.
 
 ---

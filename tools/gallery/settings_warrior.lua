@@ -5,4 +5,4 @@ ns.Game.InForm = function(id) return id == 2457 end
 world("warrior", 0.1, 0.7)
 settingsPage("Controls", "The settings for warriors. Everything changes at once.", {
   { "Only the stances you use", "Turn off the others" }, { "Choose what you see", "Click an icon to take it away" },
-  { "A key for everything", "Each stance can have its own" } })
+  { "Your own key bindings", "Set one for each stance" } })
