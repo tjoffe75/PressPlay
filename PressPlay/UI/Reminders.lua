@@ -4,16 +4,19 @@ local _, ns = ...
 --   reminders = { { key, name, icon, spells }, .. }   spells: its ranks, weakest first. No proc has the same key
 --     after   optional, { aura, seconds }: what the shield leaves on the one who got it, and how long that
 --             stops a new one
+--     talent  optional: what the player must know, when that is not the spells themselves, such as those of a pet
+--     byPet   optional, true when the pet casts it
+--     quiet   optional, true for one that is not always wanted: only how much is left is shown, never that it is missing
 -- While the shield is up, UI/ShieldGauge.lua shows how much is left of it. It also knows how to see that there is none,
 -- which the game does not tell in combat. The game counts all shields together, so one from another player also counts.
 local Reminders = { watch = nil } -- watch: the frame that listens
 ns.Reminders = Reminders
-local Needs, DB, Alerts, ShieldGauge = ns.Needs, ns.DB, ns.Alerts, ns.ShieldGauge
+local Needs, DB, Alerts, ShieldGauge, Aimed = ns.Needs, ns.DB, ns.Alerts, ns.ShieldGauge, ns.Aimed
 
 local ROOM = 320 -- more than the largest icon, in the largest group, with its light and words
 
-local looks, timers = {}, {} -- looks: of each item, by group
-local stopped, late, target = {}, {}, nil -- until when each item can not be had again, and who the last cast is for
+local looks = {} -- of each item, by group
+local stopped, late = {}, {} -- until when each item can not be had again
 local LATE = 1 -- seconds after a cast in which the game may not tell yet what it left
 local function reminders() return ns.Class.reminders or {} end
 
@@ -38,18 +41,10 @@ end
 
 -- When the spell can be cast again the game does not always say so, and then a timer looks.
 local function isReady(item)
+  if item.quiet then return false end
   local left, stop = Needs.api.Cooling(Needs.Best(item.spells)), stops(item)
   left = stop and math.max(stop, left or 0) or left
-  local timer = timers[item.key]
-  if timer and not left then
-    timer:Cancel()
-    timers[item.key] = nil
-  elseif left and not timer then
-    timers[item.key] = C_Timer.NewTimer(left + 0.1, function()
-      timers[item.key] = nil
-      Reminders.Update()
-    end)
-  end
+  ns.Later.Look(item, left, Reminders.Update)
   return not left
 end
 
@@ -79,7 +74,17 @@ local function listen(any)
   watch:RegisterUnitEvent("UNIT_ABSORB_AMOUNT_CHANGED", "player")
   watch:RegisterEvent("SPELL_UPDATE_COOLDOWN")
   for _, item in ipairs(reminders()) do
-    if item.after then watch:RegisterUnitEvent("UNIT_SPELLCAST_SENT", "player") end
+    if item.byPet then watch:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "pet") end
+  end
+end
+
+-- One for each group it is in.
+local function makeEach(item)
+  local mine = looks[item.key] or {}
+  looks[item.key] = mine
+  for group = 1, DB.GROUPS do
+    if Alerts.IsOn(item, group) and not item.quiet then mine[group] = mine[group] or build(item, group) end
+    if mine[group] then Alerts.Fit(mine[group].Look, item, group) end
   end
 end
 
@@ -89,19 +94,14 @@ function Reminders.Refresh()
   for _, item in ipairs(reminders()) do
     if Alerts.IsOn(item) then
       any = true
-      local mine = looks[item.key] or {}
-      looks[item.key] = mine
-      for group = 1, DB.GROUPS do
-        if Alerts.IsOn(item, group) then mine[group] = mine[group] or build(item, group) end
-        if mine[group] then Alerts.Fit(mine[group].Look, item, group) end
-      end
+      makeEach(item)
     end
   end
   ShieldGauge.Refresh(reminders())
   if any and not Reminders.watch then
     Reminders.watch = CreateFrame("Frame")
     Reminders.watch:SetScript("OnEvent", function(_, event, _, ...)
-      if event == "UNIT_SPELLCAST_SENT" then return Reminders.Sent(...) end
+      if event == "UNIT_SPELLCAST_SUCCEEDED" then return Reminders.Cast(select(2, ...)) end -- of the pet
       if event == "UNIT_ABSORB_AMOUNT_CHANGED" then ShieldGauge.Changed() end
       Reminders.Update()
     end)
@@ -111,23 +111,12 @@ function Reminders.Refresh()
   if any then ShieldGauge.Changed() else ShieldGauge.Forget() end -- one may be up already
 end
 
--- A cast of the player is on its way to somebody. The name may have a surname after it.
-function Reminders.Sent(name)
-  target = Needs.Open(name)
-end
-
-local function isForMe()
-  local me = UnitName("player")
-  if not target or target == "" or target == me then return true end
-  return target:sub(1, #me) == me and target:sub(#me + 1, #me + 1):find("[ %-]") ~= nil
-end
-
--- After a cast of the player.
+-- After a cast of the player, or of the pet.
 function Reminders.Cast(spell)
   if not Reminders.watch then return end
   for _, item in ipairs(reminders()) do
     ShieldGauge.Cast(item, spell)
-    if item.after and not Needs.IsSecret(spell) and tContains(item.spells, spell) and isForMe() then
+    if item.after and not Needs.IsSecret(spell) and tContains(item.spells, spell) and Aimed.AtMe() then
       stopped[item.key], late[item.key] = GetTime() + item.after.seconds, GetTime() + LATE
     end
   end

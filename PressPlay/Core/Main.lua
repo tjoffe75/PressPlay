@@ -50,6 +50,9 @@ function on.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
   ns.Choices.Cast(spell)
   ns.Reminders.Cast(spell)
   ns.Procs.Cast(spell)
+  ns.Given.Cast(spell)
+  ns.Announce.Cast(spell)
+  ns.SmallButtons.Cast(spell)
 end
 
 -- Events about a unit are only asked for when it is the player.
@@ -85,6 +88,22 @@ local function followGroup()
   end
 end
 
+-- One more thing to do at an event.
+local function also(event, fn)
+  local first = on[event]
+  on[event] = first and function(...)
+    first(...)
+    fn(...)
+  end or fn
+end
+
+-- What the player has given to one of them, such as a soul stored.
+local function followGiven()
+  for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "GROUP_ROSTER_UPDATE", "PLAYER_REGEN_ENABLED" }) do
+    also(event, ns.Given.Look)
+  end
+end
+
 local function start()
   local _, class = UnitClass("player")
   local ready = ns.Classes.Use(class)
@@ -99,6 +118,8 @@ local function start()
   end
   if ns.Needs.Any("levels") then followTrade() end
   if ns.Needs.Any("onOthers") then followGroup() end
+  if ns.Needs.Any("leaves") then followGiven() end
+  if ns.Aimed.Wanted() then function on.UNIT_SPELLCAST_SENT(_, name) ns.Aimed.Sent(name) end end
   for event in pairs(on) do listen(event) end
   on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)

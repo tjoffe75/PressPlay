@@ -28,6 +28,13 @@ local function actions()
       end)
     end
   end
+  for _, extra in ipairs(ns.Class.extras or {}) do
+    add(extra.key, Copy.keyItem:format(Copy.castKey, extra.name), function()
+      local spell = Needs.Best(extra.spells)
+      if extra.onOthers then return Needs.OnTarget(spell) end
+      return "spell", spell, "player"
+    end)
+  end
   for _, combo in ipairs(ns.Class.combos or {}) do
     add(combo.key .. "_make", Copy.Capital(combo.make), function() return "spell", combo.spell end)
     add(combo.key .. "_use", Copy.Capital(combo.use), function() return "macro", combo.text end)

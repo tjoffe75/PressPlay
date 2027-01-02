@@ -1,6 +1,7 @@
 local _, ns = ...
 
--- The round icons that light up: the procs (UI/Procs.lua) and the reminders (UI/Reminders.lua). This file draws them and
+-- The round icons that light up: the procs (UI/Procs.lua), the reminders (UI/Reminders.lua) and the warnings
+-- (UI/Warnings.lua). This file draws them and
 -- gives each a place. The player puts them in groups; a group is a row that is moved as one, and the same one can be in
 -- more than one of them. Only what goes with the talents the player has is there, and what is turned off takes no room.
 local Alerts = {}
@@ -8,11 +9,13 @@ ns.Alerts = Alerts
 local Style, Copy, DB = ns.Style, ns.Copy, ns.DB
 
 local SIZE, ROOM = 64, 112 -- the icon, and the room it has with its light and words
-local all, places = nil, {} -- every item of the class, and the row of each group
+local all, own, places = nil, nil, {} -- every item of the class, those that are no proc, and the row of each group
 local spots, ends = {}, {} -- in each group: the spot of each item when all are lit, and where each reminder is in a fight
 
--- A reminder has the spells to cast. A proc has a talent that gives it.
+-- A reminder or a warning has spells. A proc has only a talent that gives it.
 function Alerts.IsReminder(item) return item.spells ~= nil end
+function Alerts.IsShield(item) return tContains(ns.Class.reminders or {}, item) end
+function Alerts.IsWarning(item) return tContains(ns.Class.warnings or {}, item) end
 function Alerts.IsOwn(item) return ns.Needs.Best(item.talent or item.spells) ~= nil end
 -- The spell whose own icon is shown, or nil for the icon named by the class.
 function Alerts.Spell(item) return (item.press or item.spells or {})[1] end
@@ -63,11 +66,21 @@ function Alerts.Take(item, group)
   if next(groups) then p.groups = groups else p.off = true end
 end
 
+-- All but the procs: what is ours to show in a fight.
+local function ours()
+  if not own then
+    own = {}
+    tAppendAll(own, ns.Class.reminders or {})
+    tAppendAll(own, ns.Class.warnings or {})
+  end
+  return own
+end
+
 function Alerts.All()
   if not all then
     all = {}
     tAppendAll(all, ns.Class.procs or {})
-    tAppendAll(all, ns.Class.reminders or {})
+    tAppendAll(all, ours())
   end
   return all
 end
@@ -118,7 +131,7 @@ function Alerts.Dress(parent, at, item, group, other)
   f.Name:SetPoint("TOP", f, "BOTTOM", 0, -6)
   f.Name:SetText(item.name)
   f.Time = Style.Text(f, 13, remind and "next" or "white", true)
-  f.Time:SetText(remind and Copy.missing or "")
+  f.Time:SetText(remind and (Alerts.IsWarning(item) and Copy.isOn or Copy.missing) or "")
   f.Count = Style.Text(f, 20, "white", true)
   f.Count:SetPoint("BOTTOMRIGHT", 5, -3)
   Alerts.Fit(f, item, group)
@@ -204,11 +217,11 @@ end
 -- In a fight the game moves the procs together, and no addon knows how many there are. The reminders are fastened to the
 -- end of its row. The row stands so far to the side that all of it together is in the middle.
 local function follow(group)
-  local reminders, long = listed(ns.Class.reminders, group)
+  local reminders, long = listed(ours(), group)
   local game = Alerts.Any(ns.Class.procs or {}, group) and ns.Procs.containers[group]
   if game then put(game, places[group], group, -long / 2) end
   if #reminders == 0 then return end
-  ends[group] = ends[group] or makeSpots(ns.Class.reminders, "DisableUntrustedLayoutScriptsTemplate")
+  ends[group] = ends[group] or makeSpots(ours(), "DisableUntrustedLayoutScriptsTemplate")
   line(reminders, ends[group], game or places[group], group, game and 0 or -long / 2)
 end
 
@@ -224,7 +237,7 @@ function Alerts.Preview()
   if not Alerts.root then return end
   local shown = ns.Settings.IsOpen() and not ns.Button.fighting
   for _, item in ipairs(Alerts.All()) do
-    local other = Alerts.IsReminder(item) and ns.ShieldGauge.Preview(item, shown)
+    local other = Alerts.IsShield(item) and ns.ShieldGauge.Preview(item, shown) or item.quiet
     for group, list in pairs(spots) do
       local spot, show = list[item.key], shown and not other and Alerts.IsOn(item, group)
       if show and not spot.Example then spot.Example = example(item, group) end
@@ -235,6 +248,7 @@ function Alerts.Preview()
     end
   end
   ns.Reminders.Update()
+  ns.Warnings.Update()
 end
 
 -- Is any of them on, in this group or in any?
@@ -256,6 +270,7 @@ function Alerts.Refresh()
   ns.Procs.Refresh()
   for group = 1, DB.GROUPS do follow(group) end
   ns.Reminders.Refresh()
+  ns.Warnings.Refresh()
   ns.Move.Place()
   ns.Move.Refresh() -- one that is new can be dragged at once
   Alerts.Preview()

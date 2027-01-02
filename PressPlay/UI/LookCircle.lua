@@ -17,7 +17,7 @@ local function spot(i, n)
 end
 
 -- The class's own button to the left, the ring in the middle and the small buttons to the right. Or swapped.
-local function arrange(_, holder, action, side)
+local function arrange(f, holder, action, side)
   local edge, x = "LEFT", 1
   if ns.DB.ui.swap then edge, x = "RIGHT", -1 end
   local room = side:IsShown() and SMALL + SPACE or 0
@@ -30,6 +30,10 @@ local function arrange(_, holder, action, side)
   side:ClearAllPoints()
   side:SetPoint(edge)
   side:SetSize(SMALL, SMALL)
+  if f.Counter then -- outside the rest, on the side of the class's own button
+    f.Counter:ClearAllPoints()
+    f.Counter:SetPoint(x > 0 and "RIGHT" or "LEFT", holder, edge, -4 * x, 0)
+  end
   for i, b in ipairs(small) do
     local across, up = spot(i, n)
     Round.Put(b, SMALL, action, x * across, up)

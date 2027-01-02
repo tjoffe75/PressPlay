@@ -8,12 +8,11 @@ api.AurasHidden = function() return hidden end api.AuraEnds = function() return 
 local later = {} C_Timer.NewTimer = function(s, fn) local t = { s = s, fn = fn } function t:Cancel() self.off = true end later[#later + 1] = t return t end
 local item = ns.Class.reminders[1]
 known[17] = true DB.Proc(item.key).gauge = "off" B.Dress()
-local ear = R.watch
-check("the game is asked to tell who a cast is for", (ear:IsEventRegistered("UNIT_SPELLCAST_SENT")), true)
+check("the game is asked to tell who a cast is for", ns.Aimed.Wanted(), true)
 local gate = R.Look(item, 2)
 local function open() return gate:IsVisible() and gate.Gauge:GetValue() == 0 end
 local me = UnitName("player")
-local function cast(target, spell) ear:GetScript("OnEvent")(ear, "UNIT_SPELLCAST_SENT", "player", target, "cast", spell or 17) R.Cast(spell or 17) end
+local function cast(target, spell) ns.Aimed.Sent(target) R.Cast(spell or 17) end
 B.EnterCombat() hidden = true R.Update() check("no shield in a fight: there", open(), true)
 -- In the fight the game hides what is on the player, so our own cast is counted from.
 cast("Anna") check("the shield went to somebody else: still there", open(), true)

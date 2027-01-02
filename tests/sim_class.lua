@@ -138,11 +138,15 @@ B.Dress() ns.Settings.Refresh()
 -- The procs of the class, if it has any.
 for _, item in ipairs(ns.Class.reminders or {}) do
   for _, id in ipairs(item.spells) do check("reminder " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) end
-  known[item.spells[1]] = true B.Dress() ns.Needs.api.Shield = function() return 0 end B.EnterCombat()
-  check(item.key .. ": it reminds", ns.Reminders.Look(item, 2):IsVisible(), true)
+  known[(item.talent or item.spells)[1]] = true B.Dress() ns.Needs.api.Shield = function() return 0 end B.EnterCombat()
+  if item.quiet then check(item.key .. ": it never says that it is missing", ns.Reminders.Look(item, 2), nil)
+  else check(item.key .. ": it reminds", ns.Reminders.Look(item, 2):IsVisible(), true) end
   ns.Needs.api.Shield = function() return 50 end ns.Reminders.Cast(item.spells[1])
   check(item.key .. ": how much is left", ns.ShieldGauge.View(item, "ring", 2).Look.Amount:GetText(), "50") B.LeaveCombat()
 end
+for _, list in ipairs({ class.warnings or {}, class.extras or {} }) do for _, thing in ipairs(list) do
+  for _, id in ipairs(thing.spells) do check(thing.key .. " " .. id .. " is in the game", C_Spell.GetSpellName(id), C_Spell.GetSpellName(thing.spells[1]) or "?") end
+end end
 for _, proc in ipairs(ns.Class.procs or {}) do known[proc.talent[1]] = true end B.Dress() -- made when there is a talent for one
 check("procs: one picture for each", #(ns.Procs.looks[1] or {}), #(ns.Class.procs or {}))
 for _, proc in ipairs(ns.Class.procs or {}) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end

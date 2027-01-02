@@ -15,6 +15,7 @@
 
 Core\Copy.lua
 Core\Combat.lua
+Core\Later.lua
 Core\DB.lua
 Core\Needs.lua
 Core\Choices.lua
@@ -24,6 +25,9 @@ Core\Group.lua
 Core\Trade.lua
 Core\Combos.lua
 Core\Reagents.lua
+Core\Aimed.lua
+Core\Given.lua
+Core\Announce.lua
 Core\Classes.lua
 UI\Themes.lua
 UI\Style.lua
@@ -32,6 +36,7 @@ UI\Feedback.lua
 UI\ComingSoon.lua
 UI\Secure.lua
 UI\SmallButtons.lua
+UI\Counter.lua
 UI\Keys.lua
 UI\MinimapIcon.lua
 UI\Move.lua
@@ -42,6 +47,7 @@ UI\Alerts.lua
 UI\Procs.lua
 UI\ShieldGauge.lua
 UI\Reminders.lua
+UI\Warnings.lua
 UI\Button.lua
 UI\Round.lua
 UI\LookCircle.lua

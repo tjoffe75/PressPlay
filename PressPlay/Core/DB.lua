@@ -95,7 +95,9 @@ function DB.Clean(saved)
   s.swap = s.swap == true -- the class's own button on the other side
   s.x, s.y = number(s.x, 0), number(s.y, -180)
   -- Once moved, in Free.
-  for _, key in ipairs({ "sideX", "sideY", "smallX", "smallY", "holdX", "holdY" }) do s[key] = number(s[key], nil) end
+  for _, part in ipairs({ "side", "small", "hold", "count" }) do
+    for _, key in ipairs({ part .. "X", part .. "Y" }) do s[key] = number(s[key], nil) end
+  end
   -- In Free: the class's own button as a row, the small ones as a column, and food and the like after the rest.
   for _, key in ipairs({ "sideRow", "column", "restFirst" }) do s[key] = s[key] == true end
   s.procX, s.procY = number(s.procX, 0), number(s.procY, 190) -- the middle of the first group of procs

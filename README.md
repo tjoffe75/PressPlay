@@ -39,6 +39,10 @@ Files below are in `PressPlay`.
 | `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
 | `Core/Combos.lua` | One button for two things at once, such as food and water. A class lists them in `combos`. |
 | `Core/Trade.lua` | What the small buttons do while a trade window is open. |
+| `Core/Aimed.lua` | Who the last cast of the player is for. |
+| `Core/Given.lua` | Who has what the player gave away, and for how long, such as a soul stored. A need says it in `leaves`. |
+| `Core/Announce.lua` | Tells the group about a spell that others must help with. A class names it in `announce`. |
+| `Core/Later.lua` | Looks at something again when some time has passed. |
 | `Core/Reagents.lua` | What a spell uses up, such as runes or a shard: how many are left, and if there are none. |
 | `Core/Choices.lua` | Which one it is when there are several, such as armors, pets or stones. |
 | `Core/Kinds.lua` | The kinds of needs: buff, item, set and pet. |
@@ -52,7 +56,8 @@ Files below are in `PressPlay`.
 | `UI/Feedback.lua` | The light under the mouse on everything that casts. |
 | `UI/Secure.lua` | Buttons that cast. |
 | `UI/Button.lua` | The big button: what it does now, and the look it wears. |
-| `UI/SmallButtons.lua` | The small ones, such as food and gems. |
+| `UI/SmallButtons.lua` | The small ones, such as food and gems, and single spells: a class lists those in `extras`. |
+| `UI/Counter.lua` | How many the player has of one thing, always shown. A class names it in `counter`. |
 | `UI/Keys.lua` | The key bindings. |
 | `UI/MinimapIcon.lua`, `UI/Menu.lua` | The icon at the minimap, and our page in the game's options. |
 | `UI/Holds.lua` | The bar for spells that hold an enemy, such as Polymorph. A class lists them in `holds`. |
@@ -61,6 +66,7 @@ Files below are in `PressPlay`.
 | `UI/Procs.lua` | Those for a proc, such as a free spell. A class lists them in `procs`. |
 | `UI/ShieldGauge.lua` | How much is left of a shield: a ring round the icon, or two arcs round the character. |
 | `UI/Reminders.lua` | Those for a shield that is missing. A class lists them in `reminders`. |
+| `UI/Warnings.lua` | Those for something a pet does by itself and should not in a group. A class lists them in `warnings`. |
 | `UI/AuraWatch.lua` | The game's own frame that shows a buff in combat, and its row without gaps. Holds, Dots and Procs use it. |
 | `UI/Move.lua` | Moving and locking it. |
 | `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/Round.lua`. |

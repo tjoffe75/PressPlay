@@ -20,8 +20,8 @@ local function sameLength(a, b) return type(a) == "table" and type(b) == "table"
 
 local function anyAura(list)
   for _, id in ipairs(list or {}) do
-    local has, later = api.HasAura(id)
-    if has then return true, later end
+    local has, later, uses = api.HasAura(id)
+    if has then return true, later, uses end
   end
   return false
 end
@@ -39,9 +39,9 @@ kinds.buff = {
   Read = function(need, state)
     if need.withPet and not api.HasPet() then return false end
     state.unit = "player"
-    local later
+    local later, uses
     local function look(list)
-      if not state.met then state.met, later = anyAura(list) end
+      if not state.met then state.met, later, uses = anyAura(list) end
     end
     look(need.spells)
     look(need.auras)
@@ -51,6 +51,9 @@ kinds.buff = {
     end
     if later and later <= 0 then
       state.met, state.wait, state.progress, state.brief = false, 0.25, ns.Copy.endsSoon, ns.Copy.endsSoon
+    elseif need.few and uses and uses <= need.few then
+      local left = ns.Copy.allLeft:format(uses)
+      state.met, state.wait, state.progress, state.brief = false, 0.25, left, left
     else
       state.later = later
     end

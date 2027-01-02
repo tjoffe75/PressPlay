@@ -1,6 +1,6 @@
 local _, ns = ...
 
--- Look "free": the round button, the class's own button and the small buttons, each moved by itself. The class's own
+-- Look "free": the round button, the class's own button, the small buttons and the counter, each moved by itself. The class's own
 -- can be a row with everything in its window, and the small ones a row or a column.
 local Round, DB, Move = ns.Round, ns.DB, ns.Move
 local SIZE, SMALL, SPACE, STEP = Round.SIZE, Round.SMALL, Round.SPACE, 46
@@ -44,6 +44,12 @@ local function arrange(f, holder, action, side)
   holder:SetSize(SIZE, SIZE)
   Round.Put(action, SIZE, holder, 0, 0)
   arrangeSide(f, side)
+  if f.Counter and not f.Count then
+    f.Count = newPart(f, ns.Counter.Title(), "count", true)
+    f.Count:SetSize(f.Counter:GetSize())
+    f.Counter:SetPoint("CENTER", f.Count)
+  end
+  if f.Count then f.Count:SetShown(ns.Counter.Shown()) end
   f.Small = f.Small or newPart(f, ns.SmallButtons.Title(), "small", false)
   local small = Round.Wanted(ns.SmallButtons.InOrder(DB.ui.restFirst))
   local long = math.max(0, #small - 1) * STEP

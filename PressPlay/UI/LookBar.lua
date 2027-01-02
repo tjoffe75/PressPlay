@@ -54,11 +54,16 @@ function Look.Build(holder, action)
 
   f.Cells = {}
   for i = 1, #ns.Class.needs do f.Cells[i] = cell(f, action, i, Style.Icon) end
-  f.Extras = {} -- after them, for things used together
-  for i, button in ipairs(ns.SmallButtons.combos) do
-    local c = cell(f, action, i, Style.Split)
-    c.button, f.Extras[i] = button, c
+  f.Extras = {} -- after them, for things used together and single spells
+  for _, list in ipairs({ ns.SmallButtons.combos, ns.SmallButtons.extras }) do
+    for _, button in ipairs(list) do
+      local c = cell(f, action, 1, button.parts and Style.Split or Style.Icon)
+      c.button, f.Extras[#f.Extras + 1] = button, c
+      c.Text:SetText(button.need.short)
+      c:SetIgnoreParentAlpha(button.need.inCombat == true)
+    end
   end
+  if ns.Class.counter then f.Counter = cell(f, action, 1, Style.Icon) end
 
   local side = ns.Classes.side
   if not side then return f end
@@ -157,7 +162,18 @@ local function placeExtras(n)
       n = n + 1
     end
   end
-  return n
+  local counter = Look.frame.Counter
+  if not counter then return n end
+  counter:SetShown(ns.Counter.Shown())
+  counter:SetPoint("LEFT", ns.Button.action, "RIGHT", PAD + n * CELL, 0)
+  return counter:IsShown() and n + 1 or n
+end
+
+-- How long the one who got it still has it, in place of the number. The name is under the mouse.
+local function paintGiven(c)
+  local who, left, soon = ns.Given.Now(c.button.need)
+  if who then c.Text:SetText(Copy.minutes:format(left)) end
+  Style.Paint(c.Text, soon and "next" or "muted")
 end
 
 function Look.PaintSmall()
@@ -166,9 +182,11 @@ function Look.PaintSmall()
       if c.button then
         ns.SmallButtons.Paint(c.Icon, c.button)
         if c.button.count then c.Text:SetText(c.button.count) end
+        paintGiven(c)
       end
     end
   end
+  if Look.frame.Counter then ns.Counter.Paint(Look.frame.Counter) end
 end
 
 -- Without those whose button the player has hidden.

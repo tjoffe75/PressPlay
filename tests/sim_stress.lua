@@ -20,6 +20,7 @@ for _, need in ipairs(ns.Class.needs) do
   for _, id in ipairs(need.items or {}) do items[#items + 1] = id end
 end
 for _, dot in ipairs(ns.Class.dots or {}) do for _, id in ipairs(dot.spells) do spells[#spells + 1] = id end end
+for _, list in ipairs({ ns.Class.extras or {}, ns.Class.warnings or {}, ns.Class.reminders or {}, { ns.Class.counter, ns.Class.announce } }) do for _, thing in pairs(list) do for _, id in ipairs(thing.spells) do spells[#spells + 1] = id end end end
 for _, city in ipairs(ns.Class.travel and ns.Class.travel.cities or {}) do spells[#spells + 1] = city.me spells[#spells + 1] = city.group end
 local Travel = ns.Travel or { Toggle = function() end, Hide = function() end, frame = { Tiles = {} } }
 S.Toggle() S.Toggle() Travel.Toggle() Travel.Toggle()
@@ -33,7 +34,7 @@ for i = #tiles, 1, -1 do local t = tiles[i].Label and tiles[i].Label:GetText() i
 local function hover(b) if b:GetScript("OnEnter") then b:GetScript("OnEnter")(b) b:GetScript("OnLeave")(b) end end
 local function hoverAll()
   hover(B.action) hover(M.cover) hover(ns.MinimapIcon.button)
-  for _, list in ipairs({ Q.list, Q.casts, Travel.frame.Tiles, tiles }) do for _, b in ipairs(list) do hover(b) end end
+  for _, list in ipairs({ Q.list, Q.casts, Q.extras, Travel.frame.Tiles, tiles }) do for _, b in ipairs(list) do hover(b) end end
 end
 local fight = false
 local steps = {
@@ -58,6 +59,11 @@ local steps = {
   drag = function() if not fight then M.cover:GetScript("OnDragStart")(M.cover) if rnd(2) == 1 then M.Stop() end end end,
   hover = hoverAll,
   target = function() local foe = rnd(2) == 1 ns.Needs.api.IsFoe = function() return foe end if ns.Dots.place then local w = ns.Dots.watch if w:IsEventRegistered("PLAYER_TARGET_CHANGED") then w:GetScript("OnEvent")(w, "PLAYER_TARGET_CHANGED") end end end,
+  cast = function() local id = pick(spells) ns.Aimed.Sent(pick({ "", "Anna", "Bo Smith", UnitName("player") })) ns.Given.Cast(id) ns.Announce.Cast(id) ns.Reminders.Cast(id) Q.Cast(id) end,
+  give2 = function() for _, n in ipairs(ns.Class.needs) do if n.leaves then ns.Aimed.Sent(pick({ "", "Anna" })) ns.Given.Cast(pick(n.leaves.auras)) end end end,
+  look = function() ns.Given.Look() end,
+  band = function() local on = rnd(2) == 1 IsInGroup = function() return on end ns.Warnings.Update() end,
+  petcast = function() local on = pick({ 1, 2, 3 }) ns.Needs.api.PetCasts = function() if on < 3 then return on == 1 end end ns.Warnings.Update() end,
   trade = function() trading = not trading partner = pick({ 1, 7, 30, 60, 0, -1 }) end,
   give = function() locked[pick(items)] = rnd(20) end,
 }
@@ -105,7 +111,7 @@ for _, look in ipairs({ "circle", "bar", "free" }) do
   DB.ui.look = look B.Dress() refresh()
   local calls = 0
   local secure = { B.action }
-  for _, list in ipairs({ Q.list, Q.casts, K.list }) do for _, b in ipairs(list) do secure[#secure + 1] = b end end
+  for _, list in ipairs({ Q.list, Q.casts, Q.extras, K.list }) do for _, b in ipairs(list) do secure[#secure + 1] = b end end
   for _, b in ipairs(secure) do
     local real = b.SetAttribute
     b.SetAttribute = function(...) calls = calls + 1 return real(...) end

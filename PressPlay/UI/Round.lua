@@ -27,6 +27,29 @@ local function smallButton(f, button)
   return q
 end
 
+-- Who has what the player gave away, and for how long, beside its small button. On the outer side.
+local function paintGiven(q)
+  local who, left, soon = ns.Given.Now(q.button.need)
+  if who and not q.Who then
+    q.Who, q.Left = Style.Text(q, 12, "white", true), Style.Text(q, 11, "white", true)
+    q.Who:SetWordWrap(false)
+  end
+  if not q.Who then return end
+  q.Who:SetShown(who ~= nil)
+  q.Left:SetShown(who ~= nil)
+  if not who then return end
+  local swapped = ns.DB.ui.swap and ns.DB.ui.look == "circle"
+  local from, to, x = "LEFT", "RIGHT", 12
+  if swapped then from, to, x = "RIGHT", "LEFT", -8 end
+  q.Who:ClearAllPoints()
+  q.Who:SetPoint("BOTTOM" .. from, q, to, x, 0)
+  q.Left:ClearAllPoints()
+  q.Left:SetPoint("TOP" .. from, q, to, x, -1)
+  q.Who:SetText(who)
+  q.Left:SetText(ns.Copy.minutes:format(left))
+  Style.Paint(q.Left, soon and "next" or "white")
+end
+
 local function build(holder, action)
   local f = CreateFrame("Frame", nil, holder)
   f:SetAllPoints(action)
@@ -44,9 +67,10 @@ local function build(holder, action)
   f.Note:SetAlpha(0.8)
 
   f.Buttons = {}
-  for _, list in ipairs({ ns.SmallButtons.list, ns.SmallButtons.combos }) do
+  for _, list in ipairs({ ns.SmallButtons.list, ns.SmallButtons.combos, ns.SmallButtons.extras }) do
     for _, button in ipairs(list) do f.Buttons[#f.Buttons + 1] = smallButton(f, button) end
   end
+  f.Counter = ns.Counter.Build(f)
 
   local side = ns.Classes.side
   if not side then return f end
@@ -72,7 +96,8 @@ function Round.Wanted(buttons)
 end
 
 -- A new spell may add a small button. Moving everything is slow, so it is only done then.
-local function outOfDate()
+local function outOfDate(f)
+  if f.Counter and f.Counter:IsShown() ~= ns.Counter.Shown() then return true end
   for _, b in ipairs(ns.SmallButtons.column) do
     if b:IsShown() ~= ns.SmallButtons.Wanted(b) then return true end
   end
@@ -97,12 +122,15 @@ function Round.Look(name, label, arrange)
       q:SetShown(q.button:IsShown()) -- the picture is always there together with its button
       ns.SmallButtons.Paint(q.Icon, q.button)
       q.Count:SetText(q.button.count or "")
+      if q.button.need.leaves then paintGiven(q) end
     end
+    if Look.frame.Counter then ns.Counter.Paint(Look.frame.Counter) end
   end
 
   function Look.Layout(holder, action, side)
     local f = Look.frame
     arrange(f, holder, action, side)
+    if f.Counter then f.Counter:SetShown(ns.Counter.Shown()) end
     Wear(action, "round", action, f.Icon)
     if f.Side then
       f.Side:SetShown(side:IsShown())
@@ -119,7 +147,7 @@ function Round.Look(name, label, arrange)
     f.Icon:SetShown(following ~= nil)
     f.Done:SetShown(following == nil)
     if following then f.Icon:Set(following.item, following.spell, following.icon) end
-    if outOfDate() then Look.Layout(ns.Button.holder, ns.Button.action, ns.Button.side) end
+    if outOfDate(f) then Look.Layout(ns.Button.holder, ns.Button.action, ns.Button.side) end
     Look.PaintSmall()
     f.Label:SetText(text)
     f.Note:SetText(note)

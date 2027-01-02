@@ -5,9 +5,13 @@ local _, ns = ...
 --          For a need with swap it puts on the first of the choices, and a right-click the second.
 --          With change it calls the pet shown, and a right-click shows the next one
 --   combos one for things used together, such as food and water (see Core/Combos.lua)
---   column those two, in the order the ring shows them
+--   extras one for each spell a class wants there, such as one with a long cooldown: a click casts it, and it is grey
+--          until it can be cast again. A class lists them:
+--            extras = { { key, name, short, icon, spells, onOthers, inCombat }, .. }   onOthers: cast on the target with a
+--            left-click, and on the player with a right-click
+--   column those three, in the order the ring shows them
 --   casts  one for everything else, such as a buff: a click does it. Only the bar has room for those
-local SmallButtons = { list = {}, combos = {}, column = {}, casts = {} }
+local SmallButtons = { list = {}, combos = {}, extras = {}, column = {}, casts = {} }
 ns.SmallButtons = SmallButtons
 local Secure, Needs, Copy, Combos, Choices = ns.Secure, ns.Needs, ns.Copy, ns.Combos, ns.Choices
 
@@ -16,7 +20,7 @@ local Secure, Needs, Copy, Combos, Choices = ns.Secure, ns.Needs, ns.Copy, ns.Co
 --   Read(b)     what is there now: b.item and b.count, or b.there. Also in combat
 --   Arm(b)      gives the two clicks what they do. Outside combat only
 --   Wanted(b), PostClick   optional: has the player a use for it, and what a click does besides
-local sorts = { use = {}, swap = {}, change = {} }
+local sorts = { use = {}, swap = {}, change = {}, cast = {} }
 
 local function sortOf(need) return need.use and sorts.use or need.swap and sorts.swap or need.change and sorts.change end
 
@@ -30,8 +34,9 @@ function sorts.use.Tip(need)
   if not need.parts and ns.Trade.For(need) then return giveTip(need) end
   local With = ns.Keys.With
   local use = need.onTarget and Copy.useTarget:format(need.use) or need.use
+  local who, left = ns.Given.Now(need)
   return need.name, With(Copy.leftClick:format(use), need.key .. "_use"),
-    With(Copy.rightClick:format(need.make), need.key .. "_make")
+    With(Copy.rightClick:format(need.make), need.key .. "_make"), who and Copy.hasIt:format(who, left)
 end
 
 function sorts.use.Read(b)
@@ -86,6 +91,29 @@ function sorts.change.PostClick(b, mouse, down)
   if b:IsMouseOver() then b:GetScript("OnEnter")(b) end
 end
 
+function sorts.cast.Tip(need)
+  local With = ns.Keys.With
+  if not need.onOthers then return need.name, With(Copy.leftClick:format(Copy.cast), need.key) end
+  return need.name, With(Copy.leftClick:format(Copy.castTarget), need.key), Copy.rightClick:format(Copy.castSelf)
+end
+
+-- The game does not say when the time is over, so it is looked at again then.
+function sorts.cast.Read(b)
+  local spell = Needs.Best(b.need.spells)
+  local left = spell and Needs.api.Cooling(spell)
+  b.there = not left
+  ns.Later.Look(b, left, ns.Button.Refresh)
+end
+
+function sorts.cast.Arm(b)
+  if b.need.onOthers then
+    Secure.Set(b, Secure.LEFT, Needs.OnTarget(b.spell))
+    Secure.Set(b, Secure.RIGHT, "spell", b.spell, "player")
+  else
+    Secure.Set(b, Secure.LEFT, "spell", b.spell, "player")
+  end
+end
+
 local function castTip(need)
   if need.kind ~= "buff" then return need.name, Copy.leftClick:format(need.click or Copy.cast) end
   return need.name, Copy.leftClick:format(need.onOthers and Copy.castTarget or Copy.castSelf),
@@ -115,7 +143,10 @@ function SmallButtons.Build(holder)
       add(SmallButtons.casts, need, holder, castTip)
     end
   end
-  for _, list in ipairs({ SmallButtons.combos, SmallButtons.list }) do
+  for _, extra in ipairs(ns.Class.extras or {}) do
+    add(SmallButtons.extras, extra, holder, sorts.cast.Tip).sort = sorts.cast
+  end
+  for _, list in ipairs({ SmallButtons.combos, SmallButtons.list, SmallButtons.extras }) do
     for _, b in ipairs(list) do SmallButtons.column[#SmallButtons.column + 1] = b end
   end
 end
@@ -166,7 +197,16 @@ end
 -- What is in the bags now. Also in combat, unless the game hides it then.
 function SmallButtons.Read()
   for _, b in ipairs(SmallButtons.list) do b.sort.Read(b) end
+  for _, b in ipairs(SmallButtons.extras) do b.sort.Read(b) end
   for _, b in ipairs(SmallButtons.combos) do b.count = Combos.Read(b.need) end
+end
+
+-- After a cast of the player. The game tells a moment later that the spell waits.
+function SmallButtons.Cast(spell)
+  if Needs.IsSecret(spell) then return end
+  for _, b in ipairs(SmallButtons.extras) do
+    if tContains(b.need.spells, spell) then C_Timer.After(0.2, ns.Button.Refresh) end
+  end
 end
 
 -- Gives every button what it does. Outside combat only.
@@ -174,6 +214,10 @@ function SmallButtons.Refresh()
   SmallButtons.Read()
   for _, b in ipairs(SmallButtons.list) do
     b.spell = Needs.Maker(b.need)
+    b.sort.Arm(b)
+  end
+  for _, b in ipairs(SmallButtons.extras) do
+    b.spell = Needs.Best(b.need.spells)
     b.sort.Arm(b)
   end
   for _, b in ipairs(SmallButtons.combos) do

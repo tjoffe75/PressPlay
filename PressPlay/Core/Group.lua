@@ -41,6 +41,16 @@ function api.UnitHas(unit, name)
   return not ok or Needs.IsSecret(aura) or aura ~= nil, ok and Needs.Renew(aura) or nil
 end
 
+-- When a buff that the player gave this one ends. Nil when there is none, and when the game does not tell.
+function api.Gave(unit, name)
+  local ok, aura = pcall(C_UnitAuras.GetAuraDataBySpellName, unit, name, "HELPFUL")
+  if not ok or aura == nil or Needs.IsSecret(aura) or Needs.Open(aura.sourceUnit) ~= "player" then return end
+  return Needs.Open(aura.expirationTime)
+end
+
+-- Is this one so close that the game tells about all the buffs?
+function api.Sees(unit) return UnitIsVisible(unit) == true end
+
 -- Name, class and level. What the game hides is nil.
 function api.Who(unit)
   local _, class = UnitClass(unit)

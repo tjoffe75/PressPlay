@@ -243,7 +243,8 @@ end
 -- "Lights up when it is time for Pyroblast.", when the name does not say so itself.
 local function helpText()
   if not Alerts.IsOwn(picked) then return Copy.notYet end
-  if Alerts.IsReminder(picked) then return Copy.remindHelp end
+  if Alerts.IsWarning(picked) then return Copy.warnHelp end
+  if Alerts.IsShield(picked) then return picked.quiet and Copy.gaugeHelp or Copy.remindHelp end
   local spell = picked.press and C_Spell.GetSpellName(picked.press[1])
   return spell and spell ~= picked.name and Copy.procPress:format(spell) or ""
 end
@@ -293,7 +294,7 @@ local function procCard(f, y)
   onUpdate(card, function()
     name:SetText(picked.name)
     toggle:SetOn(not DB.Proc(picked.key).off)
-    local remindOnly, counted = Alerts.IsReminder(picked), picked.counts ~= nil
+    local remindOnly, counted = Alerts.IsShield(picked), picked.counts ~= nil
     -- The game plays a sound only for what it can look for by its number, and we for what is counted.
     local parts = { [sound] = picked.auras ~= nil or counted, [remind] = remindOnly, [gauge] = remindOnly }
     for most, at in pairs(ats) do parts[at] = counted and picked.counts.most == most end

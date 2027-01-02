@@ -26,6 +26,8 @@ local _, ns = ...
 --     together = { spells, items, word }: spells that give it to the whole group at once, what each of them
 --       uses up, and a short word for that. Their IDs are in auras too
 --     taught = the level at which each rank is learned, to find one that works on a low player
+--   few: optional, for a buff that is used up bit by bit: with this many uses left it is cast again
+--   leaves: optional, for what is given to one other player (see Core/Given.lua)
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
 --   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
 --     spells } for each (see Core/Choices.lua). The first one learned is cast, always in its highest rank, or the one the player
@@ -81,11 +83,19 @@ function api.AuraEnds(id)
   return aura and Needs.Open(aura.expirationTime)
 end
 
--- The second value is from Needs.Renew.
+-- How many times a buff still works, for one that is used up bit by bit. Nil when the game does not tell, and for others.
+function Needs.Uses(aura)
+  if aura == nil or Needs.IsSecret(aura) then return end
+  for _, n in ipairs({ Needs.Open(aura.charges) or 0, Needs.Open(aura.applications) or 0 }) do
+    if n > 0 then return n end
+  end
+end
+
+-- The second value is from Needs.Renew, and the third from Needs.Uses.
 function api.HasAura(id)
   local ok, aura = pcall(C_UnitAuras.GetPlayerAuraBySpellID, id)
   if not ok then return false end
-  return Needs.IsSecret(aura) or aura ~= nil, Needs.Renew(aura)
+  return Needs.IsSecret(aura) or aura ~= nil, Needs.Renew(aura), Needs.Uses(aura)
 end
 
 -- The second value is true when the game hides the number, which it may do in combat.
@@ -119,6 +129,16 @@ function api.IsFoe(unit)
   return UnitExists(unit) and Needs.Open(UnitCanAttack("player", unit)) ~= false and Needs.Open(UnitIsDead(unit)) ~= true
 end
 function api.HasPet() return UnitExists("pet") end
+-- Does the pet cast this by itself? Nil when the game hides it.
+function api.PetCasts(spells)
+  local name = C_Spell.GetSpellName(spells[1]) -- of every rank
+  for i = 1, NUM_PET_ACTION_SLOTS do
+    local this, _, _, _, _, auto = GetPetActionInfo(i)
+    if Needs.IsSecret(this) or Needs.IsSecret(auto) then return end
+    if this and this == name then return auto == true end
+  end
+  return false
+end
 function api.Mounted() return IsMounted() or UnitOnTaxi("player") end -- pets are away on a flight too
 -- How long until the spell can be cast, or nil when it can. Whether it waits is told in combat too, how long is not:
 -- then it is the time the spell always has.

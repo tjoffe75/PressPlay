@@ -24,7 +24,7 @@ for _, name in ipairs({ "Members", "Reach", "UnitHas", "Who" }) do real[name] = 
 ns.Needs.api.Members = function() local units = {} for i, m in ipairs(group) do units[i] = m.unit end return units end
 ns.Needs.api.Reach = function(unit) return not member(unit).far end
 ns.Needs.api.UnitHas = function(unit, name) return member(unit).has[name] == true end
-ns.Needs.api.Who = function(unit) local m = member(unit) return m.name, m.class, m.level end
+ns.Needs.api.Who = function(unit) local m = member(unit) if not m then return real.Who(unit) end return m.name, m.class, m.level end
 -- Everything in the settings window, also inside its pages and cards.
 function settingsParts(from, list)
   list = list or {}

@@ -51,9 +51,11 @@ local function showRows()
   for _, t in ipairs({
     { key = side.key, text = side.label, has = side.key ~= nil },
     { text = ns.SmallButtons.Title(), has = #ns.SmallButtons.column > 0, control = smallChips },
+    { key = "counter", text = ns.Counter.Title(), has = ns.Counter.Title() ~= nil },
     { key = "hold", text = ns.Holds.Title(), has = ns.Holds.Title() ~= nil },
     { text = ns.Dots.Title(), has = ns.Dots.Title() ~= nil, control = dotsSwitch },
     { key = "procs", text = Copy.alerts, has = #ns.Alerts.All() > 0 },
+    { key = "announce", text = ns.Announce.Title(), has = ns.Announce.Title() ~= nil },
     { key = "minimap", text = Copy.showMinimap, has = true },
   }) do
     if t.has then

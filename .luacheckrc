@@ -9,4 +9,4 @@ read_globals = { "C_AddOns", "LOCALIZED_CLASS_NAMES_MALE", "RAID_CLASS_COLORS", 
   "GameTooltip", "HideUIPanel", "SettingsPanel", "InCombatLockdown", "InCinematic", "IsPlayerSpell", "issecretvalue", "tAppendAll", "tContains", "tIndexOf", "tinsert",
   "UIParent", "UnitClass", "UnitExists", "UnitGetTotalAbsorbs", "GetSpellBaseCooldown", "IsMounted", "GetWeaponEnchantInfo", "GetInventoryItemID", "C_Container", "C_StringUtil", "PlaySoundFile", "NUM_BAG_SLOTS",
   "TradeFrame", "UnitLevel", "C_Secrets", "IsInGroup", "IsInRaid", "GetNumGroupMembers", "GetNumSubgroupMembers", "GetTime",
-  "UnitIsUnit", "UnitOnTaxi", "UnitIsConnected", "UnitIsDeadOrGhost", "UnitCanAssist", "UnitCanAttack", "UnitName", "wipe", "UnitIsDead", "Enum", "geterrorhandler" }
+  "UnitIsUnit", "UnitOnTaxi", "UnitIsConnected", "UnitIsVisible", "GetPetActionInfo", "NUM_PET_ACTION_SLOTS", "LE_PARTY_CATEGORY_INSTANCE", "C_ChatInfo", "UnitIsDeadOrGhost", "UnitCanAssist", "UnitCanAttack", "UnitName", "wipe", "UnitIsDead", "Enum", "geterrorhandler" }
