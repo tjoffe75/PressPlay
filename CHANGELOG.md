@@ -6,7 +6,17 @@
   - Warlock: Immolate, Corruption, Siphon Life, your bane and your curse. Priest: Shadow Word: Pain and Devouring Plague.
   - Choose round icons or bars, or turn it off, under Controls. Hold Shift and drag it where you want it, in every look.
   - It is there only while an enemy is your target.
-  - Not tried in a real fight yet. Tell me if something is wrong with it.
+- **More for priests.**
+  - Small buttons for Fear Ward and Desperate Prayer, also in a fight. They are grey until the spell is ready again. Fear Ward: left-click for your target or you, right-click for you. Each can have a key.
+  - Inner Fire is asked for again when 5 of its hits or fewer are left.
+  - Touch of Weakness can be kept ready. It is off from the start: turn it on under Ready.
+- **More for warlocks.**
+  - See how much is left of Sacrifice and Shadow Ward.
+  - The number of your Soul Shards is always on the screen. Turn it off under Controls.
+  - See who has your Soulstone and for how long, beside its small button. It turns yellow for the last five minutes. In the look Bar the time is there when Soulstone is turned on under Ready, and the name is under the mouse.
+  - A yellow alert in a group while your demon uses Torment by itself.
+  - Ritual of Summoning tells your group who is summoned and asks for help with the portal. Turn it off under Controls.
+  - None of this is tried in the real game yet. Tell me if something is wrong with it.
 
 ## 0.1.0-beta9
 

@@ -36,11 +36,16 @@ ns.Classes.Register({
           applies = { 758, 17945, 17947, 17949 }, marks = { 1803, 1823, 1824, 1825 } } } },
     -- Most want it only in a group.
     { key = "soul", name = "Soulstone", short = "Soul", icon = "INV_Misc_Orb_04", kind = "set", label = "Soulstones",
-      offAtFirst = true, costs = SHARD, use = "use", make = "create", onTarget = true, inCombat = true, names = RANKS,
+      offAtFirst = true, costs = SHARD, use = "use", make = "create", onTarget = true,
+      leaves = { auras = { 20707, 20762, 20763, 20764, 20765 }, seconds = 1800 }, inCombat = true, names = RANKS,
       spells = { 693, 20752, 20755, 20756, 20757 }, items = { 5232, 16892, 16893, 16895, 16896 } },
     { key = "breath", name = "Unending Breath", short = "Breath", icon = "Spell_Shadow_DemonBreath", kind = "buff",
       offAtFirst = true, onOthers = true, spells = { 5697 } },
   },
+  -- From the first Drain Soul.
+  counter = { item = SHARD.item, name = "Soul Shards", icon = "INV_Misc_Gem_Amethyst_02", spells = { 1120 } },
+  announce = { name = "Ritual of Summoning", spells = { 698 },
+    text = "Summoning %s. Two more, please click the portal." },
   holds = {
     { key = "fear", name = "Fear", icon = "Spell_Shadow_Possession", spells = { 5782, 6213, 6215 } },
     { key = "banish", name = "Banish", icon = "Spell_Shadow_Cripple", spells = { 710, 18647 } },
@@ -58,6 +63,16 @@ ns.Classes.Register({
     { key = "curse", name = "Curse", icon = "Spell_Shadow_CurseOfMannoroth",
       spells = { 702, 1108, 6205, 7646, 11707, 11708, 704, 7658, 7659, 11717, 1714, 11719,
         440892, 1311676, 1311677, 1311680, 18223 } },
+  },
+  reminders = {
+    -- Sacrifice is a spell of the Voidwalker. Neither is wanted all the time.
+    { key = "shield", name = "Sacrifice and Shadow Ward", icon = "Spell_Shadow_SacrificialShield", quiet = true,
+      byPet = true, talent = { 697, 6229 },
+      spells = { 7812, 19438, 19440, 19441, 19442, 19443, 6229, 11739, 11740, 28610 } },
+  },
+  warnings = {
+    { key = "torment", name = "Torment", icon = "Spell_Shadow_GatherShadows", talent = { 697 },
+      spells = { 3716, 7809, 7810, 7811, 11774, 11775 } },
   },
   procs = {
     { key = "nightfall", name = "Nightfall", icon = "Spell_Shadow_Twilight", auras = { 17941 }, talent = { 18094 },

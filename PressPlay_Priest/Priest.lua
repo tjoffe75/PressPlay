@@ -10,6 +10,7 @@ ns.Classes.Register({
       spells = { 1243, 1244, 1245, 2791, 10937, 10938 }, auras = { 21562, 21564 },
       together = { spells = { 21562, 21564 }, items = { 17028, 17029 }, word = "candles" } },
     { key = "fire", name = "Inner Fire", short = "Fire", icon = "Spell_Holy_InnerFire", kind = "buff",
+      few = 5, -- of 20 hits
       spells = { 588, 7128, 602, 1006, 10951, 10952 } },
     { key = "spirit", name = "Divine Spirit", short = "Spirit", icon = "Spell_Holy_DivineSpirit", kind = "buff",
       onOthers = true, last = { WARRIOR = true, ROGUE = true }, taught = { 30, 40, 50, 60 },
@@ -22,6 +23,15 @@ ns.Classes.Register({
       offAtFirst = true, onOthers = true, taught = { 30, 42, 56 },
       spells = { 976, 10957, 10958 }, auras = { 27683 },
       together = { spells = { 27683 }, items = { 17029 }, word = "candles" } },
+    -- Only the undead have it, and not all of them want it.
+    { key = "touch", name = "Touch of Weakness", short = "Touch", icon = "Spell_Shadow_DeadofNight", kind = "buff",
+      offAtFirst = true, spells = { 2652, 19261, 19262, 19264, 19265, 19266 } },
+  },
+  extras = {
+    { key = "ward", name = "Fear Ward", short = "Ward", icon = "Spell_Holy_Excorcism", onOthers = true, inCombat = true,
+      spells = { 6346 } },
+    { key = "prayer", name = "Desperate Prayer", short = "Prayer", icon = "Spell_Holy_Restoration", inCombat = true,
+      spells = { 13908, 19236, 19238, 19240, 19241, 19242, 19243 } },
   },
   holds = {
     { key = "shackle", name = "Shackle Undead", icon = "Spell_Nature_Slow", spells = { 9484, 9485, 10955 } },

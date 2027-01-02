@@ -11,7 +11,7 @@ check("no Travel key", PressPlay_ToggleTravel, nil)
 check("no portal key", PressPlayKey_Stormwind_group, nil)
 for i = 1, GetNumBindings() do
   local name = GetBinding(i)
-  if name and name:find("PressPlayKey_") then check("a mage key is in the menu", name, nil) end
+  if name and name:find("PressPlayKey_") and not name:find("_ward:") and not name:find("_prayer:") then check("a mage key is in the menu", name, nil) end
 end
 SlashCmdList.PRESSPLAY("travel") ns.Settings.Hide()
 -- What only a priest has. Shadow Protection is there for those who want it.
@@ -29,7 +29,7 @@ check("what the shield leaves is in the game", C_Spell.GetSpellName(ns.Class.rem
 ns.DB.ui.look = "bar" ns.Button.Dress()
 check("the bar works too", armed(), 588)
 ns.Settings.Toggle()
-check("no mage setting", #ns.Settings.frame.Updates, 5 + 3 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + (1 + 3 + 5 + 2) + 3 * 2 + 3 + 1) -- the last: the dots, before it three: the cards with lines
+check("no mage setting", #ns.Settings.frame.Updates, 3 + 5 + 3 + 1 + 1 + 4 + 1 + 2 + 1 + 1 + (1 + 3 + 5 + 2) + 3 * 2 + 3 + 1) -- the first: Touch of Weakness and the small buttons; the last: the dots, before it three: the cards with lines
 check("settings open", ns.Settings.frame:IsShown(), true)
 check("a class with an error is refused", pcall(ns.Classes.Register, { token = "X", color = {}, needs = { { key = "a" } } }), false)
 local one = { key = "a", name = "A", icon = "x", talent = { 1 }, spells = { 1 } }
