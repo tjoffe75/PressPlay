@@ -54,13 +54,15 @@ local steps = {
   called = function() local n = pick(ns.Class.needs) if n.choices then ns.Choices.Cast(pick(pick(n.choices).spells)) end end, unarmed = function() weapons[17] = nil end,
   settings = function() if not fight then S.Toggle() end end,
   travel = function() if not fight then Travel.Toggle() end end,
-  fight = function() fight = true S.Hide() Travel.Hide() B.EnterCombat() end,
+  fight = function() stays = fightSpell() fight = true S.Hide() Travel.Hide() B.EnterCombat() end,
+  poor = function() local on = rnd(2) == 1 ns.Game.TooPoor = function() return on end end,
+  form = function() local on = pick({ 2457, 71, 2458, 0 }) ns.Game.InForm = function(id) if on > 0 then return id == on end end end,
   peace = function() fight = false B.LeaveCombat() end,
   lock = function() M.ToggleLock() end,
   drag = function() if not fight then M.cover:GetScript("OnDragStart")(M.cover) if rnd(2) == 1 then M.Stop() end end end,
   hover = hoverAll,
   target = function() local foe = rnd(2) == 1 ns.Game.IsFoe = function() return foe end if ns.Dots.place then local w = ns.Dots.watch if w:IsEventRegistered("PLAYER_TARGET_CHANGED") then w:GetScript("OnEvent")(w, "PLAYER_TARGET_CHANGED") end end end,
-  cast = function() local id = pick(spells) ns.CastTarget.Sent(pick({ "", "Anna", "Bo Smith", UnitName("player") })) ns.Given.Cast(id) ns.Announce.Cast(id) ns.Reminders.Cast(id) Q.Cast(id) end,
+  cast = function() local id = pick(spells) ns.CastTarget.Sent(pick({ "", "Anna", "Bo Smith", UnitName("player") })) ns.Given.Cast(id) ns.Announce.Cast(id) ns.Reminders.Cast(id) Q.Cast(id) ns.FightBuff.Cast(id) end,
   give2 = function() for _, n in ipairs(ns.Class.needs) do if n.leaves then ns.CastTarget.Sent(pick({ "", "Anna" })) ns.Given.Cast(pick(n.leaves.auras)) end end end,
   look = function() ns.Given.Look() end,
   band = function() local on = rnd(2) == 1 IsInGroup = function() return on end ns.Signals.Update() end,
@@ -71,13 +73,15 @@ local steps = {
 if #spells == 0 then steps.learn, steps.forget, steps.aura = nil, nil, nil end -- a rogue's poison is no spell
 local names = {} for name in pairs(steps) do names[#names + 1] = name end table.sort(names)
 local say = ns.Print ns.Print = function() end
-local function best(list) local top for _, id in ipairs(list) do if known[id] then top = id end end return top end
+function best(list) local top for _, id in ipairs(list) do if known[id] then top = id end end return top end
+-- In a fight the big button has only a buff that is cast there too, in the rank that was the best when the fight began.
+function fightSpell() for _, n in ipairs(ns.Class.needs) do if n.lasts and not ns.DB.IsOff(n) and best(n.spells) then return best(n.spells) end end end
 local wrong = 0
 for i = 1, 600 do
   local name = pick(names)
   try(name, steps[name]) try("refresh", refresh)
   local spell = armed()
-  if fight then if spell then wrong = wrong + 1 end
+  if fight then if spell ~= stays then wrong = wrong + 1 end
   elseif spell then
     local right = false
     for _, need in ipairs(ns.Class.needs) do

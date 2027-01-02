@@ -23,6 +23,7 @@ Core\Needs.lua
 Core\Choices.lua
 Core\OnePerGiver.lua
 Core\Kinds.lua
+Core\FightBuff.lua
 Core\Weapon.lua
 Core\GroupBuffs.lua
 Core\Trade.lua

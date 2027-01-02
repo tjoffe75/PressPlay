@@ -85,6 +85,15 @@ end
 function Game.Trading() return TradeFrame ~= nil and TradeFrame:IsShown() end
 function Game.PartnerLevel() return UnitLevel("npc") end -- the game's own name for the other one in a trade
 function Game.Usable(spell) return C_Spell.IsSpellUsable(spell) end
+-- Has the player too little of what it costs, such as rage?
+function Game.TooPoor(spell) return Game.Open((select(2, Game.Usable(spell)))) == true end
+
+-- Is the player in the form, or the stance, of this spell? Nil when the game does not tell.
+function Game.InForm(spell)
+  local form = Game.Open(GetShapeshiftForm())
+  local id = form and form > 0 and Game.Open((select(4, GetShapeshiftFormInfo(form))))
+  if form == 0 or id then return id == spell end
+end
 
 -- Can the player fight it? Dead ones do not count. What the game hides counts as yes.
 function Game.IsFoe(unit)

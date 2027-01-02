@@ -23,8 +23,11 @@ function on.UNIT_AURA()
   if not ns.BigButton.fighting then soon() end
 end
 on.BAG_UPDATE_DELAYED = soon
+-- What is learned in a fight waits until it is over.
+local learned = false
 function on.SPELLS_CHANGED()
-  if not ns.Combat.Locked() and ns.BigButton.look then
+  learned = ns.Combat.Locked()
+  if not learned and ns.BigButton.look then
     ns.Holds.Refresh()
     ns.Dots.Refresh()
     ns.Alerts.Refresh()
@@ -38,7 +41,10 @@ function on.PLAYER_REGEN_DISABLED()
   ns.Settings.Hide()
   ns.BigButton.EnterCombat()
 end
-function on.PLAYER_REGEN_ENABLED() ns.BigButton.LeaveCombat() end
+function on.PLAYER_REGEN_ENABLED()
+  ns.BigButton.LeaveCombat()
+  if learned then on.SPELLS_CHANGED() end
+end
 
 function on.UNIT_SPELLCAST_START(_, _, spell)
   if not ns.Game.IsSecret(spell) then ns.Classes.Tell("CastStart", spell) end
@@ -54,6 +60,7 @@ function on.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
   ns.Announce.Cast(spell)
   ns.SmallButtons.Cast(spell)
   ns.Signals.Cast(spell)
+  ns.FightBuff.Cast(spell)
 end
 
 -- Events about a unit are only asked for when it is the player.
@@ -105,9 +112,22 @@ local function followGiven()
   end
 end
 
+local function anyForm()
+  for _, extra in ipairs(ns.Class.extras or {}) do
+    if extra.form then return true end
+  end
+  return false
+end
+
 -- What only some classes have.
 local function followMore()
   if ns.Counter.Follows() then on.UNIT_INVENTORY_CHANGED = soon end
+  if anyForm() then on.UPDATE_SHAPESHIFT_FORM = soon end
+  if ns.Needs.Any("power") then
+    function on.SPELL_UPDATE_USABLE()
+      if not ns.BigButton.fighting then soon() end
+    end
+  end
   if ns.Needs.Any("levels") then followTrade() end
   if ns.Needs.Any("onOthers") then followGroup() end
   if ns.Needs.Any("leaves") then followGiven() end

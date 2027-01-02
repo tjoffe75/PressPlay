@@ -7,11 +7,15 @@ ns.BigButton = BigButton
 local Copy, Combat = ns.Copy, ns.Combat
 
 -- A look: { label, Build(holder, action), Layout(holder, action, side), Paint(states, following, label, note),
--- PaintSmall(), and optional Beside(), the frame a window of the class opens beside }
+-- PaintSmall(), PaintFight(state, label, note) for the big button alone in a fight, and optional
+-- Beside(), the frame a window of the class opens beside }
 function BigButton.RegisterLook(name, look) BigButton.looks[name] = look end
 
 -- In combat the buttons are dimmed and wait, all but those with something to use then.
 function BigButton.Free() return not BigButton.fighting end
+
+-- stays: the big one has something to cast in this fight.
+local function canPress() return BigButton.Free() or BigButton.stays end
 
 local function build()
   local holder = CreateFrame("Frame", "PressPlayHolder", UIParent)
@@ -25,7 +29,7 @@ local function build()
   ns.Widgets.Tooltip(b, function()
     return BigButton.tip or BigButton.label or Copy.title, Copy.rightClick:format(Copy.settings)
   end)
-  ns.Feedback.Add(b, BigButton.Free)
+  ns.Feedback.Add(b, canPress)
   BigButton.action = b
 
   -- For the part of the class that has a button of its own, such as Travel.
@@ -120,12 +124,22 @@ local function wake(states)
   end), at
 end
 
+-- What the big button shows in a fight, when it has something to cast there. What it casts was chosen before.
+local function paintFight()
+  local state = BigButton.stays and ns.FightBuff.State()
+  if not state then return end
+  wake({ state })
+  BigButton.label, BigButton.tip = state.name, nil
+  BigButton.look.PaintFight(state, state.name, state.progress or Copy.press)
+end
+
 function BigButton.Refresh()
   if not BigButton.look then return end
   if Combat.Locked() or BigButton.fighting then -- the looks of the small buttons are free, what they do is not
     ns.SmallButtons.Read()
     ns.SpellRow.Refresh()
     BigButton.look.PaintSmall()
+    paintFight()
     return
   end
   local states, following = ns.Needs.Read(ns.Class.needs)
@@ -149,9 +163,13 @@ end
 function BigButton.EnterCombat()
   BigButton.fighting = true
   if not BigButton.look then return end
+  BigButton.stays = false
   if not Combat.Locked() then
     ns.Move.Stop()
-    arm(nil)
+    ns.FightBuff.Enter()
+    local state = ns.FightBuff.State()
+    arm(state)
+    BigButton.stays = state ~= nil
     ns.GroupBuffs.Follow(nil)
     ns.SmallButtons.Refresh() -- an open trade does not count in combat
     ns.Keys.Refresh()
@@ -159,7 +177,8 @@ function BigButton.EnterCombat()
   ns.Move.Refresh()
   ns.SpellRow.Refresh()
   BigButton.label, BigButton.tip = Copy.combat, nil
-  BigButton.holder:SetAlpha(0.35)
+  BigButton.holder:SetAlpha(BigButton.stays and 1 or 0.35)
+  paintFight()
   ns.Reminders.Update()
   ns.Signals.Update()
 end

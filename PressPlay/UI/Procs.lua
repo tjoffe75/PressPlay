@@ -8,6 +8,7 @@ local _, ns = ...
 --     longest  in place of auras for a harmful effect the player has on itself, which the game does not let
 --              us look for by its number: the longest it can last. Only for a class with no other such effect
 --     talent   what gives the proc. Without it in the player's own tree, the proc is not shown
+--     group    optional: the group it is in from the start, when that is not the first
 --     stacks   optional, true when there can be more than one
 --     timeless optional, true when it stays until it is used
 --     counts   optional, for one with stacks that we can count in a fight. With it the player picks at how many the sound

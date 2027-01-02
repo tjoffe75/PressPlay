@@ -103,8 +103,6 @@ function Look.Layout(_, action, side)
 end
 
 local function paintCell(c, state, following)
-  c:SetShown(state ~= nil)
-  if not state then return end
   c.Icon:Set(state.item, state.spell, state.icon)
   c.Icon:SetDesaturated(not state.met)
   c.Text:SetText(state.progress and state.have or state.short)
@@ -200,23 +198,41 @@ local function notHidden(states)
   return list
 end
 
--- The button says it in short: the cell of the need has the number, and the tooltip the rest.
-function Look.Paint(all, following, label)
-  local f, states = Look.frame, notHidden(all)
-  resize(placeExtras(#states))
-  for i, c in ipairs(f.Cells) do paintCell(c, states[i], following) end
-  placeSmall(f.Cells, states)
-  Look.PaintSmall()
-  local a = f.Action
-  a.Icon:SetShown(following ~= nil)
-  a.Done:SetShown(following == nil)
-  if following then a.Icon:Set(following.item, following.spell, following.icon) end
-  a.Over:SetText(following and (following.brief or following.progress or Copy.next) or "")
-  a.Label:SetText(following and following.short or label)
+-- The big button. shown: what its icon and its words are about, or nil when all is done.
+local function paintAction(shown, label)
+  local a = Look.frame.Action
+  a.Icon:SetShown(shown ~= nil)
+  a.Done:SetShown(shown == nil)
+  if shown then a.Icon:Set(shown.item, shown.spell, shown.icon) end
+  a.Over:SetText(shown and (shown.brief or shown.progress or Copy.next) or "")
+  a.Label:SetText(shown and shown.short or label)
   a.Label:ClearAllPoints()
-  if following then
+  if shown then
     a.Label:SetPoint("BOTTOMLEFT", a.Icon, "BOTTOMRIGHT", 8, -1)
   else
     a.Label:SetPoint("LEFT", a.Icon, "RIGHT", 8, 0)
   end
+end
+
+-- No cell is shown, hidden or moved here: they hold the buttons, which the game has locked.
+function Look.PaintFight(state, label)
+  for _, c in ipairs(Look.frame.Cells) do
+    if c.key == state.key then paintCell(c, state, state) end
+  end
+  paintAction(state, label)
+end
+
+-- The button says it in short: the cell of the need has the number, and the tooltip the rest.
+function Look.Paint(all, following, label)
+  local f, states = Look.frame, notHidden(all)
+  resize(placeExtras(#states))
+  for i, c in ipairs(f.Cells) do
+    local state = states[i]
+    c.key = state and state.key
+    c:SetShown(state ~= nil)
+    if state then paintCell(c, state, following) end
+  end
+  placeSmall(f.Cells, states)
+  Look.PaintSmall()
+  paintAction(following, label)
 end

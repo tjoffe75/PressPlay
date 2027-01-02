@@ -11,6 +11,7 @@ local _, ns = ...
 --            extras = { { key, name, short, icon, spells, onOthers, inCombat }, .. }   onOthers: cast on the target with a
 --            left-click, and on the player with a right-click
 --          With choices in place of spells it has two of them, one for each click. The player picks which
+--          With form = true it is a form or a stance, and has a ring while the player is in it
 --          With sort = "name" it does what the class has made for it with SmallButtons.AddSort(name, sort)
 --   column those three, in the order the ring shows them
 --   casts  one for everything else, such as a buff: a click does it. Only the bar has room for those
@@ -23,7 +24,7 @@ local Secure, Needs, Copy, Combos, Choices = ns.Secure, ns.Needs, ns.Copy, ns.Co
 --   Read(b)     what is there now: b.item and b.count, or b.there. b.mark is a color for how it is. Also in combat
 --   Arm(b)      gives the two clicks what they do. Outside combat only
 --   Wanted(b), PostClick   optional: has the player a use for it, and what a click does besides
-local sorts = { use = {}, swap = {}, change = {}, revive = {}, cast = {}, pair = {} }
+local sorts = { use = {}, swap = {}, change = {}, revive = {}, cast = {}, pair = {}, form = {} }
 
 function SmallButtons.AddSort(name, sort) sorts[name] = sort end
 
@@ -150,6 +151,16 @@ function sorts.pair.Arm(b)
   end
 end
 
+sorts.form.Tip, sorts.form.Arm = sorts.cast.Tip, sorts.cast.Arm
+
+-- As it was when the game does not tell.
+function sorts.form.Read(b)
+  b.there = true
+  local spell = Needs.Best(b.need.spells)
+  local on = spell and ns.Game.InForm(spell)
+  if on ~= nil then b.mark = on and "accent" or nil end
+end
+
 local function castTip(need)
   if need.kind ~= "buff" then return need.name, Copy.leftClick:format(need.click or Copy.cast) end
   return need.name, Copy.leftClick:format(need.onOthers and Copy.castTarget or Copy.castSelf),
@@ -163,6 +174,10 @@ local function add(list, need, holder, tip)
   ns.Feedback.Add(b, not need.inCombat and ns.BigButton.Free or nil):SetIgnoreParentAlpha(need.inCombat == true)
   list[#list + 1] = b
   return b
+end
+
+local function extraSort(extra)
+  return sorts[extra.sort] or extra.choices and sorts.pair or extra.form and sorts.form or sorts.cast
 end
 
 local function addSorted(list, need, holder, sort)
@@ -184,7 +199,7 @@ function SmallButtons.Build(holder)
     end
   end
   for _, extra in ipairs(ns.Class.extras or {}) do
-    addSorted(SmallButtons.extras, extra, holder, sorts[extra.sort] or extra.choices and sorts.pair or sorts.cast)
+    addSorted(SmallButtons.extras, extra, holder, extraSort(extra))
   end
   for _, list in ipairs({ SmallButtons.combos, SmallButtons.list, SmallButtons.extras }) do
     for _, b in ipairs(list) do SmallButtons.column[#SmallButtons.column + 1] = b end

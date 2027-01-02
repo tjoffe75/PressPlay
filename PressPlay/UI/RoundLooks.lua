@@ -151,6 +151,20 @@ function RoundLooks.Look(name, label, arrange)
     Look.PaintSmall()
   end
 
+  local function write(text, note)
+    Look.frame.Label:SetText(text)
+    Look.frame.Note:SetText(note)
+  end
+
+  function Look.PaintFight(state, text, note)
+    local f = Look.frame
+    f.Ring:Show({ Style.StateColor(state, state) })
+    f.Icon:Show()
+    f.Done:Hide()
+    f.Icon:Set(nil, state.spell, state.icon)
+    write(text, note)
+  end
+
   function Look.Paint(states, following, text, note)
     local f, names = Look.frame, {}
     for i, state in ipairs(states) do names[i] = Style.StateColor(state, following) end
@@ -160,8 +174,7 @@ function RoundLooks.Look(name, label, arrange)
     if following then f.Icon:Set(following.item, following.spell, following.icon) end
     if outOfDate(f) then Look.Layout(ns.BigButton.holder, ns.BigButton.action, ns.BigButton.side) end
     Look.PaintSmall()
-    f.Label:SetText(text)
-    f.Note:SetText(note)
+    write(text, note)
   end
   return Look
 end

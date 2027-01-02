@@ -152,6 +152,7 @@ for _, list in ipairs({ class.warnings or {}, class.extras or {} }) do for _, th
   end
 end end end
 for _, proc in ipairs(ns.Class.procs or {}) do known[proc.talent[1]] = true end B.Dress() -- made when there is a talent for one
-check("procs: one picture for each", #(ns.Procs.looks[1] or {}), #(ns.Class.procs or {}))
+local pictures = 0 for group = 1, ns.DB.GROUPS do pictures = pictures + #(ns.Procs.looks[group] or {}) end -- a class can start one in another group
+check("procs: one picture for each", pictures, #(ns.Class.procs or {}))
 for _, proc in ipairs(ns.Class.procs or {}) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end
 report()

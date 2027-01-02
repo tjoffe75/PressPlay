@@ -39,7 +39,7 @@ end
 
 function Style.StateColor(state, following)
   if state.met then return "accent" end
-  return state == following and "next" or "empty"
+  return state == following and not state.poor and "next" or "empty"
 end
 
 -- Parts ------------------------------------------------------------------------

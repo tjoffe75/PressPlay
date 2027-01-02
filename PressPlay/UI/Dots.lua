@@ -4,21 +4,30 @@ local _, ns = ...
 -- is missing. Only those the player has learned are there. A class names them, in the order they stand:
 --   dots = { { key, name, icon, spells = { every rank, and those that take the same place } }, .. }
 --     onMe    optional, true for one on the player, such as a seal. It is there when the others are: with an enemy as target
+--     anyones optional, true when it does not matter who cast it, such as what all of the same class share
+--     stacks  optional, true when there can be more than one
 --     talent  optional: what the player must know, when that is not the spells themselves, such as what leaves them there
 -- In combat no addon can see them, so the game shows what is there (see UI/AuraWatch.lua). It lies over the dim one.
 local Dots = { containers = {}, mine = {}, looks = {}, lacks = {}, examples = {}, spots = {} }
 ns.Dots = Dots
 local Style, Needs, Widgets, DB = ns.Style, ns.Needs, ns.Widgets, ns.DB
 
-local FILTER, ON_ME = "HARMFUL|PLAYER", "HELPFUL|PLAYER" -- only what the player has cast
+-- What the game is to look for.
+local function filter(dot) return (dot.onMe and "HELPFUL" or "HARMFUL") .. (dot.anyones and "" or "|PLAYER") end
 local DIM = 0.35
 
 local function dots() return ns.Class.dots or {} end
 
-local function learned()
+-- The player can take each of them away.
+local function hiddenKey(dot) return "dot_" .. dot.key end
+function Dots.Hidden(dot) return DB.class.hidden[hiddenKey(dot)] == true end
+function Dots.Hide(dot, on) DB.class.hidden[hiddenKey(dot)] = on or nil end
+
+-- What the player has learned, and with wanted only what is not taken away.
+function Dots.Learned(wanted)
   local list = {}
   for _, dot in ipairs(dots()) do
-    if Needs.Best(dot.talent or dot.spells) then list[#list + 1] = dot end
+    if Needs.Best(dot.talent or dot.spells) and not (wanted and Dots.Hidden(dot)) then list[#list + 1] = dot end
   end
   return list
 end
@@ -46,6 +55,13 @@ function ways.bars.Draw(parent, dot) return Widgets.TimeBar(parent, dot.name, ni
 
 local function draw(way, parent, dot)
   local f = ways[way].Draw(parent, dot)
+  if dot.stacks then
+    local top = CreateFrame("Frame", nil, f) -- over the time left
+    top:SetAllPoints()
+    top:SetFrameLevel(f.Bar:GetFrameLevel() + 2)
+    f.Count = Style.Text(top, 13, "white", true)
+    f.Count:SetPoint("BOTTOMRIGHT", f.Icon, 4, -3)
+  end
   f:SetPoint("CENTER", Dots.spots[dot.key])
   return f
 end
@@ -55,6 +71,7 @@ local function dim(f)
   f.Icon:SetAlpha(DIM)
   f.Time:Hide()
   f.Bar:Hide()
+  if f.Count then f.Count:Hide() end
   if f.Name then f.Name:SetAlpha(DIM) end
   return f
 end
@@ -68,12 +85,12 @@ local function build(way)
   Dots.containers[way] = c
   for _, dot in ipairs(dots()) do
     if dot.onMe and not Dots.mine[way] then Dots.mine[way] = ns.AuraWatch.Container(Dots.body, "player") end
-    local on, filter = dot.onMe and Dots.mine[way] or c, dot.onMe and ON_ME or FILTER
-    ns.AuraWatch.Add(on, dot.key, filter, { spells = dot.spells }, function(b)
+    ns.AuraWatch.Add(dot.onMe and Dots.mine[way] or c, dot.key, filter(dot), { spells = dot.spells }, function(b)
       local f = draw(way, b, dot)
       b:SetIcon(f.Icon)
       b:SetDurationBar(f.Bar, { direction = Enum.StatusBarTimerDirection.RemainingTime })
       b:SetDurationText(f.Time, {})
+      if f.Count then b:SetApplicationCount(f.Count, {}) end
       looks[dot.key] = f
     end)
   end
@@ -143,7 +160,7 @@ end
 -- While the settings are open they are there to see and to drag, with a made-up time.
 function Dots.Preview()
   if not Dots.place then return end
-  local way, list = DB.ui.dots, isPreview() and learned() or {}
+  local way, list = DB.ui.dots, isPreview() and Dots.Learned(true) or {}
   if way ~= "off" and #list > 0 and not Dots.examples[way] then Dots.examples[way] = {} end
   for i, dot in ipairs(way ~= "off" and list or {}) do
     local made = Dots.examples[way]
@@ -152,6 +169,7 @@ function Dots.Preview()
     f.Bar:SetMinMaxValues(0, 20)
     f.Bar:SetValue(17 - 3 * i)
     f.Time:SetText(17 - 3 * i .. "s")
+    if f.Count then f.Count:SetText(3) end
   end
   only(Dots.examples, way, list)
   update()
@@ -159,7 +177,7 @@ end
 
 -- After a change of the spells or the settings. Outside combat only. Nothing is made before there is something to show.
 function Dots.Refresh()
-  local way, list = DB.ui.dots, learned()
+  local way, list = DB.ui.dots, Dots.Learned(true)
   local on = way ~= "off" and #list > 0
   if on and not Dots.place then make() end
   if not Dots.place then return end

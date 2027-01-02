@@ -9,7 +9,7 @@ local _, ns = ...
 --   needs   what to keep ready, in order (see Core/Needs.lua)
 --   small   optional: what the player calls the small buttons, such as "Food and gems"
 --   combos  optional: things to use with one click, such as food and water (see Core/Combos.lua)
---   extras  optional: spells with a small button of their own (see UI/SmallButtons.lua)
+--   extras  optional: spells, forms or stances with a small button of their own (see UI/SmallButtons.lua)
 --   holds   optional: spells that hold an enemy, such as Polymorph (see UI/Holds.lua)
 --   dots    optional: spells that work on the enemy, or on the player, for a while (see UI/Dots.lua)
 --   dotsName optional: what the player calls them, when they are not all on the target

@@ -27,7 +27,7 @@ function Alerts.End(item, group) return ends[group] and ends[group][item.key] en
 function Alerts.In(item, group)
   local groups = DB.Proc(item.key).groups
   if groups then return groups[group] == true end
-  return group == (Alerts.IsReminder(item) and 2 or 1)
+  return group == (item.group or Alerts.IsReminder(item) and 2 or 1)
 end
 
 -- Is it in this group, and the group is not turned off? Without a group: in any such group?

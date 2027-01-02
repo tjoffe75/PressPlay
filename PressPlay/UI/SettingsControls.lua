@@ -40,6 +40,41 @@ local function dotsSwitch(card)
   end), Copy.dots)
 end
 
+-- One icon for each of the player's own, to take it away or back.
+local function dotIcons(card)
+  local f, size, gap = CreateFrame("Frame", nil, card), 26, 8
+  local icons = {}
+  f:SetHeight(CHIP)
+  for i, dot in ipairs(ns.Class.dots) do
+    local b = CreateFrame("Button", nil, f)
+    b.dot, icons[i] = dot, b
+    b:SetSize(size, size)
+    b.Icon = ns.Style.Icon(b, size)
+    b.Icon:SetPoint("CENTER")
+    b.Icon:Set(nil, nil, dot.icon)
+    Widgets.Tooltip(b, function() return dot.name, Copy.clickChange end)
+    b:SetScript("OnClick", Combat.Guard(function()
+      ns.Dots.Hide(dot, not ns.Dots.Hidden(dot))
+      showAll()
+    end))
+  end
+  onUpdate(card, function()
+    local learned, n = ns.Dots.Learned(), 0
+    for _, b in ipairs(icons) do
+      local has, off = tContains(learned, b.dot), ns.Dots.Hidden(b.dot)
+      b:SetShown(has)
+      b.Icon:SetDesaturated(off)
+      b.Icon:SetAlpha(off and 0.35 or 1)
+      if has then
+        b:SetPoint("LEFT", n * (size + gap), 0)
+        n = n + 1
+      end
+    end
+    f:SetWidth(math.max(1, n * (size + gap) - gap))
+  end)
+  return f
+end
+
 -- What is on the screen until the player turns it off. has is false when the class does not have it.
 local function showRows()
   local side, hide, rows = ns.Classes.side and ns.Classes.side.button or {}, function() return DB.ui.hide end, {}
@@ -49,6 +84,7 @@ local function showRows()
     { key = "counter", text = ns.Counter.Title(), has = ns.Counter.Title() ~= nil },
     { key = "hold", text = ns.Holds.Title(), has = ns.Holds.Title() ~= nil },
     { text = ns.Dots.Title(), has = ns.Dots.Title() ~= nil, control = dotsSwitch },
+    { text = Copy.dotsWhich, has = #(ns.Class.dots or {}) > 1, control = dotIcons },
     { key = "procs", text = Copy.alerts, has = #ns.Alerts.All() > 0 },
     { key = "announce", text = ns.Announce.Title(), has = ns.Announce.Title() ~= nil },
     { key = "minimap", text = Copy.showMinimap, has = true },
