@@ -38,7 +38,7 @@ A check is never turned off or made milder to get something through. If a rule i
   Circle, `Reminders.lua` what a class lists in `reminders`. The table in it has the same name. When a name on the screen or
   the job of a file changes, the file is renamed in the same change, and so is its test.
 - *A file has one job. Past 300 lines of code (comments do not count) the check asks for a look: if it is still one job, leave it; if not, split it. Past 500 it stops.
-- `Core` decides, `UI` shows. Nothing in `Core` draws.
+- *`Core` decides, `UI` shows. Nothing in `Core` draws.
 - Words for the player are in `Core/Copy.lua` or the class folder.
 - What is needed twice becomes a function. What is not needed yet is not built.
 - **As light as it can be.** Every new thing must be worth what it costs; the best change is often one that takes something away. No libraries.

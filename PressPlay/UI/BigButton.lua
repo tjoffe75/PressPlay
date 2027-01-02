@@ -12,7 +12,7 @@ local Copy, Combat = ns.Copy, ns.Combat
 function BigButton.RegisterLook(name, look) BigButton.looks[name] = look end
 
 -- In combat the buttons are dimmed and wait, all but those with something to use then.
-function BigButton.Free() return not BigButton.fighting end
+function BigButton.Free() return not Combat.fighting end
 
 -- stays: the big one has something to cast in this fight.
 local function canPress() return BigButton.Free() or BigButton.stays end
@@ -135,7 +135,7 @@ end
 
 function BigButton.Refresh()
   if not BigButton.look then return end
-  if Combat.Locked() or BigButton.fighting then -- the looks of the small buttons are free, what they do is not
+  if Combat.Locked() or Combat.fighting then -- the looks of the small buttons are free, what they do is not
     ns.SmallButtons.Read()
     ns.SpellRow.Refresh()
     BigButton.look.PaintSmall()
@@ -161,7 +161,7 @@ end
 
 -- The event comes just before the game locks the button, so it can still be made harmless.
 function BigButton.EnterCombat()
-  BigButton.fighting = true
+  Combat.fighting = true
   if not BigButton.look then return end
   BigButton.stays = false
   if not Combat.Locked() then
@@ -184,7 +184,7 @@ function BigButton.EnterCombat()
 end
 
 function BigButton.LeaveCombat()
-  BigButton.fighting = false
+  Combat.fighting = false
   if not BigButton.look then BigButton.Dress() else BigButton.Refresh() end
   ns.Reminders.Update()
   ns.Signals.Update()

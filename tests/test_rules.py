@@ -16,6 +16,7 @@ BREAKS = [
     ("PressPlay/UI/Settings.lua", 'local a = C_UnitAuras.GetPlayerAuraBySpellID(1)', "Core/Game.lua"),
     ("PressPlay/UI/BigButton.lua", 'f:SetScript("OnUpdate", go)', "every frame"),
     ("PressPlay/Core/GroupBuffs.lua", 'if class == "PRIEST" then go() end', "names a class"),
+    ("PressPlay/Core/Needs.lua", "f:SetAlpha(1)", "nothing in Core draws"),
     ("PressPlay/Core/Copy.lua", 'local t = "Cast Arcane Intellect" -- x', "names a class"),
     ("PressPlay/Core/Copy.lua", "-- such as Polymorph, for a mage", None),
     ("PressPlay/Core/Copy.lua", 'local damage, image = "--", "x" -- a mage', None),

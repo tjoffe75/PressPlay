@@ -41,5 +41,5 @@ function FightBuff.Cast(spell)
   local need = not Game.IsSecret(spell) and theNeed()
   if not need or not tContains(need.spells, spell) then return end
   ends = GetTime() + need.lasts
-  if ns.BigButton.fighting then ns.BigButton.Refresh() end
+  if ns.Combat.fighting then ns.BigButton.Refresh() end
 end

@@ -125,10 +125,7 @@ end
 local function build()
   local f = Widgets.Window("PressPlaySettings", Copy.title, WIDTH)
   f:SetPoint("CENTER", -410, 20) -- beside the button and the procs, so that every change can be seen
-  f:SetMovable(true)
-  f:RegisterForDrag("LeftButton")
-  f:SetScript("OnDragStart", f.StartMoving)
-  f:SetScript("OnDragStop", f.StopMovingOrSizing)
+  Widgets.Draggable(f)
   f.Updates, f.Pages = {}, {}
 
   local tabs, height, open, pages = {}, 0, 1, {}

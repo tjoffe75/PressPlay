@@ -54,7 +54,7 @@ function Reminders.Update()
   local told = ns.Game.IsSecret(shield) or shield ~= nil
   for _, item in ipairs(reminders()) do
     if looks[item.key] then
-      local now = ns.BigButton.fighting or DB.Proc(item.key).always and not ns.Settings.IsOpen()
+      local now = ns.Combat.fighting or DB.Proc(item.key).always and not ns.Settings.IsOpen()
       local shown = Alerts.IsOn(item) and now
       local ready = shown and isReady(item)
       for group, gate in pairs(looks[item.key]) do

@@ -20,7 +20,7 @@ end
 -- They change all the time in a fight.
 function on.UNIT_AURA()
   ns.Procs.Auras()
-  if not ns.BigButton.fighting then soon() end
+  if not ns.Combat.fighting then soon() end
 end
 on.BAG_UPDATE_DELAYED = soon
 -- What is learned in a fight waits until it is over.
@@ -118,7 +118,7 @@ local function followMore()
   if ns.Forms.Any() then on.UPDATE_SHAPESHIFT_FORM = soon end
   if ns.Needs.Any("power") then
     function on.SPELL_UPDATE_USABLE()
-      if not ns.BigButton.fighting then soon() end
+      if not ns.Combat.fighting then soon() end
     end
   end
   if ns.Needs.Any("levels") then followTrade() end
@@ -144,7 +144,7 @@ local function start()
   on.ITEM_LOCK_CHANGED = soon
   ns.Style.UseTheme(ns.DB.ui.theme)
   ns.MinimapIcon.Refresh()
-  if ns.Combat.Locked() then ns.BigButton.fighting = true else ns.BigButton.Dress() end
+  if ns.Combat.Locked() then ns.Combat.fighting = true else ns.BigButton.Dress() end
 end
 
 frame:RegisterEvent("PLAYER_LOGIN")

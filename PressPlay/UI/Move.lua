@@ -100,7 +100,7 @@ local function start(part)
   Move.Refresh()
 end
 
-local function shift() return IsShiftKeyDown() and not ns.BigButton.fighting and not Combat.Locked() end
+local function shift() return IsShiftKeyDown() and not ns.Combat.fighting and not Combat.Locked() end
 
 local function held(part) return Move.dragging and moving == part or part.cover:IsMouseOver() end
 

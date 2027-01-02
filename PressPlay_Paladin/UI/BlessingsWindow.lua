@@ -243,10 +243,7 @@ end
 local function build()
   local f = Widgets.Window("PressPlayBlessings", WORDS.title, WIDTH)
   f:SetPoint("CENTER", 0, 60)
-  f:SetMovable(true)
-  f:RegisterForDrag("LeftButton")
-  f:SetScript("OnDragStart", f.StartMoving)
-  f:SetScript("OnDragStop", f.StopMovingOrSizing)
+  Widgets.Draggable(f)
   f:SetScript("OnHide", function() if People.frame then People.frame:Hide() end end)
   headings(f)
   f.Rows = {}

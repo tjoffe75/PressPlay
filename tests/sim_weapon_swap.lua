@@ -33,7 +33,7 @@ check("the tip", tips(b), "Weapon stone|Left-click: put on Spellstone|Right-clic
 check("a key for each", does(PressPlayKey_stone_spell, 1) .. does(PressPlayKey_stone_fire, 1), "23626366")
 for _, look in ipairs(DB.LOOKS) do DB.ui.look = look B.Dress() check(look .. ": the small button", b:IsVisible(), true) end
 DB.ui.look = "bar" B.Dress() check("the bar: its word stays", B.looks.bar.frame.Cells[1].Text:GetText(), "Weapon")
-B.EnterCombat() B.Refresh() check("combat: no error", B.fighting, true) B.LeaveCombat()
+B.EnterCombat() B.Refresh() check("combat: no error", ns.Combat.fighting, true) B.LeaveCombat()
 -- The number on the weapon, from the game itself.
 local was = GetWeaponEnchantInfo GetWeaponEnchantInfo = function() return true, 5000, 0, 8059, true, 5000, 0, 1803 end
 check("main hand", select(3, realWeapon(16)), 8059) check("other hand", select(3, realWeapon(17)), 1803) GetWeaponEnchantInfo = was

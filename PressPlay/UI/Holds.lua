@@ -102,7 +102,7 @@ end
 -- While the settings are open, the bar is there to see, with a made-up time.
 function Holds.Preview()
   if not Holds.place then return end
-  local shown = wanted() and ns.Settings.IsOpen() and not ns.BigButton.fighting
+  local shown = wanted() and ns.Settings.IsOpen() and not ns.Combat.fighting
   Holds.looks = Holds.looks or {}
   for row, hold in ipairs(holds()) do
     local f = Holds.looks[row]

@@ -62,7 +62,7 @@ Files below are in `PressPlay`.
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
 | `Core/Profiles.lua` | The look, the places and what is shown, under a name: make, copy, change between, rename, delete. |
 | `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
-| `Core/Combat.lua` | The only place that asks if the game has locked the buttons. |
+| `Core/Combat.lua` | The only place that asks if the game has locked the buttons, and knows if a fight goes on. |
 | `UI/Themes.lua` | The themes: only colours, each named by what it is for. |
 | `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
 | `UI/Feedback.lua` | The light under the mouse on everything that casts. |

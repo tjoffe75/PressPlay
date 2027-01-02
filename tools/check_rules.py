@@ -18,6 +18,8 @@ ONLY_IN = [
     (r"\bC_UnitAuras\b|\bUnitBuff\b|\bIsPlayerSpell\b", {"Core/Game.lua", "UI/Holds.lua"}, "ask through Core/Game.lua"),
     (r"[\"']OnUpdate[\"']", {"UI/MinimapIcon.lua"}, "it runs on every frame; use an event or a ticker"),
 ]
+# Core decides and UI shows. This holds in the folder Core of a class too.
+DRAWS = r":(CreateTexture|CreateFontString|SetPoint|SetAllPoints|SetAlpha|SetShown)\("
 # file: text on the line, why
 EXCEPTIONS = {
     "PressPlay/Core/DB.lua": ("s.classes = { MAGE = old }", "moves the settings of the first version"),
@@ -45,6 +47,8 @@ def check_line(name, short, shared, line):
     for pattern, places, instead in ONLY_IN:
         if re.search(pattern, line) and not (shared and short in places):
             yield instead
+    if short.startswith("Core/") and re.search(DRAWS, line):
+        yield "nothing in Core draws; put it in UI"
     if shared and re.search(rf"(?<![a-z])({CLASSES}|{SPELLS})", line, re.I):
         yield "the shared part names a class or its spells; put it in the folder of the class"
 

@@ -33,7 +33,7 @@ function worn.Ask(item)
       if Game.HasAura(id) then last[item.key] = true end
     end
   end
-  return last[item.key] and ns.BigButton.fighting
+  return last[item.key] and ns.Combat.fighting
 end
 
 local opening = { events = { "SPELL_UPDATE_USABLE", "SPELL_UPDATE_COOLDOWN" } }

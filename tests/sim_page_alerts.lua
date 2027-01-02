@@ -59,7 +59,7 @@ icons.blast:Click() check("no sound from the start", casts(5), "") control("Soun
 check("at the fourth, and only once", casts(6), "4") check("fewer: none", casts(3), "") check("they are gone: from the beginning", casts(4), "4")
 control("Sound at").Buttons[2]:Click() check("heard at once", played, P.SoundFile("soft") .. " Master") check("at the second", casts(5), "2")
 P.Cast(133) check("another spell does not count", casts(2), "2")
-ns.BigButton.fighting = true check("also in a fight", casts(4), "2") ns.BigButton.fighting = false
+ns.Combat.fighting = true check("also in a fight", casts(4), "2") ns.Combat.fighting = false
 control("Procs"):Click() check("turned off: silent", casts(4), "") control("Procs"):Click()
 control("Sound").Buttons[1]:Click() check("no sound", casts(4), "") control("Sound at").Buttons[4]:Click() check("a number gives it a sound", casts(4), "4") GetTime = clock
 check("odd numbers are mended", tostring(DB.Clean({ classes = { MAGE = { procs = { blast = { at = 9 } } } } }).classes.MAGE.procs.blast.at), "nil")

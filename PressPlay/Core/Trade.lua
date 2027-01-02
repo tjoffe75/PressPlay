@@ -8,7 +8,7 @@ ns.Trade = Trade
 local Game = ns.Game
 
 -- Not in combat. The buttons are locked then, and a place in the bags may get something else in it.
-function Trade.For(need) return need.levels ~= nil and not ns.BigButton.fighting and Game.Trading() end
+function Trade.For(need) return need.levels ~= nil and not ns.Combat.fighting and Game.Trading() end
 
 -- The level of the other player. Nil when the game does not tell, such as for one far above the player.
 function Trade.Level()

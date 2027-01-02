@@ -148,7 +148,7 @@ end
 -- Looks for others who miss a buff. With enough of them, state becomes the cast for all, also when the player
 -- still misses it. Else it points at the next one of them, once the player has it.
 function GroupBuffs.Add(need, state)
-  if not wanted(need) or state.held or ns.BigButton.fighting then return end
+  if not wanted(need) or state.held or ns.Combat.fighting then return end
   local mine = not state.met
   local left, best, same = missing(need, state.spell)
   if left == 0 then return end
@@ -216,7 +216,7 @@ function GroupBuffs.Watch(changed)
   local on = IsInGroup()
   if on and not ticker then
     ticker = C_Timer.NewTicker(EVERY, function()
-      if not ns.BigButton.fighting and GroupBuffs.Used() then changed() end
+      if not ns.Combat.fighting and GroupBuffs.Used() then changed() end
     end)
   elseif not on and ticker then
     ticker:Cancel()

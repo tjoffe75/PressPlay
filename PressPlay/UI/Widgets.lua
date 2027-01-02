@@ -1,6 +1,6 @@
 local _, ns = ...
 
--- The bigger parts both windows use: the window itself, tiles and switches.
+-- The bigger parts the windows use: the window itself, tiles and switches.
 local Widgets = {}
 ns.Widgets = Widgets
 local Style = ns.Style
@@ -36,6 +36,14 @@ function Widgets.Window(name, title, width)
   Style.Picture(close, 12, "cross", "muted"):SetPoint("CENTER")
   close:SetScript("OnClick", function() f:Hide() end)
   return f
+end
+
+-- A window the player can drag away.
+function Widgets.Draggable(f)
+  f:SetMovable(true)
+  f:RegisterForDrag("LeftButton")
+  f:SetScript("OnDragStart", f.StartMoving)
+  f:SetScript("OnDragStop", f.StopMovingOrSizing)
 end
 
 -- Puts tiles in rows that fill the width. Gives back the height they take.

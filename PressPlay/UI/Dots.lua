@@ -116,7 +116,7 @@ end
 local watch = CreateFrame("Frame")
 Dots.watch = watch
 
-local function isPreview() return ns.Settings.IsOpen() and not ns.BigButton.fighting end
+local function isPreview() return ns.Settings.IsOpen() and not ns.Combat.fighting end
 
 -- Made clear and not hidden, because the game's own frame is in it, and this is also done in combat.
 local function update()
