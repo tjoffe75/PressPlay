@@ -19,6 +19,7 @@ for _, need in ipairs(ns.Class.needs) do
   for _, part in ipairs(need.choices or { need }) do for _, id in ipairs(part.spells or {}) do spells[#spells + 1] = id end end
   for _, id in ipairs(need.items or {}) do items[#items + 1] = id end
 end
+for _, dot in ipairs(ns.Class.dots or {}) do for _, id in ipairs(dot.spells) do spells[#spells + 1] = id end end
 for _, city in ipairs(ns.Class.travel and ns.Class.travel.cities or {}) do spells[#spells + 1] = city.me spells[#spells + 1] = city.group end
 local Travel = ns.Travel or { Toggle = function() end, Hide = function() end, frame = { Tiles = {} } }
 S.Toggle() S.Toggle() Travel.Toggle() Travel.Toggle()
@@ -56,6 +57,7 @@ local steps = {
   lock = function() M.ToggleLock() end,
   drag = function() if not fight then M.cover:GetScript("OnDragStart")(M.cover) if rnd(2) == 1 then M.Stop() end end end,
   hover = hoverAll,
+  target = function() local foe = rnd(2) == 1 ns.Needs.api.IsFoe = function() return foe end if ns.Dots.place then local w = ns.Dots.watch if w:IsEventRegistered("PLAYER_TARGET_CHANGED") then w:GetScript("OnEvent")(w, "PLAYER_TARGET_CHANGED") end end end,
   trade = function() trading = not trading partner = pick({ 1, 7, 30, 60, 0, -1 }) end,
   give = function() locked[pick(items)] = rnd(20) end,
 }

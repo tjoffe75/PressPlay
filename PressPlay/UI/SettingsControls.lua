@@ -37,6 +37,14 @@ local function smallChips(card)
   return f
 end
 
+local function dotsSwitch(card)
+  local ways = { { Copy.dotsIcons, "icons" }, { Copy.dotsBars, "bars" }, { Copy.off, "off" } }
+  return Page.Named(card, Widgets.Switch(card, 190, ways, function() return DB.ui.dots end, function(how)
+    DB.ui.dots = how
+    changed(true)
+  end), Copy.dots)
+end
+
 -- What is on the screen until the player turns it off. has is false when the class does not have it.
 local function showRows()
   local side, hide, rows = ns.Classes.side and ns.Classes.side.button or {}, function() return DB.ui.hide end, {}
@@ -44,6 +52,7 @@ local function showRows()
     { key = side.key, text = side.label, has = side.key ~= nil },
     { text = ns.SmallButtons.Title(), has = #ns.SmallButtons.column > 0, control = smallChips },
     { key = "hold", text = ns.Holds.Title(), has = ns.Holds.Title() ~= nil },
+    { text = ns.Dots.Title(), has = ns.Dots.Title() ~= nil, control = dotsSwitch },
     { key = "procs", text = Copy.alerts, has = #ns.Alerts.All() > 0 },
     { key = "minimap", text = Copy.showMinimap, has = true },
   }) do

@@ -26,6 +26,7 @@ on.BAG_UPDATE_DELAYED = soon
 function on.SPELLS_CHANGED()
   if not ns.Combat.Locked() and ns.Button.look then
     ns.Holds.Refresh()
+    ns.Dots.Refresh()
     ns.Alerts.Refresh()
   end
   soon()

@@ -7,6 +7,7 @@ local Style = ns.Style
 
 local PAD, GAP = 16, 8
 Widgets.PAD, Widgets.GAP = PAD, GAP
+Widgets.BAR_WIDTH, Widgets.BAR_HEIGHT = 200, 38 -- of one that counts down
 
 -- An empty panel over the game. Esc closes it.
 function Widgets.Panel(name, kind)
@@ -171,6 +172,45 @@ function Widgets.Switch(parent, width, options, get, set)
       Style.Paint(b.Label, chosen and "text" or "muted")
     end
   end
+  return f
+end
+
+-- A picture that empties from the top, such as a ring: what is left of something.
+function Widgets.Gauge(parent, file, width, height)
+  local back = Style.Picture(parent, width, file, "panel", "BORDER")
+  back:SetHeight(height)
+  back:SetPoint("CENTER")
+  local bar = CreateFrame("StatusBar", nil, parent)
+  bar:SetSize(width, height)
+  bar:SetPoint("CENTER")
+  bar:SetOrientation("VERTICAL")
+  bar:SetStatusBarTexture(Style.Media(file))
+  Style.Paint(bar:GetStatusBarTexture(), "accent")
+  return bar
+end
+
+-- A bar that counts down: Icon, Name, Time and Bar. Nothing in it is see-through, because two can lie on each other.
+function Widgets.TimeBar(parent, name, spell, icon)
+  local f = CreateFrame("Frame", nil, parent)
+  f:SetSize(Widgets.BAR_WIDTH, Widgets.BAR_HEIGHT)
+  Style.Box(f, "round10", "panel")
+  f.Icon = Style.Icon(f, 26)
+  f.Icon:SetPoint("LEFT", 7, 0)
+  f.Icon:Set(nil, spell, icon)
+  f.Name = Style.Text(f, 12)
+  f.Name:SetPoint("TOPLEFT", 42, -7)
+  f.Name:SetText(name)
+  f.Time = Style.Text(f, 12)
+  f.Time:SetPoint("TOPRIGHT", -10, -7)
+  f.Track = CreateFrame("Frame", nil, f)
+  f.Track:SetPoint("BOTTOMLEFT", 42, 8)
+  f.Track:SetPoint("BOTTOMRIGHT", -10, 8)
+  f.Track:SetHeight(6)
+  Style.Box(f.Track, "round6", "empty"):SetTextureSliceMargins(3, 3, 3, 3)
+  f.Bar = CreateFrame("StatusBar", nil, f.Track)
+  f.Bar:SetAllPoints()
+  f.Bar:SetStatusBarTexture("Interface\\Buttons\\WHITE8X8")
+  Style.Paint(f.Bar:GetStatusBarTexture(), "accent")
   return f
 end
 

@@ -1,0 +1,173 @@
+local _, ns = ...
+
+-- The player's own spells on the target, such as those that hurt it for a while: how long each has left, and dim when it
+-- is missing. Only those the player has learned are there. A class names them, in the order they stand:
+--   dots = { { key, name, icon, spells = { every rank, and those that take the same place } }, .. }
+-- In combat no addon can see them, so the game shows what is there (see UI/AuraWatch.lua). It lies over the dim one.
+local Dots = { containers = {}, looks = {}, lacks = {}, examples = {}, spots = {} }
+ns.Dots = Dots
+local Style, Needs, Widgets, DB = ns.Style, ns.Needs, ns.Widgets, ns.DB
+
+local FILTER = "HARMFUL|PLAYER" -- only what the player has cast
+local DIM = 0.35
+
+local function dots() return ns.Class.dots or {} end
+
+local function learned()
+  local list = {}
+  for _, dot in ipairs(dots()) do
+    if Needs.Best(dot.spells) then list[#list + 1] = dot end
+  end
+  return list
+end
+
+-- Drawing --------------------------------------------------------------------------------
+
+-- Each way to show them: the size of one, from one to the next, and how it is drawn.
+local ways = { icons = { width = 50, height = 50, step = 62 },
+  bars = { width = Widgets.BAR_WIDTH, height = Widgets.BAR_HEIGHT, step = Widgets.BAR_HEIGHT + 6, down = true } }
+
+function ways.icons.Draw(parent, dot)
+  local f = CreateFrame("Frame", nil, parent)
+  f:SetSize(50, 50)
+  Style.Picture(f, 50, "disc", "panel", "BACKGROUND"):SetPoint("CENTER")
+  f.Icon = Style.Icon(f, 34)
+  f.Icon:SetPoint("CENTER")
+  f.Icon:Set(nil, nil, dot.icon)
+  f.Bar = Widgets.Gauge(f, "gauge", 48, 48)
+  f.Time = Style.Text(f, 13, "white", true)
+  f.Time:SetPoint("TOP", f, "BOTTOM", 0, -4)
+  return f
+end
+
+function ways.bars.Draw(parent, dot) return Widgets.TimeBar(parent, dot.name, nil, dot.icon) end
+
+local function draw(way, parent, dot)
+  local f = ways[way].Draw(parent, dot)
+  f:SetPoint("CENTER", Dots.spots[dot.key])
+  return f
+end
+
+local function dim(f)
+  f.Icon:SetDesaturated(true)
+  f.Icon:SetAlpha(DIM)
+  f.Time:Hide()
+  f.Bar:Hide()
+  if f.Name then f.Name:SetAlpha(DIM) end
+  return f
+end
+
+-- Made when it is chosen. All that the class has, also what is not learned yet: that is never on an enemy.
+local function build(way)
+  local lacks, looks = {}, {}
+  Dots.lacks[way], Dots.looks[way] = lacks, looks
+  for _, dot in ipairs(dots()) do lacks[dot.key] = dim(draw(way, Dots.body, dot)) end
+  local c = ns.AuraWatch.Container(Dots.body, "target")
+  Dots.containers[way] = c
+  for _, dot in ipairs(dots()) do
+    ns.AuraWatch.Add(c, dot.key, FILTER, { spells = dot.spells }, function(b)
+      local f = draw(way, b, dot)
+      b:SetIcon(f.Icon)
+      b:SetDurationBar(f.Bar, { direction = Enum.StatusBarTimerDirection.RemainingTime })
+      b:SetDurationText(f.Time, {})
+      looks[dot.key] = f
+    end)
+  end
+end
+
+-- While playing ----------------------------------------------------------------------------
+
+local watch = CreateFrame("Frame")
+Dots.watch = watch
+
+local function isPreview() return ns.Settings.IsOpen() and not ns.Button.fighting end
+
+-- Made clear and not hidden, because the game's own frame is in it, and this is also done in combat.
+local function update() Dots.body:SetAlpha(not isPreview() and Needs.api.IsFoe("target") and 1 or 0) end
+
+watch:SetScript("OnEvent", function(_, event)
+  -- The game's frame does not notice by itself that the target is somebody else now.
+  if event == "PLAYER_TARGET_CHANGED" then Dots.containers[DB.ui.dots]:UpdateAllAuras() end
+  update()
+end)
+
+local function listen(on)
+  watch:UnregisterAllEvents()
+  if not on then return end
+  watch:RegisterEvent("PLAYER_TARGET_CHANGED")
+  watch:RegisterUnitEvent("UNIT_HEALTH", "target") -- it died
+  watch:RegisterUnitEvent("UNIT_FACTION", "target") -- it became an enemy
+end
+
+-- Showing it -------------------------------------------------------------------------------
+
+local function make()
+  local f = CreateFrame("Frame", "PressPlayDots", UIParent)
+  f:SetFrameStrata("MEDIUM")
+  Dots.place, Dots.body = f, CreateFrame("Frame", nil, f)
+  Dots.body:SetAllPoints()
+  for _, dot in ipairs(dots()) do
+    Dots.spots[dot.key] = CreateFrame("Frame", nil, f)
+    Dots.spots[dot.key]:SetSize(1, 1)
+    Dots.spots[dot.key]:SetPoint("CENTER")
+  end
+  ns.Move.Add(f, ns.Copy.dots, "dots")
+  ns.Move.Place()
+end
+
+-- Side by side or under each other, around the middle.
+local function arrange(way, list)
+  local long = (#list - 1) * way.step
+  Dots.place:SetScale(DB.ui.scale)
+  Dots.place:SetSize(way.width + (way.down and 0 or long), way.height + (way.down and long or 0))
+  for i, dot in ipairs(list) do
+    local along = (i - 1) * way.step - long / 2
+    Dots.spots[dot.key]:SetPoint("CENTER", way.down and 0 or along, way.down and -along or 0)
+  end
+end
+
+-- Shows those in the list, and no others, of one of the ways.
+local function only(all, way, list)
+  for name, frames in pairs(all) do
+    for _, f in pairs(frames) do f:Hide() end
+    for _, dot in ipairs(name == way and list or {}) do
+      if frames[dot.key] then frames[dot.key]:Show() end
+    end
+  end
+end
+
+-- While the settings are open they are there to see and to drag, with a made-up time.
+function Dots.Preview()
+  if not Dots.place then return end
+  local way, list = DB.ui.dots, isPreview() and learned() or {}
+  if way ~= "off" and #list > 0 and not Dots.examples[way] then Dots.examples[way] = {} end
+  for i, dot in ipairs(way ~= "off" and list or {}) do
+    local made = Dots.examples[way]
+    local f = made[dot.key] or draw(way, Dots.place, dot)
+    made[dot.key] = f
+    f.Bar:SetMinMaxValues(0, 20)
+    f.Bar:SetValue(17 - 3 * i)
+    f.Time:SetText(17 - 3 * i .. "s")
+  end
+  only(Dots.examples, way, list)
+  update()
+end
+
+-- After a change of the spells or the settings. Outside combat only. Nothing is made before there is something to show.
+function Dots.Refresh()
+  local way, list = DB.ui.dots, learned()
+  local on = way ~= "off" and #list > 0
+  if on and not Dots.place then make() end
+  if not Dots.place then return end
+  if on and not Dots.containers[way] then xpcall(build, geterrorhandler(), way) end -- the button works without it
+  for name, c in pairs(Dots.containers) do c:SetEnabled(on and name == way) end
+  listen(on and Dots.containers[way] ~= nil)
+  only(Dots.lacks, way, list)
+  Dots.place:SetShown(on)
+  if on then arrange(ways[way], list) end
+  Dots.Preview()
+  ns.Move.Refresh()
+end
+
+-- The word for it in the settings. Nil when the class has nothing of the sort.
+function Dots.Title() return #dots() > 0 and ns.Copy.dots or nil end

@@ -114,6 +114,10 @@ function api.Trading() return TradeFrame ~= nil and TradeFrame:IsShown() end
 function api.PartnerLevel() return UnitLevel("npc") end -- the game's own name for the other one in a trade
 function api.Usable(spell) return C_Spell.IsSpellUsable(spell) end
 
+-- Can the player fight it? Dead ones do not count. What the game hides counts as yes.
+function api.IsFoe(unit)
+  return UnitExists(unit) and Needs.Open(UnitCanAttack("player", unit)) ~= false and Needs.Open(UnitIsDead(unit)) ~= true
+end
 function api.HasPet() return UnitExists("pet") end
 function api.Mounted() return IsMounted() or UnitOnTaxi("player") end -- pets are away on a flight too
 -- How long until the spell can be cast, or nil when it can. Whether it waits is told in combat too, how long is not:

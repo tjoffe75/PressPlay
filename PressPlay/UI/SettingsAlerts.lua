@@ -262,11 +262,11 @@ local function procCard(f, y)
   partChips(card, 98)
   local remind = row(card, 98, Copy.showIt, { { Copy.inCombat, false }, { Copy.always, true } },
     function() return DB.Proc(picked.key).always == true end, function(always) save("always", always or nil) end)
-  local gauges = { { Copy.ring, "ring" }, { Copy.arcs, "arcs" }, { Copy.soundNone, "off" } }
+  local gauges = { { Copy.ring, "ring" }, { Copy.arcs, "arcs" }, { Copy.off, "off" } }
   local gauge = row(card, 140, Copy.shieldLeft, gauges, function() return ns.ShieldGauge.Choice(picked) end,
     function(which) save("gauge", which ~= "ring" and which or nil) end)
   -- A click plays it, so that the player hears what it is.
-  local sounds = { { Copy.soundNone, "none" }, { Copy.soundSoft, "soft" }, { Copy.soundClear, "clear" } }
+  local sounds = { { Copy.off, "none" }, { Copy.soundSoft, "soft" }, { Copy.soundClear, "clear" } }
   local sound = row(card, 140, Copy.sound, sounds, function() return DB.Proc(picked.key).sound or "none" end, function(which)
     save("sound", which ~= "none" and which or nil)
     if which ~= "none" then PlaySoundFile(ns.Procs.SoundFile(which), "Master") end

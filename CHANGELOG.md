@@ -1,5 +1,13 @@
 # PressPlay
 
+## Next
+
+- **Your dots on the target, for priests and warlocks.** See how long each has left, and which one is missing: that one is dim. Only your own spells count, and only those you have learned are shown.
+  - Warlock: Immolate, Corruption, Siphon Life, your bane and your curse. Priest: Shadow Word: Pain and Devouring Plague.
+  - Choose round icons or bars, or turn it off, under Controls. Hold Shift and drag it where you want it, in every look.
+  - It is there only while an enemy is your target.
+  - Not tried in a real fight yet. Tell me if something is wrong with it.
+
 ## 0.1.0-beta9
 
 - **PressPlay for warlocks.**

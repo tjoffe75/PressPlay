@@ -45,6 +45,20 @@ ns.Classes.Register({
     { key = "fear", name = "Fear", icon = "Spell_Shadow_Possession", spells = { 5782, 6213, 6215 } },
     { key = "banish", name = "Banish", icon = "Spell_Shadow_Cripple", spells = { 710, 18647 } },
   },
+  dots = {
+    { key = "immolate", name = "Immolate", icon = "Spell_Fire_Immolation",
+      spells = { 348, 707, 1094, 2941, 11665, 11667, 11668, 25309 } },
+    { key = "corruption", name = "Corruption", icon = "Spell_Shadow_AbominationExplosion",
+      spells = { 172, 6222, 6223, 7648, 11671, 11672, 25311 } },
+    { key = "siphon", name = "Siphon Life", icon = "Spell_Shadow_Requiem", spells = { 18265, 18879, 18880, 18881 } },
+    -- An enemy can have one bane and one curse from each warlock: Agony, Doom or Havoc, and Weakness,
+    -- Recklessness, Tongues, the Elements or Exhaustion.
+    { key = "bane", name = "Bane", icon = "Spell_Shadow_CurseOfSargeras",
+      spells = { 980, 1014, 6217, 11711, 11712, 11713, 603, 1225228 } },
+    { key = "curse", name = "Curse", icon = "Spell_Shadow_CurseOfMannoroth",
+      spells = { 702, 1108, 6205, 7646, 11707, 11708, 704, 7658, 7659, 11717, 1714, 11719,
+        440892, 1311676, 1311677, 1311680, 18223 } },
+  },
   procs = {
     { key = "nightfall", name = "Nightfall", icon = "Spell_Shadow_Twilight", auras = { 17941 }, talent = { 18094 },
       press = { 686, 695, 705, 1088, 1106, 7641, 11659, 11660, 11661, 25307 } },

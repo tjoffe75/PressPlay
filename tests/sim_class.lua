@@ -29,6 +29,11 @@ for _, hold in ipairs(class.holds or {}) do
   for _, id in ipairs(hold.spells) do check("hold " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) known[id] = true end
 end
 
+for _, dot in ipairs(class.dots or {}) do
+  for _, id in ipairs(dot.spells) do check("dot " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) known[id] = true end
+end
+check("dots: words for them only when there are any", ns.Dots.Title() ~= nil, class.dots ~= nil)
+
 -- Each thing in turn: the button offers it, and when it is done the next one comes.
 local function meet(need, state)
   if need.kind == "buff" then auras[state.spell] = true
@@ -67,6 +72,8 @@ end
 refresh()
 check("all done: ready", B.label, "Ready")
 check("all done: nothing to cast", a:GetAttribute("type1"), nil)
+
+check("dots: made only for a class that has them", ns.Dots.place ~= nil, class.dots ~= nil)
 
 -- What it keeps to itself.
 DB.class.off[class.needs[1].key] = true

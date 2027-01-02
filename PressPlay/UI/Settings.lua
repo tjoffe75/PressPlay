@@ -132,6 +132,7 @@ local function build()
   local function opened()
     ns.Move.Refresh()
     ns.Holds.Preview()
+    ns.Dots.Preview()
     ns.Alerts.Preview()
   end
   f:SetScript("OnShow", opened)

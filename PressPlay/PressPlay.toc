@@ -37,6 +37,7 @@ UI\MinimapIcon.lua
 UI\Move.lua
 UI\AuraWatch.lua
 UI\Holds.lua
+UI\Dots.lua
 UI\Alerts.lua
 UI\Procs.lua
 UI\ShieldGauge.lua

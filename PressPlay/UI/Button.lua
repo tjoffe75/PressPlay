@@ -68,6 +68,7 @@ Button.Dress = Combat.Guard(function()
   Button.look = look
   Button.Place()
   ns.Holds.Refresh()
+  ns.Dots.Refresh()
   ns.Alerts.Refresh()
   Button.Refresh()
 end)

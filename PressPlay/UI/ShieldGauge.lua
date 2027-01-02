@@ -40,25 +40,13 @@ end
 
 -- Drawing --------------------------------------------------------------------------------
 
-local function bar(f, file, width, height)
-  local back = Style.Picture(f, width, file, "panel", "BORDER")
-  back:SetHeight(height)
-  back:SetPoint("CENTER")
-  f.Bar = CreateFrame("StatusBar", nil, f)
-  f.Bar:SetSize(width, height)
-  f.Bar:SetPoint("CENTER")
-  f.Bar:SetOrientation("VERTICAL")
-  f.Bar:SetStatusBarTexture(Style.Media(file))
-  Style.Paint(f.Bar:GetStatusBarTexture(), "accent")
-end
-
 local draw = {}
 
 function draw.ring(parent, at, item, group)
   local f = Alerts.Dress(parent, at, item, group, "accent")
   f.Ring:Hide()
   f.Name:Hide()
-  bar(f, "gauge", RING, RING)
+  f.Bar = ns.Widgets.Gauge(f, "gauge", RING, RING)
   f.Amount = f.Time
   f.Amount:ClearAllPoints()
   f.Amount:SetPoint("TOP", f, "BOTTOM", 0, -9)
@@ -69,7 +57,7 @@ function draw.arcs(parent, at)
   local f = CreateFrame("Frame", nil, parent)
   f:SetSize(WIDE, HIGH)
   f:SetPoint("CENTER", at)
-  bar(f, "arcs", WIDE, HIGH)
+  f.Bar = ns.Widgets.Gauge(f, "arcs", WIDE, HIGH)
   f.Amount = Style.Text(f, 16, "white", true)
   f.Amount:SetPoint("TOP", f, "BOTTOM", 0, 14)
   return f

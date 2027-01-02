@@ -10,6 +10,7 @@ local _, ns = ...
 --   small   optional: what the player calls the small buttons, such as "Food and gems"
 --   combos  optional: things to use with one click, such as food and water (see Core/Combos.lua)
 --   holds   optional: spells that hold an enemy, such as Polymorph (see UI/Holds.lua)
+--   dots    optional: spells that work on the enemy for a while (see UI/Dots.lua)
 --   procs   optional: what lights up for a while, such as a free spell (see UI/Procs.lua)
 --   reminders optional: shields to keep up (see UI/Reminders.lua)
 -- Anything else in the table is the class's own business.
@@ -56,6 +57,7 @@ function Classes.Register(class)
     assert(not problem, class.token .. "." .. tostring(combo.key) .. ": " .. tostring(problem))
   end
   checkList(class.token, class.holds, { "key", "name", "icon", "spells" }, {})
+  checkList(class.token, class.dots, { "key", "name", "icon", "spells" }, {})
   local lights = {} -- the choices for both are saved together
   checkList(class.token, class.procs, { "key", "name", "icon", "talent" }, lights)
   checkList(class.token, class.reminders, { "key", "name", "icon", "spells" }, lights)

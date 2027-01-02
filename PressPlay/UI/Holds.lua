@@ -5,9 +5,9 @@ local _, ns = ...
 -- The game shows it and takes it away (see UI/AuraWatch.lua).
 local Holds = { slots = {} }
 ns.Holds = Holds
-local Style, Needs = ns.Style, ns.Needs
+local Needs = ns.Needs
 
-local WIDTH, HEIGHT, GAP, ABOVE, BELOW = 200, 38, 6, 16, 56
+local WIDTH, HEIGHT, GAP, ABOVE, BELOW = ns.Widgets.BAR_WIDTH, ns.Widgets.BAR_HEIGHT, 6, 16, 56
 local FILTER = "HARMFUL|PLAYER" -- only what the player has cast
 local LONGEST = 60 -- seconds, a little more than any spell of this sort holds
 local PLATES = 40
@@ -18,30 +18,10 @@ local function isLearned(hold) return Needs.Best(hold.spells) ~= nil end
 
 local function wanted() return not ns.DB.ui.hide.hold end
 
--- The bar itself. All copies look the same and have nothing see-through, because an enemy can be both the
--- target and a nameplate, and then two of them lie on top of each other.
+-- An enemy can be both the target and a nameplate, and then two of them lie on top of each other.
 local function dress(parent, hold, row)
-  local f = CreateFrame("Frame", nil, parent)
-  f:SetSize(WIDTH, HEIGHT)
+  local f = ns.Widgets.TimeBar(parent, hold.name, hold.spells[1], hold.icon)
   f:SetPoint("BOTTOM", Holds.place, "BOTTOM", 0, (row - 1) * (HEIGHT + GAP))
-  Style.Box(f, "round10", "panel")
-  f.Icon = Style.Icon(f, 26)
-  f.Icon:SetPoint("LEFT", 7, 0)
-  f.Icon:Set(nil, hold.spells[1], hold.icon)
-  f.Name = Style.Text(f, 12)
-  f.Name:SetPoint("TOPLEFT", 42, -7)
-  f.Name:SetText(hold.name)
-  f.Time = Style.Text(f, 12)
-  f.Time:SetPoint("TOPRIGHT", -10, -7)
-  local track = CreateFrame("Frame", nil, f)
-  track:SetPoint("BOTTOMLEFT", 42, 8)
-  track:SetPoint("BOTTOMRIGHT", -10, 8)
-  track:SetHeight(6)
-  Style.Box(track, "round6", "empty"):SetTextureSliceMargins(3, 3, 3, 3)
-  f.Bar = CreateFrame("StatusBar", nil, track)
-  f.Bar:SetAllPoints()
-  f.Bar:SetStatusBarTexture("Interface\\Buttons\\WHITE8X8")
-  Style.Paint(f.Bar:GetStatusBarTexture(), "accent")
   return f
 end
 

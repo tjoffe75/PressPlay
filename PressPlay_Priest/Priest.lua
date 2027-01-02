@@ -27,6 +27,12 @@ ns.Classes.Register({
     { key = "shackle", name = "Shackle Undead", icon = "Spell_Nature_Slow", spells = { 9484, 9485, 10955 } },
     { key = "control", name = "Mind Control", icon = "Spell_Shadow_ShadowWordDominate", spells = { 605, 10911, 10912 } },
   },
+  dots = {
+    { key = "pain", name = "Shadow Word: Pain", icon = "Spell_Shadow_ShadowWordPain",
+      spells = { 589, 594, 970, 992, 2767, 10892, 10893, 10894 } },
+    { key = "plague", name = "Devouring Plague", icon = "Spell_Shadow_DevouringPlague",
+      spells = { 2944, 19276, 19277, 19278, 19279, 19280 } },
+  },
   reminders = {
     -- It leaves Weakened Soul.
     { key = "shield", name = "Power Word: Shield", icon = "Spell_Holy_PowerWordShield",

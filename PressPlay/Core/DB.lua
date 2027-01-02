@@ -15,6 +15,7 @@ DB.PERCENT = { 50, 200, 5 } -- the size of everything: the least, the most and t
 DB.GROUP_SIZES = { 0.75, 1, 1.25, 1.5 }
 DB.GROUPS = 3 -- how many rows the procs and reminders can be put in
 DB.GAUGES = { "arcs", "off" } -- how a shield is shown, when it is not as a ring
+DB.DOTS = { "icons", "bars", "off" } -- how the player's own spells on the target are shown
 DB.SOUNDS = { "soft", "clear" } -- the files in Media
 
 local function oneOf(value, list, default)
@@ -100,6 +101,8 @@ function DB.Clean(saved)
   s.procX, s.procY = number(s.procX, 0), number(s.procY, 190) -- the middle of the first group of procs
   s.group2X, s.group2Y = number(s.group2X, 0), number(s.group2Y, 60)
   s.group3X, s.group3Y = number(s.group3X, 240), number(s.group3Y, 60)
+  s.dots = oneOf(s.dots, DB.DOTS, DB.DOTS[1])
+  s.dotsX, s.dotsY = number(s.dotsX, 230), number(s.dotsY, -40) -- beside the character
   s.arcsX, s.arcsY = number(s.arcsX, 0), number(s.arcsY, 0) -- round the character
   s.hide = asTable(s.hide) -- buttons the player has turned off
   return s
