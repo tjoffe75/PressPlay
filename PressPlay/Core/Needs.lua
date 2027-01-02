@@ -34,6 +34,8 @@ local _, ns = ...
 --   few: optional, for a buff that is used up bit by bit: with this many uses left it is cast again
 --   power: optional, the word for what it costs when that runs out between the fights, such as "rage". Without enough of it
 --     the need is shown as missing, but does not ask for anything
+--   noForm: optional, true when it cannot be cast in a form. There it is shown as missing, but does not ask for anything, so
+--     that nobody leaves a form for it (see Core/Forms.lua)
 --   lasts: optional, for a buff that is cast in a fight too: how many seconds it lasts (see Core/FightBuff.lua)
 --   leaves: optional, for what is given to one other player (see Core/Given.lua)
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
@@ -202,15 +204,27 @@ local function pay(need, state)
   state.brief = ns.Copy.lacksBrief:format(need.costs.name)
 end
 
--- Too little to pay with now, but it comes back by itself. What is still on can wait until it does.
-local function afford(need, state)
-  if state.met or not Game.TooPoor(state.spell) then return end
+-- It cannot be cast just now, and that passes by itself. What is still on can wait until then. state.calm: shown as
+-- missing, without asking for anything.
+local function calm(state, progress, brief)
+  if state.met then return end
   if state.progress then
     state.met, state.progress, state.brief = true, nil, nil
     return
   end
-  state.poor, state.wait = true, LAST
-  state.progress, state.brief = ns.Copy.needsPower:format(need.power), ns.Copy.noPower:format(need.power)
+  state.calm, state.wait = true, LAST
+  state.progress, state.brief = progress, brief
+end
+
+-- Too little to pay with, or the wrong form. state.held: in this form nobody else gets it either.
+local function hold(need, state)
+  if need.power and Game.TooPoor(state.spell) then
+    calm(state, ns.Copy.needsPower:format(need.power), ns.Copy.noPower:format(need.power))
+  end
+  if need.noForm and ns.Forms.Now() ~= ns.Forms.NONE then
+    state.held = true
+    calm(state, ns.Copy.leaveForm, ns.Copy.inForm)
+  end
 end
 
 -- How it is with one need now. Nil when it is not learned, or of no use.
@@ -222,7 +236,7 @@ function Needs.One(need)
   if Needs.kinds[need.kind].Read(need, state, rank) == false then return end
   if state.want and state.want > 1 then state.progress = ("%d / %d"):format(state.have, state.want) end
   if need.costs then pay(need, state) end
-  if need.power then afford(need, state) end
+  if need.power or need.noForm then hold(need, state) end
   return state
 end
 

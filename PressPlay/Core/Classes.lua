@@ -79,6 +79,11 @@ function Classes.Register(class)
   Classes.list[class.token] = class
 end
 
+-- For procs: what a spell with a long cooldown does for the player, while it does it. Its buff can have another number.
+function Classes.Lasting(key, name, icon, spell, buff)
+  return { key = key, name = name, icon = icon, group = 3, talent = { spell }, press = { spell }, auras = { buff or spell } }
+end
+
 -- A window or the like that only one class has, such as Travel. All of it is optional:
 --   Refresh(), Hide(), CastStart(spell)  called when something has changed, before combat, at a cast
 --   Keys(add)   calls add(id, name, read) for each key binding it has (see UI/Keys.lua)

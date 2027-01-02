@@ -148,7 +148,7 @@ end
 -- Looks for others who miss a buff. With enough of them, state becomes the cast for all, also when the player
 -- still misses it. Else it points at the next one of them, once the player has it.
 function GroupBuffs.Add(need, state)
-  if not wanted(need) or ns.BigButton.fighting then return end
+  if not wanted(need) or state.held or ns.BigButton.fighting then return end
   local mine = not state.met
   local left, best, same = missing(need, state.spell)
   if left == 0 then return end

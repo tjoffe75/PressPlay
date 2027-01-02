@@ -42,7 +42,7 @@ end
 
 -- One icon for each of the player's own, to take it away or back.
 local function dotIcons(card)
-  local f, size, gap = CreateFrame("Frame", nil, card), 26, 8
+  local f, size, gap = CreateFrame("Frame", nil, card), 26, #ns.Class.dots > 7 and 3 or 8 -- there is a word before them
   local icons = {}
   f:SetHeight(CHIP)
   for i, dot in ipairs(ns.Class.dots) do

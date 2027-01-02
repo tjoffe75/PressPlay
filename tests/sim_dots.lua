@@ -17,12 +17,12 @@ local function at(key) return D.spots[key]:GetCenter() end
 check("the first stands first", at("immolate") < at("corruption") and at("corruption") < at("curse"), true)
 check("no gap for what is not learned", math.abs((at("curse") - at("corruption")) - (at("corruption") - at("immolate"))) < 0.1, true)
 -- Only with an enemy.
-D.containers.icons.UpdateAllAuras = function() asked = asked + 1 end
+D.containers.icons.none.UpdateAllAuras = function() asked = asked + 1 end
 local function event(name) D.watch:GetScript("OnEvent")(D.watch, name, "target") end
-check("no target: not seen", D.body:GetAlpha(), 0)
-foe = true event("PLAYER_TARGET_CHANGED") check("an enemy: seen", D.body:GetAlpha(), 1) check("the game is asked to look again", asked, 1)
-B.EnterCombat() foe = false event("UNIT_HEALTH") check("it died in the fight: gone", D.body:GetAlpha(), 0) check("the game is not asked each time", asked, 1)
-foe = true event("PLAYER_TARGET_CHANGED") check("the next one in the fight", D.body:GetAlpha(), 1) B.LeaveCombat()
+check("no target: not seen", D.pages.none:GetAlpha(), 0)
+foe = true event("PLAYER_TARGET_CHANGED") check("an enemy: seen", D.pages.none:GetAlpha(), 1) check("the game is asked to look again", asked, 1)
+B.EnterCombat() foe = false event("UNIT_HEALTH") check("it died in the fight: gone", D.pages.none:GetAlpha(), 0) check("the game is not asked each time", asked, 1)
+foe = true event("PLAYER_TARGET_CHANGED") check("the next one in the fight", D.pages.none:GetAlpha(), 1) B.LeaveCombat()
 -- The settings show it, also without a target, and there is one choice for all of it.
 foe = false event("PLAYER_TARGET_CHANGED") ns.Settings.Toggle() openPage("Controls")
 check("shown in the settings", D.examples.icons.immolate:IsVisible(), true)
@@ -30,11 +30,11 @@ local function choose(word) for _, c in ipairs(settingsParts()) do for _, b in i
 check("there is a choice", choose("Bars"), true) check("bars", DB.ui.dots, "bars")
 check("bars are shown", D.examples.bars.immolate:IsVisible(), true) check("the icons are not", D.examples.icons.immolate:IsVisible(), false)
 check("their name", D.examples.bars.immolate.Name:GetText(), "Immolate")
-check("the game's frames follow", D.containers.bars:IsEnabled() and not D.containers.icons:IsEnabled(), true)
+check("the game's frames follow", D.containers.bars.none:IsEnabled() and not D.containers.icons.none:IsEnabled(), true)
 local _, first = D.spots.immolate:GetCenter() local _, second = D.spots.corruption:GetCenter() check("under each other", first > second, true)
-check("off", choose("Off"), true) check("off: all gone", D.place:IsVisible(), false) check("off: the game does not look", D.containers.bars:IsEnabled(), false)
+check("off", choose("Off"), true) check("off: all gone", D.place:IsVisible(), false) check("off: the game does not look", D.containers.bars.none:IsEnabled(), false)
 check("off: nothing is listened to", D.watch:IsEventRegistered("PLAYER_TARGET_CHANGED"), false)
-choose("Icons") check("and on", D.place:IsVisible() and D.containers.icons:IsEnabled() and D.watch:IsEventRegistered("PLAYER_TARGET_CHANGED"), true)
+choose("Icons") check("and on", D.place:IsVisible() and D.containers.icons.none:IsEnabled() and D.watch:IsEventRegistered("PLAYER_TARGET_CHANGED"), true)
 check("it does not lie over the button", D.place:GetLeft() > B.holder:GetRight(), true)
 -- It has a place of its own in every look.
 local function cover() for _, c in ipairs({ D.place:GetChildren() }) do if c:GetScript("OnDragStart") then return c end end end

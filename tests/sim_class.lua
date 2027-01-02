@@ -30,7 +30,7 @@ for _, hold in ipairs(class.holds or {}) do
 end
 
 for _, dot in ipairs(class.dots or {}) do
-  for _, id in ipairs(dot.spells) do check("dot " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) known[id] = true end
+  for _, id in ipairs(dot.spells) do check("dot " .. id .. " is in the game", nameOf(id) ~= nil, true) known[id] = true end
   for _, id in ipairs(dot.talent or {}) do known[id] = true end
 end
 check("dots: words for them only when there are any", ns.Dots.Title() ~= nil, class.dots ~= nil)
@@ -148,11 +148,12 @@ end
 for _, list in ipairs({ class.warnings or {}, class.extras or {} }) do for _, thing in ipairs(list) do for _, part in ipairs(thing.choices or { thing }) do
   for _, id in ipairs(part.spells) do
     local name = C_Spell.GetSpellName(id) check(thing.key .. " " .. id .. " is in the game", name ~= nil, true)
-    if not thing.mixed then check(thing.key .. " " .. id .. ": one name for all ranks", name, C_Spell.GetSpellName(part.spells[1])) end
+    if not thing.mixed and not thing.form then check( -- a better form has a name of its own
+      thing.key .. " " .. id .. ": one name for all ranks", name, C_Spell.GetSpellName(part.spells[1])) end
   end
 end end end
 for _, proc in ipairs(ns.Class.procs or {}) do known[proc.talent[1]] = true end B.Dress() -- made when there is a talent for one
-local pictures = 0 for group = 1, ns.DB.GROUPS do pictures = pictures + #(ns.Procs.looks[group] or {}) end -- a class can start one in another group
+local pictures = 0 for group = 1, ns.DB.GROUPS do for _ in pairs(ns.Procs.looks[group] or {}) do pictures = pictures + 1 end end -- a class can start one in another group
 check("procs: one picture for each", pictures, #(ns.Class.procs or {}))
 for _, proc in ipairs(ns.Class.procs or {}) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end
 report()

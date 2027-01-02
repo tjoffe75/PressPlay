@@ -153,13 +153,7 @@ end
 
 sorts.form.Tip, sorts.form.Arm = sorts.cast.Tip, sorts.cast.Arm
 
--- As it was when the game does not tell.
-function sorts.form.Read(b)
-  b.there = true
-  local spell = Needs.Best(b.need.spells)
-  local on = spell and ns.Game.InForm(spell)
-  if on ~= nil then b.mark = on and "accent" or nil end
-end
+function sorts.form.Read(b) b.there, b.mark = true, ns.Forms.Now() == b.need.key and "accent" or nil end
 
 local function castTip(need)
   if need.kind ~= "buff" then return need.name, Copy.leftClick:format(need.click or Copy.cast) end

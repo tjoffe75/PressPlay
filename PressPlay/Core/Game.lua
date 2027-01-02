@@ -99,6 +99,11 @@ end
 function Game.IsFoe(unit)
   return UnitExists(unit) and Game.Open(UnitCanAttack("player", unit)) ~= false and Game.Open(UnitIsDead(unit)) ~= true
 end
+-- Somebody who plays and can be helped, or the pet of one. What the game hides counts as no.
+function Game.IsFriend(unit)
+  return UnitExists(unit) and Game.Open(UnitPlayerControlled(unit)) == true
+    and Game.Open(UnitCanAssist("player", unit)) == true and Game.Open(UnitIsDead(unit)) ~= true
+end
 function Game.HasPet() return UnitExists("pet") end
 function Game.PetDead() return UnitExists("pet") and Game.Open(UnitIsDead("pet")) == true end
 -- Does the pet cast this by itself? Nil when the game hides it.

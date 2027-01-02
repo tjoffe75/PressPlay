@@ -112,17 +112,10 @@ local function followGiven()
   end
 end
 
-local function anyForm()
-  for _, extra in ipairs(ns.Class.extras or {}) do
-    if extra.form then return true end
-  end
-  return false
-end
-
 -- What only some classes have.
 local function followMore()
   if ns.Counter.Follows() then on.UNIT_INVENTORY_CHANGED = soon end
-  if anyForm() then on.UPDATE_SHAPESHIFT_FORM = soon end
+  if ns.Forms.Any() then on.UPDATE_SHAPESHIFT_FORM = soon end
   if ns.Needs.Any("power") then
     function on.SPELL_UPDATE_USABLE()
       if not ns.BigButton.fighting then soon() end

@@ -67,9 +67,9 @@ check("picked in the list", seal:GetAttribute("spell1"), 21082) check("the list 
 DB.Reset() B.Dress() check("Reset all forgets it", DB.char.choice.seal_second or DB.char.choice.seal, nil)
 -- The time left for the seal and the judgement.
 local foe = false ns.Game.IsFoe = function(u) return u == "target" and foe end
-check("their name", D.Title(), "Seal and Judgement") check("the seal is looked for on the player", D.mine.icons ~= nil and D.mine.icons:IsEnabled(), true)
+check("their name", D.Title(), "Seal and Judgement") check("the seal is looked for on the player", D.mine.icons.none ~= nil and D.mine.icons.none:IsEnabled(), true)
 check("both have a place", D.looks.icons.seal ~= nil and D.looks.icons.judgement ~= nil, true)
-DB.ui.dots = "off" D.Refresh() check("off: the game does not look", D.mine.icons:IsEnabled(), false) DB.ui.dots = "icons" D.Refresh()
+DB.ui.dots = "off" D.Refresh() check("off: the game does not look", D.mine.icons.none:IsEnabled(), false) DB.ui.dots = "icons" D.Refresh()
 known = { [21084] = true } B.Dress() local function lack(key) local f = D.lacks.icons[key] return f ~= nil and f:IsVisible() end
 check("only a seal that leaves nothing: no judgement", tostring(lack("seal")) .. tostring(lack("judgement")), "truefalse")
 -- The data.

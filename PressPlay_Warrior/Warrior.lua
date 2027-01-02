@@ -3,10 +3,7 @@ local ns = PressPlay
 -- Everything that is special for a warrior.
 local SHOUT = { 6673, 5242, 6192, 11549, 11550, 11551, 25289 }
 
--- What a spell with a long cooldown does for the player, while it does it. Its buff can have another number.
-local function power(key, name, icon, spell, buff)
-  return { key = key, name = name, icon = icon, group = 3, talent = { spell }, press = { spell }, auras = { buff or spell } }
-end
+local lasting = ns.Classes.Lasting
 
 ns.Classes.Register({
   token = "WARRIOR",
@@ -32,14 +29,14 @@ ns.Classes.Register({
     { key = "victory", name = "Victory Rush", icon = "Ability_Warrior_Devastate", press = { 402927 } },
   },
   procs = {
-    power("block", "Shield Block", "Ability_Defend", 2565),
-    power("wall", "Shield Wall", "Ability_Warrior_ShieldWall", 871),
-    power("stand", "Last Stand", "Spell_Holy_AshesToAshes", 12975, 12976),
-    power("retaliation", "Retaliation", "Ability_Warrior_Challange", 20230),
-    power("recklessness", "Recklessness", "Ability_CriticalStrike", 1719),
-    power("wish", "Death Wish", "Spell_Shadow_DeathPact", 12328),
-    power("sweeping", "Sweeping Strikes", "Ability_Rogue_SliceDice", 12292),
-    power("swings", "Reckless Swings", "Ability_Warrior_BloodFrenzy", 1329555),
+    lasting("block", "Shield Block", "Ability_Defend", 2565),
+    lasting("wall", "Shield Wall", "Ability_Warrior_ShieldWall", 871),
+    lasting("stand", "Last Stand", "Spell_Holy_AshesToAshes", 12975, 12976),
+    lasting("retaliation", "Retaliation", "Ability_Warrior_Challange", 20230),
+    lasting("recklessness", "Recklessness", "Ability_CriticalStrike", 1719),
+    lasting("wish", "Death Wish", "Spell_Shadow_DeathPact", 12328),
+    lasting("sweeping", "Sweeping Strikes", "Ability_Rogue_SliceDice", 12292),
+    lasting("swings", "Reckless Swings", "Ability_Warrior_BloodFrenzy", 1329555),
   },
   holds = {
     -- The one it is aimed at has another number than the others who flee.

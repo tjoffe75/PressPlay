@@ -24,7 +24,7 @@ BREAKS = [
     ("PressPlay/Core/Trade.lua", "-- words\n\n" * 600, None),
     ("PressPlay/PressPlay.toc", "UI\\Gone.lua", "not there"),
     ("PressPlay/UI/Forgotten.lua", "local x", "never loaded"),
-    ("PressPlay_Druid/Priest.lua", "local x", "no .toc"),
+    ("PressPlay_Nobody/Priest.lua", "local x", "no .toc"),
     ("README.md", "someone" + "@" + "gmail.com", "private"),
 ]
 SWAPS = [

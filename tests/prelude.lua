@@ -6,6 +6,9 @@ ns.Game.Known = function(id) return known[id] == true end
 ns.Game.HasAura = function(id) return auras[id] == true end
 ns.Game.Count = function(id) return bags[id] or 0 end
 for _, id in ipairs({ 1459, 1460, 168, 7302, 6117, 5504, 5505, 587, 597, 759, 3561, 3562, 3565, 10059 }) do known[id] = true end
+-- These came to the game after the data of the simulator. Looked up on Wowhead.
+newer = { [1328617] = "Lacerate", [1328616] = "Lacerate" }
+function nameOf(id) return C_Spell.GetSpellName(id) or newer[id] end
 pet, riding, weapons = false, false, { [16] = false, [17] = false } -- a weapon: false or true for what is on it, nil for no weapon
 -- A trade: trading is true while the window is open, partner is the level of the other one, locked what is in the trade.
 trading, partner, locked, usable = false, 60, {}, {}
