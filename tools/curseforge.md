@@ -76,7 +76,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ## Hunter
 
-![Quick Shots, the time left of Freezing Trap, and the button with the pet, its food and the arrows, side by side](hero_hunter.jpg)
+![Quick Shots, the time left of Freezing Trap, and the button with the pet, its food and the arrows, side by side](https://media.forgecdn.net/attachments/2591/52/hero_hunter-jpg.jpg)
 
 **Ready.** Your pet fed with one click, your aspects, your arrows, Hunter's Mark and your sting on the target, procs, and timers for Freezing Trap, Scare Beast and Wyvern Sting. Open the box for pictures and all the details.
 
@@ -86,7 +86,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### Feed your pet with one click
 
-![The small button with the food and a green ring, and the list of food in the bags](food_hunter.jpg)
+![The small button with the food and a green ring, and the list of food in the bags](https://media.forgecdn.net/attachments/2591/54/food_hunter-jpg.jpg)
 
 - **It looks in your own bags** and asks the game what your pet eats. It takes the simplest food that fills it well, and leaves the better food for you.
 - **The ring shows how your pet feels:** red for unhappy, yellow for content, green for happy.
@@ -95,7 +95,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### One button for the next thing
 
-![The round button, with a word at the pet, the food, the aspects and the arrows](buttons_hunter.jpg)
+![The round button, with a word at the pet, the food, the aspects and the arrows](https://media.forgecdn.net/attachments/2591/58/buttons_hunter-jpg.jpg)
 
 - **It sees what is missing:** your aspect, Trueshot Aura and your pet. Press until everything is lit.
 - **A dead pet?** The button revives it instead of calling it.
@@ -104,7 +104,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### Your pet and your aspects
 
-![The small buttons for the pet and for two aspects, and what each click does](pet_hunter.jpg)
+![The small buttons for the pet and for two aspects, and what each click does](https://media.forgecdn.net/attachments/2591/68/pet_hunter-jpg.jpg)
 
 - **Your pet:** left-click calls it, or revives it. Right-click always revives.
 - **Two aspects on one small button:** left-click for one, right-click for the other, such as Hawk and Cheetah. You pick which.
@@ -112,7 +112,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### See it when it counts
 
-![Quick Shots, Mongoose Bite, the warning for Growl, and the time left of Freezing Trap](alerts_hunter.jpg)
+![Quick Shots, Mongoose Bite, the warning for Growl, and the time left of Freezing Trap](https://media.forgecdn.net/attachments/2591/69/alerts_hunter-jpg.jpg)
 
 - **Quick Shots and Rapid Killing** light up with the time left. Only those of your own talents are there.
 - **Mongoose Bite and Counterattack** light up while you can use them.
@@ -123,13 +123,13 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### Hunter's Mark and your sting
 
-![Hunter's Mark with the time left and the sting missing, as round icons and as bars](dots_hunter.jpg)
+![Hunter's Mark with the time left and the sting missing, as round icons and as bars](https://media.forgecdn.net/attachments/2591/70/dots_hunter-jpg.jpg)
 
 See how long Hunter's Mark and your sting have left, and when one is missing. Choose round icons or bars, or turn it off.
 
 ### Make it yours
 
-![The settings of a hunter: aspect, Trueshot Aura, pet and the two aspects](settings_hunter.jpg)
+![The settings of a hunter: aspect, Trueshot Aura, pet and the two aspects](https://media.forgecdn.net/attachments/2591/71/settings_hunter-jpg.jpg)
 
 ### Good to know
 
