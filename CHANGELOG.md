@@ -1,5 +1,23 @@
 # PressPlay
 
+## Next
+
+- **Hunters are in.**
+  - **Feed your pet with one click.** The new button looks in your bags, asks the game what your pet eats, and gives it the simplest food that still fills it well. Better food is left for you.
+    - The ring round the button shows how your pet feels: red for unhappy, yellow for content and green for happy. The number is how much food it may have.
+    - Food that gives you a buff, and food for a quest, is saved from the start. Right-click opens the list of what you have, where you turn each food on or off. What you choose is remembered.
+    - The game does not let anybody feed a pet in a fight.
+  - The button keeps your aspect and Trueshot Aura up, and calls your pet, or revives it when it is dead. With the talent Lone Wolf it does not ask for a pet.
+  - A small button for your pet: left-click calls it, or revives it, and right-click always revives. It works in a fight too.
+  - A small button for your aspects: left-click for one and right-click for another, such as Hawk and Cheetah. Pick the two under Ready.
+  - See how many arrows or bullets you have left. The number turns red at 200.
+  - See how long Hunter's Mark and your sting last on your target, and when one is missing.
+  - The time left of Freezing Trap, Scare Beast and Wyvern Sting.
+  - Alerts for Quick Shots and Rapid Killing, and for Mongoose Bite and Counterattack while you can use them.
+  - A warning when your pet has Growl on in a group, and when you have Aspect of the Cheetah or the Pack on in a fight.
+  - **Do you know hunters well?** Tell me what is missing or could be better, in the comments on CurseForge.
+- **Mages: Travel opens on the side where its button is**, when there is room for it.
+
 ## 0.1.0-beta13
 
 - **Paladins: every blessing as a button of its own.** In the look Free, choose Blessings as a row under Look, as mages can with Travel.

@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: PressPlay Hunter
+## Notes: The hunter part of PressPlay. It is loaded by PressPlay on a hunter only.
+## Author: Hukos
+## Version: @project-version@
+## X-Website: https://github.com/tjoffe75/PressPlay
+## X-License: All Rights Reserved
+## Category: Class
+## Group: PressPlay
+## IconTexture: Interface\AddOns\PressPlay\Media\icon
+## Dependencies: PressPlay
+## LoadOnDemand: 1
+
+Hunter.lua
+Core\PetFood.lua
+UI\FoodList.lua
+UI\FoodButton.lua

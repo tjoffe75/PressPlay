@@ -7,6 +7,7 @@ manual-changelog:
 # A new class adds a line here. tools/check_package.py says so if it is forgotten.
 move-folders:
   PressPlay/PressPlay: PressPlay
+  PressPlay/PressPlay_Hunter: PressPlay_Hunter
   PressPlay/PressPlay_Mage: PressPlay_Mage
   PressPlay/PressPlay_Paladin: PressPlay_Paladin
   PressPlay/PressPlay_Priest: PressPlay_Priest
