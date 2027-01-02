@@ -98,10 +98,9 @@ local function colors(x)
     text(30, at + 28, -440, row[2], nil, "LEFT")
   end
 end
--- The player's dots both ways, round and as bars. missing: the key of the one that is not on the target. right: how much
--- further to the right, when nobody stands there.
-local function dots(missing, right)
-  local D, all, icons, bars = ns.Dots, {}, -580 + (right or 0), 130 + (right or 0)
+-- The player's dots both ways, round and as bars. missing: the key of the one that is not on the target.
+local function dots(missing)
+  local D, all, icons, bars = ns.Dots, {}, -580, 130
   for _, dot in ipairs(ns.Class.dots) do known[dot.spells[1]] = true end
   ns.DB.ui.dots = "bars" look("circle") ns.Settings.Toggle() openPage("Controls") D.Preview()
   ns.DB.ui.dots = "icons" ns.BigButton.Dress()

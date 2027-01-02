@@ -434,7 +434,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ## Warrior
 
-![Overpower lit, the time left of Intimidating Shout, and the button with Battle Shout and the three stances, side by side](https://media.forgecdn.net/attachments/2591/492/hero_warrior-jpg.jpg)
+![Overpower lit, the time left of Intimidating Shout, and the button with Battle Shout and the three stances, side by side](https://media.forgecdn.net/attachments/2591/628/hero_warrior-jpg.jpg)
 
 **Ready.** Battle Shout on the big button, also in a fight, a small button for each stance, Overpower, Revenge, Execute and Victory Rush when you can use them, and how long everything lasts on you and your target. Open the box for pictures and all the details.
 
@@ -444,7 +444,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Battle Shout, also in a fight
 
-![The round button with Battle Shout, and a word at each of the three stances](https://media.forgecdn.net/attachments/2591/498/buttons_warrior-jpg.jpg)
+![The round button with Battle Shout, and a word at each of the three stances](https://media.forgecdn.net/attachments/2591/629/buttons_warrior-jpg.jpg)
 
 - **The button tells you when the shout is over,** and casts your highest rank. In a fight too.
 - **No rage?** It says so, and does not ask for anything until you have it.
@@ -452,7 +452,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Your stances
 
-![The three stances in the looks Circle, Free and Bar, with a ring round the one that is on](https://media.forgecdn.net/attachments/2591/500/stances_warrior-jpg.jpg)
+![The three stances in the looks Circle, Free and Bar, with a ring round the one that is on](https://media.forgecdn.net/attachments/2591/630/stances_warrior-jpg.jpg)
 
 - **A small button for each stance,** with a ring round the one you are in.
 - **Change in the middle of a fight,** with a click or a key of your own.
@@ -460,7 +460,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### See it when it counts
 
-![Overpower, Execute and Shield Wall lit, and the time left of Intimidating Shout](https://media.forgecdn.net/attachments/2591/501/alerts_warrior-jpg.jpg)
+![Overpower, Execute and Shield Wall lit, and the time left of Intimidating Shout](https://media.forgecdn.net/attachments/2591/635/alerts_warrior-jpg.jpg)
 
 - **Overpower, Revenge, Execute and Victory Rush** light up while you can use them, in the stance they need.
 - **See how long it lasts:** Shield Block, Shield Wall, Last Stand, Retaliation, Recklessness, Death Wish, Sweeping Strikes and Reckless Swings.
@@ -469,7 +469,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Your shout and your target
 
-![Battle Shout, Rend, Sunder Armor with its number, Demoralizing Shout and Thunder Clap, as round icons and as bars](https://media.forgecdn.net/attachments/2591/503/dots_warrior-jpg.jpg)
+![Battle Shout, Rend, Sunder Armor with its number, Demoralizing Shout and Thunder Clap, as round icons and as bars](https://media.forgecdn.net/attachments/2591/636/dots_warrior-jpg.jpg)
 
 - **How long each has left:** Battle Shout on you, and Rend, Sunder Armor, Demoralizing Shout and Thunder Clap on your target.
 - **How many Sunder Armor there are,** also those of other warriors.
@@ -477,7 +477,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Make it yours
 
-![The settings of a warrior: the stances, the timers, and an icon for each thing on the target](https://media.forgecdn.net/attachments/2591/505/settings_warrior-jpg.jpg)
+![The settings of a warrior: the stances, the timers, and an icon for each thing on the target](https://media.forgecdn.net/attachments/2591/646/settings_warrior-jpg.jpg)
 
 ### Good to know
 
