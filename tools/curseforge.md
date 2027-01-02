@@ -3,9 +3,9 @@
 Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
-- **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage is ready, more classes will follow.
+- **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage and Priest are ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all eight to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all nine to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture over 2 MB is not taken, without a word: save it as a .jpg first, as `hero_priest.jpg`.
 
 | File | Title | Description |
 |---|---|---|
@@ -17,13 +17,14 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `group.png` | Look after your group | See who misses Arcane Intellect, and give it with one press. |
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
 | `settings.png` | Make it yours | Only what you want, where you want it. |
+| `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
 
 ## Description
 
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-> **Ready for mages. Priests are next.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
+> **Ready for mages and priests.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
 
@@ -95,11 +96,36 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ## Priest
 
-**Next in line, not ready yet.** This box fills up while it is made.
+![Holy Purpose, the shield as two arcs round the priest, and the button, side by side](https://media.forgecdn.net/attachments/2585/794/hero_priest-jpg.jpg)
+
+**Ready.** Power Word: Shield, procs for all three trees, timers for Shackle Undead and Mind Control, and the buffs for you and your group. Open the box for all the details.
 
 <div class="spoiler">
 
-Nothing to show yet. **Do you play a priest?** Tell me in the comments what would make it easier.
+### See it when it counts
+
+- **How much is left of Power Word: Shield.** A ring round the icon or two arcs round your character empty as it takes damage. You choose which.
+- **A reminder when the shield is gone.** It waits until Weakened Soul is over, so it comes when you can cast it again.
+- **Holy Purpose** tells you when Holy Nova is free. **Inner Focus, Power Infusion and Spirit Tap** light up too. Only those of your own talents are there.
+- **A timer for Shackle Undead and Mind Control,** so that you know how long they hold.
+- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
+
+### One button for the next thing
+
+- **It sees what is missing:** Fortitude, Inner Fire, Divine Spirit and Shadowform. Press until everything is lit.
+- **Your buffs light up before they end,** so that you can cast them again in time.
+- **Shadow Protection when you need it.** It is off from the start. Turn it on in the settings.
+
+### Look after your group
+
+- **One at a time:** you see who misses Fortitude or Divine Spirit, and how many are left.
+- **Or all at once:** with three or more without it, you are offered the prayer instead, if you know it.
+
+### Good to know
+
+- **Shadowform and Power Infusion are not tried in the real game yet.** Tell me in the comments if something is wrong with them.
+- **The reminder comes too early?** The game hides Weakened Soul in a fight. PressPlay counts from your own shield, so it does not know of one that another priest gives you there.
+- **A timer does not show?** Keep enemy nameplates on.
 
 </div>
 
@@ -143,6 +169,6 @@ Nothing to show yet. **Do you play a priest?** Tell me in the comments what woul
 
 ## What comes next
 
-Priest, and then more classes, one at a time. **Which one should come after that, and what would make it easier to play?** Tell me in the comments.
+More classes, one at a time. **Which one should come next, and what would make it easier to play?** Tell me in the comments.
 
 Found a bug, or have an idea? Write a comment, or tell me on [GitHub](https://github.com/tjoffe75/PressPlay/issues). Quit the game before you install or update.

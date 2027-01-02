@@ -12,7 +12,7 @@ PressPlaySettings:Hide()
 world("priest")
 caption("Less to remember, more time to play", "PressPlay for priests, in WoW: Forever.")
 place(purpose, -590, -60, 1.9)
-place(arcs, -32, -10, 2)
+place(arcs, -32, -50, 2.2) -- the number stands below the feet
 place(ns.Button.holder, 550, -75, 1.7)
 local function point(x, title, line) text(38, x, -315, title, BLUE) text(27, x, -363, line, SOFT) end
 point(-590, "See your procs", "The spell to press, and the time left")
