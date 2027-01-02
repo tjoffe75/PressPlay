@@ -9,6 +9,7 @@ local _, ns = ...
 --          until it can be cast again. A class lists them:
 --            extras = { { key, name, short, icon, spells, onOthers, inCombat }, .. }   onOthers: cast on the target with a
 --            left-click, and on the player with a right-click
+--          With choices in place of spells it has two of them, one for each click. The player picks which
 --   column those three, in the order the ring shows them
 --   casts  one for everything else, such as a buff: a click does it. Only the bar has room for those
 local SmallButtons = { list = {}, combos = {}, extras = {}, column = {}, casts = {} }
@@ -20,7 +21,7 @@ local Secure, Needs, Copy, Combos, Choices = ns.Secure, ns.Needs, ns.Copy, ns.Co
 --   Read(b)     what is there now: b.item and b.count, or b.there. Also in combat
 --   Arm(b)      gives the two clicks what they do. Outside combat only
 --   Wanted(b), PostClick   optional: has the player a use for it, and what a click does besides
-local sorts = { use = {}, swap = {}, change = {}, cast = {} }
+local sorts = { use = {}, swap = {}, change = {}, cast = {}, pair = {} }
 
 local function sortOf(need) return need.use and sorts.use or need.swap and sorts.swap or need.change and sorts.change end
 
@@ -114,6 +115,24 @@ function sorts.cast.Arm(b)
   end
 end
 
+function sorts.pair.Tip(need)
+  local lines = {}
+  for i, choice in ipairs({ Choices.Pair(need) }) do
+    local what = Copy.castThis:format(C_Spell.GetSpellName(choice.spells[1]) or choice.name)
+    lines[i] = ns.Keys.With((i == 1 and Copy.leftClick or Copy.rightClick):format(what), need.key .. "_" .. i)
+  end
+  return need.name, lines[1], lines[2]
+end
+
+function sorts.pair.Read(b) b.there = true end
+
+function sorts.pair.Arm(b)
+  for i = Secure.LEFT, Secure.RIGHT do
+    local choice = select(i, Choices.Pair(b.need))
+    Secure.Set(b, i, "spell", choice and Needs.Best(choice.spells), "player")
+  end
+end
+
 local function castTip(need)
   if need.kind ~= "buff" then return need.name, Copy.leftClick:format(need.click or Copy.cast) end
   return need.name, Copy.leftClick:format(need.onOthers and Copy.castTarget or Copy.castSelf),
@@ -144,7 +163,8 @@ function SmallButtons.Build(holder)
     end
   end
   for _, extra in ipairs(ns.Class.extras or {}) do
-    add(SmallButtons.extras, extra, holder, sorts.cast.Tip).sort = sorts.cast
+    local sort = extra.choices and sorts.pair or sorts.cast
+    add(SmallButtons.extras, extra, holder, sort.Tip).sort = sort
   end
   for _, list in ipairs({ SmallButtons.combos, SmallButtons.list, SmallButtons.extras }) do
     for _, b in ipairs(list) do SmallButtons.column[#SmallButtons.column + 1] = b end
@@ -205,7 +225,7 @@ end
 function SmallButtons.Cast(spell)
   if Needs.IsSecret(spell) then return end
   for _, b in ipairs(SmallButtons.extras) do
-    if tContains(b.need.spells, spell) then C_Timer.After(0.2, ns.Button.Refresh) end
+    if b.need.spells and tContains(b.need.spells, spell) then C_Timer.After(0.2, ns.Button.Refresh) end
   end
 end
 
@@ -217,7 +237,7 @@ function SmallButtons.Refresh()
     b.sort.Arm(b)
   end
   for _, b in ipairs(SmallButtons.extras) do
-    b.spell = Needs.Best(b.need.spells)
+    b.spell = Needs.Best(Needs.Spells(b.need))
     b.sort.Arm(b)
   end
   for _, b in ipairs(SmallButtons.combos) do

@@ -11,7 +11,8 @@ local _, ns = ...
 --   combos  optional: things to use with one click, such as food and water (see Core/Combos.lua)
 --   extras  optional: spells with a small button of their own (see UI/SmallButtons.lua)
 --   holds   optional: spells that hold an enemy, such as Polymorph (see UI/Holds.lua)
---   dots    optional: spells that work on the enemy for a while (see UI/Dots.lua)
+--   dots    optional: spells that work on the enemy, or on the player, for a while (see UI/Dots.lua)
+--   dotsName optional: what the player calls them, when they are not all on the target
 --   procs   optional: what lights up for a while, such as a free spell (see UI/Procs.lua)
 --   reminders optional: shields to keep up (see UI/Reminders.lua)
 --   warnings optional: what a pet must not do in a group (see UI/Warnings.lua)
@@ -60,7 +61,10 @@ function Classes.Register(class)
     local problem = ns.Combos.Check(combo, class.needs)
     assert(not problem, class.token .. "." .. tostring(combo.key) .. ": " .. tostring(problem))
   end
-  checkList(class.token, class.extras, { "key", "name", "short", "icon", "spells" }, seen)
+  checkList(class.token, class.extras, { "key", "name", "short", "icon" }, seen)
+  for _, extra in ipairs(class.extras or {}) do
+    assert(extra.spells or extra.choices, class.token .. "." .. extra.key .. ": spells or choices is missing")
+  end
   checkList(class.token, class.holds, { "key", "name", "icon", "spells" }, {})
   checkList(class.token, class.dots, { "key", "name", "icon", "spells" }, {})
   local lights = {} -- the choices for both are saved together

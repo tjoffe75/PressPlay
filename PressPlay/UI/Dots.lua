@@ -3,12 +3,14 @@ local _, ns = ...
 -- The player's own spells on the target, such as those that hurt it for a while: how long each has left, and dim when it
 -- is missing. Only those the player has learned are there. A class names them, in the order they stand:
 --   dots = { { key, name, icon, spells = { every rank, and those that take the same place } }, .. }
+--     onMe    optional, true for one on the player, such as a seal. It is there when the others are: with an enemy as target
+--     talent  optional: what the player must know, when that is not the spells themselves, such as what leaves them there
 -- In combat no addon can see them, so the game shows what is there (see UI/AuraWatch.lua). It lies over the dim one.
-local Dots = { containers = {}, looks = {}, lacks = {}, examples = {}, spots = {} }
+local Dots = { containers = {}, mine = {}, looks = {}, lacks = {}, examples = {}, spots = {} }
 ns.Dots = Dots
 local Style, Needs, Widgets, DB = ns.Style, ns.Needs, ns.Widgets, ns.DB
 
-local FILTER = "HARMFUL|PLAYER" -- only what the player has cast
+local FILTER, ON_ME = "HARMFUL|PLAYER", "HELPFUL|PLAYER" -- only what the player has cast
 local DIM = 0.35
 
 local function dots() return ns.Class.dots or {} end
@@ -16,7 +18,7 @@ local function dots() return ns.Class.dots or {} end
 local function learned()
   local list = {}
   for _, dot in ipairs(dots()) do
-    if Needs.Best(dot.spells) then list[#list + 1] = dot end
+    if Needs.Best(dot.talent or dot.spells) then list[#list + 1] = dot end
   end
   return list
 end
@@ -65,7 +67,9 @@ local function build(way)
   local c = ns.AuraWatch.Container(Dots.body, "target")
   Dots.containers[way] = c
   for _, dot in ipairs(dots()) do
-    ns.AuraWatch.Add(c, dot.key, FILTER, { spells = dot.spells }, function(b)
+    if dot.onMe and not Dots.mine[way] then Dots.mine[way] = ns.AuraWatch.Container(Dots.body, "player") end
+    local on, filter = dot.onMe and Dots.mine[way] or c, dot.onMe and ON_ME or FILTER
+    ns.AuraWatch.Add(on, dot.key, filter, { spells = dot.spells }, function(b)
       local f = draw(way, b, dot)
       b:SetIcon(f.Icon)
       b:SetDurationBar(f.Bar, { direction = Enum.StatusBarTimerDirection.RemainingTime })
@@ -111,7 +115,7 @@ local function make()
     Dots.spots[dot.key]:SetSize(1, 1)
     Dots.spots[dot.key]:SetPoint("CENTER")
   end
-  ns.Move.Add(f, ns.Copy.dots, "dots")
+  ns.Move.Add(f, Dots.Title(), "dots")
   ns.Move.Place()
 end
 
@@ -160,7 +164,9 @@ function Dots.Refresh()
   if on and not Dots.place then make() end
   if not Dots.place then return end
   if on and not Dots.containers[way] then xpcall(build, geterrorhandler(), way) end -- the button works without it
-  for name, c in pairs(Dots.containers) do c:SetEnabled(on and name == way) end
+  for _, all in ipairs({ Dots.containers, Dots.mine }) do
+    for name, c in pairs(all) do c:SetEnabled(on and name == way) end
+  end
   listen(on and Dots.containers[way] ~= nil)
   only(Dots.lacks, way, list)
   Dots.place:SetShown(on)
@@ -170,4 +176,4 @@ function Dots.Refresh()
 end
 
 -- The word for it in the settings. Nil when the class has nothing of the sort.
-function Dots.Title() return #dots() > 0 and ns.Copy.dots or nil end
+function Dots.Title() return #dots() > 0 and (ns.Class.dotsName or ns.Copy.dots) or nil end

@@ -20,9 +20,10 @@ for _, need in ipairs(ns.Class.needs) do
   for _, id in ipairs(need.items or {}) do items[#items + 1] = id end
 end
 for _, dot in ipairs(ns.Class.dots or {}) do for _, id in ipairs(dot.spells) do spells[#spells + 1] = id end end
-for _, list in ipairs({ ns.Class.extras or {}, ns.Class.warnings or {}, ns.Class.reminders or {}, { ns.Class.counter, ns.Class.announce } }) do for _, thing in pairs(list) do for _, id in ipairs(thing.spells) do spells[#spells + 1] = id end end end
+for _, list in ipairs({ ns.Class.extras or {}, ns.Class.warnings or {}, ns.Class.reminders or {}, { ns.Class.counter, ns.Class.announce } }) do for _, thing in pairs(list) do for _, part in ipairs(thing.choices or { thing }) do for _, id in ipairs(part.spells) do spells[#spells + 1] = id end end end end
 for _, city in ipairs(ns.Class.travel and ns.Class.travel.cities or {}) do spells[#spells + 1] = city.me spells[#spells + 1] = city.group end
-local Travel = ns.Travel or { Toggle = function() end, Hide = function() end, frame = { Tiles = {} } }
+local own = ns.BlessingsWindow or { Toggle = function() end, Hide = function() end }
+local Travel = ns.Travel or { Toggle = own.Toggle, Hide = own.Hide, frame = { Tiles = {} } }
 S.Toggle() S.Toggle() Travel.Toggle() Travel.Toggle()
 local tiles = {}
 for _, c in ipairs(settingsParts()) do

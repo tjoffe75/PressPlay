@@ -31,6 +31,7 @@ end
 
 for _, dot in ipairs(class.dots or {}) do
   for _, id in ipairs(dot.spells) do check("dot " .. id .. " is in the game", C_Spell.GetSpellName(id) ~= nil, true) known[id] = true end
+  for _, id in ipairs(dot.talent or {}) do known[id] = true end
 end
 check("dots: words for them only when there are any", ns.Dots.Title() ~= nil, class.dots ~= nil)
 
@@ -144,9 +145,12 @@ for _, item in ipairs(ns.Class.reminders or {}) do
   ns.Needs.api.Shield = function() return 50 end ns.Reminders.Cast(item.spells[1])
   check(item.key .. ": how much is left", ns.ShieldGauge.View(item, "ring", 2).Look.Amount:GetText(), "50") B.LeaveCombat()
 end
-for _, list in ipairs({ class.warnings or {}, class.extras or {} }) do for _, thing in ipairs(list) do
-  for _, id in ipairs(thing.spells) do check(thing.key .. " " .. id .. " is in the game", C_Spell.GetSpellName(id), C_Spell.GetSpellName(thing.spells[1]) or "?") end
-end end
+for _, list in ipairs({ class.warnings or {}, class.extras or {} }) do for _, thing in ipairs(list) do for _, part in ipairs(thing.choices or { thing }) do
+  for _, id in ipairs(part.spells) do
+    local name = C_Spell.GetSpellName(id) check(thing.key .. " " .. id .. " is in the game", name ~= nil, true)
+    if not thing.mixed then check(thing.key .. " " .. id .. ": one name for all ranks", name, C_Spell.GetSpellName(part.spells[1])) end
+  end
+end end end
 for _, proc in ipairs(ns.Class.procs or {}) do known[proc.talent[1]] = true end B.Dress() -- made when there is a talent for one
 check("procs: one picture for each", #(ns.Procs.looks[1] or {}), #(ns.Class.procs or {}))
 for _, proc in ipairs(ns.Class.procs or {}) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end

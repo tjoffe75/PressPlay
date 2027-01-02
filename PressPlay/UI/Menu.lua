@@ -33,13 +33,12 @@ local function fill(page)
   title:SetText(Copy.title)
   local text = Style.Text(page, 12, "white")
   text:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
-  text:SetText(Copy.menuText)
   local open = Widgets.Tile(page, Copy.menuOpen)
   open:SetOn(true)
   open:SetSize(170, 32)
   open:SetPoint("TOPLEFT", icon, "BOTTOMLEFT", 0, -20)
   open:SetScript("OnClick", Menu.Open)
-  page.Button = open
+  page.Button, page.Words = open, text
 end
 
 function Menu.Register()
@@ -49,6 +48,7 @@ function Menu.Register()
   page:Hide()
   page:SetScript("OnShow", function()
     if not page.Button then fill(page) end
+    page.Words:SetText(Copy.menuText:format(ns.Command.short))
   end)
   Menu.page, Menu.category = page, menu.RegisterCanvasLayoutCategory(page, Copy.title)
   menu.RegisterAddOnCategory(Menu.category)

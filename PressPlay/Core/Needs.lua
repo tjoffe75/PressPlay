@@ -27,12 +27,14 @@ local _, ns = ...
 --     together = { spells, items, word }: spells that give it to the whole group at once, what each of them
 --       uses up, and a short word for that. Their IDs are in auras too
 --     taught = the level at which each rank is learned, to find one that works on a low player
+--   own: optional, true for a buff of which each giver can have only one on each player, with suits for which of them each
+--     class gets (see Core/Own.lua)
 --   few: optional, for a buff that is used up bit by bit: with this many uses left it is cast again
 --   leaves: optional, for what is given to one other player (see Core/Given.lua)
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
 --   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
 --     spells } for each (see Core/Choices.lua). The first one learned is cast, always in its highest rank, or the one the player
---     has picked
+--     has picked. For a buff on others each can have taught, as above
 --   offAtFirst: optional, true for what only some players want: it is off until the player turns it on
 --   levels: optional, the level a player must have to use each of the items. With it, the small button hands
 --     them over while a trade window is open (see Core/Trade.lua)

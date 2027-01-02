@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: PressPlay
-## Notes: Makes your class easier to play. Mage, Priest and Warlock now, more classes to come.
+## Notes: Makes your class easier to play. Mage, Paladin, Priest and Warlock now, more classes to come.
 ## Author: Hukos
 ## Version: @project-version@
 ## X-Website: https://github.com/tjoffe75/PressPlay
@@ -20,6 +20,7 @@ Core\DB.lua
 Core\Profiles.lua
 Core\Needs.lua
 Core\Choices.lua
+Core\Own.lua
 Core\Kinds.lua
 Core\Weapon.lua
 Core\Group.lua
@@ -30,6 +31,7 @@ Core\Aimed.lua
 Core\Given.lua
 Core\Announce.lua
 Core\Classes.lua
+Core\Command.lua
 UI\Themes.lua
 UI\Style.lua
 UI\Widgets.lua

@@ -19,11 +19,18 @@ realWeapon, marks = ns.Needs.api.Weapon, {} -- marks: the number of what is on i
 ns.Needs.api.Weapon = function(hand) return weapons[hand] ~= nil, weapons[hand] == true, marks[hand] end
 -- The others in the group: { unit, name, class, level, far, has = { [buff name] = true } }. real has the game's own functions.
 group, real = {}, {}
-local function member(unit) for _, m in ipairs(group) do if m.unit == unit then return m end end end
-for _, name in ipairs({ "Members", "Reach", "UnitHas", "Who" }) do real[name] = ns.Needs.api[name] end
+local function member(unit) local at = group[tonumber(unit:match("%d+$") or 0)] if at and at.unit == unit then return at end for _, m in ipairs(group) do if m.unit == unit then return m end end end
+for _, name in ipairs({ "Others", "FullName", "Members", "Reach", "UnitHas", "Who", "Mine" }) do real[name] = ns.Needs.api[name] end
 ns.Needs.api.Members = function() local units = {} for i, m in ipairs(group) do units[i] = m.unit end return units end
+ns.Needs.api.Others = ns.Needs.api.Members
+ns.Needs.api.FullName = function(unit) local m = member(unit) return m and (m.full or m.name) or unit == "player" and "Me Myself" or nil end
 ns.Needs.api.Reach = function(unit) return not member(unit).far end
-ns.Needs.api.UnitHas = function(unit, name) return member(unit).has[name] == true end
+-- mine: those of them that the player gave, and for each in how many seconds to give it again. The player's own are in auras;
+-- theirs has the numbers of those that somebody else gave.
+theirs = {}
+local function onPlayer(name, own) for id, on in pairs(auras) do if on and not (own and theirs[id]) and C_Spell.GetSpellName(id) == name then return true end end return false end
+ns.Needs.api.UnitHas = function(unit, name) if unit == "player" then return onPlayer(name) end return member(unit).has[name] == true end
+ns.Needs.api.Mine = function(unit, name) if unit == "player" then return onPlayer(name, true), mineLater end local m = member(unit).mine or {} return m[name] ~= nil, tonumber(m[name]) end
 ns.Needs.api.Who = function(unit) local m = member(unit) if not m then return real.Who(unit) end return m.name, m.class, m.level end
 -- Everything in the settings window, also inside its pages and cards.
 function settingsParts(from, list)

@@ -26,37 +26,51 @@ local function anyAura(list)
   return false
 end
 
+-- It is there, but not for long: it is cast again, after all that is missing. text: why, when it is not the time.
+function Needs.EndsSoon(state, text)
+  text = text or ns.Copy.endsSoon
+  state.met, state.wait, state.progress, state.brief = false, 0.25, text, text
+end
+
 local function needsSpells(need) return not (need.spells or need.choices) and "no spells" end
 
 -- A buff on the player. Any rank counts, and so do those in auras. Of the choices only the one picked counts, so
 -- that a new pick is cast at once; without a pick any of them will do. One that ends soon is cast again, after all
 -- that is missing.
+local function readBuff(need, state)
+  state.unit = "player"
+  local later, uses
+  local function look(list)
+    if not state.met then state.met, later, uses = anyAura(list) end
+  end
+  look(need.spells)
+  look(need.auras)
+  local picked = ns.Choices.Picked(need)
+  for _, choice in ipairs(need.choices or {}) do
+    if not picked or choice == picked then look(choice.spells) end
+  end
+  if later and later <= 0 then
+    Needs.EndsSoon(state)
+  elseif need.few and uses and uses <= need.few then
+    Needs.EndsSoon(state, ns.Copy.allLeft:format(uses))
+  else
+    state.later = later
+  end
+end
+
 kinds.buff = {
   Check = function(need)
-    return needsSpells(need) or need.taught and not sameLength(need.taught, need.spells) and "one level for each rank"
+    for _, part in ipairs(need.choices or { need }) do
+      if part.taught and not sameLength(part.taught, part.spells) then return "one level for each rank" end
+      if part.many and not sameLength(part.many.spells, part.many.items) then return "one item for each spell in many" end
+    end
+    return needsSpells(need) or need.own and ns.Own.Check(need)
       or need.together and not sameLength(need.together.spells, need.together.items) and "one item for each spell in together"
   end,
   Read = function(need, state)
     if need.withPet and not api.HasPet() then return false end
-    state.unit = "player"
-    local later, uses
-    local function look(list)
-      if not state.met then state.met, later, uses = anyAura(list) end
-    end
-    look(need.spells)
-    look(need.auras)
-    local picked = ns.Choices.Picked(need)
-    for _, choice in ipairs(need.choices or {}) do
-      if not picked or choice == picked then look(choice.spells) end
-    end
-    if later and later <= 0 then
-      state.met, state.wait, state.progress, state.brief = false, 0.25, ns.Copy.endsSoon, ns.Copy.endsSoon
-    elseif need.few and uses and uses <= need.few then
-      local left = ns.Copy.allLeft:format(uses)
-      state.met, state.wait, state.progress, state.brief = false, 0.25, left, left
-    else
-      state.later = later
-    end
+    local read = need.own and ns.Own.Read or readBuff
+    read(need, state)
   end,
 }
 

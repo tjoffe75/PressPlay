@@ -124,7 +124,7 @@ end
 
 function Move.ToggleLock()
   Move.SetLocked(not ns.DB.ui.locked)
-  ns.Print(ns.DB.ui.locked and Copy.nowLocked or Copy.nowUnlocked)
+  ns.Print(ns.DB.ui.locked and Copy.nowLocked:format(ns.Command.short) or Copy.nowUnlocked)
 end
 
 local function newCover(part)

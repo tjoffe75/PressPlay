@@ -129,23 +129,11 @@ end
 
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function(_, event, ...)
-  if event == "PLAYER_LOGIN" then start() else on[event](...) end
+  if event ~= "PLAYER_LOGIN" then return on[event](...) end
+  start()
+  C_Timer.After(0, ns.Command.Choose) -- others add theirs at the same event
 end)
 
 function _G.PressPlay_OnCompartmentClick()
   if ns.Class then ns.Settings.Toggle() else ns.ComingSoon.Toggle() end
-end
-
-_G.SLASH_PRESSPLAY1, _G.SLASH_PRESSPLAY2 = "/pressplay", "/pp"
-SlashCmdList.PRESSPLAY = function(text)
-  local word, side = (text or ""):lower():match("%a*"), ns.Classes.side
-  if ns.Class and word == "lock" then
-    ns.Move.ToggleLock()
-  elseif ns.Class and word == "unlock" then
-    ns.Move.SetLocked(false)
-  elseif side and word == side.button.key then
-    side.Toggle()
-  else
-    _G.PressPlay_OnCompartmentClick()
-  end
 end

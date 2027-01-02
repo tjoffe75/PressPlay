@@ -8,6 +8,25 @@ local Secure, Needs, Copy = ns.Secure, ns.Needs, ns.Copy
 
 local function binding(id) return "CLICK PressPlayKey_" .. id .. ":LeftButton" end
 
+-- The small buttons with spells of their own.
+local function addExtras(add)
+  for _, extra in ipairs(ns.Class.extras or {}) do
+    for i, word in ipairs(extra.choices and { Copy.firstOne, Copy.secondOne } or {}) do
+      add(extra.key .. "_" .. i, word:format(extra.name), function()
+        local choice = select(i, ns.Choices.Pair(extra))
+        return "spell", choice and Needs.Best(choice.spells), "player"
+      end)
+    end
+    if extra.spells then
+      add(extra.key, Copy.keyItem:format(Copy.castKey, extra.name), function()
+        local spell = Needs.Best(extra.spells)
+        if extra.onOthers then return Needs.OnTarget(spell) end
+        return "spell", spell, "player"
+      end)
+    end
+  end
+end
+
 -- Everything the class can have on a key: { id, name, read }. read gives a kind and an id for Secure.Set.
 local function actions()
   local list = {}
@@ -28,13 +47,7 @@ local function actions()
       end)
     end
   end
-  for _, extra in ipairs(ns.Class.extras or {}) do
-    add(extra.key, Copy.keyItem:format(Copy.castKey, extra.name), function()
-      local spell = Needs.Best(extra.spells)
-      if extra.onOthers then return Needs.OnTarget(spell) end
-      return "spell", spell, "player"
-    end)
-  end
+  addExtras(add)
   for _, combo in ipairs(ns.Class.combos or {}) do
     add(combo.key .. "_make", Copy.Capital(combo.make), function() return "spell", combo.spell end)
     add(combo.key .. "_use", Copy.Capital(combo.use), function() return "macro", combo.text end)

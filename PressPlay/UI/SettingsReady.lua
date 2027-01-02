@@ -143,9 +143,31 @@ local function needCard(f, y, need)
   return y + height + GAP
 end
 
+-- A small button with two spells: a list for each click.
+local function pairCard(f, y, extra)
+  local rows = {}
+  for i, word in ipairs({ Copy.leftWord, Copy.rightWord }) do
+    rows[i] = { text = word, control = function(card)
+      local picker = Widgets.Picker(card, 200, function() return ns.Choices.Learned(extra) end, function()
+        local choice = select(i, ns.Choices.Pair(extra))
+        return choice and choice.key
+      end, function(key)
+        ns.Choices.SetPair(extra, i == 2, key)
+        changed()
+      end)
+      picker:SetHeight(CHIP)
+      return named(card, picker, extra.name .. ": " .. word)
+    end }
+  end
+  return (Page.Rows(f, y, extra.name, rows))
+end
+
 local function readyPage(f)
   local y = 0
   for _, need in ipairs(ns.Class.needs) do y = needCard(f, y, need) end
+  for _, extra in ipairs(ns.Class.extras or {}) do
+    if extra.choices then y = pairCard(f, y, extra) end
+  end
   return y
 end
 
