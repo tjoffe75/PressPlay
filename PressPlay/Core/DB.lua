@@ -93,7 +93,8 @@ function DB.Clean(saved)
   s.locked = s.locked == true -- it cannot be moved
   s.swap = s.swap == true -- the class's own button on the other side
   s.x, s.y = number(s.x, 0), number(s.y, -180)
-  for _, key in ipairs({ "sideX", "sideY", "smallX", "smallY" }) do s[key] = number(s[key], nil) end -- once moved, in Free
+  -- Once moved, in Free.
+  for _, key in ipairs({ "sideX", "sideY", "smallX", "smallY", "holdX", "holdY" }) do s[key] = number(s[key], nil) end
   -- In Free: the class's own button as a row, the small ones as a column, and food and the like after the rest.
   for _, key in ipairs({ "sideRow", "column", "restFirst" }) do s[key] = s[key] == true end
   s.procX, s.procY = number(s.procX, 0), number(s.procY, 190) -- the middle of the first group of procs

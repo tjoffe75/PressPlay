@@ -1,5 +1,10 @@
 # PressPlay
 
+## 0.1.0-beta9
+
+- **Where it all is, in one place.** Lock position, and Travel on the right, are now on the page Look, under Position, with the choices for Free. The keys are still under Controls.
+- **The timer for Polymorph, Shackle Undead and Mind Control can be moved by itself in the look Free.** Hold Shift and drag it, or drag it while the settings are open. In Circle and Bar it stays at the button.
+
 ## 0.1.0-beta8
 
 - **PressPlay for priests.**

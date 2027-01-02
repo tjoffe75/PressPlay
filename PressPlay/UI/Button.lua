@@ -38,8 +38,8 @@ end
 
 function Button.Place()
   Button.holder:SetScale(ns.DB.ui.scale)
+  ns.Holds.Scale()
   ns.Move.Place()
-  ns.Holds.Place()
 end
 
 function Button.Beside()

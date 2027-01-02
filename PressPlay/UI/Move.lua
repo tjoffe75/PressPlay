@@ -48,9 +48,11 @@ function Move.Snap(x, y)
   return toLine(x, space), toLine(y, space)
 end
 
--- What can be moved: { frame, name, x, y, home, cover, box }. x and y are where DB.ui has its place. Without a place
--- there, home(frame) puts it where it belongs.
+-- What can be moved: { frame, name, x, y, home, alone, cover, box }. x and y are where DB.ui has its place. Without a
+-- place there, home(frame) puts it where it belongs. alone(), optional: says whether it is a part of its own now.
 local parts, moving = {}, nil
+
+local function isAlone(part) return not part.alone or part.alone() end
 
 local function setPlace(part, snap)
   local x, y = part.frame:GetCenter()
@@ -68,7 +70,7 @@ function Move.Place()
   for _, part in ipairs(parts) do
     local x, y = ui[part.x], ui[part.y]
     part.frame:ClearAllPoints()
-    if x and y then
+    if x and y and isAlone(part) then
       part.frame:SetPoint("CENTER", UIParent, "CENTER", x / ui.scale, y / ui.scale)
     else
       part.home(part.frame)
@@ -90,7 +92,7 @@ end
 local function start(part)
   if ns.DB.ui.locked then return end
   for _, other in ipairs(parts) do
-    if not ns.DB.ui[other.x] and other.frame:IsVisible() then setPlace(other) end
+    if not ns.DB.ui[other.x] and isAlone(other) and other.frame:IsVisible() then setPlace(other) end
   end
   ns.Button.Place()
   Move.dragging, moving = true, part
@@ -107,7 +109,7 @@ function Move.Refresh()
   local edit, locked = editing(), ns.DB.ui.locked
   local ready = edit or not locked and (Move.dragging or shift() or ns.Settings.IsOpen())
   for _, part in ipairs(parts) do
-    part.cover:SetShown(ready)
+    part.cover:SetShown(ready and isAlone(part))
     part.box:SetShown(edit or held(part))
     part.box:SetAlpha(locked and 0.5 or 1)
     part.box.Name:SetText(locked and Copy.titleLocked:format(part.name) or part.name)
@@ -156,10 +158,10 @@ local function newBox(cover)
 end
 
 -- key: "side" is saved as sideX and sideY. frame has the scale of the big button.
-function Move.Add(frame, name, key, home)
+function Move.Add(frame, name, key, home, alone)
   frame:SetMovable(true)
   frame:SetClampedToScreen(true)
-  local part = { frame = frame, name = name, x = key .. "X", y = key .. "Y", home = home }
+  local part = { frame = frame, name = name, x = key .. "X", y = key .. "Y", home = home, alone = alone }
   if key == "" then part.x, part.y = "x", "y" end
   part.cover = newCover(part)
   part.box = newBox(part.cover)

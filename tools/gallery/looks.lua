@@ -11,6 +11,6 @@ place(ns.Button.holder, 0, -270, 1.7)
 free.Own:ClearAllPoints() free.Own:SetPoint("CENTER", ns.Button.holder, "CENTER", -125, 45) -- as if the player had moved them
 free.Small:ClearAllPoints() free.Small:SetPoint("CENTER", ns.Button.holder, "CENTER", 205, -35)
 for _, t in ipairs({ { -600, 280, "Circle", "All around one button" }, { 440, 280, "Bar", "All in one row" },
-  { -600, -290, "Free", "Three parts, each where you want it" } }) do
+  { -600, -290, "Free", "Each part where you want it" } }) do
   text(38, t[1], t[2], t[3], BLUE) text(27, t[1], t[2] - 48, t[4])
 end

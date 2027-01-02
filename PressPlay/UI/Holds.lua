@@ -134,17 +134,20 @@ function Holds.Preview()
   end
 end
 
--- Right above the button, and it moves with it. Near the top of the screen it is below.
-function Holds.Place()
-  local ui, place = ns.DB.ui, Holds.place
-  if not place then return end
-  place:SetScale(ui.scale)
-  place:ClearAllPoints()
-  if ui.y > UIParent:GetHeight() / 2 - 140 then
+-- In the look "free" it is a part that the player can move.
+local function isAlone() return ns.DB.ui.look == "free" and wanted() end
+
+-- Until then, and in the other looks: right above the button, and it moves with it. Near the top of the screen it is below.
+local function home(place)
+  if ns.DB.ui.y > UIParent:GetHeight() / 2 - 140 then
     place:SetPoint("TOP", ns.Button.action, "BOTTOM", 0, -BELOW)
   else
     place:SetPoint("BOTTOM", ns.Button.holder, "TOP", 0, ABOVE)
   end
+end
+
+function Holds.Scale()
+  if Holds.place then Holds.place:SetScale(ns.DB.ui.scale) end
 end
 
 -- Outside combat only. Nothing is made before the player has learned such a spell.
@@ -156,7 +159,9 @@ function Holds.Refresh()
     Holds.place = CreateFrame("Frame", "PressPlayHold", UIParent)
     Holds.place:SetSize(WIDTH, #list * (HEIGHT + GAP) - GAP)
     Holds.place:SetFrameStrata("MEDIUM")
-    Holds.Place()
+    Holds.Scale()
+    ns.Move.Add(Holds.place, Holds.Title(), "hold", home, isAlone)
+    ns.Move.Place()
   end
   if wanted() and not Holds.containers then xpcall(build, geterrorhandler()) end -- the button works without it
   for _, c in pairs(Holds.containers or {}) do c:SetEnabled(wanted()) end

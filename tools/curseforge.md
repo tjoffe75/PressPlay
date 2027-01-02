@@ -135,7 +135,7 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2585/407/looks-png.png)
 
-**Circle** has everything around one button. **Bar** has it in one row. **Free** is three parts, and you put each of them where you want.
+**Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
 
 ## Make it yours
 
