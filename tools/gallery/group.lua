@@ -12,7 +12,7 @@ another()
 party({ "Anna", "PRIEST" }, { "Bo", "DRUID" }, { "Gorm", "WARRIOR" }, { "Skugga", "ROGUE" })
 known[23028], bags[17020] = true, 12
 look("bar")
-world("middle")
+world("mage")
 caption("Look after your group", "See who misses Arcane Intellect, and give it with one press.")
 place(ring, -610, 60, 2.2)
 place(ns.Button.holder, 530, 75, 1.55)

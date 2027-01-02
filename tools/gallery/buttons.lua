@@ -1,7 +1,7 @@
 -- The circle, large, with a word at every button: each of them can be pressed.
 auras[1460], auras[6117] = true, true bags[2288] = 8 bags[5514] = 1
 look("circle")
-world("far_right")
+world("mage_right")
 caption("One button for the next thing", "It sees what is missing. Press until everything is lit.")
 local X, Y = -260, -40
 place(ns.Button.holder, X, Y, 3.3)

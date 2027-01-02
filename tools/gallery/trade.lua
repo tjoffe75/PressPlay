@@ -3,7 +3,7 @@
 for _, id in ipairs({ 5506, 6127, 10138, 10139, 10140, 990, 6129, 10144, 10145 }) do known[id] = true end
 auras[1460], auras[6117] = true, true
 bags[8079], bags[8076], bags[3772], bags[1487] = 20, 20, 40, 40
-world("left")
+world("mage_left")
 caption("Drink, eat, conjure", "And when you open a trade, the same buttons serve the other player.")
 local function card(x, width, edge, title, color, rows)
   local f = CreateFrame("Frame", nil, stage)

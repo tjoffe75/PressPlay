@@ -11,7 +11,7 @@ local fingers
 for _, proc in ipairs(ns.Class.procs) do if proc.key == "fingers" then fingers = ns.Alerts.Spot(proc, 1).Example end end
 local arcs = ns.ShieldGauge.Example(alerts, "arcs")
 PressPlaySettings:Hide()
-world("far")
+world("mage")
 caption("Less to remember, more time to play", "PressPlay for mages, in WoW: Forever.")
 -- Three things side by side, each with its words under it.
 place(fingers, -590, -60, 1.9)

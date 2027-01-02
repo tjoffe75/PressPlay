@@ -40,7 +40,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ## Mage
 
-![A proc, the shield as two arcs round the mage, and the button, side by side](https://media.forgecdn.net/attachments/2586/353/hero-png.png)
+![A proc, the shield as two arcs round the mage, and the button, side by side](https://media.forgecdn.net/attachments/2586/548/less-to-remember-more-time-to-play-png.png)
 
 **Ready.** Procs for arcane, fire and frost, Ice Barrier, a Polymorph timer, food, water and mana gems, Arcane Intellect for your group, and every teleport and portal. Open the box for pictures and all the details.
 
@@ -48,7 +48,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### See it when it counts
 
-![A proc, a shield that holds, a shield that is gone, and the time left of Polymorph](https://media.forgecdn.net/attachments/2584/185/alerts-png.png)
+![A proc, a shield that holds, a shield that is gone, and the time left of Polymorph](https://media.forgecdn.net/attachments/2586/534/see-it-when-it-counts-png.png)
 
 - **Procs for arcane, fire and frost.** You see the icon of the spell to press, the time left and how many you have. Only those of your own talents are there.
 - **How much is left of Ice Barrier.** A ring round the icon or two arcs round your character empty as it takes damage. You choose which.
@@ -58,7 +58,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### One button for the next thing
 
-![The round button, with a word at each of the small buttons around it](https://media.forgecdn.net/attachments/2584/187/buttons-png.png)
+![The round button, with a word at each of the small buttons around it](https://media.forgecdn.net/attachments/2586/536/one-button-for-the-next-thing-png.png)
 
 - **It sees what is missing:** Arcane Intellect, armor, water, food and mana gems. Press until everything is lit.
 - **Your buffs light up five minutes before they end,** so that you can cast them again in time.
@@ -68,7 +68,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ### Somebody asks for water? Open the trade
 
-![Water and food for you, and the same buttons in a trade with a level 25 player](https://media.forgecdn.net/attachments/2584/189/trade-png.png)
+![Water and food for you, and the same buttons in a trade with a level 25 player](https://media.forgecdn.net/attachments/2586/537/drink-eat-conjure-png.png)
 
 - **The right rank by itself.** PressPlay sees their level and picks the best they can use.
 - **Left-click puts a stack in the trade.** No searching in your bags.
@@ -78,14 +78,14 @@ Close the trade, and the buttons are yours again.
 
 ### Look after your group
 
-![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2584/191/group-png.png)
+![The button with the next player who misses Arcane Intellect, and the bar with Arcane Brilliance for all](https://media.forgecdn.net/attachments/2586/538/look-after-your-group-png.png)
 
 - **One at a time:** you see who misses Arcane Intellect, and how many are left.
 - **Or all at once:** with three or more without it, you are offered Arcane Brilliance. You see how much Arcane Powder you have.
 
 ### Every city, one click away
 
-![The Travel row, with three cities](https://media.forgecdn.net/attachments/2584/192/travel-png.png)
+![The Travel row, with three cities](https://media.forgecdn.net/attachments/2586/542/every-city-one-click-away-png.png)
 
 Left-click to teleport, right-click to open a portal for the group. You see how many runes you have left.
 
@@ -178,13 +178,13 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ## Three looks, the same help
 
-![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2586/315/looks-png.png)
+![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2586/545/three-looks-the-same-help-png.png)
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
 
 ## Make it yours
 
-![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2586/317/settings-png.png)
+![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2586/546/make-it-yours-png.png)
 
 - **Turn off** what you do not need.
 - **Choose how much** to carry, such as water and food, and when PressPlay tells you to make more.

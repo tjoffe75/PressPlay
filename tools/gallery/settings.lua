@@ -1,5 +1,5 @@
 known[3552] = true look("circle") ns.Settings.Toggle()
-world("far_right")
+world("mage_right")
 caption("Make it yours", "Press what you want. Everything changes at once.")
 place(PressPlaySettings, -560, -110, 1.22)
 for i, row in ipairs({ { "Only what you want", "Turn off what you do not need" },

@@ -8,7 +8,7 @@ local ring = ns.ShieldGauge.Example(barrier, "ring", 2)
 ns.DB.Proc(barrier.key).gauge = "off" ns.Alerts.Preview()
 local missing, sheep = spot.Example, ns.Holds.looks[1]
 PressPlaySettings:Hide()
-world("right")
+world("mage_right")
 caption("See it when it counts", "Lights up in the fight, above your character.")
 local function column(frame, x, title, one, two, color)
   place(frame, x, 170, 2.4)
