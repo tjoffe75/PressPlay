@@ -43,9 +43,9 @@ end
 local function choiceChips(f, need)
   local chips = {}
   for i, choice in ipairs(need.choices) do
-    chips[i] = pickChip(f, need, { name = choice.name, help = Copy.choiceHelp,
+    chips[i] = pickChip(f, need, { name = choice.name, help = ns.Choices.Follow(need) and Copy.lastHelp or Copy.choiceHelp,
       learned = function() return ns.Needs.Best(choice.spells) ~= nil end,
-      on = function() return ns.Needs.Spells(need) == choice.spells end,
+      on = function() return ns.Choices.Now(need) == choice end,
       press = function() DB.char.choice[need.key] = choice.key end })
   end
   return chips

@@ -5,7 +5,7 @@ local Style, Copy, Wear = ns.Style, ns.Copy, ns.Feedback.Wear
 local Look = { label = "Bar" }
 ns.Button.RegisterLook("bar", Look)
 
-local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 128, 48, 64, 7
+local HEIGHT, ACTION, CELL, SIDE, PAD = 60, 134, 48, 64, 7
 local WORDS = ACTION - 49 -- what the icon leaves for the words
 
 -- icon is Style.Icon, or Style.Split for two things at once.
@@ -165,7 +165,7 @@ function Look.PaintSmall()
     for _, c in ipairs(list) do
       if c.button then
         ns.SmallButtons.Paint(c.Icon, c.button)
-        c.Text:SetText(c.button.count)
+        if c.button.count then c.Text:SetText(c.button.count) end
       end
     end
   end

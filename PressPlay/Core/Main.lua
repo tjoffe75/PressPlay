@@ -46,6 +46,7 @@ end
 function on.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
   ns.Holds.Cast(spell)
   ns.Group.Cast(spell)
+  ns.Choices.Cast(spell)
   ns.Reminders.Cast(spell)
   ns.Procs.Cast(spell)
 end

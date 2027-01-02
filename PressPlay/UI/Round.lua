@@ -96,7 +96,7 @@ function Round.Look(name, label, arrange)
     for _, q in ipairs(Look.frame.Buttons) do
       q:SetShown(q.button:IsShown()) -- the picture is always there together with its button
       ns.SmallButtons.Paint(q.Icon, q.button)
-      q.Count:SetText(q.button.count)
+      q.Count:SetText(q.button.count or "")
     end
   end
 

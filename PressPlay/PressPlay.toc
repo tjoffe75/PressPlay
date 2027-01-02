@@ -17,7 +17,9 @@ Core\Copy.lua
 Core\Combat.lua
 Core\DB.lua
 Core\Needs.lua
+Core\Choices.lua
 Core\Kinds.lua
+Core\Weapon.lua
 Core\Group.lua
 Core\Trade.lua
 Core\Combos.lua

@@ -19,6 +19,15 @@ local function actions()
       add(need.key .. "_use", name(need.use), function() return Needs.User(need) end)
     end
   end
+  for _, need in ipairs(ns.Class.needs) do
+    local word = need.swap or need.change
+    for _, choice in ipairs(word and need.choices or {}) do
+      add(need.key .. "_" .. choice.key, Copy.keyItem:format(Copy.Capital(word), choice.name), function()
+        if need.swap then return ns.Weapon.Step(need, choice) end
+        return "spell", (Needs.Best(choice.spells))
+      end)
+    end
+  end
   for _, combo in ipairs(ns.Class.combos or {}) do
     add(combo.key .. "_make", Copy.Capital(combo.make), function() return "spell", combo.spell end)
     add(combo.key .. "_use", Copy.Capital(combo.use), function() return "macro", combo.text end)

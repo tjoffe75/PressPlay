@@ -46,7 +46,9 @@ local steps = {
     if t.Slider then t.Slider:GetScript("OnValueChanged")(t.Slider, 50 + rnd(150), true) else t:Click() end
   end,
   pet = function() pet = not pet end, ride = function() riding = not riding end,
-  weapon = function() weapons[16 + rnd(2) - 1] = pick({ true, false }) end, unarmed = function() weapons[17] = nil end,
+  weapon = function() local hand = 16 + rnd(2) - 1 weapons[hand] = pick({ true, false }) marks[hand] = weapons[hand] and pick({ 8059, 8061, 1803, 1825, 2628 }) or nil end,
+  cost = function() for _, n in ipairs(ns.Class.needs) do if n.costs then bags[n.costs.item] = rnd(3) - 1 end end end,
+  called = function() local n = pick(ns.Class.needs) if n.choices then ns.Choices.Cast(pick(pick(n.choices).spells)) end end, unarmed = function() weapons[17] = nil end,
   settings = function() if not fight then S.Toggle() end end,
   travel = function() if not fight then Travel.Toggle() end end,
   fight = function() fight = true S.Hide() Travel.Hide() B.EnterCombat() end,

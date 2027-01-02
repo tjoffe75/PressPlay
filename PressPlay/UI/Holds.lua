@@ -125,9 +125,9 @@ function Holds.Preview()
     local f = Holds.looks[row]
     if shown and not f then
       f = dress(Holds.place, hold, row)
-      f.Time:SetText("32s")
-      f.Bar:SetMinMaxValues(0, 50)
-      f.Bar:SetValue(32)
+      f.Time:SetText("12s")
+      f.Bar:SetMinMaxValues(0, 20)
+      f.Bar:SetValue(12)
       Holds.looks[row] = f
     end
     if f then f:SetShown(shown and isLearned(hold)) end

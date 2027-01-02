@@ -1,6 +1,7 @@
 local _, ns = ...
 
--- The kinds of needs. To add one, here or in the part for a class: Needs.kinds.name = { Read, .. }.
+-- The kinds of needs, all but "weapon", which is in Core/Weapon.lua. To add one, here or in the part for a class:
+-- Needs.kinds.name = { Read, .. }.
 --   Read(need, state, rank)  fills in state.met. It may also set:
 --     kind, id, unit  what a click does, for Secure.Set. Without them it casts state.spell
 --     item            its icon is shown in place of the spell's
@@ -36,6 +37,7 @@ kinds.buff = {
       or need.together and not sameLength(need.together.spells, need.together.items) and "one item for each spell in together"
   end,
   Read = function(need, state)
+    if need.withPet and not api.HasPet() then return false end
     state.unit = "player"
     local later
     local function look(list)
@@ -43,9 +45,9 @@ kinds.buff = {
     end
     look(need.spells)
     look(need.auras)
-    local picked = Needs.PickedKind(need)
+    local picked = ns.Choices.Picked(need)
     for _, choice in ipairs(need.choices or {}) do
-      if not picked or choice.spells == picked then look(choice.spells) end
+      if not picked or choice == picked then look(choice.spells) end
     end
     if later and later <= 0 then
       state.met, state.wait, state.progress, state.brief = false, 0.25, ns.Copy.endsSoon, ns.Copy.endsSoon
@@ -95,29 +97,13 @@ kinds.set = {
   end,
 }
 
--- A pet at the player's side. Nobody has one while riding.
+-- A pet at the player's side, or one of auras: an effect that a new pet would take away. Nobody has one while
+-- riding or on a flight.
 kinds.pet = {
   Check = needsSpells,
-  events = { "UNIT_PET", "PLAYER_MOUNT_DISPLAY_CHANGED" },
-  Read = function(_, state)
-    if api.Mounted() then return false end
-    state.met = api.HasPet()
-  end,
-}
-
--- Something on a weapon: a spell, or with items in place of spells a thing from the bags, such as poison.
-kinds.weapon = {
-  Check = function(need)
-    return need.hand ~= 16 and need.hand ~= 17 and "hand is 16 or 17" or not need.items and needsSpells(need)
-  end,
-  events = { "UNIT_INVENTORY_CHANGED" },
+  events = { "UNIT_PET", "PLAYER_MOUNT_DISPLAY_CHANGED", "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED" },
   Read = function(need, state)
-    local weapon, treated = api.Weapon(need.hand)
-    if not weapon then return false end
-    state.met = treated
-    if not need.items then return end
-    state.item = Needs.Carried(need)
-    if not state.item then return treated end -- none left: nothing to remind the player of
-    state.kind, state.id = "macro", ("/use item:%d\n/use %d"):format(state.item, need.hand)
+    if api.Mounted() then return false end
+    state.met = api.HasPet() or anyAura(need.auras)
   end,
 }

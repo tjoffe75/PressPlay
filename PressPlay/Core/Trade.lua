@@ -28,9 +28,10 @@ end
 -- What to give next: the item, how many are left to give, and "bag slot" of the stack.
 function Trade.Carried(need)
   for _, rank in ipairs(ranks(need)) do
-    local item = need.items[rank]
-    local place, count = api.Stack(item)
-    if place then return item, count, place end
+    for _, item in ipairs(ns.Needs.Same(need, need.items[rank])) do
+      local place, count = api.Stack(item)
+      if place then return item, count, place end
+    end
   end
   return nil, 0
 end

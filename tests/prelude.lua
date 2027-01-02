@@ -13,8 +13,10 @@ ns.Needs.api.PartnerLevel = function() return partner end
 ns.Needs.api.Usable = function(id) return usable[id] == true end
 ns.Needs.api.Stack = function(id) local n = (bags[id] or 0) - (locked[id] or 0) if n > 0 then return "1 " .. id, n end return nil, 0 end
 ns.Needs.api.HasPet = function() return pet end
+realMounted = ns.Needs.api.Mounted
 ns.Needs.api.Mounted = function() return riding end
-ns.Needs.api.Weapon = function(hand) return weapons[hand] ~= nil, weapons[hand] == true end
+realWeapon, marks = ns.Needs.api.Weapon, {} -- marks: the number of what is on it
+ns.Needs.api.Weapon = function(hand) return weapons[hand] ~= nil, weapons[hand] == true, marks[hand] end
 -- The others in the group: { unit, name, class, level, far, has = { [buff name] = true } }. real has the game's own functions.
 group, real = {}, {}
 local function member(unit) for _, m in ipairs(group) do if m.unit == unit then return m end end end

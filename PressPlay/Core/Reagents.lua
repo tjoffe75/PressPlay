@@ -16,3 +16,10 @@ function Reagents.Left(item, spell)
   if hidden or n == 0 and api.Usable(spell) == true then return end
   return n
 end
+
+-- Has the player none of what this need costs? For what no vendor sells, so the perk does not help.
+function Reagents.Lacks(need, spell)
+  if need.free and need.free[spell] then return false end
+  local n, hidden = api.Count(need.costs.item)
+  return not hidden and n == 0 and api.Usable(spell) ~= true
+end

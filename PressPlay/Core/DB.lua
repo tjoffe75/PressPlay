@@ -106,9 +106,10 @@ function DB.Clean(saved)
 end
 
 -- picks: the ranks of a set to carry, and "best". choice: the kind of a buff, such as armor = "ice".
+-- called: the pet that was called last, which may be another than the one picked.
 local function cleanChar(saved)
   local s = asTable(saved)
-  s.picks, s.choice = asTable(s.picks), asTable(s.choice)
+  s.picks, s.choice, s.called = asTable(s.picks), asTable(s.choice), asTable(s.called)
   for key, picks in pairs(s.picks) do
     if type(picks) ~= "table" then s.picks[key] = nil end
   end

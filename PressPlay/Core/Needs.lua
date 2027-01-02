@@ -8,9 +8,18 @@ local _, ns = ...
 --   kind "item": items = what each rank makes, want = how many, or "amount": the player chooses
 --   kind "set": one of each rank the player has picked. items as above, names = one for each rank,
 --     label = the heading in the settings. Without a pick it is the highest rank learned.
---   kind "pet": the spells call it
---   kind "weapon": hand = 16 or 17. items in place of spells for something from the bags, such as poison
+--     same = { [item] = { .. } }: other numbers for the same thing, such as what a talent makes of it
+--   kind "pet": the spells call it. auras = effects that count as one. The last of the choices called is called again
+--     change = the word for calling it: it gets a small button, which calls the one shown. A right-click shows the
+--     next one
+--   kind "weapon": hand = 16 or 17. items in place of spells for something from the bags, such as poison.
+--     swap = the word for putting it on, when it is made first: see Core/Weapon.lua. It gets a small button, a
+--     left-click for the first of the choices and a right-click for the second. The last one put on is kept there
 --   The kinds are in Core/Kinds.lua. A class can add its own.
+--   costs: optional, { item, name }: one is used up each time, and no vendor sells it. Without any the need is shown
+--     as missing, but not asked for. free = { [spell] = true }: those that cost nothing
+--   withPet: optional, for a buff that is only of use with a pet
+--   onTarget: optional, for an item that is used on the player's target, or on the player
 --   use, make: for an item: the words for it, such as "drink" and "conjure". It gets a small button
 --   onOthers: optional, for a buff that can also be cast on other players (see Core/Group.lua). With it:
 --     last = { WARRIOR = true }: classes with little use for it, who get it after the others
@@ -19,7 +28,7 @@ local _, ns = ...
 --     taught = the level at which each rank is learned, to find one that works on a low player
 --   inCombat: optional, true when it is used in combat too, so that its button is never dimmed
 --   choices: in place of spells when there is more than one to choose from, such as armors: { key, name,
---     spells } for each. The first one learned is cast, always in its highest rank, or the one the player
+--     spells } for each (see Core/Choices.lua). The first one learned is cast, always in its highest rank, or the one the player
 --     has picked
 --   offAtFirst: optional, true for what only some players want: it is off until the player turns it on
 --   levels: optional, the level a player must have to use each of the items. With it, the small button hands
@@ -106,7 +115,7 @@ function api.PartnerLevel() return UnitLevel("npc") end -- the game's own name f
 function api.Usable(spell) return C_Spell.IsSpellUsable(spell) end
 
 function api.HasPet() return UnitExists("pet") end
-function api.Mounted() return IsMounted() end
+function api.Mounted() return IsMounted() or UnitOnTaxi("player") end -- pets are away on a flight too
 -- How long until the spell can be cast, or nil when it can. Whether it waits is told in combat too, how long is not:
 -- then it is the time the spell always has.
 function api.Cooling(spell)
@@ -126,15 +135,14 @@ function api.Shield() return UnitGetTotalAbsorbs("player") end -- hidden in comb
 function api.AddSound(trigger, sound) return C_UnitAuras.AddAuraSound(trigger, sound) end
 function api.RemoveSound(handle) C_UnitAuras.RemoveAuraSound(handle) end
 
--- Is there a weapon in this hand (16 or 17), and is there something on it? A shield is not a weapon.
+-- Is there a weapon in this hand (16 or 17), and is there something on it? The third value is the game's number for that.
+-- A shield is not a weapon.
 local WEAPON = 2 -- the game's number for that class of items
 function api.Weapon(hand)
   local item = GetInventoryItemID("player", hand)
   local class = item and select(6, C_Item.GetItemInfoInstant(item))
-  local main, _, _, _, off = GetWeaponEnchantInfo()
-  local treated = off
-  if hand == 16 then treated = main end
-  return class == WEAPON, treated == true
+  local treated, _, _, mark = select(hand == 16 and 1 or 5, GetWeaponEnchantInfo())
+  return class == WEAPON, treated == true, mark
 end
 
 -- The highest rank the player knows, and its place in the list.
@@ -144,23 +152,29 @@ function Needs.Best(spells)
   end
 end
 
--- The spells of the kind the player has picked. Nil without a pick, and when it is not learned.
-function Needs.PickedKind(need)
-  local key = ns.DB.char.choice[need.key]
-  for _, choice in ipairs(key and need.choices or {}) do
-    if choice.key == key and Needs.Best(choice.spells) then return choice.spells end
-  end
+-- The ranks to cast from, or nil for a need without spells.
+function Needs.Spells(need)
+  if need.choices then return ns.Choices.Now(need).spells end
+  return need.spells
 end
 
--- The ranks to cast from, or nil for a need without spells: the kind picked, or else the first one learned.
-function Needs.Spells(need)
-  if not need.choices then return need.spells end
-  local picked = Needs.PickedKind(need)
-  if picked then return picked end
-  for _, choice in ipairs(need.choices) do
-    if Needs.Best(choice.spells) then return choice.spells end
+-- All the numbers the same thing can have.
+function Needs.Same(need, item)
+  local list = { item }
+  tAppendAll(list, need.same and need.same[item] or {})
+  return list
+end
+
+-- The one of those that is in the bags, how many, and whether the game hides it.
+local NONE = {}
+local function carried(need, item)
+  local n, hidden = api.Count(item)
+  if n > 0 or hidden then return item, n, hidden end
+  for _, id in ipairs(need.same and need.same[item] or NONE) do
+    n = api.Count(id)
+    if n > 0 then return id, n end
   end
-  return need.choices[1].spells
+  return item, 0
 end
 
 -- The items in the order they are used: the strongest first, or for a set the other way if the player
@@ -177,10 +191,10 @@ end
 function Needs.InBags(need)
   local first, count = nil, 0
   for _, item in ipairs(inOrder(need)) do
-    local n, hidden = api.Count(item)
+    local id, n, hidden = carried(need, item)
     if hidden then return nil, nil end
     if n > 0 then
-      first, count = first or item, count + n
+      first, count = first or id, count + n
       if need.kind ~= "set" then break end
     end
   end
@@ -199,8 +213,10 @@ end
 function Needs.User(need)
   if ns.Trade.For(need) then return "slot", (select(3, ns.Trade.Carried(need))) end
   if need.kind ~= "set" then return "item", (Needs.Carried(need)) end
-  local lines = {}
-  for i, item in ipairs(inOrder(need)) do lines[i] = "/use item:" .. item end
+  local lines, use = {}, need.onTarget and "/use [@target,help,nodead][@player] item:" or "/use item:"
+  for _, item in ipairs(inOrder(need)) do
+    for _, id in ipairs(Needs.Same(need, item)) do lines[#lines + 1] = use .. id end
+  end
   return "macro", table.concat(lines, "\n")
 end
 
@@ -234,7 +250,7 @@ end
 function Needs.FirstMissing(need, ranks)
   local missing, have = nil, 0
   for _, rank in ipairs(ranks) do
-    if api.Count(need.items[rank]) > 0 then have = have + 1 else missing = missing or rank end
+    if select(2, carried(need, need.items[rank])) > 0 then have = have + 1 else missing = missing or rank end
   end
   return missing, have
 end
@@ -265,6 +281,15 @@ function Needs.Pick(need, rank)
   ns.DB.char.picks[need.key] = not onlyBest and picks or nil
 end
 
+-- Nothing left to pay with. Such a need waits behind all others.
+local LAST = 9
+local function pay(need, state)
+  if state.met or state.item or not ns.Reagents.Lacks(need, state.spell) then return end
+  state.lacks, state.wait = true, LAST
+  state.progress = ns.Copy.lacks:format(need.costs.name)
+  state.brief = ns.Copy.lacksBrief:format(need.costs.name)
+end
+
 -- How it is with one need now. Nil when it is not learned, or of no use.
 function Needs.One(need)
   local spells = Needs.Spells(need)
@@ -273,12 +298,13 @@ function Needs.One(need)
   local state = { key = need.key, name = need.name, short = need.short, icon = need.icon, spell = spell }
   if Needs.kinds[need.kind].Read(need, state, rank) == false then return end
   if state.want and state.want > 1 then state.progress = ("%d / %d"):format(state.have, state.want) end
+  if need.costs then pay(need, state) end
   return state
 end
 
--- What a click does to meet it, for Secure.Set.
+-- What a click does to meet it, for Secure.Set. Nothing when it cannot be paid for.
 function Needs.Action(state)
-  if state then return state.kind or "spell", state.id or state.spell, state.unit end
+  if state and not state.lacks then return state.kind or "spell", state.id or state.spell, state.unit end
 end
 
 -- Everything the player has learned and wants, and the one to do next. That is the first
