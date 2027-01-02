@@ -3,9 +3,9 @@
 Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
-- **Summary:** One lightweight class addon, made for every class. It loads only the part for yours: the next buff, procs, shields and timers in one clean place. Ready for Mage, Paladin, Priest and Warlock, with the rest on the way.
+- **Summary:** One lightweight class addon, made for every class. It loads only the part for yours: the next buff, procs, shields and timers in one clean place. Ready for Hunter, Mage, Paladin, Priest and Warlock, with the rest on the way.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for paladins, priests and warlocks.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for every class but the mage.
 
 | File | Title | Description |
 |---|---|---|
@@ -18,12 +18,19 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
 | `settings.png` | Choose how it looks | Three looks, four themes, your size, where you want it. |
 | `settings_mage.png` | The settings for mages | Only what you want, and how much of it. |
+| `settings_hunter.jpg` | The settings for hunters | Your aspect, your pet, and only what you want. |
 | `settings_paladin.jpg` | The settings for paladins | Your aura, your blessing and your two Seals. |
 | `settings_priest.jpg` | The settings for priests | Only what you want, for you and your group. |
 | `settings_warlock.jpg` | The settings for warlocks | Your demon, your stones, and only what you want. |
+| `hero_hunter.jpg` | PressPlay for hunters | Your procs, how long Freezing Trap holds and one button for the next thing to do. |
 | `hero_paladin.jpg` | PressPlay for paladins | Your procs, how long Repentance holds and one button for the next thing to do. |
 | `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
 | `hero_warlock.jpg` | PressPlay for warlocks | Your procs, how long Fear holds and one button for the next thing to do. |
+| `food_hunter.jpg` | Hunter: feed your pet with one click | The simplest food that fills it well, from your own bags. You choose what is saved. |
+| `buttons_hunter.jpg` | Hunter: one button for the next thing | With your pet, its food, two aspects and your arrows. |
+| `pet_hunter.jpg` | Hunter: your pet and your aspects | A small button for each, also in a fight. |
+| `alerts_hunter.jpg` | Hunter: see it when it counts | Procs, Mongoose Bite, Growl in a group, and how long Freezing Trap holds. |
+| `dots_hunter.jpg` | Hunter: Hunter's Mark and your sting | How long each has left, and when one is missing. |
 | `blessings_paladin.jpg` | Paladin: who gives what | One window for the blessings and auras of the whole group. It understands PallyPower. |
 | `buttons_paladin.jpg` | Paladin: one button for the next thing | With your two Seals, Divine Shield and Lay on Hands beside it. |
 | `alerts_paladin.jpg` | Paladin: see it when it counts | Unsealed Wrath, Infusion of Light, Divine Favor, and how long Repentance holds. |
@@ -48,7 +55,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-> **Ready for mages, paladins, priests and warlocks.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
+> **Ready for hunters, mages, paladins, priests and warlocks.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
 
@@ -64,6 +71,72 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 ![The looks Circle, Bar and Free, each in a box of its own](https://media.forgecdn.net/attachments/2586/731/looks-png.png)
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
+
+---
+
+## Hunter
+
+![Quick Shots, the time left of Freezing Trap, and the button with the pet, its food and the arrows, side by side](hero_hunter.jpg)
+
+**Ready.** Your pet fed with one click, your aspects, your arrows, Hunter's Mark and your sting on the target, procs, and timers for Freezing Trap, Scare Beast and Wyvern Sting. Open the box for pictures and all the details.
+
+**Do you know how to play a hunter?** Tell me in the comments what is missing, and what could be better.
+
+<div class="spoiler">
+
+### Feed your pet with one click
+
+![The small button with the food and a green ring, and the list of food in the bags](food_hunter.jpg)
+
+- **It looks in your own bags** and asks the game what your pet eats. It takes the simplest food that fills it well, and leaves the better food for you.
+- **The ring shows how your pet feels:** red for unhappy, yellow for content, green for happy.
+- **Your good food is safe.** Food that gives you a buff, and food for a quest, is saved from the start.
+- **You decide.** Right-click for the list, and turn each food on or off. PressPlay remembers it.
+
+### One button for the next thing
+
+![The round button, with a word at the pet, the food, the aspects and the arrows](buttons_hunter.jpg)
+
+- **It sees what is missing:** your aspect, Trueshot Aura and your pet. Press until everything is lit.
+- **A dead pet?** The button revives it instead of calling it.
+- **Lone Wolf?** With that talent you are not asked for a pet.
+- **Your arrows or bullets,** always on the screen. The number turns red at 200.
+
+### Your pet and your aspects
+
+![The small buttons for the pet and for two aspects, and what each click does](pet_hunter.jpg)
+
+- **Your pet:** left-click calls it, or revives it. Right-click always revives.
+- **Two aspects on one small button:** left-click for one, right-click for the other, such as Hawk and Cheetah. You pick which.
+- **Also in a fight.**
+
+### See it when it counts
+
+![Quick Shots, Mongoose Bite, the warning for Growl, and the time left of Freezing Trap](alerts_hunter.jpg)
+
+- **Quick Shots and Rapid Killing** light up with the time left. Only those of your own talents are there.
+- **Mongoose Bite and Counterattack** light up while you can use them.
+- **Growl in a group?** A yellow alert tells you when your pet uses it by itself.
+- **Cheetah or Pack on in a fight?** You are told, before you are dazed once more.
+- **A timer for Freezing Trap, Scare Beast and Wyvern Sting,** so that you know how long they hold.
+- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
+
+### Hunter's Mark and your sting
+
+![Hunter's Mark with the time left and the sting missing, as round icons and as bars](dots_hunter.jpg)
+
+See how long Hunter's Mark and your sting have left, and when one is missing. Choose round icons or bars, or turn it off.
+
+### Make it yours
+
+![The settings of a hunter: aspect, Trueshot Aura, pet and the two aspects](settings_hunter.jpg)
+
+### Good to know
+
+- **Why does feeding wait in a fight?** The game does not let anybody feed a pet there.
+- **A timer does not show?** Keep enemy nameplates on.
+
+</div>
 
 ---
 
