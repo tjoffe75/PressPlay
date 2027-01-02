@@ -1,11 +1,11 @@
 local _, ns = ...
 
--- The settings, page "Look": the look and what belongs to it, the theme and the size.
+-- The settings, page "Look": the look, the theme, the size, and where it all is.
 local Style, Widgets, Copy, DB, Combat = ns.Style, ns.Widgets, ns.Copy, ns.DB, ns.Combat
 local Page = ns.Settings.Page
 local heading, onUpdate, named = Page.Heading, Page.OnUpdate, Page.Named
 local PAD, GAP, INNER = Widgets.PAD, Widgets.GAP, Page.INNER
-local ROW, WIDE = 36, 230 -- a line on the card, and its switch
+local WIDE = 230 -- the switches on the card
 
 local function save(key, value)
   DB.ui[key] = value
@@ -84,38 +84,49 @@ local function sizeSlider(f)
     function(v) save("scale", v) end), Copy.size)
 end
 
+local function isFree() return DB.ui.look == "free" end
+
 -- What can be chosen in the look "free". Only what the class has.
 local function freeRows()
   local side, rows = ns.Classes.side, {}
   local together, rest = ns.SmallButtons.Groups()
-  if side and side.Row then
-    rows[1] = { side.button.label, "sideRow", Copy.asButton, Copy.asRow }
+  local function add(text, key, off, on)
+    rows[#rows + 1] = { text = text, wanted = isFree, control = function(card)
+      return named(card, Widgets.Switch(card, WIDE, { { off, false }, { on, true } },
+        function() return DB.ui[key] end, function(v) save(key, v) end), text)
+    end }
   end
-  if #together + #rest > 1 then rows[#rows + 1] = { ns.SmallButtons.Title(), "column", Copy.asRow, Copy.asColumn } end
-  if #together > 0 and #rest > 0 then
-    rows[#rows + 1] = { Copy.first, "restFirst", together[1].need.name, rest[1].need.short }
-  end
+  if side and side.Row then add(side.button.label, "sideRow", Copy.asButton, Copy.asRow) end
+  if #together + #rest > 1 then add(ns.SmallButtons.Title(), "column", Copy.asRow, Copy.asColumn) end
+  if #together > 0 and #rest > 0 then add(Copy.first, "restFirst", together[1].need.name, rest[1].need.short) end
   return rows
 end
 
--- Gives back how much room it takes. It is only there while that look is in use.
-local function freeCard(f, y)
-  local rows = freeRows()
-  if #rows == 0 then return 0 end
-  local title, card = heading(f, Copy.moveParts, PAD, y), Page.Card(f, y + 20)
-  for i, row in ipairs(rows) do
-    local control = named(card, Widgets.Switch(card, WIDE, { { row[3], false }, { row[4], true } },
-      function() return DB.ui[row[2]] end, function(v) save(row[2], v) end), row[1])
-    control:SetPoint("TOPRIGHT", -Page.EDGE, -3 - (i - 1) * ROW)
-    Widgets.Beside(control, row[1], Page.EDGE)
-    if i > 1 then Widgets.Line(card, (i - 1) * ROW, Page.EDGE) end
-  end
-  card:SetHeight(#rows * ROW)
-  onUpdate(f, function()
-    title:SetShown(DB.ui.look == "free")
-    card:SetShown(DB.ui.look == "free")
-  end)
-  return 20 + #rows * ROW + GAP
+-- Only for a class with a button of its own. In the ring it stands to the left and changes places with the small
+-- buttons, in the bar it stands to the right, and in "free" it is moved by hand.
+local function sideRow()
+  local side = ns.Classes.side
+  if not side then return end
+  local function title() return (DB.ui.look == "bar" and Copy.onLeft or Copy.onRight):format(side.button.label) end
+  return { text = title(), title = title, on = function() return DB.ui.swap end,
+    press = function() save("swap", not DB.ui.swap) end, wanted = function() return not isFree() end }
+end
+
+-- Where it all is, and how to move it.
+local function placeCard(f, y)
+  local free = freeRows()
+  local rows = { { text = Copy.lockTile, on = function() return DB.ui.locked end, press = function()
+    ns.Move.SetLocked(not DB.ui.locked)
+  end } }
+  rows[2] = sideRow()
+  local most = math.max(#rows, 1 + #free)
+  for _, row in ipairs(free) do rows[#rows + 1] = row end
+  local bottom, card = Page.Rows(f, y, Copy.position, rows, most)
+  local hint = heading(f, "", 0, 0)
+  hint:ClearAllPoints()
+  hint:SetPoint("TOPLEFT", card, "BOTTOMLEFT", 0, -10)
+  onUpdate(f, function() hint:SetText(DB.ui.locked and Copy.moveLocked or isFree() and Copy.moveEach or Copy.moveAny) end)
+  return bottom + 12 + GAP
 end
 
 local function tilesFor(f, list, make)
@@ -129,8 +140,7 @@ local function lookPage(f)
   y = section(f, y, Copy.theme, tilesFor(f, ns.Themes.order, themeTile), 4, 88)
   heading(f, Copy.size, PAD, y)
   sizeSlider(f):SetPoint("TOPLEFT", PAD, -(y + 20))
-  y = y + 50 + GAP
-  return y + freeCard(f, y)
+  return placeCard(f, y + 56 + GAP)
 end
 
 ns.Settings.AddPage(Copy.tabLook, lookPage)

@@ -13,7 +13,7 @@ local function inside(what)
     check(what .. ": inside", f:GetLeft() >= h:GetLeft() - 0.1 and f:GetRight() <= h:GetRight() + 0.1, true)
   end
 end
-ns.Settings.Toggle() openPage("Controls")
+ns.Settings.Toggle() openPage("Look")
 local toggle
 for _, c in ipairs(settingsParts()) do if c.text == "Travel on the right" then toggle = c end end
 local function title() -- what stands there, whatever it was when the page was made

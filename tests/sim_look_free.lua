@@ -50,11 +50,15 @@ switch("Food and gems", 1) check("gem first in a row", shown(), "gem meal water 
 DB.class.hidden.gem = true B.Dress() check("a hidden one leaves no hole", shown(), "meal water food") DB.class.hidden.gem = nil B.Dress()
 check("still in the middle of its place", where(f.Small), "210 -60")
 
--- Controls only has what goes with the look.
+-- Only what goes with the look, and no hole where the rest would be.
 local function line(text) for _, c in ipairs(settingsParts()) do if c.text == text then return c:IsVisible() end end end
-openPage("Controls") check("no other side in Free: it is moved by hand", line("Travel on the right"), false)
-DB.ui.look = "circle" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel on the right"), true)
-DB.ui.look = "free" B.Dress() ns.Settings.Refresh() openPage("Look")
+check("no other side in Free: it is moved by hand", line("Travel on the right"), false)
+DB.ui.look = "circle" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel on the right"), true) check("and not the choices for Free", line("First"), false)
+DB.ui.look = "free" B.Dress() ns.Settings.Refresh()
+do
+  local tops = {} for _, name in ipairs({ "Lock position", "Travel", "Food and gems", "First" }) do for _, c in ipairs(settingsParts()) do if c.text == name and c:IsVisible() and (c.Buttons or name == "Lock position") then tops[#tops + 1] = select(2, c:GetCenter()) end end end
+  check("four lines", #tops, 4) for i = 2, #tops do check("under each other, evenly", math.floor(tops[i - 1] - tops[i] + 0.5), 36) end
+end
 -- Travel as a row: every city at once.
 check("Travel as a row", switch("Travel", 2), true)
 check("the button is gone", B.side:IsVisible() or f.Side:IsVisible(), false)

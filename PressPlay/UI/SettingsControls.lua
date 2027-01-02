@@ -1,10 +1,10 @@
 local _, ns = ...
 
--- The settings, page "Controls": what is on the screen, where, its keys, and "Reset all".
+-- The settings, page "Controls": what is on the screen, the keys, and "Reset all".
 local Widgets, Copy, DB, Combat = ns.Widgets, ns.Copy, ns.DB, ns.Combat
 local Page = ns.Settings.Page
-local changed, heading, onUpdate, newCard = Page.Changed, Page.Heading, Page.OnUpdate, Page.Card
-local PAD, GAP, INNER, EDGE, CHIP = Widgets.PAD, Widgets.GAP, Page.INNER, Page.EDGE, Page.CHIP
+local changed, onUpdate = Page.Changed, Page.OnUpdate
+local GAP, CHIP = Widgets.GAP, Page.CHIP
 
 -- After a change of what is on the screen.
 local function showAll()
@@ -57,37 +57,6 @@ local function showRows()
   return rows
 end
 
-local function rowToggle(card, row)
-  local toggle = Widgets.Toggle(card, row.text)
-  toggle:SetHitRectInsets(-(INNER - 60), -EDGE, -8, -8)
-  toggle:SetScript("OnClick", Combat.Guard(row.press))
-  onUpdate(card, function() toggle:SetOn(row.on()) end)
-  return toggle
-end
-
--- A card with a line for each setting. The last one can have wanted(): without it the card is one line shorter,
--- and title(): what it is called now. Gives back where the next part begins, and the card.
-local function rowsCard(f, y, label, rows)
-  if #rows == 0 then return y end
-  heading(f, label, PAD, y)
-  local card, height = newCard(f, y + 20), 36
-  for i, row in ipairs(rows) do
-    local control = row.control and row.control(card) or rowToggle(card, row)
-    control:SetPoint("RIGHT", card, "TOPRIGHT", -EDGE, -(i - 0.5) * height)
-    local words, line = Widgets.Beside(control, row.text, EDGE), i > 1 and Widgets.Line(card, (i - 1) * height, EDGE)
-    if row.wanted then
-      onUpdate(card, function()
-        local on = row.wanted()
-        words:SetText(row.title())
-        for _, part in ipairs({ control, words, line or nil }) do part:SetShown(on) end
-        card:SetHeight((on and i or i - 1) * height)
-      end)
-    end
-  end
-  card:SetHeight(#rows * height)
-  return y + 20 + #rows * height + 14, card
-end
-
 local function keysButton(card)
   local b = Widgets.Chip(card, Copy.change)
   b:SetSize(72, 24)
@@ -123,37 +92,12 @@ local function resetButton(f)
   return b
 end
 
-local function isFree() return DB.ui.look == "free" end
-
-local function placeRows()
-  local side, rows = ns.Classes.side, {}
-  rows[#rows + 1] = { text = Copy.lockTile, on = function() return DB.ui.locked end, press = function()
-    ns.Move.SetLocked(not DB.ui.locked)
-  end }
-  rows[#rows + 1] = { text = Copy.keys, control = keysButton }
-  -- Only for a class with a button of its own. In the ring it stands to the left and changes places with the small
-  -- buttons, in the bar it stands to the right, and in "free" it is moved by hand.
-  if side then
-    local function title() return (DB.ui.look == "bar" and Copy.onLeft or Copy.onRight):format(side.button.label) end
-    rows[#rows + 1] = { text = title(), title = title, on = function() return DB.ui.swap end, press = function()
-      DB.ui.swap = not DB.ui.swap
-      changed(true)
-    end, wanted = function() return not isFree() end }
-  end
-  return rows
-end
-
 local function controlsPage(f)
-  local y = rowsCard(f, 0, Copy.show, showRows())
-  local card
-  y, card = rowsCard(f, y, Copy.placeAndKeys, placeRows())
+  local y = Page.Rows(f, 0, Copy.show, showRows())
+  local bottom, card = Page.Rows(f, y, nil, { { text = Copy.keys, control = keysButton } })
   local reset = resetButton(f)
   reset:SetPoint("TOPRIGHT", card, "BOTTOMRIGHT", 0, -10)
-  local hint = heading(f, "", 0, 0)
-  hint:ClearAllPoints()
-  hint:SetPoint("TOPLEFT", card, "BOTTOMLEFT", 0, -16)
-  onUpdate(f, function() hint:SetText(DB.ui.locked and Copy.moveLocked or isFree() and Copy.moveEach or Copy.moveAny) end)
-  return y - 4 + CHIP + GAP
+  return bottom - 4 + CHIP + GAP
 end
 
 ns.Settings.AddPage(Copy.tabControls, controlsPage)

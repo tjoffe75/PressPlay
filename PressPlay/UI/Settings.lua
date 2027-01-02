@@ -14,7 +14,8 @@ local INNER = WIDTH - 2 * PAD
 function S.AddPage(label, make, wanted) S.pages[#S.pages + 1] = { label = label, make = make, wanted = wanted } end
 
 -- For the pages: the sizes, and what more than one of them uses.
-local Page = { INNER = INNER, EDGE = 12, CHIP = 26 } -- the width of a card, the margin inside it, the height of a chip
+-- The width of a card, the margin inside it, the height of a chip and of a line on a card.
+local Page = { INNER = INNER, EDGE = 12, CHIP = 26, ROW = 36 }
 S.Page = Page
 
 -- After a change: shows it on the button and in this window. dress when the look itself has changed.
@@ -47,6 +48,48 @@ function Page.Named(f, control, label)
   control.text = label
   Page.OnUpdate(f, function() control:Update() end)
   return control
+end
+
+local function rowToggle(card, row)
+  local toggle = Widgets.Toggle(card, row.text)
+  toggle:SetHitRectInsets(-(INNER - 60), -Page.EDGE, -8, -8)
+  toggle:SetScript("OnClick", Combat.Guard(row.press))
+  Page.OnUpdate(card, function() toggle:SetOn(row.on()) end)
+  return toggle
+end
+
+-- A card with a line for each setting: an on-off switch, or what control(card) makes. Each can have wanted(): without
+-- it the line is not there, and the rest close up, and title(): what it is called now. label, optional: a heading above.
+-- most: how many lines can be there at once. Gives back where the next part begins, and the card.
+function Page.Rows(f, y, label, rows, most)
+  if #rows == 0 then return y end
+  if label then
+    Page.Heading(f, label, PAD, y)
+    y = y + 20
+  end
+  local card, lines, parts = Page.Card(f, y), {}, {}
+  for i, row in ipairs(rows) do
+    local control = row.control and row.control(card) or rowToggle(card, row)
+    parts[i] = { row = row, control = control, words = Widgets.Beside(control, row.text, Page.EDGE) }
+    if i > 1 then lines[i - 1] = Widgets.Line(card, (i - 1) * Page.ROW, Page.EDGE) end
+  end
+  Page.OnUpdate(card, function()
+    local n = 0
+    for _, part in ipairs(parts) do
+      local on = not part.row.wanted or part.row.wanted()
+      part.control:SetShown(on)
+      part.words:SetShown(on)
+      if part.row.title then part.words:SetText(part.row.title()) end
+      if on then
+        n = n + 1
+        part.control:ClearAllPoints()
+        part.control:SetPoint("RIGHT", card, "TOPRIGHT", -Page.EDGE, -(n - 0.5) * Page.ROW)
+      end
+    end
+    for i, line in ipairs(lines) do line:SetShown(i < n) end
+    card:SetHeight(n * Page.ROW)
+  end)
+  return y + (most or #rows) * Page.ROW + 14, card
 end
 
 local function build()
