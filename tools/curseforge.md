@@ -3,7 +3,7 @@
 Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
-- **Summary:** One lightweight class addon, made for every class. It loads only the part for yours: the next buff, procs, shields and timers in one clean place. Ready for Mage, Priest, Warlock, Paladin, Hunter and Warrior, with the rest on the way.
+- **Summary:** One lightweight class addon, made for every class. It loads only the part for yours: the next buff, procs, shields and timers in one clean place. Ready for Mage, Priest, Warlock, Paladin, Hunter, Warrior and Druid, with the rest on the way.
 - **License:** All Rights Reserved
 - **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all of the table to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as those for every class but the mage.
 
@@ -21,17 +21,23 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `settings_hunter.jpg` | The settings for hunters | Your aspect, your pet, and only what you want. |
 | `settings_paladin.jpg` | The settings for paladins | Your aura, your blessing and your two Seals. |
 | `settings_warrior.jpg` | The settings for warriors | Your stances, and only what you want to see. |
+| `settings_druid.jpg` | The settings for druids | Your forms, and only what you want to see. |
 | `settings_priest.jpg` | The settings for priests | Only what you want, for you and your group. |
 | `settings_warlock.jpg` | The settings for warlocks | Your demon, your stones, and only what you want. |
 | `hero_hunter.jpg` | PressPlay for hunters | Your procs, how long Freezing Trap holds and one button for the next thing to do. |
 | `hero_paladin.jpg` | PressPlay for paladins | Your procs, how long Repentance holds and one button for the next thing to do. |
 | `hero_warrior.jpg` | PressPlay for warriors | When to strike, how long Intimidating Shout holds, Battle Shout and your stances. |
+| `hero_druid.jpg` | PressPlay for druids | Clearcasting, how long Entangling Roots holds, Mark of the Wild and your forms. |
 | `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
 | `hero_warlock.jpg` | PressPlay for warlocks | Your procs, how long Fear holds and one button for the next thing to do. |
 | `buttons_warrior.jpg` | Warrior: Battle Shout, also in a fight | The button tells you when the shout is over. |
 | `stances_warrior.jpg` | Warrior: your stances | A small button for each, with a ring round the one you are in. |
 | `alerts_warrior.jpg` | Warrior: see it when it counts | Overpower, Execute, Shield Wall, and how long Intimidating Shout holds. |
 | `dots_warrior.jpg` | Warrior: your shout and your target | How long each has left, and how many Sunder Armor. |
+| `buttons_druid.jpg` | Druid: Mark of the Wild, Thorns, and your group | The big button knows what comes next. |
+| `forms_druid.jpg` | Druid: your forms | A small button for each, with a ring round the one you are in. |
+| `alerts_druid.jpg` | Druid: see it when it counts | Clearcasting, Eclipse, Barkskin, and how long Entangling Roots holds. |
+| `dots_druid.jpg` | Druid: what belongs to your form | How long each has left on your target, and when one is missing. |
 | `food_hunter.jpg` | Hunter: feed your pet with one click | The simplest food that fills it well, from your own bags. You choose what is saved. |
 | `buttons_hunter.jpg` | Hunter: one button for the next thing | With your pet, its food, two aspects and your arrows. |
 | `pet_hunter.jpg` | Hunter: your pet and your aspects | A small button for each, also in a fight. |
@@ -61,7 +67,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-> **Ready for mages, priests, warlocks, paladins, hunters and warriors.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
+> **Ready for mages, priests, warlocks, paladins, hunters, warriors and druids.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
 
@@ -482,6 +488,64 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 ### Good to know
 
 - **Why do I not see Revenge?** It needs Defensive Stance, and Overpower needs Battle Stance. They light up only there.
+- **A timer does not show?** Keep enemy nameplates on.
+
+</div>
+
+---
+
+## Druid
+
+![Clearcasting lit, the time left of Entangling Roots, and the button with Mark of the Wild and the five forms, side by side](hero_druid.jpg)
+
+**Ready.** For bear, cat, moonkin and healer: Mark of the Wild for you and your group, Thorns, a small button for each form, Clearcasting and Eclipse when they come, and on your target what belongs to the form you are in. Open the box for pictures and all the details.
+
+**Do you know how to play a druid?** Tell me in the comments what is missing, and what could be better.
+
+<div class="spoiler">
+
+### Mark of the Wild, Thorns, and your group
+
+![The round button with Mark of the Wild, and a word at each of the five forms](buttons_druid.jpg)
+
+- **The button sees what you miss,** Mark of the Wild or Thorns, and casts your highest rank.
+- **Then your group.** It finds those who miss Mark of the Wild, one by one. When three or more do, it offers Gift of the Wild.
+- **It does not disturb you in a form.** You see what is missing, but nothing asks you to leave it.
+
+### Your forms
+
+![The five forms in the looks Circle, Free and Bar, with a ring round the one that is on](forms_druid.jpg)
+
+- **A small button for each form,** with a ring round the one you are in.
+- **Change in the middle of a fight,** with a click or a key of your own.
+- **Only those you have learned.** Take away the ones you do not use.
+
+### See it when it counts
+
+![Clearcasting, Eclipse and Barkskin lit, and the time left of Entangling Roots](alerts_druid.jpg)
+
+- **Clearcasting, Eclipse and Nature's Swiftness** light up when you have them.
+- **See how long it lasts:** Barkskin, Frenzied Regeneration, Tiger's Fury and Innervate.
+- **A timer for Entangling Roots, Hibernate and Bash,** so that you know how long they hold.
+- **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
+
+### What belongs to your form
+
+![What is on the target: one row without a form, one for the cat, one for the bear and one for a friend](dots_druid.jpg)
+
+- **Without a form, or as a moonkin:** Moonfire and Insect Swarm.
+- **As a cat:** Rake and Rip.
+- **As a bear:** Lacerate, with how many there are, and Demoralizing Roar.
+- **Faerie Fire** in all of them.
+- **A friend as target?** Then you see how long your Rejuvenation and Regrowth have left.
+
+### Make it yours
+
+![The settings of a druid: the forms, the timers, and an icon for each thing on the target](settings_druid.jpg)
+
+### Good to know
+
+- **Why do I not see Rejuvenation?** It is there with a friend as target, while you are not in a form.
 - **A timer does not show?** Keep enemy nameplates on.
 
 </div>

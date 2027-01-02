@@ -1,6 +1,6 @@
 # PressPlay
 
-## Next version
+## 0.1.0-beta16
 
 - **Druids are in,** for every role: bear, cat, moonkin and healer.
   - **The big button** sees when you miss Mark of the Wild or Thorns, and then goes on with those in your group who miss Mark of the Wild. With three or more without it you are offered Gift of the Wild.
