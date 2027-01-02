@@ -1,6 +1,6 @@
 local _, ns = ...
 
--- The settings, page "Look": the look, the theme, the size, and where it all is.
+-- The settings, page "Look": the profile (see UI/SettingsProfile.lua), the look, the theme, the size, and where it all is.
 local Style, Widgets, Copy, DB, Combat = ns.Style, ns.Widgets, ns.Copy, ns.DB, ns.Combat
 local Page = ns.Settings.Page
 local heading, onUpdate, named = Page.Heading, Page.OnUpdate, Page.Named
@@ -136,7 +136,7 @@ local function tilesFor(f, list, make)
 end
 
 local function lookPage(f)
-  local y = section(f, 0, Copy.look, tilesFor(f, DB.LOOKS, lookTile), 3, 96)
+  local y = section(f, Page.Profile(f), Copy.look, tilesFor(f, DB.LOOKS, lookTile), 3, 96)
   y = section(f, y, Copy.theme, tilesFor(f, ns.Themes.order, themeTile), 4, 88)
   heading(f, Copy.size, PAD, y)
   sizeSlider(f):SetPoint("TOPLEFT", PAD, -(y + 20))

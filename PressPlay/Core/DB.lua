@@ -1,7 +1,8 @@
 local _, ns = ...
 
 -- Saved settings. The files can be edited by hand, so every value is checked when it is loaded.
---   DB.ui     for the whole account: how it looks and where it is
+--   DB.account everything that is saved for the account
+--   DB.ui     how it looks, where it is and what is shown: of the profile in use (see Core/Profiles.lua)
 --   DB.class  for all characters of one class: what to keep ready, and how. Two classes may both have
 --             an "armor", so they never share these
 --   DB.char   for one character: what it has picked among the spells it knows
@@ -80,14 +81,11 @@ local function moveOld(s)
   s.classes = { MAGE = old }
 end
 
-function DB.Clean(saved)
-  local s = asTable(saved)
-  moveOld(s)
-  for token, class in pairs(s.classes) do s.classes[token] = cleanClass(class) end
+-- Of one profile.
+function DB.CleanLook(s)
   if s.look == "ring" then s.look = "circle" end -- its name until beta5
   s.look = oneOf(s.look, DB.LOOKS, DB.LOOKS[1])
   s.theme = oneOf(s.theme, ns.Themes.order, ns.Themes.order[1])
-  s.amount = amount(s.amount, 20) -- for everything without an amount of its own
   s.scale = number(s.scale, 1) -- of everything
   if s.scale * 100 < DB.PERCENT[1] or s.scale * 100 > DB.PERCENT[2] then s.scale = 1 end
   s.angle = number(s.angle, 200) -- where the minimap icon is
@@ -110,8 +108,17 @@ function DB.Clean(saved)
   return s
 end
 
+function DB.Clean(saved)
+  local s = asTable(saved)
+  moveOld(s)
+  for token, class in pairs(s.classes) do s.classes[token] = cleanClass(class) end
+  s.amount = amount(s.amount, 20) -- for everything without an amount of its own
+  ns.Profiles.Clean(s)
+  return DB.CleanLook(s)
+end
+
 -- picks: the ranks of a set to carry, and "best". choice: the kind of a buff, such as armor = "ice".
--- called: the pet that was called last, which may be another than the one picked.
+-- called: the pet that was called last, which may be another than the one picked. profile: the id of the one in use.
 local function cleanChar(saved)
   local s = asTable(saved)
   s.picks, s.choice, s.called = asTable(s.picks), asTable(s.choice), asTable(s.called)
@@ -137,18 +144,20 @@ end
 -- After the class is known.
 function DB.Load()
   _G.PressPlayDB, _G.PressPlayCharDB = DB.Clean(_G.PressPlayDB), cleanChar(_G.PressPlayCharDB)
-  DB.ui, DB.char = _G.PressPlayDB, _G.PressPlayCharDB
+  DB.account, DB.char = _G.PressPlayDB, _G.PressPlayCharDB
+  ns.Profiles.Use(DB.char.profile)
   local token = ns.Classes.token
-  DB.ui.classes[token] = cleanClass(DB.ui.classes[token])
-  DB.class = DB.ui.classes[token]
+  DB.account.classes[token] = cleanClass(DB.account.classes[token])
+  DB.class = DB.account.classes[token]
   hideEach()
 end
 
--- Everything as it was from the start, for this character and its class. Other classes keep what they have.
+-- Everything as it was from the start, for this character, its class and its profile. Other classes and profiles
+-- keep what they have.
 function DB.Reset()
-  local classes = DB.ui.classes
-  classes[ns.Classes.token] = nil
-  _G.PressPlayDB, _G.PressPlayCharDB = { classes = classes }, {}
+  ns.Profiles.Reset()
+  DB.account.classes[ns.Classes.token], DB.account.amount = nil, nil
+  _G.PressPlayCharDB = { profile = DB.char.profile }
   DB.Load()
 end
 
@@ -169,7 +178,7 @@ end
 
 -- How many the player wants of one thing, such as "water".
 function DB.Amount(key)
-  return amount(DB.class.amounts[key], DB.ui.amount)
+  return amount(DB.class.amounts[key], DB.account.amount)
 end
 
 -- At how many it is time to make more of it.

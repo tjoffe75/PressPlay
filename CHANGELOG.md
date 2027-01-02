@@ -1,5 +1,15 @@
 # PressPlay
 
+## 0.1.0-beta11
+
+- **Profiles.** Save how PressPlay looks, where it is and what it shows under a name, and change between them with two clicks. You find it at the top of the page Look.
+  - A new profile starts as a copy of one you have, or from nothing. You can have ten.
+  - Each character remembers its own, and several can share one.
+  - What you have today is the profile Default. Nothing changes until you make a new one.
+  - What to keep ready and your alerts still go with your class.
+- "Reset all" resets the profile you use. Your other profiles stay.
+- The button says which stone it makes: "Minor Healthstone" and not only "Minor", and "Mana Ruby" and not only "Ruby".
+
 ## 0.1.0-beta10
 
 - **Your dots on the target, for priests and warlocks.** See how long each has left, and which one is missing: that one is dim. Only your own spells count, and only those you have learned are shown.

@@ -139,6 +139,25 @@ function Widgets.Tooltip(button, tell)
   button:SetScript("OnLeave", function() GameTooltip:Hide() end)
 end
 
+-- Can it be pressed now? It is pale when not.
+function Widgets.Allow(button, can)
+  button:SetEnabled(can)
+  button:SetAlpha(can and 1 or 0.4)
+end
+
+-- One of several to choose from, in a switch or a list. The chosen one is filled. Its words are placed by who made it.
+function Widgets.Part(parent)
+  local b = CreateFrame("Button", nil, parent)
+  b.Fill = Style.Box(b, "round6", "chosen")
+  Style.Hover(b, "round6")
+  b.Label = Style.Text(b, 11)
+  function b:SetOn(on)
+    self.Fill:SetShown(on)
+    Style.Paint(self.Label, on and "text" or "muted")
+  end
+  return b
+end
+
 -- A switch with two or more parts. Options: { text, value }. Call Update after a change.
 function Widgets.Switch(parent, width, options, get, set)
   local f = CreateFrame("Frame", nil, parent)
@@ -146,10 +165,7 @@ function Widgets.Switch(parent, width, options, get, set)
   Style.Box(f, "round10", "well")
   local buttons = {}
   for i, option in ipairs(options) do
-    local b = CreateFrame("Button", nil, f)
-    b.Fill = Style.Box(b, "round6", "chosen")
-    Style.Hover(b, "round6")
-    b.Label = Style.Text(b, 11)
+    local b = Widgets.Part(f)
     b.Label:SetPoint("CENTER")
     b.Label:SetText(option[1])
     b:SetScript("OnClick", ns.Combat.Guard(function() set(option[2]) end))
@@ -166,11 +182,7 @@ function Widgets.Switch(parent, width, options, get, set)
   f:Resize(width)
   f.Buttons = buttons
   function f:Update()
-    for i, b in ipairs(buttons) do
-      local chosen = options[i][2] == get()
-      b.Fill:SetShown(chosen)
-      Style.Paint(b.Label, chosen and "text" or "muted")
-    end
+    for i, b in ipairs(buttons) do b:SetOn(options[i][2] == get()) end
   end
   return f
 end
@@ -258,16 +270,14 @@ function Widgets.Percent(parent, width, range, get, set)
   return f
 end
 
--- A number to type, from 1. Enter or a click elsewhere saves, Esc takes it back. An edge and a
--- pencil show that it can be changed; the edge has the accent color while the player types.
-function Widgets.Number(parent, most, get, set)
+-- A field to type in. Enter or a click elsewhere ends it, Esc takes it back. An edge and a pencil show that it can be
+-- changed; the edge has the accent color while the player types. get() is what stands there when nobody types, and
+-- done(text) is told what was typed.
+function Widgets.Field(parent, width, get, done)
   local e = CreateFrame("EditBox", nil, parent)
-  e:SetSize(50, 24)
+  e:SetSize(width, 24)
   e:SetAutoFocus(false)
-  e:SetNumeric(true)
-  e:SetMaxLetters(#tostring(most))
-  e:SetJustifyH("CENTER")
-  e:SetTextInsets(2, 13, 0, 0) -- room for the pencil
+  e:SetTextInsets(9, 20, 0, 0) -- room for the pencil
   Style.Font(e, 11)
   Style.Hover(e, "round6")
   e.Edge = Style.Box(e, "edge6", "muted", "BORDER")
@@ -279,6 +289,7 @@ function Widgets.Number(parent, most, get, set)
   end
   e:SetScript("OnEditFocusGained", function()
     typing(true)
+    e.Before = e:GetText()
     e:RegisterEvent("GLOBAL_MOUSE_DOWN")
     e:HighlightText()
   end)
@@ -288,19 +299,31 @@ function Widgets.Number(parent, most, get, set)
     if e:HasFocus() and not e:IsMouseOver() then e:ClearFocus() end
   end)
   e:SetScript("OnEscapePressed", function()
-    e:SetText(tostring(get()))
+    e:SetText(e.Before)
     e:ClearFocus()
   end)
   e:SetScript("OnEditFocusLost", function()
     typing(false)
     e:UnregisterEvent("GLOBAL_MOUSE_DOWN")
     e:HighlightText(0, 0)
-    local typed = tonumber(e:GetText())
-    if typed and typed > 0 then set(math.min(typed, most)) end
+    done(e:GetText())
     e:Update()
   end)
   function e:Update()
-    if not self:HasFocus() then self:SetText(tostring(get())) end
+    if not self:HasFocus() then self:SetText(get()) end
   end
+  return e
+end
+
+-- A number to type, from 1.
+function Widgets.Number(parent, most, get, set)
+  local e = Widgets.Field(parent, 50, function() return tostring(get()) end, function(text)
+    local typed = tonumber(text)
+    if typed and typed > 0 then set(math.min(typed, most)) end
+  end)
+  e:SetNumeric(true)
+  e:SetMaxLetters(#tostring(most))
+  e:SetJustifyH("CENTER")
+  e:SetTextInsets(2, 13, 0, 0)
   return e
 end

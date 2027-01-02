@@ -16,12 +16,20 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `trade.png` | Drink, eat, conjure | And when you open a trade, the same buttons serve the other player. |
 | `group.png` | Look after your group | See who misses Arcane Intellect, and give it with one press. |
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
-| `settings.png` | Make it yours | Three looks, four themes, your size, where you want it. |
+| `settings.png` | Choose how it looks | Three looks, four themes, your size, where you want it. |
 | `settings_mage.png` | The settings for mages | Only what you want, and how much of it. |
 | `settings_priest.jpg` | The settings for priests | Only what you want, for you and your group. |
 | `settings_warlock.jpg` | The settings for warlocks | Your demon, your stones, and only what you want. |
 | `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
 | `hero_warlock.jpg` | PressPlay for warlocks | Your procs, how long Fear holds and one button for the next thing to do. |
+| `alerts_priest.jpg` | Priest: see it when it counts | Procs, your shield while it holds and when it is gone, and how long Shackle Undead holds. |
+| `dots_priest.jpg` | Priest: your dots on the target | How long each has left, and which one is missing. |
+| `buttons_priest.jpg` | Priest: one button for the next thing | With Fear Ward and Desperate Prayer beside it. |
+| `group_priest.jpg` | Priest: look after your group | See who misses Fortitude or Divine Spirit, and give it with one press. |
+| `alerts_warlock.jpg` | Warlock: see it when it counts | Procs, your shield, Torment in a group, and how long Fear holds. |
+| `dots_warlock.jpg` | Warlock: your dots on the target | How long each has left, and which one is missing. |
+| `buttons_warlock.jpg` | Warlock: one button for the next thing | Your demon, your stones and your Soul Shards. |
+| `trade_warlock.jpg` | Warlock: a Healthstone for everyone | Open a trade, and the same button serves the other player. |
 
 ## Description
 
@@ -108,20 +116,29 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 
 ![Holy Purpose, the shield as two arcs round the priest, and the button, side by side](https://media.forgecdn.net/attachments/2585/794/hero_priest-jpg.jpg)
 
-**Ready.** Power Word: Shield, procs for all three trees, your dots on the target, timers for Shackle Undead and Mind Control, and the buffs for you and your group. Open the box for all the details.
+**Ready.** Power Word: Shield, procs for all three trees, your dots on the target, timers for Shackle Undead and Mind Control, and the buffs for you and your group. Open the box for pictures and all the details.
 
 <div class="spoiler">
 
 ### See it when it counts
 
+![A proc, a shield that holds, a shield that is gone, and the time left of Shackle Undead](https://media.forgecdn.net/attachments/2586/898/alerts_priest-jpg.jpg)
+
 - **How much is left of Power Word: Shield.** A ring round the icon or two arcs round your character empty as it takes damage. You choose which.
 - **A reminder when the shield is gone.** It waits until Weakened Soul is over, so it comes when you can cast it again.
 - **Holy Purpose** tells you when Holy Nova is free. **Inner Focus, Power Infusion and Spirit Tap** light up too. Only those of your own talents are there.
-- **Your dots on the target.** See how long Shadow Word: Pain and Devouring Plague have left, and which one is missing. Round icons or bars, or off.
 - **A timer for Shackle Undead and Mind Control,** so that you know how long they hold.
 - **Put them in groups by dragging.** Choose the size, what to show, and a sound if you want one.
 
+### Your dots on the target
+
+![Shadow Word: Pain with the time left and Devouring Plague missing, as round icons and as bars](https://media.forgecdn.net/attachments/2586/904/dots_priest-jpg.jpg)
+
+See how long Shadow Word: Pain and Devouring Plague have left, and which one is missing. Choose round icons or bars, or turn it off.
+
 ### One button for the next thing
+
+![The round button, with Fear Ward and Desperate Prayer beside it](https://media.forgecdn.net/attachments/2586/911/buttons_priest-jpg.jpg)
 
 - **It sees what is missing:** Fortitude, Inner Fire, Divine Spirit and Shadowform. Press until everything is lit.
 - **Your buffs light up before they end,** so that you can cast them again in time.
@@ -134,6 +151,8 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 - **Fear Ward:** left-click for your target or you, right-click for you.
 
 ### Look after your group
+
+![The button with the next player who misses Fortitude, and the bar with the prayer for all](https://media.forgecdn.net/attachments/2586/914/group_priest-jpg.jpg)
 
 - **One at a time:** you see who misses Fortitude or Divine Spirit, and how many are left.
 - **Or all at once:** with three or more without it, you are offered the prayer instead, if you know it.
@@ -156,11 +175,13 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 
 ![Nightfall, the time left of Fear, and the button with the demon and the stones, side by side](https://media.forgecdn.net/attachments/2586/313/hero_warlock-jpg.jpg)
 
-**Ready.** Your demon, your stones, your Soul Shards, procs, dots on the target, and timers for Fear and Banish. Open the box for all the details.
+**Ready.** Your demon, your stones, your Soul Shards, procs, dots on the target, and timers for Fear and Banish. Open the box for pictures and all the details.
 
 <div class="spoiler">
 
 ### One button for the next thing
+
+![The round button, with a word at the demon, each of the stones and the Soul Shards](https://media.forgecdn.net/attachments/2586/918/buttons_warlock-jpg.jpg)
 
 - **It sees what is missing:** your armor, your demon, Soul Link, a Healthstone and the stone on your weapon. Press until everything is lit.
 - **No Soul Shard?** The button goes on with what it can do, and tells you what is missing.
@@ -182,13 +203,22 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 - **See who has your Soulstone** and for how long. It turns yellow for the last five minutes.
 - **Open a trade,** and a Healthstone that fits the other player's level goes in with one click.
 
+![The Healthstone for you, and the same button in a trade with a level 25 player](https://media.forgecdn.net/attachments/2586/919/trade_warlock-jpg.jpg)
+
 ### See it when it counts
 
+![Nightfall, what is left of a shield, the alert for Torment, and the time left of Fear](https://media.forgecdn.net/attachments/2586/915/alerts_warlock-jpg.jpg)
+
 - **Nightfall** tells you when Shadow Bolt is instant, and **Decimation** when Soul Fire is faster. **Amplify Curse and Fel Domination** light up too. Only those of your own talents are there.
-- **Your dots on the target.** See how long Immolate, Corruption, Siphon Life, your bane and your curse have left, and which one is missing. Round icons or bars, or off.
 - **How much is left of Sacrifice and Shadow Ward.**
 - **The number of your Soul Shards,** always on the screen.
 - **A timer for Fear and Banish,** so that you know how long they hold.
+
+### Your dots on the target
+
+![Five dots with the time left, one of them missing, as round icons and as bars](https://media.forgecdn.net/attachments/2586/917/dots_warlock-jpg.jpg)
+
+See how long Immolate, Corruption, Siphon Life, your bane and your curse have left, and which one is missing. Choose round icons or bars, or turn it off.
 
 ### With a group
 
@@ -215,17 +245,18 @@ Turn off what you do not need, choose your armor, and say how much water and foo
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
 
-## Make it yours
+## Choose how it looks
 
-![The page Look in the settings: looks, themes, size and position](https://media.forgecdn.net/attachments/2586/730/settings-png.png)
+![The page Look in the settings: profile, looks, themes, size and position](https://media.forgecdn.net/attachments/2586/940/settings-png.png)
 
-This page is the same for everyone. What each class can choose is in its own box above.
+The page **Look** is the same for every class. What you see is changed at once.
 
-- **Turn off** what you do not need.
-- **Choose how much** to carry, such as water and food, and when PressPlay tells you to make more.
+- **Save it as a profile.** One for raids and one for playing alone, or one for each character. Change between them with two clicks.
+- **Pick a look and a theme.** Three looks and four themes, in any mix.
+- **Make it as large as you like,** from half the size to double.
 - **Put it anywhere.** Hold Shift and drag, then lock it. It moves in the game's Edit Mode too.
-- **Give everything a key.**
-- **Changed your mind?** Reset all puts everything back.
+- **Give everything a key,** under Controls.
+- **Changed your mind?** Reset all, under Controls, puts everything back.
 
 ---
 

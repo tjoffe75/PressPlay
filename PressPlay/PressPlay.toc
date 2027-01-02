@@ -17,6 +17,7 @@ Core\Copy.lua
 Core\Combat.lua
 Core\Later.lua
 Core\DB.lua
+Core\Profiles.lua
 Core\Needs.lua
 Core\Choices.lua
 Core\Kinds.lua
@@ -32,6 +33,7 @@ Core\Classes.lua
 UI\Themes.lua
 UI\Style.lua
 UI\Widgets.lua
+UI\Picker.lua
 UI\Feedback.lua
 UI\ComingSoon.lua
 UI\Secure.lua
@@ -57,6 +59,7 @@ UI\Settings.lua
 UI\SettingsReady.lua
 UI\SettingsControls.lua
 UI\SettingsAlerts.lua
+UI\SettingsProfile.lua
 UI\SettingsLook.lua
 UI\Menu.lua
 Core\Main.lua

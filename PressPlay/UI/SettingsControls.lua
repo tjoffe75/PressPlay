@@ -6,12 +6,7 @@ local Page = ns.Settings.Page
 local changed, onUpdate = Page.Changed, Page.OnUpdate
 local GAP, CHIP = Widgets.GAP, Page.CHIP
 
--- After a change of what is on the screen.
-local function showAll()
-  ns.Classes.Tell("Refresh")
-  ns.MinimapIcon.Refresh()
-  changed(true)
-end
+local showAll = Page.ShowAll
 
 -- One chip for each small button. All of them together are one line.
 local function smallChips(card)
@@ -75,31 +70,15 @@ local function keysButton(card)
   return b
 end
 
--- It asks once: only a second click within a few seconds does it.
 local function resetButton(f)
-  local b, asked = Widgets.Chip(f, Copy.reset), nil
-  b:SetSize(100, CHIP)
-  local function ask(now)
-    asked = now
-    b:SetOn(now ~= nil)
-    b.Label:SetText(now and Copy.resetSure or Copy.reset)
-  end
-  ask(nil)
-  Widgets.Tooltip(b, function() return Copy.reset, Copy.resetHelp end)
-  b:SetScript("OnHide", function() ask(nil) end)
-  b:SetScript("OnClick", Combat.Guard(function()
-    if not asked then
-      local now = {}
-      ask(now)
-      C_Timer.After(5, function() if asked == now then ask(nil) end end)
-      return
-    end
-    ask(nil)
+  local b = Page.AskTwice(Widgets.Chip(f, ""), Copy.reset, function()
     DB.Reset()
     ns.Move.Refresh()
     showAll()
     ns.Print(Copy.resetDone)
-  end, true))
+  end)
+  b:SetSize(100, CHIP)
+  Widgets.Tooltip(b, function() return Copy.reset, Copy.resetHelp end)
   return b
 end
 

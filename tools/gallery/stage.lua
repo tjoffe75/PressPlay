@@ -65,13 +65,62 @@ end
 -- The addon only has one look at a time. After this the next look gets a button of its own, and the first one stays.
 local function another()
   ns.Button.looks[ns.DB.ui.look].frame, ns.Button.holder, ns.SmallButtons.list, ns.SmallButtons.casts = nil, nil, {}, {}
-  ns.SmallButtons.combos, ns.SmallButtons.column = {}, {}
+  ns.SmallButtons.combos, ns.SmallButtons.extras, ns.SmallButtons.column = {}, {}, {}
 end
 local function look(name) ns.DB.ui.look = name ns.Button.Dress() end
+-- Something that lights up, with its words under it.
+local function column(frame, x, title, one, two, color)
+  place(frame, x, 170, 2.4)
+  text(36, x, -75, title, color or BLUE) text(26, x, -127, one, SOFT) text(26, x, -165, two, SOFT)
+end
+-- A timer that lies at the bottom, with its words beside it.
+local function timer(frame, title, line)
+  place(frame, -660, -330, 1.9)
+  text(36, -430, -310, title, BLUE, "LEFT") text(26, -430, -360, line, SOFT, "LEFT")
+end
+-- A word and a thin line to the button it is about. gap: how far from the button the line begins.
+local function mark(button, str, more, left, gap)
+  local line = words:CreateTexture(nil, "ARTWORK")
+  line:SetColorTexture(0.78, 0.83, 0.88, 0.8) line:SetSize(40, 2)
+  local a, b, way = left and "RIGHT" or "LEFT", left and "LEFT" or "RIGHT", left and -1 or 1
+  line:SetPoint(a, button, b, (gap or 26) * way, 0)
+  local one, two = text(32, 0, 0, str, nil, a), text(24, 0, 0, more, SOFT, a)
+  one:ClearAllPoints() one:SetPoint(a, line, b, 16 * way, 16)
+  two:ClearAllPoints() two:SetPoint(a, line, b, 16 * way, -20)
+end
+-- What the colors of the ring mean. x is the middle of the button.
+local function colors(x)
+  for i, row in ipairs({ { BLUE, "Done" }, { GOLD, "Next" }, { GREY, "Still to do" } }) do
+    local at = x - 230 + (i - 1) * 190
+    local dot = Style.Picture(stage, 26, "disc", nil, "ARTWORK")
+    local c = i == 1 and ns.Classes.color or row[1]
+    dot:SetPoint("CENTER", stage, "CENTER", at, -440) dot:SetVertexColor(unpack(c))
+    text(30, at + 28, -440, row[2], nil, "LEFT")
+  end
+end
+-- The player's dots both ways, round and as bars. missing: the key of the one that is not on the target.
+local function dots(missing)
+  local D, all = ns.Dots, {}
+  for _, dot in ipairs(ns.Class.dots) do known[dot.spells[1]] = true end
+  ns.DB.ui.dots = "bars" look("circle") ns.Settings.Toggle() openPage("Controls") D.Preview()
+  ns.DB.ui.dots = "icons" ns.Button.Dress()
+  for _, way in ipairs({ "icons", "bars" }) do
+    for i, dot in ipairs(ns.Class.dots) do all[#all + 1] = { (dot.key == missing and D.lacks or D.examples)[way][dot.key], way, i } end
+  end
+  PressPlaySettings:Hide()
+  local n = #ns.Class.dots
+  local larger = n < 4 and 1.35 or 1
+  for _, one in ipairs(all) do
+    if one[2] == "icons" then place(one[1], -580 + (one[3] - (n + 1) / 2) * 122 * larger, 20, 1.9 * larger)
+    else place(one[1], 130, 20 - (one[3] - (n + 1) / 2) * 76 * larger, math.min(2, 1.7 * larger)) end
+  end
+  text(36, -580, -260, "Round icons", BLUE) text(36, 130, -260, "Or bars", BLUE)
+  text(26, -580, -312, "What is missing is dim", SOFT) text(26, 130, -312, "With the name and the time left", SOFT)
+end
 -- A page of the settings to the left, and what it is good for beside it. rows: { title, line } for each.
-local function settingsPage(page, small, rows)
+local function settingsPage(page, small, rows, big)
   look("circle") ns.Settings.Toggle() openPage(page)
-  caption("Make it yours", small)
+  caption(big or "Make it yours", small)
   place(PressPlaySettings, -560, -110, math.min(1.22, 780 / PressPlaySettings:GetHeight())) -- below the words at the top
   for i, row in ipairs(rows) do
     local y = 190 - (i - 1) * 155

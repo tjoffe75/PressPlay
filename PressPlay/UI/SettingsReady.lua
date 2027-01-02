@@ -20,8 +20,7 @@ local function pickChip(f, need, part)
   onUpdate(f, function()
     local usable = part.learned() and not DB.IsOff(need)
     chip:SetOn(part.on())
-    chip:SetEnabled(usable)
-    chip:SetAlpha(usable and 1 or 0.4)
+    Widgets.Allow(chip, usable)
   end)
   return chip
 end

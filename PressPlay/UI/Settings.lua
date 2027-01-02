@@ -24,6 +24,36 @@ function Page.Changed(dress)
   S.Refresh()
 end
 
+-- After a change of what is on the screen.
+function Page.ShowAll()
+  ns.Classes.Tell("Refresh")
+  ns.MinimapIcon.Refresh()
+  Page.Changed(true)
+end
+
+-- Makes a chip ask first: only a second click within a few seconds does it.
+function Page.AskTwice(b, text, act)
+  local asked
+  local function ask(now)
+    asked = now
+    b:SetOn(now ~= nil)
+    b.Label:SetText(now and Copy.resetSure or text)
+  end
+  ask(nil)
+  b:SetScript("OnHide", function() ask(nil) end)
+  b:SetScript("OnClick", Combat.Guard(function()
+    if not asked then
+      local now = {}
+      ask(now)
+      C_Timer.After(5, function() if asked == now then ask(nil) end end)
+      return
+    end
+    ask(nil)
+    act()
+  end, true))
+  return b
+end
+
 function Page.Heading(f, text, x, y)
   local fs = Style.Text(f, 12, "muted")
   fs:SetPoint("TOPLEFT", x, -y)

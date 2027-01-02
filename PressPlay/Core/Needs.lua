@@ -7,7 +7,8 @@ local _, ns = ...
 --   kind "buff": auras = more spell IDs that count (a group version of the buff)
 --   kind "item": items = what each rank makes, want = how many, or "amount": the player chooses
 --   kind "set": one of each rank the player has picked. items as above, names = one for each rank,
---     label = the heading in the settings. Without a pick it is the highest rank learned.
+--     label = the heading in the settings. full = what the big button calls it, with %s for the name, such as "Mana %s".
+--     Without a pick it is the highest rank learned.
 --     same = { [item] = { .. } }: other numbers for the same thing, such as what a talent makes of it
 --   kind "pet": the spells call it. auras = effects that count as one. The last of the choices called is called again
 --     change = the word for calling it: it gets a small button, which calls the one shown. A right-click shows the

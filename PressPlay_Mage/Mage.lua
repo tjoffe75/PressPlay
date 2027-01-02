@@ -29,7 +29,7 @@ ns.Classes.Register({
     { key = "gem", name = "Mana gem", short = "Gem", icon = "INV_Misc_Gem_Emerald_01",
       kind = "set", label = "Mana gems", use = "use", make = "conjure", inCombat = true,
       spells = { 759, 3552, 10053, 10054 }, items = { 5514, 5513, 8007, 8008 },
-      names = { "Agate", "Jade", "Citrine", "Ruby" } },
+      names = { "Agate", "Jade", "Citrine", "Ruby" }, full = "Mana %s" },
   },
   combos = {
     { key = "meal", name = "Food and water", short = "Both", use = "eat and drink", make = "conjure what you have least of",

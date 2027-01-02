@@ -23,7 +23,7 @@ ns.Classes.Register({
     { key = "link", name = "Soul Link", short = "Link", icon = "Spell_Shadow_GatherShadows", kind = "buff", withPet = true,
       spells = { 19028 }, auras = { 25228 } },
     { key = "health", name = "Healthstone", short = "Health", icon = "INV_Stone_04", kind = "set", label = "Healthstones",
-      costs = SHARD, use = "use", make = "create", inCombat = true, names = RANKS,
+      costs = SHARD, use = "use", make = "create", inCombat = true, names = RANKS, full = "%s Healthstone",
       spells = { 6201, 6202, 5699, 11729, 11730 }, items = { 5512, 5511, 5509, 5510, 9421 }, levels = { 1, 12, 24, 36, 48 },
       -- What the talent Improved Healthstone makes of them.
       same = { [5512] = { 19004, 19005 }, [5511] = { 19006, 19007 }, [5509] = { 19008, 19009 },
@@ -38,6 +38,7 @@ ns.Classes.Register({
     { key = "soul", name = "Soulstone", short = "Soul", icon = "INV_Misc_Orb_04", kind = "set", label = "Soulstones",
       offAtFirst = true, costs = SHARD, use = "use", make = "create", onTarget = true,
       leaves = { auras = { 20707, 20762, 20763, 20764, 20765 }, seconds = 1800 }, inCombat = true, names = RANKS,
+      full = "%s Soulstone",
       spells = { 693, 20752, 20755, 20756, 20757 }, items = { 5232, 16892, 16893, 16895, 16896 } },
     { key = "breath", name = "Unending Breath", short = "Breath", icon = "Spell_Shadow_DemonBreath", kind = "buff",
       offAtFirst = true, onOthers = true, spells = { 5697 } },

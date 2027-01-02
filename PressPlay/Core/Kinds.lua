@@ -96,7 +96,8 @@ kinds.set = {
     local missing, have = Needs.FirstMissing(need, ranks)
     local rank = missing or ranks[1]
     state.want, state.have = #ranks, have
-    state.spell, state.name, state.met = need.spells[rank], need.names[rank], missing == nil
+    state.spell, state.met = need.spells[rank], missing == nil
+    state.name = (need.full or "%s"):format(need.names[rank])
   end,
 }
 

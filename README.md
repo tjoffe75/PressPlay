@@ -49,6 +49,7 @@ Files below are in `PressPlay`.
 | `Core/Weapon.lua` | The kind weapon: what is put on a weapon, also when it is made first and there are two to change between. |
 | `Core/Group.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
+| `Core/Profiles.lua` | The look, the places and what is shown, under a name: make, copy, change between, rename, delete. |
 | `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
 | `Core/Combat.lua` | The only place that asks if the game has locked the buttons. |
 | `UI/Themes.lua` | The themes: only colours, each named by what it is for. |
@@ -70,6 +71,7 @@ Files below are in `PressPlay`.
 | `UI/AuraWatch.lua` | The game's own frame that shows a buff in combat, and its row without gaps. Holds, Dots and Procs use it. |
 | `UI/Move.lua` | Moving and locking it. |
 | `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/Round.lua`. |
+| `UI/Picker.lua` | A list to pick one from, for every page that has more to choose from than a switch has room for. |
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
 | `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
 | `../PressPlay_Priest` | Everything only priests have: one list. |
