@@ -3,9 +3,9 @@
 Paste-ready. Set the editor to **Markdown** and always paste the whole text. Each class has a heading and a box that opens (`<div class="spoiler">`, with an empty line after it and before its end). CurseForge always calls it "Show spoiler". Made in the same way as the page of Let Me Tell You A Story.
 
 - **Name:** PressPlay
-- **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage and Priest are ready, more classes will follow.
+- **Summary:** Procs, shield, buffs, food and travel in one clean place. Less to remember, more time to play. Mage, Priest and Warlock are ready, more classes will follow.
 - **License:** All Rights Reserved
-- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all nine to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as `hero_priest.jpg`.
+- **Pictures:** `python tools/gallery.py` makes them in `dist/gallery`. Upload all ten to the Images tab and star `hero.png` (Feature Media), so that it comes first. They stand in the text too, because the star alone does not show the first one there. When a picture is replaced, change its address here too. A picture of 2.3 MB was not taken, and nothing said so. Save a large one as a .jpg first, as `hero_priest.jpg` and `hero_warlock.jpg`.
 
 | File | Title | Description |
 |---|---|---|
@@ -18,13 +18,14 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 | `travel.png` | Every city, one click away | Teleports and portals in one small row. |
 | `settings.png` | Make it yours | Only what you want, where you want it. |
 | `hero_priest.jpg` | PressPlay for priests | Your procs, your shield and one button for the next thing to do. |
+| `hero_warlock.jpg` | PressPlay for warlocks | Your procs, how long Fear holds and one button for the next thing to do. |
 
 ## Description
 
 <!-- start -->
 **Less to remember, more time to play.** PressPlay shows what matters in a fight, keeps you prepared between them, and puts what you use often in one clean place.
 
-> **Ready for mages and priests.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
+> **Ready for mages, priests and warlocks.** Open your class below to see what it gets. On a class that is not ready, PressPlay says so once and then stays out of your way.
 
 **Works at once** · **Three looks, four themes** · **Small and light** · **Nothing is cast without your press**
 
@@ -131,15 +132,59 @@ Left-click to teleport, right-click to open a portal for the group. You see how 
 
 ---
 
+## Warlock
+
+![Nightfall, the time left of Fear, and the button with the demon and the stones, side by side](https://media.forgecdn.net/attachments/2586/313/hero_warlock-jpg.jpg)
+
+**Ready.** Your demon, your stones, procs, and timers for Fear and Banish. Open the box for all the details.
+
+<div class="spoiler">
+
+### One button for the next thing
+
+- **It sees what is missing:** your armor, your demon, Soul Link, a Healthstone and the stone on your weapon. Press until everything is lit.
+- **No Soul Shard?** The button goes on with what it can do, and tells you what is missing.
+- **Demonic Sacrifice is safe.** While its effect is on, you are not asked to call a demon.
+
+### Change demon in two clicks
+
+- **Right-click** the small button for the next demon, **left-click** to call it.
+- **PressPlay remembers** the one you had last. Each demon can have a key of its own.
+
+### Spellstone or Firestone
+
+- **Left-click for Spellstone, right-click for Firestone.** If you have none, the click makes it, and the next one puts it on.
+- **A new weapon without the stone?** PressPlay tells you, and also when you have learned a better one.
+
+### Healthstone and Soulstone
+
+- **Left-click to use, right-click to make.** Soulstone goes on your target, or on you.
+- **Open a trade,** and a Healthstone that fits the other player's level goes in with one click.
+
+### See it when it counts
+
+- **Nightfall** tells you when Shadow Bolt is instant, and **Decimation** when Soul Fire is faster. **Amplify Curse and Fel Domination** light up too. Only those of your own talents are there.
+- **A timer for Fear and Banish,** so that you know how long they hold.
+
+### Good to know
+
+- **Only the armor is tried in the real game so far.** Tell me in the comments if something is wrong with the rest.
+- **Soulstone on the big button and Unending Breath are off from the start.** Turn them on in the settings. In the look Bar, Soulstone is there first when it is on.
+- **A timer does not show?** Keep enemy nameplates on.
+
+</div>
+
+---
+
 ## Three looks, the same help
 
-![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2585/407/looks-png.png)
+![The looks Circle, Bar and Free](https://media.forgecdn.net/attachments/2586/315/looks-png.png)
 
 **Circle** has everything around one button. **Bar** has it in one row. **Free** lets you put each part where you want it, the timers too.
 
 ## Make it yours
 
-![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2585/47/settings-png.png)
+![The settings, with a card for each thing to keep ready](https://media.forgecdn.net/attachments/2586/317/settings-png.png)
 
 - **Turn off** what you do not need.
 - **Choose how much** to carry, such as water and food, and when PressPlay tells you to make more.
