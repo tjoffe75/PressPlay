@@ -1,13 +1,13 @@
 # PressPlay
 
-PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. It also lights up when you get a proc, and shows how much is left of your shield. **Mage** is the first; more classes are planned.
+PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. It also lights up when you get a proc, and shows how much is left of your shield. **Mage** and **Priest** are there; more classes are planned.
 
 - `/pressplay` (or `/pp`) or a right-click on the button opens the settings. They are also in the game's menu under Options, AddOns. `/pressplay travel` opens Travel.
 - The button and Travel can be bound under Key Bindings, AddOns.
 
 ## Install by hand
 
-Put the folders `PressPlay` and `PressPlay_Mage` in `World of Warcraft\_forever_\Interface\AddOns`, and start the game again. A `/reload` is not enough for new files.
+Put the folder `PressPlay` and those that begin with `PressPlay_` in `World of Warcraft\_forever_\Interface\AddOns`, and start the game again. A `/reload` is not enough for new files.
 
 ## Clicks
 
@@ -63,8 +63,9 @@ Files below are in `PressPlay`.
 | `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/Round.lua`. |
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
 | `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
+| `../PressPlay_Priest` | Everything only priests have: one list. |
 
-**A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list; `tests/classes` has a first draft for each of the other eight. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel. Nothing in `PressPlay` changes.
+**A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list, as for the priest; `tests/classes` has a first draft for each of the other seven. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel. Nothing in `PressPlay` changes.
 A class without such a folder gets a small window that says so, once (`UI/ComingSoon.lua`).
 **A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
 **A new page in the settings:** add `UI/Settings<Name>.lua` with `ns.Settings.AddPage`, and a line in the `.toc` where it should stand.
@@ -79,7 +80,7 @@ Rules: texts live in `Core/Copy.lua` or the class file, shared files never name 
 
 `python tests/run_sim.py` runs the addon in WoW UI Simulator (`../wow-ui-sim-0.1.44/wow-ui-sim-v0.1.44-forever-windows-x86_64`, or `--sim DIR`) and saves pictures in `tests/shots`.
 `tests/sim_class.lua` and `tests/sim_stress.lua` run once for each class in the game.
-`luacheck PressPlay PressPlay_Mage` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again. `python tools/make_sounds.py` makes the two sounds there (Windows only).
+`luacheck .` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again. `python tools/make_sounds.py` makes the two sounds there (Windows only).
 
 ## A new version
 

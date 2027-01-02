@@ -1,4 +1,4 @@
-"""Runs the addon in WoW UI Simulator with a pretend mage.
+"""Runs the addon in WoW UI Simulator with a pretend player, a mage unless the test says otherwise.
 Usage: python tests/run_sim.py [--sim DIR] [name ...]   Pictures end up in tests/shots."""
 import argparse, concurrent.futures, os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -13,8 +13,9 @@ with tempfile.TemporaryDirectory(prefix="play-") as tmp:
     # "shipped" is what a player gets. "all" also has the test profiles, each made the way a real one is.
     places = {"shipped": tmp / "shipped" / "Interface" / "AddOns", "all": tmp / "all" / "Interface" / "AddOns"}
     for addons in places.values():
-        for name in ("PressPlay", "PressPlay_Mage"): shutil.copytree(ROOT / name, addons / name)
+        for folder in ROOT.glob("PressPlay*"): shutil.copytree(folder, addons / folder.name)
     drafts = sorted((ROOT / "tests" / "classes").glob("*.lua"))
+    tokens = sorted(f.name[10:].upper() for f in ROOT.glob("PressPlay_*")) + [d.stem.upper() for d in drafts]
     for draft in drafts:
         folder = places["all"] / f"PressPlay_{draft.stem}"
         folder.mkdir()
@@ -47,7 +48,7 @@ with tempfile.TemporaryDirectory(prefix="play-") as tmp:
     def classes(path):
         wanted = re.match(r"-- class: (\w+)", path.read_text())
         if not wanted: return ["MAGE"]
-        return ["MAGE"] + [d.stem.upper() for d in drafts] if wanted.group(1) == "each" else [wanted.group(1)]
+        return tokens if wanted.group(1) == "each" else [wanted.group(1)]
 
     jobs = [(p, token) for p in sorted((ROOT / "tests").glob("sim_*.lua")) if not a.names or p.stem[4:] in a.names for token in classes(p)]
     # The first run alone: after a game update it fills the simulator's cache for the others.

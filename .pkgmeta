@@ -8,6 +8,7 @@ manual-changelog:
 move-folders:
   PressPlay/PressPlay: PressPlay
   PressPlay/PressPlay_Mage: PressPlay_Mage
+  PressPlay/PressPlay_Priest: PressPlay_Priest
 
 ignore:
   - .github

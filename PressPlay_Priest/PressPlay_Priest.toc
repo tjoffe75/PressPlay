@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: PressPlay Priest
+## Notes: The priest part of PressPlay. It is loaded by PressPlay on a priest only.
+## Author: Hukos
+## Version: @project-version@
+## X-Website: https://github.com/tjoffe75/PressPlay
+## X-License: All Rights Reserved
+## Category: Class
+## Group: PressPlay
+## IconTexture: Interface\AddOns\PressPlay\Media\icon
+## Dependencies: PressPlay
+## LoadOnDemand: 1
+
+Priest.lua

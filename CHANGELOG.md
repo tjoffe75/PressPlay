@@ -2,6 +2,11 @@
 
 ## 0.1.0-beta8
 
+- **PressPlay for priests.**
+  - The button keeps Fortitude, Inner Fire, Divine Spirit and Shadowform ready. It gives Fortitude and Divine Spirit to your group too, and the prayers when at least three miss it. Shadow Protection is there as well: turn it on when you need it.
+  - See how much is left of Power Word: Shield, and when it is gone. The reminder waits until Weakened Soul is over.
+  - Holy Purpose (a free Holy Nova), Inner Focus, Power Infusion and Spirit Tap light up, each only if you have the talent.
+  - A bar shows how long Shackle Undead and Mind Control hold.
 - The timer for Polymorph goes below the button at once when you move the button to the top of the screen.
 
 ## 0.1.0-beta7
