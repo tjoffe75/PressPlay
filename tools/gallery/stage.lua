@@ -13,11 +13,13 @@ local function fill(level, top, bottom, share)
 end
 -- Plain charcoal, so that the addon has the only colors. It is lighter than the dark windows, or they would be lost in it.
 fill(0, { 0.075, 0.078, 0.086, 1 }, { 0.20, 0.205, 0.22, 1 }, 1)
--- A picture from the game, from the folder back. It is darker behind the words.
-local function world(name)
+-- A picture from the game, from the folder back. It is darker behind the words. close: only its left part, larger, so that
+-- who stands in the middle stands to the right; the number is where that part begins, from the top (0 to 0.39).
+local function world(name, close)
   local t = stage:CreateTexture(nil, "BACKGROUND", nil, 1)
   t:SetAllPoints()
   t:SetTexture("Interface\\AddOns\\PressPlay\\Media\\" .. name .. ".png")
+  if close then t:SetTexCoord(0, 0.61, close, close + 0.61) end
   t:SetVertexColor(0.72, 0.72, 0.76)
   fill(2, { 0.03, 0.03, 0.05, 0 }, { 0.03, 0.03, 0.05, 0.92 }, 0.55)
   local top = stage:CreateTexture(nil, "BACKGROUND", nil, 2)
@@ -65,4 +67,14 @@ local function another()
   ns.SmallButtons.combos, ns.SmallButtons.column = {}, {}
 end
 local function look(name) ns.DB.ui.look = name ns.Button.Dress() end
+-- A page of the settings to the left, and what it is good for beside it. rows: { title, line } for each.
+local function settingsPage(page, small, rows)
+  look("circle") ns.Settings.Toggle() openPage(page)
+  caption("Make it yours", small)
+  place(PressPlaySettings, -560, -110, math.min(1.22, 780 / PressPlaySettings:GetHeight())) -- below the words at the top
+  for i, row in ipairs(rows) do
+    local y = 190 - (i - 1) * 155
+    text(38, -190, y, row[1], nil, "LEFT") text(25, -190, y - 46, row[2], SOFT, "LEFT")
+  end
+end
 UIParent:Hide()
