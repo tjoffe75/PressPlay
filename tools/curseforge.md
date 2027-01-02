@@ -496,7 +496,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ## Druid
 
-![Clearcasting lit, the time left of Entangling Roots, and the button with Mark of the Wild and the five forms, side by side](hero_druid.jpg)
+![Clearcasting lit, the time left of Entangling Roots, and the button with Mark of the Wild and the five forms, side by side](https://media.forgecdn.net/attachments/2592/129/hero_druid-jpg.jpg)
 
 **Ready.** For bear, cat, moonkin and healer: Mark of the Wild for you and your group, Thorns, a small button for each form, Clearcasting and Eclipse when they come, and on your target what belongs to the form you are in. Open the box for pictures and all the details.
 
@@ -506,7 +506,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Mark of the Wild, Thorns, and your group
 
-![The round button with Mark of the Wild, and a word at each of the five forms](buttons_druid.jpg)
+![The round button with Mark of the Wild, and a word at each of the five forms](https://media.forgecdn.net/attachments/2592/130/buttons_druid-jpg.jpg)
 
 - **The button sees what you miss,** Mark of the Wild or Thorns, and casts your highest rank.
 - **Then your group.** It finds those who miss Mark of the Wild, one by one. When three or more do, it offers Gift of the Wild.
@@ -514,7 +514,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Your forms
 
-![The five forms in the looks Circle, Free and Bar, with a ring round the one that is on](forms_druid.jpg)
+![The five forms in the looks Circle, Free and Bar, with a ring round the one that is on](https://media.forgecdn.net/attachments/2592/131/forms_druid-jpg.jpg)
 
 - **A small button for each form,** with a ring round the one you are in.
 - **Change in the middle of a fight,** with a click or a key of your own.
@@ -522,7 +522,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### See it when it counts
 
-![Clearcasting, Eclipse and Barkskin lit, and the time left of Entangling Roots](alerts_druid.jpg)
+![Clearcasting, Eclipse and Barkskin lit, and the time left of Entangling Roots](https://media.forgecdn.net/attachments/2592/133/alerts_druid-jpg.jpg)
 
 - **Clearcasting, Eclipse and Nature's Swiftness** light up when you have them.
 - **See how long it lasts:** Barkskin, Frenzied Regeneration, Tiger's Fury and Innervate.
@@ -531,7 +531,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### What belongs to your form
 
-![What is on the target: one row without a form, one for the cat, one for the bear and one for a friend](dots_druid.jpg)
+![What is on the target: one row without a form, one for the cat, one for the bear and one for a friend](https://media.forgecdn.net/attachments/2592/134/dots_druid-jpg.jpg)
 
 - **Without a form, or as a moonkin:** Moonfire and Insect Swarm.
 - **As a cat:** Rake and Rip.
@@ -541,7 +541,7 @@ See how long Hunter's Mark and your sting have left, and when one is missing. Ch
 
 ### Make it yours
 
-![The settings of a druid: the forms, the timers, and an icon for each thing on the target](settings_druid.jpg)
+![The settings of a druid: the forms, the timers, and an icon for each thing on the target](https://media.forgecdn.net/attachments/2592/135/settings_druid-jpg.jpg)
 
 ### Good to know
 
