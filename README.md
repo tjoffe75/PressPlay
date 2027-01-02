@@ -60,10 +60,11 @@ Files below are in `PressPlay`.
 | `Core/OnePerGiver.lua` | Buffs of which each giver can have only one on each player, such as blessings: which one to give, after class or after what is agreed in the group. |
 | `Core/GroupBuffs.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
+| `Core/NamedList.lua` | A list of the player's own things with names: make, rename, delete. Profiles and themes use it. |
 | `Core/Profiles.lua` | The look, the places and what is shown, under a name: make, copy, change between, rename, delete. |
 | `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
 | `Core/Combat.lua` | The only place that asks if the game has locked the buttons, and knows if a fight goes on. |
-| `UI/Themes.lua` | The themes: only colours, each named by what it is for. |
+| `UI/Themes.lua` | The themes: only colours, each named by what it is for. Also the player's own, where all is worked out from two colours so that the words can be read. |
 | `UI/Style.lua`, `UI/Widgets.lua` | Small parts (text, boxes, icons) and bigger ones (window, tile, switch). |
 | `UI/Feedback.lua` | The light under the mouse on everything that casts. |
 | `UI/Secure.lua` | Buttons that cast. |
@@ -84,7 +85,8 @@ Files below are in `PressPlay`.
 | `UI/Move.lua` | Moving and locking it. |
 | `UI/Look*.lua` | One file for each look. What the round ones share is in `UI/RoundLooks.lua`. |
 | `UI/Picker.lua` | A list to pick one from, for every page that has more to choose from than a switch has room for. |
-| `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
+| `UI/ColorButton.lua` | A button that shows a colour, and opens the game's own window to pick another. |
+| `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. `SettingsChooser.lua` is the line with a list, New and Edit that `SettingsProfile.lua` and `SettingsTheme.lua` use. |
 | `../PressPlay_Druid` | Everything only druids have: one list, and the keys. |
 | `../PressPlay_Hunter` | Everything only hunters have: `Hunter.lua` is the list, `Core/PetFood.lua` what the pet can eat of what is in the bags and which to give, `UI/FoodButton.lua` the button that feeds it, and `UI/FoodList.lua` the window where food is saved. |
 | `../PressPlay_Mage` | Everything only mages have: `Mage.lua` is the list, `UI/Travel.lua` the cities and their window, and the keys. |
@@ -97,7 +99,7 @@ Files below are in `PressPlay`.
 A class without such a folder gets a small window that says so, once (`UI/ComingSoon.lua`).
 **A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
 **A new page in the settings:** add `UI/Settings<Name>.lua` with `ns.Settings.AddPage`, and a line in the `.toc` where it should stand.
-**A new theme:** add one `add(...)` in `UI/Themes.lua`. The tests check that its words can be read with every class colour they try.
+**A new ready-made theme:** add one `add(...)` in `UI/Themes.lua`. The tests check that its words can be read with every class colour they try.
 **A new kind of need:** one more in `Core/Kinds.lua`, or in the folder of the class if only that class has it.
 
 Rules: texts live in `Core/Copy.lua` or the class file, shared files never name a class, colours are asked for by name through `Style.Paint`, and code that is needed twice becomes a function.
@@ -106,7 +108,7 @@ Rules: texts live in `Core/Copy.lua` or the class file, shared files never name 
 
 `python tools/check.py` runs every check. What they guard, and the rules for the code, is in `CLAUDE.md`.
 
-`python tests/run_sim.py` runs the addon in WoW UI Simulator (`../wow-ui-sim-0.1.44/wow-ui-sim-v0.1.44-forever-windows-x86_64`, or `--sim DIR`) and saves pictures in `tests/shots`.
+`python tests/run_sim.py` runs the addon in WoW UI Simulator (`../wow-ui-sim-0.1.45/wow-ui-sim-v0.1.45-forever-windows-x86_64`, or `--sim DIR`) and saves pictures in `tests/shots`.
 `tests/sim_class.lua` and `tests/sim_stress.lua` run once for each class in the game.
 `luacheck .` checks the code. `python tools/make_media.py` draws the pictures in `PressPlay/Media` again. `python tools/make_sounds.py` makes the two sounds there (Windows only).
 

@@ -1,5 +1,14 @@
 # PressPlay
 
+## Next
+
+- **Make your own themes.** On the page Look, press New beside the theme, give it a name and pick two colors: the background and the accent. Everything on your screen follows while you pick.
+  - PressPlay works out the rest, so that all words can be read. A background that is too bright is made darker.
+  - You can have six of your own. All your characters can use them, and each profile remembers which one it has.
+  - You now choose the theme from a list with its colors, just as you choose a profile.
+- **A new theme: Arcane,** deep violet and silver. It takes the place of Light, which was far too bright beside the game. If you had Light you now have Arcane; all else is as you left it.
+- **Where the Travel button is, in plain words.** On the page Look you now choose Left or Right, where it said "Travel on the right" before. The same for Blessings.
+
 ## 0.1.0-beta16
 
 - **Druids are in,** for every role: bear, cat, moonkin and healer.

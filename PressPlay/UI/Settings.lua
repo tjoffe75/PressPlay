@@ -89,7 +89,7 @@ local function rowToggle(card, row)
 end
 
 -- A card with a line for each setting: an on-off switch, or what control(card) makes. Each can have wanted(): without
--- it the line is not there, and the rest close up, and title(): what it is called now. label, optional: a heading above.
+-- it the line is not there, and the rest close up. label, optional: a heading above.
 -- most: how many lines can be there at once. Gives back where the next part begins, and the card.
 function Page.Rows(f, y, label, rows, most)
   if #rows == 0 then return y end
@@ -109,7 +109,6 @@ function Page.Rows(f, y, label, rows, most)
       local on = not part.row.wanted or part.row.wanted()
       part.control:SetShown(on)
       part.words:SetShown(on)
-      if part.row.title then part.words:SetText(part.row.title()) end
       if on then
         n = n + 1
         part.control:ClearAllPoints()

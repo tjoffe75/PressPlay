@@ -4,7 +4,7 @@ for _, id in ipairs(gem.spells) do known[id] = true end
 PressPlayDB.classes.WARLOCK = { off = { pet = true } }
 DB.class.amounts.food, DB.class.amounts.water, DB.class.low.water = 400, 60, 9 DB.class.weakest.gem = true DB.class.off.armor = true
 DB.char.picks.gem = { [10053] = true, [3552] = true, [759] = true } DB.char.choice.armor = "ice"
-DB.ui.look, DB.ui.theme, DB.ui.scale, DB.ui.x, DB.ui.y, DB.ui.locked = "bar", "light", 0.8, 300, -90, true
+DB.ui.look, DB.ui.theme, DB.ui.scale, DB.ui.x, DB.ui.y, DB.ui.locked = "bar", "arcane", 0.8, 300, -90, true
 DB.class.hidden.water, DB.ui.hide.minimap, DB.ui.angle, DB.ui.swap = true, true, 10, true
 ns.BigButton.Dress() ns.Settings.Toggle() openPage("Controls")
 local reset, first, food

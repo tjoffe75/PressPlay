@@ -43,7 +43,7 @@ A check is never turned off or made milder to get something through. If a rule i
 - What is needed twice becomes a function. What is not needed yet is not built.
 - **As light as it can be.** Every new thing must be worth what it costs; the best change is often one that takes something away. No libraries.
   - A refresh takes under 1 ms (tested; it was about 0.2) and does nothing when nothing has changed.
-  - The check asks for a look when the download grows past 150 KB (it was about 194: profiles, six functions for priests and warlocks, the paladin with its blessings, the hunter with the food for its pet, the warrior and the druid).
+  - The check asks for a look when the download grows past 150 KB (it was about 198: profiles, the player's own themes, six functions for priests and warlocks, the paladin with its blessings, the hunter with the food for its pet, the warrior and the druid).
   - What only some players need is not made until they need it.
 - Spell and item numbers are looked up, never guessed, and the class exists in WoW: Forever.
 

@@ -3,7 +3,7 @@ known[3552] = true refresh() ns.Settings.Toggle()
 openPage("Look")
 check("the page is shown", ns.Settings.frame.Pages[4]:IsShown(), true)
 local function words(text) for _, c in ipairs(settingsParts()) do for _, t in ipairs({ c:GetRegions() }) do if t.GetText and t:GetText() == text and t:IsVisible() then return true end end end return false end
-check("where it is, here", words("Position") and words("Lock position") and words("Travel on the right"), true) check("the keys are not", words("Key bindings"), false)
+check("where it is, here", words("Position") and words("Lock position") and words("Travel button"), true) check("the keys are not", words("Key bindings"), false)
 local lock for _, c in ipairs(settingsParts()) do if c.text == "Lock position" then lock = c end end
 check("how to move it", words("Hold Shift and drag to move it."), true) lock:Click() check("locked", ns.DB.ui.locked and words("Locked. Turn off Lock position to move it."), true) lock:Click() check("and not", ns.DB.ui.locked, false)
 local size for _, c in ipairs(settingsParts()) do if c.text == "Size" and c.Slider and c:IsVisible() then size = c end end

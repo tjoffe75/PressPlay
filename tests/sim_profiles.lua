@@ -2,11 +2,11 @@
 local P, DB, B = ns.Profiles, ns.DB, ns.BigButton
 -- A player from before there were profiles.
 PressPlayDB = { look = "bar", theme = "light", scale = 1.2, x = 50, hide = { minimap = true }, classes = { MAGE = { off = { food = true } } } } PressPlayCharDB = { choice = { armor = "ice" } }
-DB.Load() check("nothing is moved", DB.ui == PressPlayDB and DB.ui.look .. DB.ui.theme .. DB.ui.scale .. DB.ui.x, "barlight1.250") check("it is Default", P.Id(), P.DEFAULT) check("the class is as it was", DB.class.off.food, true)
+DB.Load() check("nothing is moved, and Light is now Arcane", DB.ui == PressPlayDB and DB.ui.look .. DB.ui.theme .. DB.ui.scale .. DB.ui.x, "bararcane1.250") check("it is Default", P.Id(), P.DEFAULT) check("the class is as it was", DB.class.off.food, true)
 check("one in the list", #P.List(), 1)
 -- A copy.
 local a = P.New("  Raid ", P.DEFAULT) check("made, not used", P.Id(), 0) P.Use(a)
-check("a copy", DB.ui.look .. DB.ui.theme .. DB.ui.scale .. tostring(DB.ui.hide.minimap), "barlight1.2true") check("its name is tidy", DB.ui.name, "Raid") check("without the classes", DB.ui.classes, nil)
+check("a copy", DB.ui.look .. DB.ui.theme .. DB.ui.scale .. tostring(DB.ui.hide.minimap), "bararcane1.2true") check("its name is tidy", DB.ui.name, "Raid") check("without the classes", DB.ui.classes, nil)
 DB.ui.look, DB.ui.hide.minimap, DB.ui.hide.hold = "free", nil, true check("the first one is not changed", PressPlayDB.look .. tostring(PressPlayDB.hide.minimap) .. tostring(PressPlayDB.hide.hold), "bartruenil")
 check("what is kept ready goes with the class", DB.class.off.food, true) check("how many too", DB.Amount("water"), 20)
 local b = P.New("Solo") P.Use(b) check("from nothing", DB.ui.look .. DB.ui.theme .. DB.ui.scale, "circlemidnight1")

@@ -5,7 +5,7 @@ Usage: python tools/gallery.py [name ...]   Every scene in tools/gallery becomes
 """
 import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SIM = ROOT.parent / "wow-ui-sim-0.1.44/wow-ui-sim-v0.1.44-forever-windows-x86_64/wow-sim.exe"
+SIM = ROOT.parent / "wow-ui-sim-0.1.45/wow-ui-sim-v0.1.45-forever-windows-x86_64/wow-sim.exe"
 SCENES, OUT = ROOT / "tools" / "gallery", ROOT / "dist" / "gallery"
 OUT.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory(prefix="play-gallery-") as tmp:

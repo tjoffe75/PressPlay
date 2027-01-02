@@ -29,7 +29,22 @@ for _, name in ipairs(ns.Themes.order) do
   local r = ns.Settings.frame.Title:GetTextColor()
   check(name .. " paints the title", math.abs(r - ns.Themes.list[name].text[1]) < 0.01, true)
 end
+-- The player's own: whatever is picked, the words can be read, also beside a class color.
+local worst = {}
+for r = 0, 1, 0.25 do for g = 0, 1, 0.25 do for b = 0, 1, 0.25 do
+  for _, accent in ipairs({ { 0, 0, 0 }, { 0, 0, 1 }, { 1, 0, 0 }, { 1, 1, 1 }, { 1, 0.8, 0.2 }, { r, g, b } }) do
+    local c = ns.Themes.Colors({ panel = { r, g, b }, accent = accent })
+    for _, pair in ipairs({ "text panel", "text tile", "text chosen", "muted panel", "muted tile", "muted well", "ink accent", "accent panel" }) do
+      local one, two = pair:match("(%S+) (%S+)")
+      worst[pair] = math.min(worst[pair] or 99, contrast(c[one], c[two]))
+    end
+  end
+end end end
+for pair, r in pairs(worst) do check("own: " .. pair .. (" %.1f"):format(r), r >= (pair == "accent panel" and 3 or 4.5), true) end
+local deep = ns.Themes.Colors({ panel = { 0.1, 0.07, 0.16 }, accent = { 0.9, 0.5, 0.9 } })
+check("a color that is fine is not changed", ("%.2f %.2f %.2f"):format(deep.panel[1], deep.panel[3], deep.accent[2]), "0.10 0.16 0.50")
 check("an unknown theme becomes the first", ns.DB.Clean({ theme = "pink" }).theme, "midnight")
+check("Light is now Arcane", ns.DB.Clean({ theme = "light", look = "bar" }).theme, "arcane")
 ns.Settings.Hide()
-ns.DB.ui.theme = "light" ns.DB.ui.look = "bar" ns.BigButton.Dress() ns.Travel.Toggle()
+ns.DB.ui.theme = "arcane" ns.DB.ui.look = "bar" ns.BigButton.Dress() ns.Travel.Toggle()
 report()

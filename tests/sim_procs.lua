@@ -85,5 +85,5 @@ DB.Reset() check("back to the first place", DB.ui.procX .. " " .. DB.ui.procY, "
 ns.Settings.Toggle() check("closed: gone", at.heating.Example:IsVisible(), false) check("and lets clicks through", cover(one):IsVisible(), false)
 -- Each proc has what the game needs: buffs to look for, or how long a harmful one lasts.
 for _, proc in ipairs(ns.Class.procs) do check(proc.key .. ": can be found", (proc.auras ~= nil) ~= (proc.longest ~= nil), true) end
-DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.BigButton.Dress), true) DB.ui.theme = "midnight" ns.BigButton.Dress()
+DB.ui.theme = "arcane" check("a new theme works with the game's frames", pcall(ns.BigButton.Dress), true) DB.ui.theme = "midnight" ns.BigButton.Dress()
 report()

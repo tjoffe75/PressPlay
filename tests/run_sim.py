@@ -3,7 +3,7 @@ Usage: python tests/run_sim.py [--sim DIR] [name ...]   Pictures end up in tests
 import argparse, concurrent.futures, os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
-ap.add_argument("--sim", type=pathlib.Path, default=ROOT.parent / "wow-ui-sim-0.1.44/wow-ui-sim-v0.1.44-forever-windows-x86_64")
+ap.add_argument("--sim", type=pathlib.Path, default=ROOT.parent / "wow-ui-sim-0.1.45/wow-ui-sim-v0.1.45-forever-windows-x86_64")
 ap.add_argument("names", nargs="*")
 a = ap.parse_args()
 shots = ROOT / "tests" / "shots"; shots.mkdir(exist_ok=True)

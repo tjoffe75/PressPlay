@@ -1,6 +1,7 @@
 local _, ns = ...
 
--- The settings, page "Look": the profile (see UI/SettingsProfile.lua), the look, the theme, the size, and where it all is.
+-- The settings, page "Look": the profile, the look, the theme, the size, and where it all is.
+-- The profile and the theme have files of their own: UI/SettingsProfile.lua and UI/SettingsTheme.lua.
 local Style, Widgets, Copy, DB, Combat = ns.Style, ns.Widgets, ns.Copy, ns.DB, ns.Combat
 local Page = ns.Settings.Page
 local heading, onUpdate, named = Page.Heading, Page.OnUpdate, Page.Named
@@ -10,20 +11,6 @@ local WIDE = 230 -- the switches on the card
 local function save(key, value)
   DB.ui[key] = value
   Page.Changed(true)
-end
-
--- A heading with a grid of tiles under it. Gives back where the next part begins.
-local function section(f, y, label, tiles, perRow, height)
-  heading(f, label, PAD, y)
-  return y + 20 + Widgets.Grid(tiles, f, y + 20, perRow, height) + 8
-end
-
--- A tile that chooses one value. The chosen one has an edge.
-local function choiceTile(f, key, value, text)
-  local tile = Widgets.Tile(f, text)
-  tile:SetScript("OnClick", Combat.Guard(function() save(key, value) end))
-  onUpdate(f, function() tile:SetChosen(DB.ui[key] == value) end)
-  return tile
 end
 
 -- Small pictures of the looks.
@@ -58,24 +45,12 @@ function preview.free(tile)
   for i = 1, 4 do Style.Picture(tile, 12, "disc", "empty"):SetPoint("TOP", -22 + i * 16, -56) end
 end
 
+-- The chosen one has an edge.
 local function lookTile(f, name)
-  local tile = choiceTile(f, "look", name, ns.BigButton.looks[name].label)
+  local tile = Widgets.Tile(f, ns.BigButton.looks[name].label)
+  tile:SetScript("OnClick", Combat.Guard(function() save("look", name) end))
+  onUpdate(f, function() tile:SetChosen(DB.ui.look == name) end)
   preview[name](tile)
-  return tile
-end
-
--- A theme is shown in its own colours, also when another one is in use.
-local function themeTile(f, name)
-  local tile, colors = choiceTile(f, "theme", name, ns.Themes.list[name].label), ns.Themes.Colors(name)
-  local x = -18
-  for _, part in ipairs({ "panel", "text", "accent" }) do
-    local back = tile:CreateTexture(nil, "ARTWORK")
-    back:SetSize(22, 22)
-    back:SetPoint("TOP", x, -22)
-    back:SetTexture(Style.Media("disc"))
-    back:SetVertexColor(unpack(colors[part]))
-    x = x + 18
-  end
   return tile
 end
 
@@ -86,15 +61,20 @@ end
 
 local function isFree() return DB.ui.look == "free" end
 
+-- A row with two things to choose between. options: { words, value } of each.
+local function choiceRow(text, options, get, set, wanted)
+  return { text = text, wanted = wanted, control = function(card)
+    return named(card, Widgets.Switch(card, WIDE, options, get, set), text)
+  end }
+end
+
 -- What can be chosen in the look "free". Only what the class has.
 local function freeRows()
   local side, rows = ns.Classes.side, {}
   local together, rest = ns.SmallButtons.Groups()
   local function add(text, key, off, on)
-    rows[#rows + 1] = { text = text, wanted = isFree, control = function(card)
-      return named(card, Widgets.Switch(card, WIDE, { { off, false }, { on, true } },
-        function() return DB.ui[key] end, function(v) save(key, v) end), text)
-    end }
+    rows[#rows + 1] = choiceRow(text, { { off, false }, { on, true } },
+      function() return DB.ui[key] end, function(v) save(key, v) end, isFree)
   end
   if side and side.Spells then add(side.button.label, "sideRow", Copy.asButton, Copy.asRow) end
   if #together + #rest > 1 then add(ns.SmallButtons.Title(), "column", Copy.asRow, Copy.asColumn) end
@@ -102,14 +82,15 @@ local function freeRows()
   return rows
 end
 
--- Only for a class with a button of its own. In the ring it stands to the left and changes places with the small
--- buttons, in the bar it stands to the right, and in "free" it is moved by hand.
+-- Only for a class with a button of its own. In the ring it stands to the left from the start and changes places with
+-- the small buttons, in the bar it stands to the right, and in "free" it is moved by hand.
 local function sideRow()
   local side = ns.Classes.side
   if not side then return end
-  local function title() return (DB.ui.look == "bar" and Copy.onLeft or Copy.onRight):format(side.button.label) end
-  return { text = title(), title = title, on = function() return DB.ui.swap end,
-    press = function() save("swap", not DB.ui.swap) end, wanted = function() return not isFree() end }
+  local function startsRight() return DB.ui.look == "bar" end
+  return choiceRow(Copy.sideOf:format(side.button.label), { { Copy.left, false }, { Copy.right, true } },
+    function() return DB.ui.swap ~= startsRight() end, function(right) save("swap", right ~= startsRight()) end,
+    function() return not isFree() end)
 end
 
 -- Where it all is, and how to move it.
@@ -129,15 +110,11 @@ local function placeCard(f, y)
   return bottom + 12 + GAP
 end
 
-local function tilesFor(f, list, make)
-  local tiles = {}
-  for i, item in ipairs(list) do tiles[i] = make(f, item) end
-  return tiles
-end
-
 local function lookPage(f)
-  local y = section(f, Page.Profile(f), Copy.look, tilesFor(f, DB.LOOKS, lookTile), 3, 96)
-  y = section(f, y, Copy.theme, tilesFor(f, ns.Themes.order, themeTile), 4, 88)
+  local y, tiles = Page.Profile(f), {}
+  for i, name in ipairs(DB.LOOKS) do tiles[i] = lookTile(f, name) end
+  heading(f, Copy.look, PAD, y)
+  y = Page.Theme(f, y + 20 + Widgets.Grid(tiles, f, y + 20, #tiles, 96) + 8)
   heading(f, Copy.size, PAD, y)
   sizeSlider(f):SetPoint("TOPLEFT", PAD, -(y + 20))
   return placeCard(f, y + 56 + GAP)

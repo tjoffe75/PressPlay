@@ -5,8 +5,7 @@ local _, ns = ...
 --   panel   a window              tile    something to press       chosen  the chosen part of a switch
 --   well    sunken, behind tiles  text    words                    muted   quieter words
 --   empty   not done yet          next    what comes next
---   accent  optional. Without it the theme uses the class colour, made lighter or darker to fit
---   light   true when the panel is light
+--   accent  optional. Without it the theme uses the class colour, made lighter to fit
 --
 -- The first one is what a new player gets. A new theme: one more Add below. Nothing else has to change.
 local Themes = { order = {}, list = {} }
@@ -28,10 +27,10 @@ add("slate", "Slate", {
   chosen = { 0.290, 0.322, 0.369 }, text = { 0.949, 0.957, 0.965 }, muted = { 0.765, 0.792, 0.824 },
   empty = { 0.353, 0.384, 0.427 }, next = { 1, 0.82, 0.25 },
 })
-add("light", "Light", {
-  panel = { 0.918, 0.929, 0.941 }, well = { 0.824, 0.843, 0.863 }, tile = { 1, 1, 1 },
-  chosen = { 1, 1, 1 }, text = { 0.094, 0.114, 0.141 }, muted = { 0.302, 0.341, 0.388 },
-  empty = { 0.635, 0.667, 0.702 }, next = { 0.851, 0.467, 0 }, light = true,
+add("arcane", "Arcane", {
+  panel = { 0.090, 0.071, 0.165 }, well = { 0.055, 0.039, 0.110 }, tile = { 0.153, 0.125, 0.255 },
+  chosen = { 0.231, 0.192, 0.376 }, text = { 0.945, 0.933, 0.984 }, muted = { 0.725, 0.690, 0.839 },
+  empty = { 0.294, 0.255, 0.439 }, next = { 1, 0.82, 0.25 }, accent = { 0.718, 0.612, 1 },
 })
 add("bronze", "Bronze", {
   panel = { 0.122, 0.094, 0.071 }, well = { 0.071, 0.055, 0.043 }, tile = { 0.212, 0.165, 0.122 },
@@ -39,26 +38,64 @@ add("bronze", "Bronze", {
   empty = { 0.384, 0.314, 0.243 }, next = { 1, 1, 1 }, accent = { 0.886, 0.675, 0.337 },
 })
 
-local function brightness(c) return 0.2126 * c[1] + 0.7152 * c[2] + 0.0722 * c[3] end
+-- How light it is to the eye, from 0 to 1.
+local function light(c) return 0.2126 * c[1] ^ 2.2 + 0.7152 * c[2] ^ 2.2 + 0.0722 * c[3] ^ 2.2 end
 
--- White for a priest cannot be read on a light panel, and dark colours cannot on a dark one.
-local function fit(c, light)
-  local b = brightness(c)
-  if light and b > 0.38 then
-    local k = 0.38 / b
-    return { c[1] * k, c[2] * k, c[3] * k }
-  elseif not light and b < 0.35 then
-    local k = (0.35 - b) / (1 - b)
-    return { c[1] + (1 - c[1]) * k, c[2] + (1 - c[2]) * k, c[3] + (1 - c[3]) * k }
-  end
-  return c
+-- On the way from this color to black (0) or white (1).
+local function toward(c, to, part)
+  return { c[1] + (to - c[1]) * part, c[2] + (to - c[2]) * part, c[3] + (to - c[3]) * part }
 end
 
--- The finished colours of a theme: accent, and ink for words on the accent, are worked out here.
-function Themes.Colors(name)
-  local t = Themes.list[name]
-  local colors = setmetatable({}, { __index = t })
-  colors.accent = t.accent or fit(ns.Classes.color, t.light)
-  colors.ink = brightness(colors.accent) > 0.4 and { 0.035, 0.078, 0.102 } or { 1, 1, 1 }
-  return colors
+-- The dark words on the accent color. Every accent is light enough for them, and is seen on every panel.
+local INK, LIGHT = { 0.035, 0.078, 0.102 }, 0.22
+
+local function fit(c)
+  local fitted, part = c, 0
+  while light(fitted) < LIGHT do
+    part = part + 0.05
+    fitted = toward(c, 1, part)
+  end
+  return fitted
+end
+
+-- The player's own themes are two colors, panel and accent, and the rest is worked out from them so that the words can always
+-- be read. A panel that is too bright for that, or beside the game, is made darker.
+local DARK, STRONG = 0.16, 0.3 -- the most of all its colors together, and of one of them
+local GOLD = { 1, 0.82, 0.25 }
+
+local function mix(panel, accent)
+  local most = math.max(panel[1], panel[2], panel[3], 0.001)
+  local all = math.max(0.2126 * panel[1] + 0.7152 * panel[2] + 0.0722 * panel[3], 0.001)
+  panel = toward(panel, 0, 1 - math.min(1, STRONG / most, DARK / all))
+  local apart = math.abs(accent[1] - GOLD[1]) + math.abs(accent[2] - GOLD[2]) + math.abs(accent[3] - GOLD[3])
+  return { panel = panel, accent = accent, well = toward(panel, 0, 0.4), tile = toward(panel, 1, 0.08),
+    chosen = toward(panel, 1, 0.17), empty = toward(panel, 1, 0.25), muted = toward(panel, 1, 0.68),
+    text = toward(panel, 1, 0.94), next = apart < 0.6 and { 1, 1, 1 } or GOLD }
+end
+
+local function isColor(c)
+  if type(c) ~= "table" then return false end
+  for i = 1, 3 do
+    if type(c[i]) ~= "number" or not (c[i] >= 0 and c[i] <= 1) then return false end
+  end
+  return true
+end
+
+Themes.own = ns.NamedList("themes", "lastTheme", 10, function()
+  local ready = {}
+  for i, name in ipairs(Themes.order) do ready[i] = { Themes.list[name].label, name } end
+  return ready
+end, function(theme) return isColor(theme.panel) and isColor(theme.accent) and theme or nil end)
+
+-- id: the name of a ready-made theme, or the number of one of the player's own.
+function Themes.Has(id, account) return Themes.list[id] ~= nil or Themes.own.Find(id, account) ~= nil end
+
+-- The one in use. Who had one that is deleted gets the first.
+function Themes.Id() return Themes.Has(ns.DB.ui.theme) and ns.DB.ui.theme or Themes.order[1] end
+
+-- The finished colors of a theme, or of { panel, accent } while the player tries them.
+function Themes.Colors(theme)
+  local own = type(theme) == "table" and theme or Themes.own.Find(theme)
+  local t = own and mix(own.panel, own.accent) or Themes.list[theme] or Themes.list[Themes.order[1]]
+  return setmetatable({ accent = fit(t.accent or ns.Classes.color), ink = INK }, { __index = t })
 end

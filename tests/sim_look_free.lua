@@ -52,8 +52,8 @@ check("still in the middle of its place", where(f.Small), "210 -60")
 
 -- Only what goes with the look, and no hole where the rest would be.
 local function line(text) for _, c in ipairs(settingsParts()) do if c.text == text then return c:IsVisible() end end end
-check("no other side in Free: it is moved by hand", line("Travel on the right"), false)
-DB.ui.look = "circle" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel on the right"), true) check("and not the choices for Free", line("First"), false)
+check("no other side in Free: it is moved by hand", line("Travel button"), false)
+DB.ui.look = "circle" B.Dress() ns.Settings.Refresh() check("but in the ring", line("Travel button"), true) check("and not the choices for Free", line("First"), false)
 DB.ui.look = "free" B.Dress() ns.Settings.Refresh()
 do
   local tops = {} for _, name in ipairs({ "Lock position", "Travel", "Food and gems", "First" }) do for _, c in ipairs(settingsParts()) do if c.text == name and c:IsVisible() and (c.Buttons or name == "Lock position") then tops[#tops + 1] = select(2, c:GetCenter()) end end end

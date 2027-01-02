@@ -81,11 +81,12 @@ local function moveOld(s)
   s.classes = { MAGE = old }
 end
 
--- Of one profile.
-function DB.CleanLook(s)
+-- Of one profile. account: see Core/NamedList.lua.
+function DB.CleanLook(s, account)
   if s.look == "ring" then s.look = "circle" end -- its name until beta5
   s.look = oneOf(s.look, DB.LOOKS, DB.LOOKS[1])
-  s.theme = oneOf(s.theme, ns.Themes.order, ns.Themes.order[1])
+  if s.theme == "light" then s.theme = "arcane" end -- it was there until beta16
+  if not ns.Themes.Has(s.theme, account) then s.theme = ns.Themes.order[1] end
   s.scale = number(s.scale, 1) -- of everything
   if s.scale * 100 < DB.PERCENT[1] or s.scale * 100 > DB.PERCENT[2] then s.scale = 1 end
   s.angle = number(s.angle, 200) -- where the minimap icon is
@@ -113,8 +114,9 @@ function DB.Clean(saved)
   moveOld(s)
   for token, class in pairs(s.classes) do s.classes[token] = cleanClass(class) end
   s.amount = amount(s.amount, 20) -- for everything without an amount of its own
+  ns.Themes.own.Clean(s) -- before the profiles, which use them
   ns.Profiles.Clean(s)
-  return DB.CleanLook(s)
+  return DB.CleanLook(s, s)
 end
 
 -- picks: the ranks of a set to carry, and "best". choice: the kind of a buff, such as armor = "ice".

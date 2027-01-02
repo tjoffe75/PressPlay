@@ -14,23 +14,22 @@ local function inside(what)
   end
 end
 ns.Settings.Toggle() openPage("Look")
-local toggle
-for _, c in ipairs(settingsParts()) do if c.text == "Travel on the right" then toggle = c end end
-local function title() -- what stands there, whatever it was when the page was made
-  for _, t in ipairs({ toggle:GetParent():GetRegions() }) do local words = t.GetText and t:GetText() if words and words:find("^Travel on") and t:IsVisible() then return words end end
-end
-check("ring, from the start", order(), "travel big water") check("it says where it goes", title(), "Travel on the right")
+local row
+for _, c in ipairs(settingsParts()) do if c.text == "Travel button" then row = c end end
+local function press(word) for _, b in ipairs(row.Buttons) do if b.Label:GetText() == word then b:Click() end end end
+local function chosen() for _, b in ipairs(row.Buttons) do if b.Fill:IsShown() then return b.Label:GetText() end end end
+check("ring, from the start", order(), "travel big water") check("it says where it is", chosen(), "Left")
 local wide = B.holder:GetWidth()
-toggle:Click()
+press("Right") check("and where it went", chosen(), "Right") press("Right") check("the same again: nothing happens", order(), "water big travel")
 check("ring, swapped", order(), "water big travel") inside("circle") check("as wide as before", B.holder:GetWidth(), wide)
 ns.DB.ui.look = "bar" B.Dress()
 check("bar, swapped", order(), "travel big water") inside("bar")
-ns.Settings.Refresh() check("the bar: it goes the other way", title(), "Travel on the left")
-toggle:Click()
+ns.Settings.Refresh() check("the bar: it says where it is there too", chosen(), "Left")
+press("Right") check("the bar: to the right", chosen(), "Right")
 check("bar, as from the start", order(), "big water travel") inside("bar back")
 ns.DB.ui.look = "circle" B.Dress()
 check("ring, back", order(), "travel big water")
-toggle:Click() ns.DB.ui.hide.travel = true B.Dress()
+press("Right") ns.DB.ui.hide.travel = true B.Dress()
 check("swapped without travel", Q.list[1]:GetCenter() < B.action:GetCenter(), true)
 check("no empty room", math.abs(B.action:GetRight() - B.holder:GetRight()) < 0.1, true)
 ns.DB.ui.hide.travel = nil ns.DB.ui.look = "bar" ns.DB.ui.hide.travel = true B.Dress()
@@ -38,6 +37,6 @@ check("bar without travel: no empty room", math.abs(B.action:GetLeft() - B.holde
 ns.DB.ui.hide.travel = nil
 check("odd saved data is mended", ns.DB.Clean({ swap = "x" }).swap, false)
 local locked = ns.Combat.Locked
-ns.Combat.Locked = function() return true end toggle:Click() check("not in combat", ns.DB.ui.swap, true) ns.Combat.Locked = locked
+ns.Combat.Locked = function() return true end press("Right") press("Left") check("not in combat", ns.DB.ui.swap, true) ns.Combat.Locked = locked
 ns.DB.ui.look = "circle" B.Dress()
 report()

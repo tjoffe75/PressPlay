@@ -45,6 +45,6 @@ change(800) DB.Proc("barrier").off = true B.Dress() shield = 0 B.Dress() shield 
 check("turned on again: a smaller one is full", left(arcs), "300/300 300") B.LeaveCombat()
 known[11426] = nil B.Dress() B.EnterCombat() check("another spec: gone", arcs:IsVisible(), false) B.LeaveCombat() known[11426] = true B.Dress()
 check("odd data is mended", tostring(DB.Clean({ classes = { MAGE = { procs = { barrier = { gauge = "cube" } } } } }).classes.MAGE.procs.barrier.gauge), "nil")
-DB.ui.theme = "light" check("a new theme", pcall(B.Dress), true) DB.ui.theme = "midnight"
+DB.ui.theme = "arcane" check("a new theme", pcall(B.Dress), true) DB.ui.theme = "midnight"
 DB.Reset() B.Dress() check("reset: a ring again", G.Choice(item), "ring") check("and the arcs are gone", place():IsShown(), false)
 DB.Proc("barrier").gauge = "arcs" DB.ui.y = -250 B.Dress() ns.Settings.Toggle() openPage("Alerts") icons.barrier:Click() report()

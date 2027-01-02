@@ -21,19 +21,21 @@ local colors
 local FIXED = { white = { 1, 1, 1 }, shadow = { 0, 0, 0 }, bad = { 1, 0.33, 0.28 } } -- the same in every theme
 
 local function put(object, name)
-  local c = FIXED[name] or colors[name]
+  local c = type(name) == "table" and name or FIXED[name] or colors[name]
   local set = object.SetTextColor or object.SetVertexColor
   set(object, c[1], c[2], c[3])
 end
 
--- Gives an object a colour by name, now and after every change of theme.
+-- Gives an object a colour by name, now and after every change of theme. What shows a colour the player picks gets the colour
+-- itself, { red, green, blue }, and keeps it.
 function Style.Paint(object, name)
   painted[object] = name
   put(object, name)
 end
 
-function Style.UseTheme(name)
-  colors = ns.Themes.Colors(name)
+-- theme: see Themes.Colors.
+function Style.UseTheme(theme)
+  colors = ns.Themes.Colors(theme)
   for object, color in pairs(painted) do put(object, color) end
 end
 

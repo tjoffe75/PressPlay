@@ -3,9 +3,23 @@ local _, ns = ...
 -- A list to pick one from, for when there can be too many for a switch. Closed it is one line with the chosen one. It opens
 -- over what is below, and a click anywhere closes it.
 -- options() gives { { text, value }, .. }, so that they can change. Call Update after a change.
+-- colors(value), optional: the colors of a theme, to show three of them before its name.
 local Style, Widgets = ns.Style, ns.Widgets
 
 local HIGH, ROW, EDGE = 30, 28, 3
+
+-- Three discs at x, and the words after them.
+local function showColors(owner, x, colors)
+  if not owner.Discs then
+    owner.Discs = {}
+    for i, part in ipairs({ "panel", "text", "accent" }) do
+      owner.Discs[part] = Style.Picture(owner, 14, "disc")
+      owner.Discs[part]:SetPoint("LEFT", x + (i - 1) * 10, 0)
+    end
+    owner.Label:SetPoint("LEFT", x + 42, 0)
+  end
+  for part, disc in pairs(owner.Discs) do Style.Paint(disc, colors[part]) end
+end
 
 local function newRow(list, i)
   local b = Widgets.Part(list)
@@ -44,7 +58,7 @@ local function newList(picker)
   return list
 end
 
-function Widgets.Picker(parent, width, options, get, set)
+function Widgets.Picker(parent, width, options, get, set, colors)
   local picker = CreateFrame("Button", nil, parent)
   picker:SetSize(width, HIGH)
   Style.Box(picker, "round10", "well")
@@ -65,6 +79,7 @@ function Widgets.Picker(parent, width, options, get, set)
       local b = list.Rows[i] or newRow(list, i)
       list.Rows[i] = b
       b.Label:SetText(option[1])
+      if colors then showColors(b, 9, colors(option[2])) end
       b:SetOn(option[2] == get())
       b.Check:SetShown(option[2] == get())
       b:SetScript("OnClick", ns.Combat.Guard(function()
@@ -85,6 +100,7 @@ function Widgets.Picker(parent, width, options, get, set)
     for _, option in ipairs(options()) do
       if option[2] == get() then self.Label:SetText(option[1]) end
     end
+    if colors then showColors(self, 12, colors(get())) end
   end
   return picker
 end

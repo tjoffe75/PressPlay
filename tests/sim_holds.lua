@@ -37,7 +37,7 @@ DB.ui.look, DB.ui.y = "circle", 0 ns.BigButton.Dress()
 local cover, holder = ns.Move.cover, ns.BigButton.holder
 cover:GetScript("OnDragStart")(cover) holder:ClearAllPoints() holder:SetPoint("CENTER", UIParent, "CENTER", 0, 330) cover:GetScript("OnDragStop")(cover)
 check("dragged to the top: below it", H.place:GetTop() <= ns.BigButton.action:GetBottom(), true)
-DB.ui.theme = "light" check("a new theme works with the game's frames", pcall(ns.BigButton.Dress), true) DB.ui.theme = "slate"
+DB.ui.theme = "arcane" check("a new theme works with the game's frames", pcall(ns.BigButton.Dress), true) DB.ui.theme = "slate"
 -- For the picture: with the bar, next to where the settings would be.
 DB.ui.look, DB.ui.y = "circle", 0 ns.BigButton.Dress()
 local open = ns.Settings.IsOpen ns.Settings.IsOpen = function() return true end H.Preview() ns.Settings.IsOpen = open
