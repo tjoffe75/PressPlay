@@ -1,6 +1,6 @@
 # PressPlay
 
-## Next
+## 0.1.0-beta10
 
 - **Your dots on the target, for priests and warlocks.** See how long each has left, and which one is missing: that one is dim. Only your own spells count, and only those you have learned are shown.
   - Warlock: Immolate, Corruption, Siphon Life, your bane and your curse. Priest: Shadow Word: Pain and Devouring Plague.
