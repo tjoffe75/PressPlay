@@ -40,7 +40,7 @@ Paste-ready. Set the editor to **Markdown** and always paste the whole text. Eac
 
 ## Mage
 
-![A proc, the shield as two arcs round the mage, and the button, side by side](https://media.forgecdn.net/attachments/2585/438/hero-png.png)
+![A proc, the shield as two arcs round the mage, and the button, side by side](https://media.forgecdn.net/attachments/2586/353/hero-png.png)
 
 **Ready.** Procs for arcane, fire and frost, Ice Barrier, a Polymorph timer, food, water and mana gems, Arcane Intellect for your group, and every teleport and portal. Open the box for pictures and all the details.
 
