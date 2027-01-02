@@ -1,0 +1,14 @@
+<!-- The names the player sees are made in PressPlay/UI/Keys.lua. -->
+<Bindings>
+  <Binding name="CLICK PressPlayKey_pet_imp:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_pet_void:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_pet_succubus:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_pet_incubus:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_pet_hunter:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_health_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_health_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_soul_make:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_soul_use:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_stone_spell:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+  <Binding name="CLICK PressPlayKey_stone_fire:LeftButton" category="BINDING_HEADER_PRESSPLAY"/>
+</Bindings>

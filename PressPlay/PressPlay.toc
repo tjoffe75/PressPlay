@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: PressPlay
-## Notes: Makes your class easier to play. Mage and Priest now, more classes to come.
+## Notes: Makes your class easier to play. Mage, Priest and Warlock now, more classes to come.
 ## Author: Hukos
 ## Version: @project-version@
 ## X-Website: https://github.com/tjoffe75/PressPlay

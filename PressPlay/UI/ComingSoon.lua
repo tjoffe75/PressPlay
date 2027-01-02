@@ -56,11 +56,26 @@ function ComingSoon.Toggle()
   ComingSoon.frame:SetShown(not ComingSoon.frame:IsShown())
 end
 
--- A little after the login, because the game closes open windows while it starts.
+-- The film of a new character covers everything, and the game closes open windows when it starts.
+local function covered() return InCinematic() or not UIParent:IsShown() end
+
+-- A little after the login, because the game closes open windows while it starts. It only counts as shown when it has
+-- been there for a while without a film.
+local WAIT, SEEN = 2, 5
 function ComingSoon.FirstTime()
   if ns.DB.char.told then return end
-  C_Timer.After(2, function()
-    ns.DB.char.told = true
-    if not ComingSoon.IsOpen() then ComingSoon.Toggle() end
-  end)
+  local shown = false
+  local function look()
+    if covered() then
+      shown = false
+    elseif shown then
+      ns.DB.char.told = true
+      return
+    else
+      shown = true
+      if not ComingSoon.IsOpen() then ComingSoon.Toggle() end
+    end
+    C_Timer.After(shown and SEEN or WAIT, look)
+  end
+  C_Timer.After(WAIT, look)
 end

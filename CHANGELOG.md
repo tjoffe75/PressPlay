@@ -2,8 +2,19 @@
 
 ## 0.1.0-beta9
 
+- **PressPlay for warlocks.**
+  - The button keeps your armor, your demon, Soul Link, a Healthstone and the stone on your weapon ready. It calls the demon you had last, and none while an effect of Demonic Sacrifice is on.
+  - **Change demon on your screen:** a small button shows one of your demons. Right-click for the next one, left-click to call it. Each demon can also have a key of its own.
+  - **Spellstone and Firestone:** a small button puts them on, left-click for Spellstone and right-click for Firestone, and makes the stone first if you have none. PressPlay remembers which one you used last, and tells you when another weapon does not have it or when you have learned a better one.
+  - Small buttons for Healthstone and Soulstone: left-click to use, right-click to make. A Healthstone can be given in a trade, one that fits the other player's level.
+  - Without a Soul Shard the button goes on with what it can do, and says what is missing.
+  - Nightfall, Decimation, Amplify Curse and Fel Domination light up, each only if you have the talent.
+  - A bar shows how long Fear and Banish hold.
+  - Soulstone on the big button and Unending Breath are off from the start. Turn them on under Ready.
+  - Only the armor is tried in the real game so far. Tell me if something is wrong with the rest.
 - **Where it all is, in one place.** Lock position, and Travel on the right, are now on the page Look, under Position, with the choices for Free. The keys are still under Controls.
 - **The timer for Polymorph, Shackle Undead and Mind Control can be moved by itself in the look Free.** Hold Shift and drag it, or drag it while the settings are open. In Circle and Bar it stays at the button.
+- The window that says that your class is coming waits until the film of a new character is over.
 
 ## 0.1.0-beta8
 

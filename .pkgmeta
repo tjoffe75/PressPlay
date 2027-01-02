@@ -9,6 +9,7 @@ move-folders:
   PressPlay/PressPlay: PressPlay
   PressPlay/PressPlay_Mage: PressPlay_Mage
   PressPlay/PressPlay_Priest: PressPlay_Priest
+  PressPlay/PressPlay_Warlock: PressPlay_Warlock
 
 ignore:
   - .github

@@ -1,6 +1,6 @@
 # PressPlay
 
-PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. It also lights up when you get a proc, and shows how much is left of your shield. **Mage** and **Priest** are there; more classes are planned.
+PressPlay makes your class easier to play in WoW: Forever. It keeps you prepared, and puts what you use often in one place. It picks the class by itself. It also lights up when you get a proc, and shows how much is left of your shield. **Mage**, **Priest** and **Warlock** are there; more classes are planned.
 
 - `/pressplay` (or `/pp`) or a right-click on the button opens the settings. They are also in the game's menu under Options, AddOns. `/pressplay travel` opens Travel.
 - The button and Travel can be bound under Key Bindings, AddOns.
@@ -39,8 +39,10 @@ Files below are in `PressPlay`.
 | `Core/Needs.lua` | The engine: what is missing, and what comes next. No frames, no class names. |
 | `Core/Combos.lua` | One button for two things at once, such as food and water. A class lists them in `combos`. |
 | `Core/Trade.lua` | What the small buttons do while a trade window is open. |
-| `Core/Reagents.lua` | What a spell uses up, such as runes, and how many are left. |
-| `Core/Kinds.lua` | The kinds of needs: buff, item, set, pet, weapon. |
+| `Core/Reagents.lua` | What a spell uses up, such as runes or a shard: how many are left, and if there are none. |
+| `Core/Choices.lua` | Which one it is when there are several, such as armors, pets or stones. |
+| `Core/Kinds.lua` | The kinds of needs: buff, item, set and pet. |
+| `Core/Weapon.lua` | The kind weapon: what is put on a weapon, also when it is made first and there are two to change between. |
 | `Core/Group.lua` | Who in the party or raid misses a buff. |
 | `Core/DB.lua` | Saved settings: for the account, for each class, for each character. |
 | `Core/Classes.lua` | Loads the part for the player's class, and checks it. |
@@ -64,8 +66,9 @@ Files below are in `PressPlay`.
 | `UI/Settings.lua`, `UI/Settings*.lua` | The settings window, and one file for each of its pages. |
 | `../PressPlay_Mage` | Everything only mages have: the data, Travel and the keys. |
 | `../PressPlay_Priest` | Everything only priests have: one list. |
+| `../PressPlay_Warlock` | Everything only warlocks have: one list, and the keys. |
 
-**A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list, as for the priest; `tests/classes` has a first draft for each of the other seven. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel. Nothing in `PressPlay` changes.
+**A new class:** make a folder `PressPlay_<Name>` like `PressPlay_Mage`, with one `ns.Classes.Register({ ... })`. For most classes that is only a list, as for the priest; `tests/classes` has a first draft for each of the other six. A window or button only that class has is added with `ns.Classes.AddPart`, like Travel. Nothing in `PressPlay` changes.
 A class without such a folder gets a small window that says so, once (`UI/ComingSoon.lua`).
 **A new look:** add `UI/Look<Name>.lua` with `ns.Button.RegisterLook`, a line in the `.toc` and its name in `DB.LOOKS`.
 **A new page in the settings:** add `UI/Settings<Name>.lua` with `ns.Settings.AddPage`, and a line in the `.toc` where it should stand.
